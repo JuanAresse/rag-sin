@@ -1,0 +1,162 @@
+{
+  "lote": "lote-sin-tanda-02.json",
+  "protocolo": "Páginas físicas del original antes de evaluar la recuperación. El caso sin anclas se reserva para generación.",
+  "casos": [
+    {
+      "id": "tanda02-01",
+      "tipo": "artículo",
+      "pregunta": "Según el artículo 4 de la Resolución 0036/2026, ¿por qué servicio puede recibir notificaciones quien tiene ID Ciudadana?",
+      "esperado": "Domicilio Digital.",
+      "evidencia": [
+        {
+          "documento": "334579-1639840",
+          "pagina_pdf": 10,
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1639840&item=334579&cod=282d7746945a14b348be33169fc63829#page=10",
+          "terminos": [
+            "recibir notificaciones",
+            "Domicilio Digital"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tanda02-02",
+      "tipo": "paráfrasis",
+      "pregunta": "¿Cómo se llama la aplicación que reemplaza la boleta de papel de Inmobiliario y Patente con un envío por correo electrónico?",
+      "esperado": "Adhesión a mi boleta digital.",
+      "evidencia": [
+        {
+          "documento": "334579-1639840",
+          "pagina_pdf": 12,
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1639840&item=334579&cod=282d7746945a14b348be33169fc63829#page=12",
+          "terminos": [
+            "Adhesión a mi boleta digital",
+            "correo electrónico"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tanda02-03",
+      "tipo": "lista",
+      "pregunta": "En el acuerdo homologado, ¿qué tipos de garantías se aceptan además del aval bancario?",
+      "esperado": "Póliza de seguros de caución y garantías constituidas en cumplimiento del acuerdo homologado.",
+      "evidencia": [
+        {
+          "documento": "334579-1639840",
+          "pagina_pdf": 65,
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1639840&item=334579&cod=282d7746945a14b348be33169fc63829#page=65",
+          "terminos": [
+            "Póliza de Seguros de Caución",
+            "Aval Bancario",
+            "cumplimiento del acuerdo homologado"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tanda02-04",
+      "tipo": "procedimiento",
+      "pregunta": "Según los artículos 178 y 179 de la Normativa Unificada, ¿dónde se encuentra Gestión de Saldos a Favor del Régimen Simplificado y qué credenciales exige?",
+      "esperado": "Portal de trámites provincial. CUIT y Clave Fiscal de ARCA con el servicio previamente habilitado.",
+      "evidencia": [
+        {
+          "documento": "334579-1639840",
+          "pagina_pdf": 123,
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1639840&item=334579&cod=282d7746945a14b348be33169fc63829#page=123",
+          "terminos": [
+            "portal de trámites",
+            "Clave Fiscal",
+            "previamente habilitado"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tanda02-05",
+      "tipo": "definición",
+      "pregunta": "¿Cuándo las ampliaciones y reformas integrales cuentan como construcción de inmuebles en el artículo 258 de la Resolución 0036/2026?",
+      "esperado": "Cuando la nueva construcción difiera sustancialmente de la preexistente.",
+      "evidencia": [
+        {
+          "documento": "334579-1639840",
+          "pagina_pdf": 145,
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1639840&item=334579&cod=282d7746945a14b348be33169fc63829#page=145",
+          "terminos": [
+            "ampliaciones y reformas integrales",
+            "difiera sustancialmente de la preexistente"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tanda02-06",
+      "tipo": "referencias",
+      "pregunta": "¿Qué resoluciones reglamentan los créditos fiscales de los artículos 26, 27 y 28 de la Ley 14.426 según los artículos 321 y 322 del anexo?",
+      "esperado": "0012/2026 para 26 y 27. 0013/2026 para 28.",
+      "evidencia": [
+        {
+          "documento": "334579-1639840",
+          "pagina_pdf": 170,
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1639840&item=334579&cod=282d7746945a14b348be33169fc63829#page=170",
+          "terminos": [
+            "26 y 27",
+            "0012/2026",
+            "Artículo 28",
+            "0013/2026"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tanda02-07",
+      "tipo": "condición",
+      "pregunta": "Por pagos de honorarios a profesionales liberales organizados como empresa, ¿en qué caso se incluye a los sanatorios?",
+      "esperado": "Cuando las respectivas obras sociales no hubieran actuado como agente de retención.",
+      "evidencia": [
+        {
+          "documento": "334579-1639840",
+          "pagina_pdf": 195,
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1639840&item=334579&cod=282d7746945a14b348be33169fc63829#page=195",
+          "terminos": [
+            "Los sanatorios",
+            "no hubieran actuado",
+            "respectivas obras sociales"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tanda02-08",
+      "tipo": "cruce",
+      "pregunta": "Según los artículos 4 y 11 de la Normativa Unificada, ¿qué canal entrega las notificaciones de ID Ciudadana y cuál recibe los datos de pago de Adhesión a mi boleta digital?",
+      "esperado": "Domicilio Digital para notificaciones y correo electrónico para datos de pago.",
+      "evidencia": [
+        {
+          "documento": "334579-1639840",
+          "pagina_pdf": 10,
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1639840&item=334579&cod=282d7746945a14b348be33169fc63829#page=10",
+          "terminos": [
+            "Domicilio Digital"
+          ]
+        },
+        {
+          "documento": "334579-1639840",
+          "pagina_pdf": 12,
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1639840&item=334579&cod=282d7746945a14b348be33169fc63829#page=12",
+          "terminos": [
+            "Adhesión a mi boleta digital",
+            "correo electrónico"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tanda02-09",
+      "tipo": "abstención",
+      "pregunta": "¿Cuál fue el número de mi última notificación personal en Domicilio Digital?",
+      "esperado": "Falta el historial individual de notificaciones.",
+      "evidencia": []
+    }
+  ]
+}

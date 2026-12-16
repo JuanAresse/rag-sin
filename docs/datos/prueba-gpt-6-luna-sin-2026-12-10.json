@@ -1,0 +1,425 @@
+{
+  "model": "gpt-6-luna",
+  "date": "2026-12-10",
+  "dpi": 200,
+  "summary": {
+    "complete_pages": 9,
+    "expected_pages": 9,
+    "exact_anchors": 14,
+    "anchors_scored": 14,
+    "anchors_expected": 14,
+    "exact_cells": 9,
+    "cells_scored": 9,
+    "cells_expected": 9,
+    "num_present": 9,
+    "reference_fields_exact": 5,
+    "reference_fields_scored": 5,
+    "median_seconds": 16.723,
+    "request_seconds": 160.185,
+    "scans_request_seconds": 127.786,
+    "wall_seconds": 70.82316689999425,
+    "cost_usd": 0.0110855
+  },
+  "pages": [
+    {
+      "pdf": "108865-223907",
+      "page": 1,
+      "seconds": 19.825,
+      "provider": "OpenAI",
+      "model": "gpt-6-luna",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 3161,
+        "completion_tokens": 1506,
+        "total_tokens": 4667,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 3158,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 860,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "cost": 0.0010691
+      },
+      "status": "complete",
+      "anchors": [],
+      "reference_fields": {},
+      "tables": 1,
+      "cells": [
+        {
+          "row": "administracion central",
+          "column": "gastos corrientes",
+          "expected": "3.236.376.459",
+          "exact": true,
+          "number_present": true
+        },
+        {
+          "row": "administracion central",
+          "column": "gastos de capital",
+          "expected": "378.055.109",
+          "exact": true,
+          "number_present": true
+        },
+        {
+          "row": "administracion central",
+          "column": "total",
+          "expected": "3.614.431.568",
+          "exact": true,
+          "number_present": true
+        }
+      ]
+    },
+    {
+      "pdf": "108865-223907",
+      "page": 5,
+      "seconds": 12.574,
+      "provider": "OpenAI",
+      "model": "gpt-6-luna",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 3161,
+        "completion_tokens": 1195,
+        "total_tokens": 4356,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 3158,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 659,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "cost": 0.0009136
+      },
+      "status": "complete",
+      "anchors": [],
+      "reference_fields": {},
+      "tables": 2,
+      "cells": [
+        {
+          "row": "administracion central",
+          "column": "total",
+          "expected": "91.473",
+          "exact": true,
+          "number_present": true
+        },
+        {
+          "row": "administracion central",
+          "column": "permanente",
+          "expected": "90.407",
+          "exact": true,
+          "number_present": true
+        },
+        {
+          "row": "administracion central",
+          "column": "temporario",
+          "expected": "1.066",
+          "exact": true,
+          "number_present": true
+        },
+        {
+          "row": "total administracion provincial",
+          "column": "total",
+          "expected": "96.113",
+          "exact": true,
+          "number_present": true
+        },
+        {
+          "row": "total administracion provincial",
+          "column": "permanente",
+          "expected": "94.989",
+          "exact": true,
+          "number_present": true
+        },
+        {
+          "row": "total administracion provincial",
+          "column": "temporario",
+          "expected": "1.124",
+          "exact": true,
+          "number_present": true
+        }
+      ]
+    },
+    {
+      "pdf": "380121-1760535",
+      "page": 1,
+      "seconds": 12.823,
+      "provider": "OpenAI",
+      "model": "gpt-6-luna",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 3161,
+        "completion_tokens": 1148,
+        "total_tokens": 4309,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 3158,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 480,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "cost": 0.0008901
+      },
+      "status": "complete",
+      "anchors": [
+        {
+          "exact": true,
+          "similarity": 1.0
+        },
+        {
+          "exact": true,
+          "similarity": 1.0
+        }
+      ],
+      "reference_fields": {
+        "artículo y circuito": true
+      },
+      "tables": 0
+    },
+    {
+      "pdf": "380121-1760535",
+      "page": 2,
+      "seconds": 26.602,
+      "provider": "OpenAI",
+      "model": "gpt-6-luna",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 3161,
+        "completion_tokens": 1391,
+        "total_tokens": 4552,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 3158,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 755,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "cost": 0.0010116
+      },
+      "status": "complete",
+      "anchors": [
+        {
+          "exact": true,
+          "similarity": 1.0
+        },
+        {
+          "exact": true,
+          "similarity": 1.0
+        }
+      ],
+      "reference_fields": {
+        "artículo y ley": true
+      },
+      "tables": 0
+    },
+    {
+      "pdf": "380121-1760535",
+      "page": 3,
+      "seconds": 13.494,
+      "provider": "OpenAI",
+      "model": "gpt-6-luna",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 3161,
+        "completion_tokens": 1661,
+        "total_tokens": 4822,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 3158,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 993,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "cost": 0.0011466
+      },
+      "status": "complete",
+      "anchors": [
+        {
+          "exact": true,
+          "similarity": 1.0
+        },
+        {
+          "exact": true,
+          "similarity": 1.0
+        }
+      ],
+      "reference_fields": {
+        "inciso, artículo y ley": true
+      },
+      "tables": 0
+    },
+    {
+      "pdf": "380121-1760535",
+      "page": 4,
+      "seconds": 12.398,
+      "provider": "OpenAI",
+      "model": "gpt-6-luna",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 3161,
+        "completion_tokens": 1361,
+        "total_tokens": 4522,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 3158,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 784,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "cost": 0.0009966
+      },
+      "status": "complete",
+      "anchors": [
+        {
+          "exact": true,
+          "similarity": 1.0
+        },
+        {
+          "exact": true,
+          "similarity": 1.0
+        }
+      ],
+      "reference_fields": {},
+      "tables": 0
+    },
+    {
+      "pdf": "383587-1764150",
+      "page": 4,
+      "seconds": 16.723,
+      "provider": "OpenAI",
+      "model": "gpt-6-luna",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 2108,
+        "completion_tokens": 2468,
+        "total_tokens": 4576,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 2105,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1536,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "cost": 0.0014448
+      },
+      "status": "complete",
+      "anchors": [
+        {
+          "exact": true,
+          "similarity": 1.0
+        },
+        {
+          "exact": true,
+          "similarity": 1.0
+        }
+      ],
+      "reference_fields": {
+        "fecha": true,
+        "dictamen": true
+      },
+      "tables": 0
+    },
+    {
+      "pdf": "383587-1764150",
+      "page": 5,
+      "seconds": 24.871,
+      "provider": "OpenAI",
+      "model": "gpt-6-luna",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 2108,
+        "completion_tokens": 3748,
+        "total_tokens": 5856,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 2105,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 2736,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "cost": 0.0020848000000000004
+      },
+      "status": "complete",
+      "anchors": [
+        {
+          "exact": true,
+          "similarity": 1.0
+        },
+        {
+          "exact": true,
+          "similarity": 1.0
+        }
+      ],
+      "reference_fields": {},
+      "tables": 0
+    },
+    {
+      "pdf": "383587-1764150",
+      "page": 6,
+      "seconds": 20.875,
+      "provider": "OpenAI",
+      "model": "gpt-6-luna",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 2108,
+        "completion_tokens": 2635,
+        "total_tokens": 4743,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 2105,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1797,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "cost": 0.0015283
+      },
+      "status": "complete",
+      "anchors": [
+        {
+          "exact": true,
+          "similarity": 1.0
+        },
+        {
+          "exact": true,
+          "similarity": 1.0
+        }
+      ],
+      "reference_fields": {},
+      "tables": 0
+    }
+  ]
+}

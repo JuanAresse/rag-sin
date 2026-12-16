@@ -1,0 +1,128 @@
+{
+  "name": "Primera tanda del SIN: acceso a información, contrataciones y retenciones",
+  "pdf_files": 8,
+  "pdf_pages": 203,
+  "extraction_model": "deepseek-flash",
+  "documents": [
+    {
+      "id": "41870-86930",
+      "title": "Decreto 0692/2009",
+      "ficha": "https://www.santafe.gov.ar/normativa/item.php?cod=e2b976d9d5b321ff69c49c88fc518c2b&id=41870",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=86930&item=41870&cod=9efe78dc961dc7997a47624505ddb7eb",
+      "sha256": "66e849c4727a20e6071022192873454d01b1869675b1338fb41290e480cf8a37",
+      "local_pdf": "tmp/pdfs/sin-tanda-01/41870-86930.pdf",
+      "pdf_pages": 16,
+      "provider": "SIN",
+      "role": "norma",
+      "pdf_page_range": [
+        1,
+        16
+      ]
+    },
+    {
+      "id": "270748-1483570",
+      "title": "Ley 14.256",
+      "ficha": "https://www.santafe.gov.ar/normativa/item.php?cod=3efa5f3bd9d5118bba72c4d11cd2e986&id=270748",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1483570&item=270748&cod=a971d71b1e8ce6c0b26ed9ce0d37ea68",
+      "sha256": "d416ee6f81aad28ec3d33a796183995db8cff95a28555acaa22f771090ad0bad",
+      "local_pdf": "tmp/pdfs/sin-tanda-01/270748-1483570.pdf",
+      "pdf_pages": 20,
+      "provider": "SIN",
+      "role": "norma",
+      "pdf_page_range": [
+        1,
+        20
+      ]
+    },
+    {
+      "id": "118146-239210",
+      "title": "Dictamen 001/2013",
+      "ficha": "https://www.santafe.gov.ar/normativa/item.php?cod=38e8d029e06d5a85c8f396ed86a06277&id=118146",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=239210&item=118146&cod=3aeacd23772286b95aa514842c179b40",
+      "sha256": "602fa25b222d72889ccb28bda09cc81b0e0e086bf0d2ef42f8e93e910a562d80",
+      "local_pdf": "tmp/pdfs/sin-tanda-01/118146-239210.pdf",
+      "pdf_pages": 6,
+      "provider": "SIN",
+      "role": "norma",
+      "pdf_page_range": [
+        1,
+        6
+      ]
+    },
+    {
+      "id": "334579-1639489",
+      "title": "Resolución 0036/2026",
+      "ficha": "https://www.santafe.gov.ar/normativa/item.php?cod=e4b6c050ce9b927ab3dff9a7956b1ad6&id=334579",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1639489&item=334579&cod=924a51a1dcfb0525d29023b09febbc27",
+      "sha256": "98da8f3bcf9d9d6fe9d6332decb46dfc0818f7d0b17a35793dd4ae3b68b5a657",
+      "local_pdf": "tmp/pdfs/sin-tanda-01/334579-1639489.pdf",
+      "pdf_pages": 5,
+      "provider": "SIN",
+      "role": "norma",
+      "pdf_page_range": [
+        1,
+        5
+      ]
+    },
+    {
+      "id": "334579-1639840",
+      "title": "Resolución 0036/2026 — Anexo de Normativa Unificada",
+      "ficha": "https://www.santafe.gov.ar/normativa/item.php?cod=e4b6c050ce9b927ab3dff9a7956b1ad6&id=334579",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1639840&item=334579&cod=282d7746945a14b348be33169fc63829",
+      "sha256": "e89d46f79c2cadbb9d189fb8f8b008f5dafe85d9b332069683ea616e239a0926",
+      "local_pdf": "tmp/pdfs/sin-tanda-01/334579-1639840.pdf",
+      "pdf_pages": 277,
+      "provider": "SIN",
+      "role": "anexo",
+      "pdf_page_range": [
+        197,
+        229
+      ]
+    },
+    {
+      "id": "330792-1630437",
+      "title": "Decreto 0287/2026",
+      "ficha": "https://www.santafe.gov.ar/normativa/item.php?cod=c759e003ce87457453bdfe1b8a4683b9&id=330792",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1630437&item=330792&cod=360dbbcebce5e8262e5c7f967fc08939",
+      "sha256": "c3371ed5387e45f94b0193b845e16db2892e7526fa3c0143b8472c184bffaa78",
+      "local_pdf": "tmp/pdfs/sin-tanda-01/330792-1630437.pdf",
+      "pdf_pages": 22,
+      "provider": "SIN",
+      "role": "norma",
+      "pdf_page_range": [
+        1,
+        22
+      ]
+    },
+    {
+      "id": "330792-1630438",
+      "title": "Decreto 0287/2026 — Pliego Único (Anexo I)",
+      "ficha": "https://www.santafe.gov.ar/normativa/item.php?cod=c759e003ce87457453bdfe1b8a4683b9&id=330792",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1630438&item=330792&cod=8bb1b0002ca562d793f894dcee08aabd",
+      "sha256": "9870e69006cbe268b02e32292d40c8a134156bdf02a1b51180327bfe687ab27c",
+      "local_pdf": "tmp/pdfs/sin-tanda-01/330792-1630438.pdf",
+      "pdf_pages": 27,
+      "provider": "SIN",
+      "role": "anexo",
+      "pdf_page_range": [
+        1,
+        27
+      ]
+    },
+    {
+      "id": "110050-229608",
+      "title": "Ley 12.510",
+      "ficha": "https://www.santafe.gov.ar/normativa/item.php?cod=5023e9ee9150308cfa5252a56f40d02e&id=110050",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=229608&item=110050&cod=0a6dceeabc26e6e3fdbb0027765cfa85",
+      "sha256": "a9796c17a6a469853d2b3965aaabcade3b839941c28d975e58249e0704ad8b99",
+      "local_pdf": "tmp/pdfs/sin-tanda-01/110050-229608.pdf",
+      "pdf_pages": 74,
+      "provider": "SIN",
+      "role": "norma",
+      "pdf_page_range": [
+        1,
+        74
+      ]
+    }
+  ]
+}

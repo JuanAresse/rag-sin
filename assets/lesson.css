@@ -1,0 +1,43 @@
+body {
+  margin: 0;
+  background: #f7f6f1;
+  color: #202b28;
+  font: 1.1rem/1.65 Georgia, serif;
+}
+
+main {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+}
+
+h1, h2 {
+  line-height: 1.15;
+}
+
+a {
+  color: #176050;
+}
+
+details, blockquote {
+  margin: 1.25rem 0;
+  padding: 0.75rem 1rem;
+  border-inline-start: 0.25rem solid #176050;
+  background: #eef4ef;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: bold;
+}
+
+@media print {
+  body, details, blockquote {
+    background: white;
+    color: black;
+  }
+
+  main {
+    padding: 0;
+  }
+}

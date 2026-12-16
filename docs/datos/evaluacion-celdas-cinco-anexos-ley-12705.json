@@ -1,0 +1,725 @@
+{
+  "criterio": "Cotejo visual de cifras enteras con el escaneo. Cajas en píxeles de una vista proporcional de la página física.",
+  "paginas": [
+    {
+      "documento": "110204-225121",
+      "sha256": "5e7e03b58d00ba884558d6cde66cbb51a548149a26902135d32b2d591862df3d",
+      "pagina": 1,
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=225121&item=110204&cod=c22ee9900c8f50d41a83d8a51027d063#page=1",
+      "vista": [
+        885,
+        1250
+      ],
+      "celdas": [
+        {
+          "fila": "Gastos corrientes",
+          "columna": "Administración Central",
+          "valor": "5.344.245.417",
+          "caja": [
+            367,
+            283,
+            462,
+            297
+          ]
+        },
+        {
+          "fila": "Gastos corrientes",
+          "columna": "Organismos Descentralizados",
+          "valor": "188.764.930",
+          "caja": [
+            462,
+            283,
+            560,
+            297
+          ]
+        },
+        {
+          "fila": "Gastos corrientes",
+          "columna": "Instituciones de Seguridad Social",
+          "valor": "1.334.424.406",
+          "caja": [
+            560,
+            283,
+            654,
+            297
+          ]
+        },
+        {
+          "fila": "Gastos corrientes",
+          "columna": "Total",
+          "valor": "6.867.434.753",
+          "caja": [
+            654,
+            283,
+            769,
+            297
+          ]
+        },
+        {
+          "fila": "Gastos de consumo",
+          "columna": "Administración Central",
+          "valor": "3.741.102.996",
+          "caja": [
+            367,
+            299,
+            462,
+            313
+          ]
+        },
+        {
+          "fila": "Gastos de consumo",
+          "columna": "Organismos Descentralizados",
+          "valor": "173.018.236",
+          "caja": [
+            462,
+            299,
+            560,
+            313
+          ]
+        },
+        {
+          "fila": "Gastos de consumo",
+          "columna": "Instituciones de Seguridad Social",
+          "valor": "353.065.145",
+          "caja": [
+            560,
+            299,
+            654,
+            313
+          ]
+        },
+        {
+          "fila": "Gastos de consumo",
+          "columna": "Total",
+          "valor": "4.267.186.377",
+          "caja": [
+            654,
+            299,
+            769,
+            313
+          ]
+        },
+        {
+          "fila": "Gastos de capital",
+          "columna": "Administración Central",
+          "valor": "555.622.107",
+          "caja": [
+            367,
+            518,
+            462,
+            532
+          ]
+        },
+        {
+          "fila": "Gastos de capital",
+          "columna": "Organismos Descentralizados",
+          "valor": "723.857.001",
+          "caja": [
+            462,
+            518,
+            560,
+            532
+          ]
+        },
+        {
+          "fila": "Gastos de capital",
+          "columna": "Instituciones de Seguridad Social",
+          "valor": "613.520",
+          "caja": [
+            560,
+            518,
+            654,
+            532
+          ]
+        },
+        {
+          "fila": "Gastos de capital",
+          "columna": "Total",
+          "valor": "1.280.092.628",
+          "caja": [
+            654,
+            518,
+            769,
+            532
+          ]
+        },
+        {
+          "fila": "Total",
+          "columna": "Administración Central",
+          "valor": "5.899.867.524",
+          "caja": [
+            367,
+            706,
+            462,
+            720
+          ]
+        },
+        {
+          "fila": "Total",
+          "columna": "Organismos Descentralizados",
+          "valor": "912.621.931",
+          "caja": [
+            462,
+            706,
+            560,
+            720
+          ]
+        },
+        {
+          "fila": "Total",
+          "columna": "Instituciones de Seguridad Social",
+          "valor": "1.335.037.926",
+          "caja": [
+            560,
+            706,
+            654,
+            720
+          ]
+        },
+        {
+          "fila": "Total",
+          "columna": "Total",
+          "valor": "8.147.527.381",
+          "caja": [
+            654,
+            706,
+            769,
+            720
+          ]
+        }
+      ]
+    },
+    {
+      "documento": "110204-225122",
+      "sha256": "b88c342db7ae8f0b9a79352afd352c52bdc035d8d5346f9108d80423185f0f0b",
+      "pagina": 1,
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=225122&item=110204&cod=a5e66f55b0a3ab7a81d7fee1ebc16af2#page=1",
+      "vista": [
+        885,
+        1250
+      ],
+      "celdas": [
+        {
+          "fila": "Poder Judicial Provincial",
+          "columna": "Gastos corrientes",
+          "valor": "293.608.000",
+          "caja": [
+            480,
+            387,
+            580,
+            401
+          ]
+        },
+        {
+          "fila": "Poder Judicial Provincial",
+          "columna": "Gastos de capital",
+          "valor": "16.912.500",
+          "caja": [
+            580,
+            387,
+            680,
+            401
+          ]
+        },
+        {
+          "fila": "Poder Judicial Provincial",
+          "columna": "Total",
+          "valor": "310.520.500",
+          "caja": [
+            680,
+            387,
+            780,
+            401
+          ]
+        },
+        {
+          "fila": "Ministerio de Gobierno, Justicia y Culto",
+          "columna": "Gastos corrientes",
+          "valor": "681.349.874",
+          "caja": [
+            480,
+            437,
+            580,
+            451
+          ]
+        },
+        {
+          "fila": "Ministerio de Gobierno, Justicia y Culto",
+          "columna": "Gastos de capital",
+          "valor": "24.166.629",
+          "caja": [
+            580,
+            437,
+            680,
+            451
+          ]
+        },
+        {
+          "fila": "Ministerio de Gobierno, Justicia y Culto",
+          "columna": "Total",
+          "valor": "705.516.503",
+          "caja": [
+            680,
+            437,
+            780,
+            451
+          ]
+        },
+        {
+          "fila": "Ministerio de Salud",
+          "columna": "Gastos corrientes",
+          "valor": "563.716.712",
+          "caja": [
+            480,
+            504,
+            580,
+            518
+          ]
+        },
+        {
+          "fila": "Ministerio de Salud",
+          "columna": "Gastos de capital",
+          "valor": "16.177.900",
+          "caja": [
+            580,
+            504,
+            680,
+            518
+          ]
+        },
+        {
+          "fila": "Ministerio de Salud",
+          "columna": "Total",
+          "valor": "579.894.612",
+          "caja": [
+            680,
+            504,
+            780,
+            518
+          ]
+        },
+        {
+          "fila": "Total",
+          "columna": "Gastos corrientes",
+          "valor": "5.624.078.909",
+          "caja": [
+            480,
+            703,
+            580,
+            717
+          ]
+        },
+        {
+          "fila": "Total",
+          "columna": "Gastos de capital",
+          "valor": "902.463.082",
+          "caja": [
+            580,
+            703,
+            680,
+            717
+          ]
+        },
+        {
+          "fila": "Total",
+          "columna": "Total",
+          "valor": "6.526.541.991",
+          "caja": [
+            680,
+            703,
+            780,
+            717
+          ]
+        }
+      ]
+    },
+    {
+      "documento": "110204-225123",
+      "sha256": "988b73e8d0e353fa78f7352c3443fbc6a5a4e8eda4dfe2a9287c012a117fb54f",
+      "pagina": 1,
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=225123&item=110204&cod=87fc7cea94a26521f27bf73f2b7b8c85#page=1",
+      "vista": [
+        991,
+        1400
+      ],
+      "celdas": [
+        {
+          "fila": "Ministerio de Gobierno, Justicia y Culto",
+          "columna": "Gastos corrientes",
+          "valor": "6.013.391",
+          "caja": [
+            510,
+            355,
+            622,
+            369
+          ]
+        },
+        {
+          "fila": "Ministerio de Gobierno, Justicia y Culto",
+          "columna": "Gastos de capital",
+          "valor": "410.000",
+          "caja": [
+            622,
+            355,
+            734,
+            369
+          ]
+        },
+        {
+          "fila": "Ministerio de Gobierno, Justicia y Culto",
+          "columna": "Total",
+          "valor": "6.423.391",
+          "caja": [
+            734,
+            355,
+            847,
+            369
+          ]
+        },
+        {
+          "fila": "Administración Provincial de Impuestos",
+          "columna": "Gastos corrientes",
+          "valor": "79.541.400",
+          "caja": [
+            510,
+            450,
+            622,
+            464
+          ]
+        },
+        {
+          "fila": "Administración Provincial de Impuestos",
+          "columna": "Gastos de capital",
+          "valor": "13.975.000",
+          "caja": [
+            622,
+            450,
+            734,
+            464
+          ]
+        },
+        {
+          "fila": "Administración Provincial de Impuestos",
+          "columna": "Total",
+          "valor": "93.516.400",
+          "caja": [
+            734,
+            450,
+            847,
+            464
+          ]
+        },
+        {
+          "fila": "Dirección Provincial de Vialidad",
+          "columna": "Gastos corrientes",
+          "valor": "10.620.518",
+          "caja": [
+            510,
+            527,
+            622,
+            541
+          ]
+        },
+        {
+          "fila": "Dirección Provincial de Vialidad",
+          "columna": "Gastos de capital",
+          "valor": "347.593.842",
+          "caja": [
+            622,
+            527,
+            734,
+            541
+          ]
+        },
+        {
+          "fila": "Dirección Provincial de Vialidad",
+          "columna": "Total",
+          "valor": "358.214.360",
+          "caja": [
+            734,
+            527,
+            847,
+            541
+          ]
+        },
+        {
+          "fila": "Total",
+          "columna": "Gastos corrientes",
+          "valor": "213.746.432",
+          "caja": [
+            510,
+            621,
+            622,
+            635
+          ]
+        },
+        {
+          "fila": "Total",
+          "columna": "Gastos de capital",
+          "valor": "723.857.001",
+          "caja": [
+            622,
+            621,
+            734,
+            635
+          ]
+        },
+        {
+          "fila": "Total",
+          "columna": "Total",
+          "valor": "937.603.433",
+          "caja": [
+            734,
+            621,
+            847,
+            635
+          ]
+        }
+      ]
+    },
+    {
+      "documento": "110204-225124",
+      "sha256": "e91e49ceba43a800d3fe5a7c5c4f2cb983b6071bfd3f102be43f071d84d2b55b",
+      "pagina": 1,
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=225124&item=110204&cod=d3fffddc94c516af89610acce832609b#page=1",
+      "vista": [
+        991,
+        1400
+      ],
+      "celdas": [
+        {
+          "fila": "Secretaría de Est. de Trab. y Seg. Social",
+          "columna": "Gastos corrientes",
+          "valor": "1.334.424.406",
+          "caja": [
+            492,
+            352,
+            590,
+            366
+          ]
+        },
+        {
+          "fila": "Secretaría de Est. de Trab. y Seg. Social",
+          "columna": "Gastos de capital",
+          "valor": "613.520",
+          "caja": [
+            590,
+            352,
+            685,
+            366
+          ]
+        },
+        {
+          "fila": "Secretaría de Est. de Trab. y Seg. Social",
+          "columna": "Total",
+          "valor": "1.335.037.926",
+          "caja": [
+            685,
+            352,
+            792,
+            366
+          ]
+        },
+        {
+          "fila": "Caja de Jubilaciones y Pensiones de la Provincia",
+          "columna": "Gastos corrientes",
+          "valor": "992.486.681",
+          "caja": [
+            492,
+            377,
+            590,
+            391
+          ]
+        },
+        {
+          "fila": "Caja de Jubilaciones y Pensiones de la Provincia",
+          "columna": "Gastos de capital",
+          "valor": "100.000",
+          "caja": [
+            590,
+            377,
+            685,
+            391
+          ]
+        },
+        {
+          "fila": "Caja de Jubilaciones y Pensiones de la Provincia",
+          "columna": "Total",
+          "valor": "992.586.681",
+          "caja": [
+            685,
+            377,
+            792,
+            391
+          ]
+        },
+        {
+          "fila": "Instituto Autárquico Pcial. de Obra Social",
+          "columna": "Gastos corrientes",
+          "valor": "341.937.725",
+          "caja": [
+            492,
+            409,
+            590,
+            423
+          ]
+        },
+        {
+          "fila": "Instituto Autárquico Pcial. de Obra Social",
+          "columna": "Gastos de capital",
+          "valor": "513.520",
+          "caja": [
+            590,
+            409,
+            685,
+            423
+          ]
+        },
+        {
+          "fila": "Instituto Autárquico Pcial. de Obra Social",
+          "columna": "Total",
+          "valor": "342.451.245",
+          "caja": [
+            685,
+            409,
+            792,
+            423
+          ]
+        },
+        {
+          "fila": "Total",
+          "columna": "Gastos corrientes",
+          "valor": "1.334.424.406",
+          "caja": [
+            492,
+            461,
+            590,
+            475
+          ]
+        },
+        {
+          "fila": "Total",
+          "columna": "Gastos de capital",
+          "valor": "613.520",
+          "caja": [
+            590,
+            461,
+            685,
+            475
+          ]
+        },
+        {
+          "fila": "Total",
+          "columna": "Total",
+          "valor": "1.335.037.926",
+          "caja": [
+            685,
+            461,
+            792,
+            475
+          ]
+        }
+      ]
+    },
+    {
+      "documento": "110204-225125",
+      "sha256": "2c986b0bab02c9f371c313e905654f10e0eb47dafb3dd710a9e9df71f0309ef3",
+      "pagina": 1,
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=225125&item=110204&cod=ca24d6356d55601b4836e7af78600a15#page=1",
+      "vista": [
+        991,
+        1400
+      ],
+      "celdas": [
+        {
+          "fila": "I) Ingresos Corrientes",
+          "columna": "Importe",
+          "valor": "1.020.982.213",
+          "caja": [
+            674,
+            400,
+            847,
+            414
+          ]
+        },
+        {
+          "fila": "II) Gastos Corrientes",
+          "columna": "Importe",
+          "valor": "947.251.514",
+          "caja": [
+            674,
+            438,
+            847,
+            452
+          ]
+        },
+        {
+          "fila": "III) Resultado Económico (Ahorro) (I-II)",
+          "columna": "Importe",
+          "valor": "73.730.699",
+          "caja": [
+            674,
+            475,
+            847,
+            489
+          ]
+        },
+        {
+          "fila": "IV) Recursos de Capital",
+          "columna": "Importe",
+          "valor": "12.000.000",
+          "caja": [
+            674,
+            512,
+            847,
+            526
+          ]
+        },
+        {
+          "fila": "V) Gastos de Capital",
+          "columna": "Importe",
+          "valor": "85.147.459",
+          "caja": [
+            674,
+            548,
+            847,
+            562
+          ]
+        },
+        {
+          "fila": "VI) Inversión (V-IV)",
+          "columna": "Importe",
+          "valor": "73.147.459",
+          "caja": [
+            674,
+            585,
+            847,
+            599
+          ]
+        },
+        {
+          "fila": "Total de Recursos",
+          "columna": "Importe",
+          "valor": "1.032.982.213",
+          "caja": [
+            674,
+            623,
+            847,
+            637
+          ]
+        },
+        {
+          "fila": "Total de Gastos",
+          "columna": "Importe",
+          "valor": "1.032.398.973",
+          "caja": [
+            674,
+            642,
+            847,
+            656
+          ]
+        }
+      ]
+    }
+  ]
+}

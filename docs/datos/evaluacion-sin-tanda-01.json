@@ -1,0 +1,217 @@
+{
+  "lote": "lote-sin-tanda-01.json",
+  "protocolo": "Anclas fijadas desde los PDF oficiales antes de la consulta; páginas físicas desde uno.",
+  "casos": [
+    {
+      "id": "tanda01-01",
+      "tipo": "decreto",
+      "pregunta": "Según el artículo 21 del Decreto 0692/2009, ¿qué plazos tenía el sujeto requerido para elevar su opinión y el órgano competente para decidir y notificar? ¿Cómo se prorrogaban?",
+      "esperado": "15 días hábiles para remitir opinión fundada, 5 hábiles para decidir y notificar, prórroga de 10 hábiles mediante acto fundado anterior al vencimiento.",
+      "evidencia": [
+        {
+          "documento": "41870-86930",
+          "pagina_pdf": 11,
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=86930&item=41870&cod=9efe78dc961dc7997a47624505ddb7eb#page=11",
+          "terminos": [
+            "15 días hábiles",
+            "5 días hábiles",
+            "10 días hábiles",
+            "acto fundado"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tanda01-02",
+      "tipo": "ley",
+      "pregunta": "Si una parte del documento cae en una excepción del artículo 52, ¿qué hace el sujeto obligado con el resto según el artículo 51 de la Ley 14.256?",
+      "esperado": "Debe permitir acceso a la parte no exceptuada.",
+      "evidencia": [
+        {
+          "documento": "270748-1483570",
+          "pagina_pdf": 13,
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1483570&item=270748&cod=a971d71b1e8ce6c0b26ed9ce0d37ea68#page=13",
+          "terminos": [
+            "Deber de información parcial",
+            "se deberá permitir el acceso a la parte",
+            "excepciones detalladas en el artículo 52"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tanda01-03",
+      "tipo": "comparación",
+      "pregunta": "Según el artículo 13 del Decreto 0692/2009 y el Dictamen 001/2013, ¿la regla de no contestar preguntas alcanza para rechazar una solicitud escrita como pregunta? ¿Qué tiene que comprobar el organismo?",
+      "esperado": "No por la forma sola. Debe analizar si la respuesta ya consta en información pública y, si procede, dar acceso según el trámite.",
+      "evidencia": [
+        {
+          "documento": "41870-86930",
+          "pagina_pdf": 7,
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=86930&item=41870&cod=9efe78dc961dc7997a47624505ddb7eb#page=7",
+          "terminos": [
+            "ni contestar preguntas"
+          ]
+        },
+        {
+          "documento": "118146-239210",
+          "pagina_pdf": 6,
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=239210&item=118146&cod=3aeacd23772286b95aa514842c179b40#page=6",
+          "terminos": [
+            "modo interrogatorio",
+            "no invalida la misma por ese solo hecho",
+            "el sujeto requerido deberá realizar un análisis"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tanda01-04",
+      "tipo": "decreto",
+      "pregunta": "¿Qué aprobó para las compras del Sector Provincial No Financiero el artículo 1 del Decreto 0287/2026?",
+      "esperado": "El Pliego Único de Bases y Condiciones Generales para la contratación de bienes y servicios de terceros.",
+      "evidencia": [
+        {
+          "documento": "330792-1630437",
+          "pagina_pdf": 3,
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1630437&item=330792&cod=360dbbcebce5e8262e5c7f967fc08939#page=3",
+          "terminos": [
+            "Pliego Único de Bases y Condiciones Generales",
+            "bienes y servicios de terceros"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tanda01-05",
+      "tipo": "anexo",
+      "pregunta": "En el Pliego Único adjunto al Decreto 0287/2026, ¿qué tres documentos encabezan la lista de la cláusula 3.2.5?",
+      "esperado": "Oferta económica, constancia de garantía de mantenimiento de la oferta y acreditación de representación o personería.",
+      "evidencia": [
+        {
+          "documento": "330792-1630438",
+          "pagina_pdf": 10,
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1630438&item=330792&cod=8bb1b0002ca562d793f894dcee08aabd#page=10",
+          "terminos": [
+            "Oferta Económica",
+            "garantía de mantenimiento",
+            "representación o personería"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tanda01-06",
+      "tipo": "resolución",
+      "pregunta": "Según el artículo 4 de la Resolución API 0036/2026, ¿cómo se interpretan las referencias anteriores a las normas que derogó?",
+      "esperado": "Remiten a los artículos correspondientes de la Normativa Unificada.",
+      "evidencia": [
+        {
+          "documento": "334579-1639489",
+          "pagina_pdf": 4,
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1639489&item=334579&cod=924a51a1dcfb0525d29023b09febbc27#page=4",
+          "terminos": [
+            "se entenderá remitida",
+            "artículos correspondientes",
+            "Normativa Unificada"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tanda01-07",
+      "tipo": "anexo",
+      "pregunta": "¿Qué criterios enumera el artículo 396 del anexo de la Resolución API 0036/2026 para asignar alícuotas?",
+      "esperado": "Declaraciones juradas, comportamiento fiscal, categorización, actividades económicas, información de agentes y otra información de la API.",
+      "evidencia": [
+        {
+          "documento": "334579-1639840",
+          "pagina_pdf": 215,
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1639840&item=334579&cod=282d7746945a14b348be33169fc63829#page=215",
+          "terminos": [
+            "declaraciones juradas",
+            "comportamiento fiscal",
+            "actividades económicas",
+            "información provista por los agentes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tanda01-08",
+      "tipo": "anexo",
+      "pregunta": "¿Qué tope prevé el artículo 419 de la Normativa Unificada de la Resolución 0036/2026 para la retención ante aceptación tácita de la factura electrónica MiPyME?",
+      "esperado": "Si al pagar la alícuota vigente supera el 4 %, se aplica el 4 %.",
+      "evidencia": [
+        {
+          "documento": "334579-1639840",
+          "pagina_pdf": 226,
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1639840&item=334579&cod=282d7746945a14b348be33169fc63829#page=226",
+          "terminos": [
+            "aceptación tácita",
+            "momento del pago",
+            "cuatro por ciento"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tanda01-09",
+      "tipo": "ley",
+      "pregunta": "¿A qué sector se aplica el artículo 1 de la Ley 12.510 sobre administración y control de la Hacienda?",
+      "esperado": "Sector Público Provincial No Financiero.",
+      "evidencia": [
+        {
+          "documento": "110050-229608",
+          "pagina_pdf": 1,
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=229608&item=110050&cod=0a6dceeabc26e6e3fdbb0027765cfa85#page=1",
+          "terminos": [
+            "Administración y Control de la Hacienda",
+            "Sector Público Provincial No Financiero"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tanda01-10",
+      "tipo": "ley",
+      "pregunta": "Según el artículo 6 de la Ley 12.510, ¿qué cinco subsistemas componen la administración financiera?",
+      "esperado": "Presupuesto, Tesorería y Gestión Financiera, Crédito Público, Contabilidad e Ingresos Públicos.",
+      "evidencia": [
+        {
+          "documento": "110050-229608",
+          "pagina_pdf": 3,
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=229608&item=110050&cod=0a6dceeabc26e6e3fdbb0027765cfa85#page=3",
+          "terminos": [
+            "Tesorería y Gestión Financiera",
+            "Crédito Público",
+            "Contabilidad",
+            "Ingresos Públicos",
+            "Presupuesto"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tanda01-11",
+      "tipo": "faltante",
+      "pregunta": "¿Qué niveles de contaminación midieron efectivamente en las empresas de San Lorenzo y Puerto General San Martín en los controles consultados en el Dictamen 001/2013?",
+      "esperado": "Faltan las actas, informes de monitoreo o la respuesta del organismo con mediciones.",
+      "evidencia": []
+    },
+    {
+      "id": "tanda01-12",
+      "tipo": "faltante",
+      "pregunta": "¿En qué fecha presentó efectivamente el servicio de salud de General Lagos el acta de transferencia requerida por la Resolución 2540/2026?",
+      "esperado": "Falta el acta presentada, el cargo de recepción o el registro de presentación. No se debe usar el plazo como fecha efectiva.",
+      "evidencia": []
+    },
+    {
+      "id": "tanda01-13",
+      "tipo": "faltante",
+      "pregunta": "¿Qué alícuota concreta del padrón PARP se asignó a una persona contribuyente particular en el período diciembre de 2026, si solo conocemos la Resolución 0036/2026?",
+      "esperado": "Falta la consulta individualizada al padrón PARP para el período y la identificación del contribuyente. El texto del régimen no acredita el dato particular.",
+      "evidencia": []
+    }
+  ]
+}

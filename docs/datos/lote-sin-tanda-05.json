@@ -1,0 +1,103 @@
+{
+  "name": "Quinta tanda del SIN: transparencia, acceso a información pública y ética",
+  "pdf_files": 6,
+  "pdf_pages": 28,
+  "documents": [
+    {
+      "id": "109699-224730",
+      "title": "Ley 13.230",
+      "ficha": "https://www.santafe.gov.ar/normativa/item.php?id=109699&cod=ac356a8505b79c085db53182cfcb6969",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=224730&item=109699&cod=28359457cb98818565323563bbaea289",
+      "sha256": "3bb42a7c03b2687f188ade15e0507238bb16435f24123203d652af196c853e4e",
+      "local_pdf": "tmp/pdfs/sin-tanda-05/109699-224730.pdf",
+      "pdf_pages": 7,
+      "provider": "SIN",
+      "role": "norma",
+      "pdf_page_range": [
+        1,
+        7
+      ],
+      "nombre_adjunto": "L1323024112011.pdf"
+    },
+    {
+      "id": "218484-1389213",
+      "title": "Decreto 0356/2020",
+      "ficha": "https://www.santafe.gov.ar/normativa/item.php?id=218484&cod=fc7aa2ea27d6e4b3d5797d21b96a4835",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1389213&item=218484&cod=594cf3a30bddcb1e331e73d8b40c9b13",
+      "sha256": "3b38fd7adbe3957125831c21f10a21529704b47ec7b0adf4244076130d04d9fd",
+      "local_pdf": "tmp/pdfs/sin-tanda-05/218484-1389213.pdf",
+      "pdf_pages": 2,
+      "provider": "SIN",
+      "role": "norma",
+      "pdf_page_range": [
+        1,
+        2
+      ],
+      "nombre_adjunto": "D0035620.pdf"
+    },
+    {
+      "id": "28928-64845",
+      "title": "Decreto 1507/2011",
+      "ficha": "https://www.santafe.gov.ar/normativa/item.php?id=28928&cod=da652eeeed9eb1fb441411e174ef3457",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=64845&item=28928&cod=48468495d64e8daadcb53c004b2679f7",
+      "sha256": "487c691fd262fe8c93cc146c0345de247d0f202904e6ca4928f2ed9460be577e",
+      "local_pdf": "tmp/pdfs/sin-tanda-05/28928-64845.pdf",
+      "pdf_pages": 6,
+      "provider": "SIN",
+      "role": "norma",
+      "pdf_page_range": [
+        1,
+        6
+      ],
+      "nombre_adjunto": "DEC_D0150711.pdf"
+    },
+    {
+      "id": "113981-233698",
+      "title": "Disposición 0069/2009",
+      "ficha": "https://www.santafe.gov.ar/normativa/item.php?id=113981&cod=a01933fff14fa77c127d6847c31d7533",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=233698&item=113981&cod=021624087ba4f867102636182abf089a",
+      "sha256": "ff032aa9838a481bc6e425ad229a6cb2c20c94294e69e0a9206e5bcf5cd8937a",
+      "local_pdf": "tmp/pdfs/sin-tanda-05/113981-233698.pdf",
+      "pdf_pages": 3,
+      "provider": "SIN",
+      "role": "norma",
+      "pdf_page_range": [
+        1,
+        3
+      ],
+      "nombre_adjunto": "DISPOSICION Nº 0069-2009.pdf"
+    },
+    {
+      "id": "118150-239213",
+      "title": "Dictamen 003/2013",
+      "ficha": "https://www.santafe.gov.ar/normativa/item.php?id=118150&cod=85159c9779085d1bd2aec78a1e0812af",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=239213&item=118150&cod=69157fdc4bf744468ac82896aa4e27b5",
+      "sha256": "857dfe9d60a86b19fc4afd6d3361f4d1925abe19f75db0fea8d87964d75d2d8b",
+      "local_pdf": "tmp/pdfs/sin-tanda-05/118150-239213.pdf",
+      "pdf_pages": 4,
+      "provider": "SIN",
+      "role": "norma",
+      "pdf_page_range": [
+        1,
+        4
+      ],
+      "nombre_adjunto": "DICTAMEN 003-2013.pdf"
+    },
+    {
+      "id": "283421-1513019",
+      "title": "Ley 14.292",
+      "ficha": "https://www.santafe.gov.ar/normativa/item.php?id=283421&cod=a24245b91142312cdd1305325f3931e0",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1513019&item=283421&cod=f7a74835cf4e6bdcf246056f13b51c81",
+      "sha256": "0213e067534b5915872fca3354b59cb426b7e1e9058a2ad0445ed22a7fe75257",
+      "local_pdf": "tmp/pdfs/sin-tanda-05/283421-1513019.pdf",
+      "pdf_pages": 6,
+      "provider": "SIN",
+      "role": "norma",
+      "pdf_page_range": [
+        1,
+        6
+      ],
+      "nombre_adjunto": "Ley 14292.pdf"
+    }
+  ]
+}

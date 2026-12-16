@@ -1,0 +1,28 @@
+[project]
+name = "rag-sin"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115,<1",
+    "httpx>=0.28,<1",
+    "langgraph>=1,<2",
+    "pypdf>=5,<7",
+    "pillow>=11,<14",
+    "pdfplumber>=0.11,<0.12",
+    "qdrant-client>=1.12,<2",
+    "uvicorn>=0.34,<1",
+]
+
+[project.optional-dependencies]
+hybrid = ["fastembed>=0.10,<0.11"]
+test = ["pytest>=8,<10"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["rag_sin"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

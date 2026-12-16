@@ -1,0 +1,4 @@
+interface:
+  display_name: "Skills de Matt para RAG"
+  short_description: "Elegí y aplicá las skills de Matt en cada tarea de RAG"
+  default_prompt: "Usá $rag-skills-matt para elegir y aplicar las skills de Matt adecuadas a esta tarea."

@@ -1,0 +1,3106 @@
+{
+  "date": "2026-12-10",
+  "dpi": 200,
+  "source_laws": [
+    "12.396",
+    "14.385",
+    "14.386"
+  ],
+  "reference": [
+    {
+      "page": "108865-223907-p02",
+      "law": "12.396",
+      "pdf_page": 2,
+      "source": "https://www.santafe.gov.ar/normativa/getFile.php?cod=028ddd5be0839c8cd841e3498f726ca7&id=223907&item=108865#page=2",
+      "cells": [
+        {
+          "row": "administracion central",
+          "column": "recursos corrientes",
+          "value": "4.370.989.178"
+        },
+        {
+          "row": "administracion central",
+          "column": "recursos de capital",
+          "value": "44.260.237"
+        },
+        {
+          "row": "administracion central",
+          "column": "total",
+          "value": "4.415.249.415"
+        },
+        {
+          "row": "organismos descentralizados",
+          "column": "recursos corrientes",
+          "value": "109.816.336"
+        },
+        {
+          "row": "organismos descentralizados",
+          "column": "recursos de capital",
+          "value": "21.436.450"
+        },
+        {
+          "row": "organismos descentralizados",
+          "column": "total",
+          "value": "131.252.786"
+        },
+        {
+          "row": "instituciones de seguridad social",
+          "column": "recursos corrientes",
+          "value": "666.960.600"
+        },
+        {
+          "row": "instituciones de seguridad social",
+          "column": "total",
+          "value": "666.960.600"
+        },
+        {
+          "row": "totales",
+          "column": "recursos corrientes",
+          "value": "5.147.766.114"
+        },
+        {
+          "row": "totales",
+          "column": "recursos de capital",
+          "value": "65.696.687"
+        },
+        {
+          "row": "totales",
+          "column": "total",
+          "value": "5.213.462.801"
+        }
+      ],
+      "group": "new"
+    },
+    {
+      "page": "108865-223907-p10",
+      "law": "12.396",
+      "pdf_page": 10,
+      "source": "https://www.santafe.gov.ar/normativa/getFile.php?cod=028ddd5be0839c8cd841e3498f726ca7&id=223907&item=108865#page=10",
+      "cells": [
+        {
+          "row": "empresa provincial de la energia",
+          "column": "total",
+          "value": "3.228"
+        },
+        {
+          "row": "empresa provincial de la energia",
+          "column": "permanente",
+          "value": "3.188"
+        },
+        {
+          "row": "empresa provincial de la energia",
+          "column": "temporario",
+          "value": "40"
+        }
+      ],
+      "group": "new"
+    },
+    {
+      "page": "288059-1525152-p01",
+      "law": "14.385",
+      "pdf_page": 1,
+      "source": "https://www.santafe.gov.ar/normativa/getFile.php?cod=53a7956d286203332bb3d9609add8f88&id=1525152&item=288059#page=1",
+      "cells": [
+        {
+          "row": "administracion central",
+          "column": "gastos corrientes",
+          "value": "6.498.165.691.000"
+        },
+        {
+          "row": "administracion central",
+          "column": "gastos de capital",
+          "value": "1.222.357.721.000"
+        },
+        {
+          "row": "administracion central",
+          "column": "total",
+          "value": "7.720.523.412.000"
+        },
+        {
+          "row": "organismos descentralizados",
+          "column": "gastos corrientes",
+          "value": "303.315.151.000"
+        },
+        {
+          "row": "organismos descentralizados",
+          "column": "gastos de capital",
+          "value": "430.981.790.000"
+        },
+        {
+          "row": "organismos descentralizados",
+          "column": "total",
+          "value": "734.296.941.000"
+        },
+        {
+          "row": "instituciones de seguridad social",
+          "column": "gastos corrientes",
+          "value": "2.011.769.655.000"
+        },
+        {
+          "row": "instituciones de seguridad social",
+          "column": "gastos de capital",
+          "value": "889.044.000"
+        },
+        {
+          "row": "instituciones de seguridad social",
+          "column": "total",
+          "value": "2.012.658.699.000"
+        },
+        {
+          "row": "totales",
+          "column": "gastos corrientes",
+          "value": "8.813.250.497.000"
+        },
+        {
+          "row": "totales",
+          "column": "gastos de capital",
+          "value": "1.654.228.555.000"
+        },
+        {
+          "row": "totales",
+          "column": "total",
+          "value": "10.467.479.052.000"
+        }
+      ],
+      "group": "new"
+    },
+    {
+      "page": "288059-1525152-p04",
+      "law": "14.385",
+      "pdf_page": 4,
+      "source": "https://www.santafe.gov.ar/normativa/getFile.php?cod=53a7956d286203332bb3d9609add8f88&id=1525152&item=288059#page=4",
+      "cells": [
+        {
+          "row": "administracion central",
+          "column": "total",
+          "value": "142.088"
+        },
+        {
+          "row": "administracion central",
+          "column": "permanente",
+          "value": "140.266"
+        },
+        {
+          "row": "administracion central",
+          "column": "temporario",
+          "value": "1.822"
+        },
+        {
+          "row": "organismos descentralizados",
+          "column": "total",
+          "value": "4.652"
+        },
+        {
+          "row": "organismos descentralizados",
+          "column": "permanente",
+          "value": "4.609"
+        },
+        {
+          "row": "organismos descentralizados",
+          "column": "temporario",
+          "value": "43"
+        },
+        {
+          "row": "instituciones de seguridad social",
+          "column": "total",
+          "value": "1.084"
+        },
+        {
+          "row": "instituciones de seguridad social",
+          "column": "permanente",
+          "value": "1.055"
+        },
+        {
+          "row": "instituciones de seguridad social",
+          "column": "temporario",
+          "value": "29"
+        },
+        {
+          "row": "total administracion provincial",
+          "column": "total",
+          "value": "147.824"
+        },
+        {
+          "row": "total administracion provincial",
+          "column": "permanente",
+          "value": "145.930"
+        },
+        {
+          "row": "total administracion provincial",
+          "column": "temporario",
+          "value": "1.894"
+        }
+      ],
+      "group": "new"
+    },
+    {
+      "page": "288105-1525308-p21",
+      "law": "14.386",
+      "pdf_page": 21,
+      "source": "https://www.santafe.gov.ar/normativa/getFile.php?id=1525308&item=288105&cod=99b0f145b0903397d7d4582b3db1f092#page=21",
+      "cells": [
+        {
+          "row": "i",
+          "column": "hasta",
+          "value": "$6.450.000,00"
+        },
+        {
+          "row": "i",
+          "column": "impuesto mensual",
+          "value": "$8.060"
+        },
+        {
+          "row": "ii",
+          "column": "desde",
+          "value": "$6.450.000,01"
+        },
+        {
+          "row": "ii",
+          "column": "hasta",
+          "value": "$13.250.000,00"
+        },
+        {
+          "row": "ii",
+          "column": "impuesto mensual",
+          "value": "$16.600"
+        },
+        {
+          "row": "iii",
+          "column": "desde",
+          "value": "$13.250.000,01"
+        },
+        {
+          "row": "iii",
+          "column": "hasta",
+          "value": "$19.350.000,00"
+        },
+        {
+          "row": "iii",
+          "column": "impuesto mensual",
+          "value": "$28.300"
+        },
+        {
+          "row": "iv",
+          "column": "desde",
+          "value": "$19.350.000,01"
+        },
+        {
+          "row": "iv",
+          "column": "hasta",
+          "value": "$24.250.000,00"
+        },
+        {
+          "row": "iv",
+          "column": "impuesto mensual",
+          "value": "$40.450"
+        }
+      ],
+      "group": "new"
+    },
+    {
+      "page": "108865-223907-p01",
+      "law": "12.396",
+      "pdf_page": 1,
+      "source": "https://www.santafe.gov.ar/normativa/getFile.php?cod=028ddd5be0839c8cd841e3498f726ca7&id=223907&item=108865#page=1",
+      "group": "original",
+      "cells": [
+        {
+          "row": "administracion central",
+          "column": "gastos corrientes",
+          "value": "3.236.376.459"
+        },
+        {
+          "row": "administracion central",
+          "column": "gastos de capital",
+          "value": "378.055.109"
+        },
+        {
+          "row": "administracion central",
+          "column": "total",
+          "value": "3.614.431.568"
+        }
+      ]
+    },
+    {
+      "page": "108865-223907-p05",
+      "law": "12.396",
+      "pdf_page": 5,
+      "source": "https://www.santafe.gov.ar/normativa/getFile.php?cod=028ddd5be0839c8cd841e3498f726ca7&id=223907&item=108865#page=5",
+      "group": "original",
+      "cells": [
+        {
+          "row": "administracion central",
+          "column": "total",
+          "value": "91.473"
+        },
+        {
+          "row": "administracion central",
+          "column": "permanente",
+          "value": "90.407"
+        },
+        {
+          "row": "administracion central",
+          "column": "temporario",
+          "value": "1.066"
+        },
+        {
+          "row": "total administracion provincial",
+          "column": "total",
+          "value": "96.113"
+        },
+        {
+          "row": "total administracion provincial",
+          "column": "permanente",
+          "value": "94.989"
+        },
+        {
+          "row": "total administracion provincial",
+          "column": "temporario",
+          "value": "1.124"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "deepseek": {
+      "all": {
+        "runs": 16,
+        "completed": 16,
+        "perfect": 16,
+        "cells_correct": 125,
+        "cells_checked": 125,
+        "median_seconds": 3.107,
+        "mean_seconds": 3.381,
+        "total_input_tokens": 19344,
+        "total_output_tokens": 10313,
+        "total_tokens": 29657,
+        "estimated_cost_usd": 0.00743359,
+        "pricing_windows": [
+          "off-peak"
+        ]
+      },
+      "original": {
+        "runs": 6,
+        "completed": 6,
+        "perfect": 6,
+        "cells_correct": 27,
+        "cells_checked": 27,
+        "median_seconds": 2.881,
+        "mean_seconds": 3.304,
+        "total_input_tokens": 7254,
+        "total_output_tokens": 3404,
+        "total_tokens": 10658,
+        "estimated_cost_usd": 0.00222733,
+        "pricing_windows": [
+          "off-peak"
+        ]
+      },
+      "new": {
+        "runs": 10,
+        "completed": 10,
+        "perfect": 10,
+        "cells_correct": 98,
+        "cells_checked": 98,
+        "median_seconds": 3.258,
+        "mean_seconds": 3.427,
+        "total_input_tokens": 12090,
+        "total_output_tokens": 6909,
+        "total_tokens": 18999,
+        "estimated_cost_usd": 0.00520626,
+        "pricing_windows": [
+          "off-peak"
+        ]
+      }
+    },
+    "luna": {
+      "all": {
+        "runs": 16,
+        "completed": 16,
+        "perfect": 16,
+        "cells_correct": 125,
+        "cells_checked": 125,
+        "median_seconds": 12.372,
+        "mean_seconds": 17.306,
+        "total_input_tokens": 50722,
+        "total_output_tokens": 22258,
+        "total_tokens": 72980,
+        "estimated_cost_usd": 0.01418905,
+        "pricing_windows": [
+          "standard"
+        ]
+      },
+      "original": {
+        "runs": 6,
+        "completed": 6,
+        "perfect": 6,
+        "cells_correct": 27,
+        "cells_checked": 27,
+        "median_seconds": 19.232,
+        "mean_seconds": 21.041,
+        "total_input_tokens": 19074,
+        "total_output_tokens": 9501,
+        "total_tokens": 28575,
+        "estimated_cost_usd": 0.00567334,
+        "pricing_windows": [
+          "standard"
+        ]
+      },
+      "new": {
+        "runs": 10,
+        "completed": 10,
+        "perfect": 10,
+        "cells_correct": 98,
+        "cells_checked": 98,
+        "median_seconds": 10.793,
+        "mean_seconds": 15.065,
+        "total_input_tokens": 31648,
+        "total_output_tokens": 12757,
+        "total_tokens": 44405,
+        "estimated_cost_usd": 0.00851572,
+        "pricing_windows": [
+          "standard"
+        ]
+      }
+    }
+  },
+  "runs": [
+    {
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "page": "108865-223907-p01",
+      "repeat": 1,
+      "image_sha256": "b29fb0635329200301303988a3500c389713472cdff95256754b99957df5ea6f",
+      "prompt_sha256": "6fac8b57f18547dfda0730fbfbcee8b1b76a0452165f285d1115a756b5230ff8",
+      "status": 200,
+      "finish_reason": "stop",
+      "started_at": "2026-12-10T20:44:42.520561+00:00",
+      "seconds": 4.2504933000018355,
+      "id": "948ca859-d2fc-402f-bafd-81c57f845d19",
+      "usage": {
+        "prompt_tokens": 1209,
+        "completion_tokens": 598,
+        "total_tokens": 1807,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "prompt_cache_hit_tokens": 1024,
+        "prompt_cache_miss_tokens": 185
+      },
+      "group": "original",
+      "estimated_cost_usd": 0.000389622,
+      "rate": "off-peak",
+      "raw": "raw/deepseek/108865-223907-p01-r01.json",
+      "valid": true,
+      "cells": [
+        {
+          "row": "administracion central",
+          "column": "gastos corrientes",
+          "value": "3.236.376.459",
+          "correct": true
+        },
+        {
+          "row": "administracion central",
+          "column": "gastos de capital",
+          "value": "378.055.109",
+          "correct": true
+        },
+        {
+          "row": "administracion central",
+          "column": "total",
+          "value": "3.614.431.568",
+          "correct": true
+        }
+      ],
+      "correct": 3,
+      "possible": 3
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "page": "108865-223907-p01",
+      "repeat": 2,
+      "image_sha256": "b29fb0635329200301303988a3500c389713472cdff95256754b99957df5ea6f",
+      "prompt_sha256": "6fac8b57f18547dfda0730fbfbcee8b1b76a0452165f285d1115a756b5230ff8",
+      "status": 200,
+      "finish_reason": "stop",
+      "started_at": "2026-12-10T20:44:46.782855+00:00",
+      "seconds": 2.9388345000043046,
+      "id": "e4a2449d-294b-40e6-93b5-5517bf97d6c9",
+      "usage": {
+        "prompt_tokens": 1209,
+        "completion_tokens": 661,
+        "total_tokens": 1870,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "prompt_cache_hit_tokens": 1024,
+        "prompt_cache_miss_tokens": 185
+      },
+      "group": "original",
+      "estimated_cost_usd": 0.00042742199999999995,
+      "rate": "off-peak",
+      "raw": "raw/deepseek/108865-223907-p01-r02.json",
+      "valid": true,
+      "cells": [
+        {
+          "row": "administracion central",
+          "column": "gastos corrientes",
+          "value": "3.236.376.459",
+          "correct": true
+        },
+        {
+          "row": "administracion central",
+          "column": "gastos de capital",
+          "value": "378.055.109",
+          "correct": true
+        },
+        {
+          "row": "administracion central",
+          "column": "total",
+          "value": "3.614.431.568",
+          "correct": true
+        }
+      ],
+      "correct": 3,
+      "possible": 3
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "page": "108865-223907-p01",
+      "repeat": 3,
+      "image_sha256": "b29fb0635329200301303988a3500c389713472cdff95256754b99957df5ea6f",
+      "prompt_sha256": "6fac8b57f18547dfda0730fbfbcee8b1b76a0452165f285d1115a756b5230ff8",
+      "status": 200,
+      "finish_reason": "stop",
+      "started_at": "2026-12-10T20:44:49.560407+00:00",
+      "seconds": 2.823641700000735,
+      "id": "abb1e013-dec0-46d5-b371-d6fd06d3afc4",
+      "usage": {
+        "prompt_tokens": 1209,
+        "completion_tokens": 590,
+        "total_tokens": 1799,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "prompt_cache_hit_tokens": 1024,
+        "prompt_cache_miss_tokens": 185
+      },
+      "group": "original",
+      "estimated_cost_usd": 0.000384822,
+      "rate": "off-peak",
+      "raw": "raw/deepseek/108865-223907-p01-r03.json",
+      "valid": true,
+      "cells": [
+        {
+          "row": "administracion central",
+          "column": "gastos corrientes",
+          "value": "3.236.376.459",
+          "correct": true
+        },
+        {
+          "row": "administracion central",
+          "column": "gastos de capital",
+          "value": "378.055.109",
+          "correct": true
+        },
+        {
+          "row": "administracion central",
+          "column": "total",
+          "value": "3.614.431.568",
+          "correct": true
+        }
+      ],
+      "correct": 3,
+      "possible": 3
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "page": "108865-223907-p02",
+      "repeat": 1,
+      "image_sha256": "9897a9984fd9d1909610c98beb180f9ddb54702b1abd619eb5d7e6a4b6371fd6",
+      "prompt_sha256": "6fac8b57f18547dfda0730fbfbcee8b1b76a0452165f285d1115a756b5230ff8",
+      "status": 200,
+      "finish_reason": "stop",
+      "started_at": "2026-12-10T20:47:22.005530+00:00",
+      "seconds": 3.0115805999957956,
+      "id": "a8122caf-9b75-46de-9c28-aca81c307e7a",
+      "usage": {
+        "prompt_tokens": 1209,
+        "completion_tokens": 633,
+        "total_tokens": 1842,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1209
+      },
+      "group": "new",
+      "estimated_cost_usd": 0.00056115,
+      "rate": "off-peak",
+      "raw": "raw/deepseek/108865-223907-p02-r01.json",
+      "valid": true,
+      "cells": [
+        {
+          "row": "administracion central",
+          "column": "recursos corrientes",
+          "value": "4.370.989.178",
+          "correct": true
+        },
+        {
+          "row": "administracion central",
+          "column": "recursos de capital",
+          "value": "44.260.237",
+          "correct": true
+        },
+        {
+          "row": "administracion central",
+          "column": "total",
+          "value": "4.415.249.415",
+          "correct": true
+        },
+        {
+          "row": "organismos descentralizados",
+          "column": "recursos corrientes",
+          "value": "109.816.336",
+          "correct": true
+        },
+        {
+          "row": "organismos descentralizados",
+          "column": "recursos de capital",
+          "value": "21.436.450",
+          "correct": true
+        },
+        {
+          "row": "organismos descentralizados",
+          "column": "total",
+          "value": "131.252.786",
+          "correct": true
+        },
+        {
+          "row": "instituciones de seguridad social",
+          "column": "recursos corrientes",
+          "value": "666.960.600",
+          "correct": true
+        },
+        {
+          "row": "instituciones de seguridad social",
+          "column": "total",
+          "value": "666.960.600",
+          "correct": true
+        },
+        {
+          "row": "totales",
+          "column": "recursos corrientes",
+          "value": "5.147.766.114",
+          "correct": true
+        },
+        {
+          "row": "totales",
+          "column": "recursos de capital",
+          "value": "65.696.687",
+          "correct": true
+        },
+        {
+          "row": "totales",
+          "column": "total",
+          "value": "5.213.462.801",
+          "correct": true
+        }
+      ],
+      "correct": 11,
+      "possible": 11
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "page": "108865-223907-p02",
+      "repeat": 2,
+      "image_sha256": "9897a9984fd9d1909610c98beb180f9ddb54702b1abd619eb5d7e6a4b6371fd6",
+      "prompt_sha256": "6fac8b57f18547dfda0730fbfbcee8b1b76a0452165f285d1115a756b5230ff8",
+      "status": 200,
+      "finish_reason": "stop",
+      "started_at": "2026-12-10T20:47:28.394682+00:00",
+      "seconds": 5.048343999980716,
+      "id": "bf9e82da-77ac-4a91-8eee-3251dd7650a7",
+      "usage": {
+        "prompt_tokens": 1209,
+        "completion_tokens": 644,
+        "total_tokens": 1853,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "prompt_cache_hit_tokens": 1024,
+        "prompt_cache_miss_tokens": 185
+      },
+      "group": "new",
+      "estimated_cost_usd": 0.00041722199999999997,
+      "rate": "off-peak",
+      "raw": "raw/deepseek/108865-223907-p02-r02.json",
+      "valid": true,
+      "cells": [
+        {
+          "row": "administracion central",
+          "column": "recursos corrientes",
+          "value": "4.370.989.178",
+          "correct": true
+        },
+        {
+          "row": "administracion central",
+          "column": "recursos de capital",
+          "value": "44.260.237",
+          "correct": true
+        },
+        {
+          "row": "administracion central",
+          "column": "total",
+          "value": "4.415.249.415",
+          "correct": true
+        },
+        {
+          "row": "organismos descentralizados",
+          "column": "recursos corrientes",
+          "value": "109.816.336",
+          "correct": true
+        },
+        {
+          "row": "organismos descentralizados",
+          "column": "recursos de capital",
+          "value": "21.436.450",
+          "correct": true
+        },
+        {
+          "row": "organismos descentralizados",
+          "column": "total",
+          "value": "131.252.786",
+          "correct": true
+        },
+        {
+          "row": "instituciones de seguridad social",
+          "column": "recursos corrientes",
+          "value": "666.960.600",
+          "correct": true
+        },
+        {
+          "row": "instituciones de seguridad social",
+          "column": "total",
+          "value": "666.960.600",
+          "correct": true
+        },
+        {
+          "row": "totales",
+          "column": "recursos corrientes",
+          "value": "5.147.766.114",
+          "correct": true
+        },
+        {
+          "row": "totales",
+          "column": "recursos de capital",
+          "value": "65.696.687",
+          "correct": true
+        },
+        {
+          "row": "totales",
+          "column": "total",
+          "value": "5.213.462.801",
+          "correct": true
+        }
+      ],
+      "correct": 11,
+      "possible": 11
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "page": "108865-223907-p05",
+      "repeat": 1,
+      "image_sha256": "2dbd173d07eb484712cfdaf67784128236974664aa05185a7e3d31502ead0065",
+      "prompt_sha256": "6fac8b57f18547dfda0730fbfbcee8b1b76a0452165f285d1115a756b5230ff8",
+      "status": 200,
+      "finish_reason": "stop",
+      "started_at": "2026-12-10T20:44:46.787099+00:00",
+      "seconds": 2.765361400000984,
+      "id": "0ea43727-8d97-4d6d-a1de-524d1a2e36d0",
+      "usage": {
+        "prompt_tokens": 1209,
+        "completion_tokens": 515,
+        "total_tokens": 1724,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "prompt_cache_hit_tokens": 1024,
+        "prompt_cache_miss_tokens": 185
+      },
+      "group": "original",
+      "estimated_cost_usd": 0.000339822,
+      "rate": "off-peak",
+      "raw": "raw/deepseek/108865-223907-p05-r01.json",
+      "valid": true,
+      "cells": [
+        {
+          "row": "administracion central",
+          "column": "total",
+          "value": "91.473",
+          "correct": true
+        },
+        {
+          "row": "administracion central",
+          "column": "permanente",
+          "value": "90.407",
+          "correct": true
+        },
+        {
+          "row": "administracion central",
+          "column": "temporario",
+          "value": "1.066",
+          "correct": true
+        },
+        {
+          "row": "total administracion provincial",
+          "column": "total",
+          "value": "96.113",
+          "correct": true
+        },
+        {
+          "row": "total administracion provincial",
+          "column": "permanente",
+          "value": "94.989",
+          "correct": true
+        },
+        {
+          "row": "total administracion provincial",
+          "column": "temporario",
+          "value": "1.124",
+          "correct": true
+        }
+      ],
+      "correct": 6,
+      "possible": 6
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "page": "108865-223907-p05",
+      "repeat": 2,
+      "image_sha256": "2dbd173d07eb484712cfdaf67784128236974664aa05185a7e3d31502ead0065",
+      "prompt_sha256": "6fac8b57f18547dfda0730fbfbcee8b1b76a0452165f285d1115a756b5230ff8",
+      "status": 200,
+      "finish_reason": "stop",
+      "started_at": "2026-12-10T20:44:46.791646+00:00",
+      "seconds": 4.639031900005648,
+      "id": "5d208680-f5d0-47c6-81e1-7926798bb65e",
+      "usage": {
+        "prompt_tokens": 1209,
+        "completion_tokens": 530,
+        "total_tokens": 1739,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "prompt_cache_hit_tokens": 1024,
+        "prompt_cache_miss_tokens": 185
+      },
+      "group": "original",
+      "estimated_cost_usd": 0.000348822,
+      "rate": "off-peak",
+      "raw": "raw/deepseek/108865-223907-p05-r02.json",
+      "valid": true,
+      "cells": [
+        {
+          "row": "administracion central",
+          "column": "total",
+          "value": "91.473",
+          "correct": true
+        },
+        {
+          "row": "administracion central",
+          "column": "permanente",
+          "value": "90.407",
+          "correct": true
+        },
+        {
+          "row": "administracion central",
+          "column": "temporario",
+          "value": "1.066",
+          "correct": true
+        },
+        {
+          "row": "total administracion provincial",
+          "column": "total",
+          "value": "96.113",
+          "correct": true
+        },
+        {
+          "row": "total administracion provincial",
+          "column": "permanente",
+          "value": "94.989",
+          "correct": true
+        },
+        {
+          "row": "total administracion provincial",
+          "column": "temporario",
+          "value": "1.124",
+          "correct": true
+        }
+      ],
+      "correct": 6,
+      "possible": 6
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "page": "108865-223907-p05",
+      "repeat": 3,
+      "image_sha256": "2dbd173d07eb484712cfdaf67784128236974664aa05185a7e3d31502ead0065",
+      "prompt_sha256": "6fac8b57f18547dfda0730fbfbcee8b1b76a0452165f285d1115a756b5230ff8",
+      "status": 200,
+      "finish_reason": "stop",
+      "started_at": "2026-12-10T20:44:49.737518+00:00",
+      "seconds": 2.406367300020065,
+      "id": "ba1168a1-74b7-46e2-8f14-d7bd261b2fc4",
+      "usage": {
+        "prompt_tokens": 1209,
+        "completion_tokens": 510,
+        "total_tokens": 1719,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "prompt_cache_hit_tokens": 1024,
+        "prompt_cache_miss_tokens": 185
+      },
+      "group": "original",
+      "estimated_cost_usd": 0.000336822,
+      "rate": "off-peak",
+      "raw": "raw/deepseek/108865-223907-p05-r03.json",
+      "valid": true,
+      "cells": [
+        {
+          "row": "administracion central",
+          "column": "total",
+          "value": "91.473",
+          "correct": true
+        },
+        {
+          "row": "administracion central",
+          "column": "permanente",
+          "value": "90.407",
+          "correct": true
+        },
+        {
+          "row": "administracion central",
+          "column": "temporario",
+          "value": "1.066",
+          "correct": true
+        },
+        {
+          "row": "total administracion provincial",
+          "column": "total",
+          "value": "96.113",
+          "correct": true
+        },
+        {
+          "row": "total administracion provincial",
+          "column": "permanente",
+          "value": "94.989",
+          "correct": true
+        },
+        {
+          "row": "total administracion provincial",
+          "column": "temporario",
+          "value": "1.124",
+          "correct": true
+        }
+      ],
+      "correct": 6,
+      "possible": 6
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "page": "108865-223907-p10",
+      "repeat": 1,
+      "image_sha256": "8666c8bb4042e9644c19853475eac95a362f2b6531df9422d87e7ac61988641e",
+      "prompt_sha256": "6fac8b57f18547dfda0730fbfbcee8b1b76a0452165f285d1115a756b5230ff8",
+      "status": 200,
+      "finish_reason": "stop",
+      "started_at": "2026-12-10T20:47:25.027300+00:00",
+      "seconds": 2.5782305999891832,
+      "id": "dbe87919-099a-4248-a18e-3e6641c39659",
+      "usage": {
+        "prompt_tokens": 1209,
+        "completion_tokens": 501,
+        "total_tokens": 1710,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1209
+      },
+      "group": "new",
+      "estimated_cost_usd": 0.0004819499999999999,
+      "rate": "off-peak",
+      "raw": "raw/deepseek/108865-223907-p10-r01.json",
+      "valid": true,
+      "cells": [
+        {
+          "row": "empresa provincial de la energia",
+          "column": "total",
+          "value": "3.228",
+          "correct": true
+        },
+        {
+          "row": "empresa provincial de la energia",
+          "column": "permanente",
+          "value": "3.188",
+          "correct": true
+        },
+        {
+          "row": "empresa provincial de la energia",
+          "column": "temporario",
+          "value": "40",
+          "correct": true
+        }
+      ],
+      "correct": 3,
+      "possible": 3
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "page": "108865-223907-p10",
+      "repeat": 2,
+      "image_sha256": "8666c8bb4042e9644c19853475eac95a362f2b6531df9422d87e7ac61988641e",
+      "prompt_sha256": "6fac8b57f18547dfda0730fbfbcee8b1b76a0452165f285d1115a756b5230ff8",
+      "status": 200,
+      "finish_reason": "stop",
+      "started_at": "2026-12-10T20:47:28.887724+00:00",
+      "seconds": 2.396879900014028,
+      "id": "614cfd0e-3964-4d1e-8af3-ff2b96c538fa",
+      "usage": {
+        "prompt_tokens": 1209,
+        "completion_tokens": 473,
+        "total_tokens": 1682,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "prompt_cache_hit_tokens": 1024,
+        "prompt_cache_miss_tokens": 185
+      },
+      "group": "new",
+      "estimated_cost_usd": 0.000314622,
+      "rate": "off-peak",
+      "raw": "raw/deepseek/108865-223907-p10-r02.json",
+      "valid": true,
+      "cells": [
+        {
+          "row": "empresa provincial de la energia",
+          "column": "total",
+          "value": "3.228",
+          "correct": true
+        },
+        {
+          "row": "empresa provincial de la energia",
+          "column": "permanente",
+          "value": "3.188",
+          "correct": true
+        },
+        {
+          "row": "empresa provincial de la energia",
+          "column": "temporario",
+          "value": "40",
+          "correct": true
+        }
+      ],
+      "correct": 3,
+      "possible": 3
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "page": "288059-1525152-p01",
+      "repeat": 1,
+      "image_sha256": "4db0f057420bc34310b6098a10cbc418f04349989636f7515758438971961931",
+      "prompt_sha256": "6fac8b57f18547dfda0730fbfbcee8b1b76a0452165f285d1115a756b5230ff8",
+      "status": 200,
+      "finish_reason": "stop",
+      "started_at": "2026-12-10T20:47:25.052016+00:00",
+      "seconds": 3.8278150999976788,
+      "id": "d81ee5f8-43b8-43e0-ba39-d2d01df9fb11",
+      "usage": {
+        "prompt_tokens": 1209,
+        "completion_tokens": 676,
+        "total_tokens": 1885,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1209
+      },
+      "group": "new",
+      "estimated_cost_usd": 0.0005869499999999999,
+      "rate": "off-peak",
+      "raw": "raw/deepseek/288059-1525152-p01-r01.json",
+      "valid": true,
+      "cells": [
+        {
+          "row": "administracion central",
+          "column": "gastos corrientes",
+          "value": "6.498.165.691.000",
+          "correct": true
+        },
+        {
+          "row": "administracion central",
+          "column": "gastos de capital",
+          "value": "1.222.357.721.000",
+          "correct": true
+        },
+        {
+          "row": "administracion central",
+          "column": "total",
+          "value": "7.720.523.412.000",
+          "correct": true
+        },
+        {
+          "row": "organismos descentralizados",
+          "column": "gastos corrientes",
+          "value": "303.315.151.000",
+          "correct": true
+        },
+        {
+          "row": "organismos descentralizados",
+          "column": "gastos de capital",
+          "value": "430.981.790.000",
+          "correct": true
+        },
+        {
+          "row": "organismos descentralizados",
+          "column": "total",
+          "value": "734.296.941.000",
+          "correct": true
+        },
+        {
+          "row": "instituciones de seguridad social",
+          "column": "gastos corrientes",
+          "value": "2.011.769.655.000",
+          "correct": true
+        },
+        {
+          "row": "instituciones de seguridad social",
+          "column": "gastos de capital",
+          "value": "889.044.000",
+          "correct": true
+        },
+        {
+          "row": "instituciones de seguridad social",
+          "column": "total",
+          "value": "2.012.658.699.000",
+          "correct": true
+        },
+        {
+          "row": "totales",
+          "column": "gastos corrientes",
+          "value": "8.813.250.497.000",
+          "correct": true
+        },
+        {
+          "row": "totales",
+          "column": "gastos de capital",
+          "value": "1.654.228.555.000",
+          "correct": true
+        },
+        {
+          "row": "totales",
+          "column": "total",
+          "value": "10.467.479.052.000",
+          "correct": true
+        }
+      ],
+      "correct": 12,
+      "possible": 12
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "page": "288059-1525152-p01",
+      "repeat": 2,
+      "image_sha256": "4db0f057420bc34310b6098a10cbc418f04349989636f7515758438971961931",
+      "prompt_sha256": "6fac8b57f18547dfda0730fbfbcee8b1b76a0452165f285d1115a756b5230ff8",
+      "status": 200,
+      "finish_reason": "stop",
+      "started_at": "2026-12-10T20:47:31.312809+00:00",
+      "seconds": 2.9396452000073623,
+      "id": "dde41570-f47e-46a3-a681-f90ed00c3f63",
+      "usage": {
+        "prompt_tokens": 1209,
+        "completion_tokens": 680,
+        "total_tokens": 1889,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "prompt_cache_hit_tokens": 1024,
+        "prompt_cache_miss_tokens": 185
+      },
+      "group": "new",
+      "estimated_cost_usd": 0.000438822,
+      "rate": "off-peak",
+      "raw": "raw/deepseek/288059-1525152-p01-r02.json",
+      "valid": true,
+      "cells": [
+        {
+          "row": "administracion central",
+          "column": "gastos corrientes",
+          "value": "6.498.165.691.000",
+          "correct": true
+        },
+        {
+          "row": "administracion central",
+          "column": "gastos de capital",
+          "value": "1.222.357.721.000",
+          "correct": true
+        },
+        {
+          "row": "administracion central",
+          "column": "total",
+          "value": "7.720.523.412.000",
+          "correct": true
+        },
+        {
+          "row": "organismos descentralizados",
+          "column": "gastos corrientes",
+          "value": "303.315.151.000",
+          "correct": true
+        },
+        {
+          "row": "organismos descentralizados",
+          "column": "gastos de capital",
+          "value": "430.981.790.000",
+          "correct": true
+        },
+        {
+          "row": "organismos descentralizados",
+          "column": "total",
+          "value": "734.296.941.000",
+          "correct": true
+        },
+        {
+          "row": "instituciones de seguridad social",
+          "column": "gastos corrientes",
+          "value": "2.011.769.655.000",
+          "correct": true
+        },
+        {
+          "row": "instituciones de seguridad social",
+          "column": "gastos de capital",
+          "value": "889.044.000",
+          "correct": true
+        },
+        {
+          "row": "instituciones de seguridad social",
+          "column": "total",
+          "value": "2.012.658.699.000",
+          "correct": true
+        },
+        {
+          "row": "totales",
+          "column": "gastos corrientes",
+          "value": "8.813.250.497.000",
+          "correct": true
+        },
+        {
+          "row": "totales",
+          "column": "gastos de capital",
+          "value": "1.654.228.555.000",
+          "correct": true
+        },
+        {
+          "row": "totales",
+          "column": "total",
+          "value": "10.467.479.052.000",
+          "correct": true
+        }
+      ],
+      "correct": 12,
+      "possible": 12
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "page": "288059-1525152-p04",
+      "repeat": 1,
+      "image_sha256": "3d95f0141b0fe2508677612df04d7f23008ba0b5fe1e107e42689b9ae52a1793",
+      "prompt_sha256": "6fac8b57f18547dfda0730fbfbcee8b1b76a0452165f285d1115a756b5230ff8",
+      "status": 200,
+      "finish_reason": "stop",
+      "started_at": "2026-12-10T20:47:25.071666+00:00",
+      "seconds": 3.314126999990549,
+      "id": "3716da5c-1bc5-4433-934f-3f536fe6701f",
+      "usage": {
+        "prompt_tokens": 1209,
+        "completion_tokens": 787,
+        "total_tokens": 1996,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1209
+      },
+      "group": "new",
+      "estimated_cost_usd": 0.0006535499999999999,
+      "rate": "off-peak",
+      "raw": "raw/deepseek/288059-1525152-p04-r01.json",
+      "valid": true,
+      "cells": [
+        {
+          "row": "administracion central",
+          "column": "total",
+          "value": "142.088",
+          "correct": true
+        },
+        {
+          "row": "administracion central",
+          "column": "permanente",
+          "value": "140.266",
+          "correct": true
+        },
+        {
+          "row": "administracion central",
+          "column": "temporario",
+          "value": "1.822",
+          "correct": true
+        },
+        {
+          "row": "organismos descentralizados",
+          "column": "total",
+          "value": "4.652",
+          "correct": true
+        },
+        {
+          "row": "organismos descentralizados",
+          "column": "permanente",
+          "value": "4.609",
+          "correct": true
+        },
+        {
+          "row": "organismos descentralizados",
+          "column": "temporario",
+          "value": "43",
+          "correct": true
+        },
+        {
+          "row": "instituciones de seguridad social",
+          "column": "total",
+          "value": "1.084",
+          "correct": true
+        },
+        {
+          "row": "instituciones de seguridad social",
+          "column": "permanente",
+          "value": "1.055",
+          "correct": true
+        },
+        {
+          "row": "instituciones de seguridad social",
+          "column": "temporario",
+          "value": "29",
+          "correct": true
+        },
+        {
+          "row": "total administracion provincial",
+          "column": "total",
+          "value": "147.824",
+          "correct": true
+        },
+        {
+          "row": "total administracion provincial",
+          "column": "permanente",
+          "value": "145.930",
+          "correct": true
+        },
+        {
+          "row": "total administracion provincial",
+          "column": "temporario",
+          "value": "1.894",
+          "correct": true
+        }
+      ],
+      "correct": 12,
+      "possible": 12
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "page": "288059-1525152-p04",
+      "repeat": 2,
+      "image_sha256": "3d95f0141b0fe2508677612df04d7f23008ba0b5fe1e107e42689b9ae52a1793",
+      "prompt_sha256": "6fac8b57f18547dfda0730fbfbcee8b1b76a0452165f285d1115a756b5230ff8",
+      "status": 200,
+      "finish_reason": "stop",
+      "started_at": "2026-12-10T20:47:31.573479+00:00",
+      "seconds": 3.2016661999805365,
+      "id": "45c03c5a-7e7b-4cb6-a836-af83b9769993",
+      "usage": {
+        "prompt_tokens": 1209,
+        "completion_tokens": 787,
+        "total_tokens": 1996,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "prompt_cache_hit_tokens": 1024,
+        "prompt_cache_miss_tokens": 185
+      },
+      "group": "new",
+      "estimated_cost_usd": 0.000503022,
+      "rate": "off-peak",
+      "raw": "raw/deepseek/288059-1525152-p04-r02.json",
+      "valid": true,
+      "cells": [
+        {
+          "row": "administracion central",
+          "column": "total",
+          "value": "142.088",
+          "correct": true
+        },
+        {
+          "row": "administracion central",
+          "column": "permanente",
+          "value": "140.266",
+          "correct": true
+        },
+        {
+          "row": "administracion central",
+          "column": "temporario",
+          "value": "1.822",
+          "correct": true
+        },
+        {
+          "row": "organismos descentralizados",
+          "column": "total",
+          "value": "4.652",
+          "correct": true
+        },
+        {
+          "row": "organismos descentralizados",
+          "column": "permanente",
+          "value": "4.609",
+          "correct": true
+        },
+        {
+          "row": "organismos descentralizados",
+          "column": "temporario",
+          "value": "43",
+          "correct": true
+        },
+        {
+          "row": "instituciones de seguridad social",
+          "column": "total",
+          "value": "1.084",
+          "correct": true
+        },
+        {
+          "row": "instituciones de seguridad social",
+          "column": "permanente",
+          "value": "1.055",
+          "correct": true
+        },
+        {
+          "row": "instituciones de seguridad social",
+          "column": "temporario",
+          "value": "29",
+          "correct": true
+        },
+        {
+          "row": "total administracion provincial",
+          "column": "total",
+          "value": "147.824",
+          "correct": true
+        },
+        {
+          "row": "total administracion provincial",
+          "column": "permanente",
+          "value": "145.930",
+          "correct": true
+        },
+        {
+          "row": "total administracion provincial",
+          "column": "temporario",
+          "value": "1.894",
+          "correct": true
+        }
+      ],
+      "correct": 12,
+      "possible": 12
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "page": "288105-1525308-p21",
+      "repeat": 1,
+      "image_sha256": "94cbaa9fa5c23f0161ad1e206460aabd2d0fdd86fb04482c85844b9cabfbd413",
+      "prompt_sha256": "6fac8b57f18547dfda0730fbfbcee8b1b76a0452165f285d1115a756b5230ff8",
+      "status": 200,
+      "finish_reason": "stop",
+      "started_at": "2026-12-10T20:47:27.644464+00:00",
+      "seconds": 3.9057344000029843,
+      "id": "76d13d08-42ff-410d-8462-02e844193183",
+      "usage": {
+        "prompt_tokens": 1209,
+        "completion_tokens": 865,
+        "total_tokens": 2074,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1209
+      },
+      "group": "new",
+      "estimated_cost_usd": 0.00070035,
+      "rate": "off-peak",
+      "raw": "raw/deepseek/288105-1525308-p21-r01.json",
+      "valid": true,
+      "cells": [
+        {
+          "row": "i",
+          "column": "hasta",
+          "value": "$6.450.000,00",
+          "correct": true
+        },
+        {
+          "row": "i",
+          "column": "impuesto mensual",
+          "value": "$8.060",
+          "correct": true
+        },
+        {
+          "row": "ii",
+          "column": "desde",
+          "value": "$6.450.000,01",
+          "correct": true
+        },
+        {
+          "row": "ii",
+          "column": "hasta",
+          "value": "$13.250.000,00",
+          "correct": true
+        },
+        {
+          "row": "ii",
+          "column": "impuesto mensual",
+          "value": "$16.600",
+          "correct": true
+        },
+        {
+          "row": "iii",
+          "column": "desde",
+          "value": "$13.250.000,01",
+          "correct": true
+        },
+        {
+          "row": "iii",
+          "column": "hasta",
+          "value": "$19.350.000,00",
+          "correct": true
+        },
+        {
+          "row": "iii",
+          "column": "impuesto mensual",
+          "value": "$28.300",
+          "correct": true
+        },
+        {
+          "row": "iv",
+          "column": "desde",
+          "value": "$19.350.000,01",
+          "correct": true
+        },
+        {
+          "row": "iv",
+          "column": "hasta",
+          "value": "$24.250.000,00",
+          "correct": true
+        },
+        {
+          "row": "iv",
+          "column": "impuesto mensual",
+          "value": "$40.450",
+          "correct": true
+        }
+      ],
+      "correct": 11,
+      "possible": 11
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "page": "288105-1525308-p21",
+      "repeat": 2,
+      "image_sha256": "94cbaa9fa5c23f0161ad1e206460aabd2d0fdd86fb04482c85844b9cabfbd413",
+      "prompt_sha256": "6fac8b57f18547dfda0730fbfbcee8b1b76a0452165f285d1115a756b5230ff8",
+      "status": 200,
+      "finish_reason": "stop",
+      "started_at": "2026-12-10T20:47:33.480704+00:00",
+      "seconds": 4.048804999998538,
+      "id": "47460c3d-82ce-4941-96c4-9ba9dd6530fd",
+      "usage": {
+        "prompt_tokens": 1209,
+        "completion_tokens": 863,
+        "total_tokens": 2072,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "prompt_cache_hit_tokens": 1024,
+        "prompt_cache_miss_tokens": 185
+      },
+      "group": "new",
+      "estimated_cost_usd": 0.0005486219999999999,
+      "rate": "off-peak",
+      "raw": "raw/deepseek/288105-1525308-p21-r02.json",
+      "valid": true,
+      "cells": [
+        {
+          "row": "i",
+          "column": "hasta",
+          "value": "$6.450.000,00",
+          "correct": true
+        },
+        {
+          "row": "i",
+          "column": "impuesto mensual",
+          "value": "$8.060",
+          "correct": true
+        },
+        {
+          "row": "ii",
+          "column": "desde",
+          "value": "$6.450.000,01",
+          "correct": true
+        },
+        {
+          "row": "ii",
+          "column": "hasta",
+          "value": "$13.250.000,00",
+          "correct": true
+        },
+        {
+          "row": "ii",
+          "column": "impuesto mensual",
+          "value": "$16.600",
+          "correct": true
+        },
+        {
+          "row": "iii",
+          "column": "desde",
+          "value": "$13.250.000,01",
+          "correct": true
+        },
+        {
+          "row": "iii",
+          "column": "hasta",
+          "value": "$19.350.000,00",
+          "correct": true
+        },
+        {
+          "row": "iii",
+          "column": "impuesto mensual",
+          "value": "$28.300",
+          "correct": true
+        },
+        {
+          "row": "iv",
+          "column": "desde",
+          "value": "$19.350.000,01",
+          "correct": true
+        },
+        {
+          "row": "iv",
+          "column": "hasta",
+          "value": "$24.250.000,00",
+          "correct": true
+        },
+        {
+          "row": "iv",
+          "column": "impuesto mensual",
+          "value": "$40.450",
+          "correct": true
+        }
+      ],
+      "correct": 11,
+      "possible": 11
+    },
+    {
+      "provider": "luna",
+      "model": "gpt-6-luna",
+      "page": "108865-223907-p01",
+      "repeat": 1,
+      "image_sha256": "b29fb0635329200301303988a3500c389713472cdff95256754b99957df5ea6f",
+      "prompt_sha256": "6fac8b57f18547dfda0730fbfbcee8b1b76a0452165f285d1115a756b5230ff8",
+      "status": 200,
+      "finish_reason": "stop",
+      "started_at": "2026-12-10T20:44:43.637335+00:00",
+      "seconds": 21.55001320000156,
+      "id": "chatcmpl-EtfIS4Ey6or7Ba669faFFsll9hCUE",
+      "usage": {
+        "prompt_tokens": 3179,
+        "completion_tokens": 1836,
+        "total_tokens": 5015,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 3176,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1164,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "group": "original",
+      "estimated_cost_usd": 0.0013153,
+      "rate": "standard",
+      "raw": "raw/luna/108865-223907-p01-r01.json",
+      "valid": true,
+      "cells": [
+        {
+          "row": "administracion central",
+          "column": "gastos corrientes",
+          "value": "3.236.376.459",
+          "correct": true
+        },
+        {
+          "row": "administracion central",
+          "column": "gastos de capital",
+          "value": "378.055.109",
+          "correct": true
+        },
+        {
+          "row": "administracion central",
+          "column": "total",
+          "value": "3.614.431.568",
+          "correct": true
+        }
+      ],
+      "correct": 3,
+      "possible": 3
+    },
+    {
+      "provider": "luna",
+      "model": "gpt-6-luna",
+      "page": "108865-223907-p01",
+      "repeat": 2,
+      "image_sha256": "b29fb0635329200301303988a3500c389713472cdff95256754b99957df5ea6f",
+      "prompt_sha256": "6fac8b57f18547dfda0730fbfbcee8b1b76a0452165f285d1115a756b5230ff8",
+      "status": 200,
+      "finish_reason": "stop",
+      "started_at": "2026-12-10T20:45:05.203213+00:00",
+      "seconds": 18.35580230000778,
+      "id": "chatcmpl-EtfIn3wXH1F1v7nAxymQ5SJPRj3kX",
+      "usage": {
+        "prompt_tokens": 3179,
+        "completion_tokens": 1466,
+        "total_tokens": 4645,
+        "prompt_tokens_details": {
+          "cached_tokens": 3176,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 832,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "group": "original",
+      "estimated_cost_usd": 0.0007650599999999999,
+      "rate": "standard",
+      "raw": "raw/luna/108865-223907-p01-r02.json",
+      "valid": true,
+      "cells": [
+        {
+          "row": "administracion central",
+          "column": "gastos corrientes",
+          "value": "3.236.376.459",
+          "correct": true
+        },
+        {
+          "row": "administracion central",
+          "column": "gastos de capital",
+          "value": "378.055.109",
+          "correct": true
+        },
+        {
+          "row": "administracion central",
+          "column": "total",
+          "value": "3.614.431.568",
+          "correct": true
+        }
+      ],
+      "correct": 3,
+      "possible": 3
+    },
+    {
+      "provider": "luna",
+      "model": "gpt-6-luna",
+      "page": "108865-223907-p01",
+      "repeat": 3,
+      "image_sha256": "b29fb0635329200301303988a3500c389713472cdff95256754b99957df5ea6f",
+      "prompt_sha256": "6fac8b57f18547dfda0730fbfbcee8b1b76a0452165f285d1115a756b5230ff8",
+      "status": 200,
+      "finish_reason": "stop",
+      "started_at": "2026-12-10T20:45:18.111456+00:00",
+      "seconds": 20.108882899978198,
+      "id": "chatcmpl-EtfJ0vpvpy4CLTixY02W2y14ajVJw",
+      "usage": {
+        "prompt_tokens": 3179,
+        "completion_tokens": 1597,
+        "total_tokens": 4776,
+        "prompt_tokens_details": {
+          "cached_tokens": 3176,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 955,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "group": "original",
+      "estimated_cost_usd": 0.0008305599999999999,
+      "rate": "standard",
+      "raw": "raw/luna/108865-223907-p01-r03.json",
+      "valid": true,
+      "cells": [
+        {
+          "row": "administracion central",
+          "column": "gastos corrientes",
+          "value": "3.236.376.459",
+          "correct": true
+        },
+        {
+          "row": "administracion central",
+          "column": "gastos de capital",
+          "value": "378.055.109",
+          "correct": true
+        },
+        {
+          "row": "administracion central",
+          "column": "total",
+          "value": "3.614.431.568",
+          "correct": true
+        }
+      ],
+      "correct": 3,
+      "possible": 3
+    },
+    {
+      "provider": "luna",
+      "model": "gpt-6-luna",
+      "page": "108865-223907-p02",
+      "repeat": 1,
+      "image_sha256": "9897a9984fd9d1909610c98beb180f9ddb54702b1abd619eb5d7e6a4b6371fd6",
+      "prompt_sha256": "6fac8b57f18547dfda0730fbfbcee8b1b76a0452165f285d1115a756b5230ff8",
+      "status": 200,
+      "finish_reason": "stop",
+      "started_at": "2026-12-10T20:47:23.124299+00:00",
+      "seconds": 7.717794299998786,
+      "id": "chatcmpl-EtfKuWtUAms2XVy7zt5zPZQB7injZ",
+      "usage": {
+        "prompt_tokens": 3179,
+        "completion_tokens": 888,
+        "total_tokens": 4067,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 3176,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 294,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "group": "new",
+      "estimated_cost_usd": 0.0008412999999999999,
+      "rate": "standard",
+      "raw": "raw/luna/108865-223907-p02-r01.json",
+      "valid": true,
+      "cells": [
+        {
+          "row": "administracion central",
+          "column": "recursos corrientes",
+          "value": "4.370.989.178",
+          "correct": true
+        },
+        {
+          "row": "administracion central",
+          "column": "recursos de capital",
+          "value": "44.260.237",
+          "correct": true
+        },
+        {
+          "row": "administracion central",
+          "column": "total",
+          "value": "4.415.249.415",
+          "correct": true
+        },
+        {
+          "row": "organismos descentralizados",
+          "column": "recursos corrientes",
+          "value": "109.816.336",
+          "correct": true
+        },
+        {
+          "row": "organismos descentralizados",
+          "column": "recursos de capital",
+          "value": "21.436.450",
+          "correct": true
+        },
+        {
+          "row": "organismos descentralizados",
+          "column": "total",
+          "value": "131.252.786",
+          "correct": true
+        },
+        {
+          "row": "instituciones de seguridad social",
+          "column": "recursos corrientes",
+          "value": "666.960.600",
+          "correct": true
+        },
+        {
+          "row": "instituciones de seguridad social",
+          "column": "total",
+          "value": "666.960.600",
+          "correct": true
+        },
+        {
+          "row": "totales",
+          "column": "recursos corrientes",
+          "value": "5.147.766.114",
+          "correct": true
+        },
+        {
+          "row": "totales",
+          "column": "recursos de capital",
+          "value": "65.696.687",
+          "correct": true
+        },
+        {
+          "row": "totales",
+          "column": "total",
+          "value": "5.213.462.801",
+          "correct": true
+        }
+      ],
+      "correct": 11,
+      "possible": 11
+    },
+    {
+      "provider": "luna",
+      "model": "gpt-6-luna",
+      "page": "108865-223907-p02",
+      "repeat": 2,
+      "image_sha256": "9897a9984fd9d1909610c98beb180f9ddb54702b1abd619eb5d7e6a4b6371fd6",
+      "prompt_sha256": "6fac8b57f18547dfda0730fbfbcee8b1b76a0452165f285d1115a756b5230ff8",
+      "status": 200,
+      "finish_reason": "stop",
+      "started_at": "2026-12-10T20:47:41.281448+00:00",
+      "seconds": 10.014661099994555,
+      "id": "chatcmpl-EtfLCy3KwnO3fuo1WeakMR15n596V",
+      "usage": {
+        "prompt_tokens": 3179,
+        "completion_tokens": 1320,
+        "total_tokens": 4499,
+        "prompt_tokens_details": {
+          "cached_tokens": 3176,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 720,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "group": "new",
+      "estimated_cost_usd": 0.00069206,
+      "rate": "standard",
+      "raw": "raw/luna/108865-223907-p02-r02.json",
+      "valid": true,
+      "cells": [
+        {
+          "row": "administracion central",
+          "column": "recursos corrientes",
+          "value": "4.370.989.178",
+          "correct": true
+        },
+        {
+          "row": "administracion central",
+          "column": "recursos de capital",
+          "value": "44.260.237",
+          "correct": true
+        },
+        {
+          "row": "administracion central",
+          "column": "total",
+          "value": "4.415.249.415",
+          "correct": true
+        },
+        {
+          "row": "organismos descentralizados",
+          "column": "recursos corrientes",
+          "value": "109.816.336",
+          "correct": true
+        },
+        {
+          "row": "organismos descentralizados",
+          "column": "recursos de capital",
+          "value": "21.436.450",
+          "correct": true
+        },
+        {
+          "row": "organismos descentralizados",
+          "column": "total",
+          "value": "131.252.786",
+          "correct": true
+        },
+        {
+          "row": "instituciones de seguridad social",
+          "column": "recursos corrientes",
+          "value": "666.960.600",
+          "correct": true
+        },
+        {
+          "row": "instituciones de seguridad social",
+          "column": "total",
+          "value": "666.960.600",
+          "correct": true
+        },
+        {
+          "row": "totales",
+          "column": "recursos corrientes",
+          "value": "5.147.766.114",
+          "correct": true
+        },
+        {
+          "row": "totales",
+          "column": "recursos de capital",
+          "value": "65.696.687",
+          "correct": true
+        },
+        {
+          "row": "totales",
+          "column": "total",
+          "value": "5.213.462.801",
+          "correct": true
+        }
+      ],
+      "correct": 11,
+      "possible": 11
+    },
+    {
+      "provider": "luna",
+      "model": "gpt-6-luna",
+      "page": "108865-223907-p05",
+      "repeat": 1,
+      "image_sha256": "2dbd173d07eb484712cfdaf67784128236974664aa05185a7e3d31502ead0065",
+      "prompt_sha256": "6fac8b57f18547dfda0730fbfbcee8b1b76a0452165f285d1115a756b5230ff8",
+      "status": 200,
+      "finish_reason": "stop",
+      "started_at": "2026-12-10T20:45:05.198579+00:00",
+      "seconds": 12.904223799996544,
+      "id": "chatcmpl-EtfIhbKMty7rOkCsFIZm1B15mB9FO",
+      "usage": {
+        "prompt_tokens": 3179,
+        "completion_tokens": 1611,
+        "total_tokens": 4790,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 3176,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1072,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "group": "original",
+      "estimated_cost_usd": 0.0012028,
+      "rate": "standard",
+      "raw": "raw/luna/108865-223907-p05-r01.json",
+      "valid": true,
+      "cells": [
+        {
+          "row": "administracion central",
+          "column": "total",
+          "value": "91.473",
+          "correct": true
+        },
+        {
+          "row": "administracion central",
+          "column": "permanente",
+          "value": "90.407",
+          "correct": true
+        },
+        {
+          "row": "administracion central",
+          "column": "temporario",
+          "value": "1.066",
+          "correct": true
+        },
+        {
+          "row": "total administracion provincial",
+          "column": "total",
+          "value": "96.113",
+          "correct": true
+        },
+        {
+          "row": "total administracion provincial",
+          "column": "permanente",
+          "value": "94.989",
+          "correct": true
+        },
+        {
+          "row": "total administracion provincial",
+          "column": "temporario",
+          "value": "1.124",
+          "correct": true
+        }
+      ],
+      "correct": 6,
+      "possible": 6
+    },
+    {
+      "provider": "luna",
+      "model": "gpt-6-luna",
+      "page": "108865-223907-p05",
+      "repeat": 2,
+      "image_sha256": "2dbd173d07eb484712cfdaf67784128236974664aa05185a7e3d31502ead0065",
+      "prompt_sha256": "6fac8b57f18547dfda0730fbfbcee8b1b76a0452165f285d1115a756b5230ff8",
+      "status": 200,
+      "finish_reason": "stop",
+      "started_at": "2026-12-10T20:45:05.207653+00:00",
+      "seconds": 14.336859400005778,
+      "id": "chatcmpl-EtfIhZ615CxuEc7BtRb0J2O9HjUmO",
+      "usage": {
+        "prompt_tokens": 3179,
+        "completion_tokens": 1723,
+        "total_tokens": 4902,
+        "prompt_tokens_details": {
+          "cached_tokens": 3176,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1182,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "group": "original",
+      "estimated_cost_usd": 0.00089356,
+      "rate": "standard",
+      "raw": "raw/luna/108865-223907-p05-r02.json",
+      "valid": true,
+      "cells": [
+        {
+          "row": "administracion central",
+          "column": "total",
+          "value": "91.473",
+          "correct": true
+        },
+        {
+          "row": "administracion central",
+          "column": "permanente",
+          "value": "90.407",
+          "correct": true
+        },
+        {
+          "row": "administracion central",
+          "column": "temporario",
+          "value": "1.066",
+          "correct": true
+        },
+        {
+          "row": "total administracion provincial",
+          "column": "total",
+          "value": "96.113",
+          "correct": true
+        },
+        {
+          "row": "total administracion provincial",
+          "column": "permanente",
+          "value": "94.989",
+          "correct": true
+        },
+        {
+          "row": "total administracion provincial",
+          "column": "temporario",
+          "value": "1.124",
+          "correct": true
+        }
+      ],
+      "correct": 6,
+      "possible": 6
+    },
+    {
+      "provider": "luna",
+      "model": "gpt-6-luna",
+      "page": "108865-223907-p05",
+      "repeat": 3,
+      "image_sha256": "2dbd173d07eb484712cfdaf67784128236974664aa05185a7e3d31502ead0065",
+      "prompt_sha256": "6fac8b57f18547dfda0730fbfbcee8b1b76a0452165f285d1115a756b5230ff8",
+      "status": 200,
+      "finish_reason": "stop",
+      "started_at": "2026-12-10T20:45:19.558287+00:00",
+      "seconds": 38.9910222000035,
+      "id": "chatcmpl-EtfJMMJs3VfWuhH4qBsmbDAiSyl1x",
+      "usage": {
+        "prompt_tokens": 3179,
+        "completion_tokens": 1268,
+        "total_tokens": 4447,
+        "prompt_tokens_details": {
+          "cached_tokens": 3176,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 733,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "group": "original",
+      "estimated_cost_usd": 0.0006660599999999999,
+      "rate": "standard",
+      "raw": "raw/luna/108865-223907-p05-r03.json",
+      "valid": true,
+      "cells": [
+        {
+          "row": "administracion central",
+          "column": "total",
+          "value": "91.473",
+          "correct": true
+        },
+        {
+          "row": "administracion central",
+          "column": "permanente",
+          "value": "90.407",
+          "correct": true
+        },
+        {
+          "row": "administracion central",
+          "column": "temporario",
+          "value": "1.066",
+          "correct": true
+        },
+        {
+          "row": "total administracion provincial",
+          "column": "total",
+          "value": "96.113",
+          "correct": true
+        },
+        {
+          "row": "total administracion provincial",
+          "column": "permanente",
+          "value": "94.989",
+          "correct": true
+        },
+        {
+          "row": "total administracion provincial",
+          "column": "temporario",
+          "value": "1.124",
+          "correct": true
+        }
+      ],
+      "correct": 6,
+      "possible": 6
+    },
+    {
+      "provider": "luna",
+      "model": "gpt-6-luna",
+      "page": "108865-223907-p10",
+      "repeat": 1,
+      "image_sha256": "8666c8bb4042e9644c19853475eac95a362f2b6531df9422d87e7ac61988641e",
+      "prompt_sha256": "6fac8b57f18547dfda0730fbfbcee8b1b76a0452165f285d1115a756b5230ff8",
+      "status": 200,
+      "finish_reason": "stop",
+      "started_at": "2026-12-10T20:47:30.853001+00:00",
+      "seconds": 11.191684300021734,
+      "id": "chatcmpl-EtfL2T9s4s7pSafrezYZgCmg8otfK",
+      "usage": {
+        "prompt_tokens": 3179,
+        "completion_tokens": 1362,
+        "total_tokens": 4541,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 3176,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 808,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "group": "new",
+      "estimated_cost_usd": 0.0010783,
+      "rate": "standard",
+      "raw": "raw/luna/108865-223907-p10-r01.json",
+      "valid": true,
+      "cells": [
+        {
+          "row": "empresa provincial de la energia",
+          "column": "total",
+          "value": "3.228",
+          "correct": true
+        },
+        {
+          "row": "empresa provincial de la energia",
+          "column": "permanente",
+          "value": "3.188",
+          "correct": true
+        },
+        {
+          "row": "empresa provincial de la energia",
+          "column": "temporario",
+          "value": "40",
+          "correct": true
+        }
+      ],
+      "correct": 3,
+      "possible": 3
+    },
+    {
+      "provider": "luna",
+      "model": "gpt-6-luna",
+      "page": "108865-223907-p10",
+      "repeat": 2,
+      "image_sha256": "8666c8bb4042e9644c19853475eac95a362f2b6531df9422d87e7ac61988641e",
+      "prompt_sha256": "6fac8b57f18547dfda0730fbfbcee8b1b76a0452165f285d1115a756b5230ff8",
+      "status": 200,
+      "finish_reason": "stop",
+      "started_at": "2026-12-10T20:47:42.052205+00:00",
+      "seconds": 9.72670569998445,
+      "id": "chatcmpl-EtfLEjTIaj3mfN2QAvj9ZW5pyGToW",
+      "usage": {
+        "prompt_tokens": 3179,
+        "completion_tokens": 1105,
+        "total_tokens": 4284,
+        "prompt_tokens_details": {
+          "cached_tokens": 3176,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 550,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "group": "new",
+      "estimated_cost_usd": 0.0005845599999999999,
+      "rate": "standard",
+      "raw": "raw/luna/108865-223907-p10-r02.json",
+      "valid": true,
+      "cells": [
+        {
+          "row": "empresa provincial de la energia",
+          "column": "total",
+          "value": "3.228",
+          "correct": true
+        },
+        {
+          "row": "empresa provincial de la energia",
+          "column": "permanente",
+          "value": "3.188",
+          "correct": true
+        },
+        {
+          "row": "empresa provincial de la energia",
+          "column": "temporario",
+          "value": "40",
+          "correct": true
+        }
+      ],
+      "correct": 3,
+      "possible": 3
+    },
+    {
+      "provider": "luna",
+      "model": "gpt-6-luna",
+      "page": "288059-1525152-p01",
+      "repeat": 1,
+      "image_sha256": "4db0f057420bc34310b6098a10cbc418f04349989636f7515758438971961931",
+      "prompt_sha256": "6fac8b57f18547dfda0730fbfbcee8b1b76a0452165f285d1115a756b5230ff8",
+      "status": 200,
+      "finish_reason": "stop",
+      "started_at": "2026-12-10T20:47:30.878673+00:00",
+      "seconds": 10.39385759999277,
+      "id": "chatcmpl-EtfL3UxaTZcUAszb8bZO5nTSGzJwJ",
+      "usage": {
+        "prompt_tokens": 3179,
+        "completion_tokens": 1272,
+        "total_tokens": 4451,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 3176,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 621,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "group": "new",
+      "estimated_cost_usd": 0.0010333,
+      "rate": "standard",
+      "raw": "raw/luna/288059-1525152-p01-r01.json",
+      "valid": true,
+      "cells": [
+        {
+          "row": "administracion central",
+          "column": "gastos corrientes",
+          "value": "6.498.165.691.000",
+          "correct": true
+        },
+        {
+          "row": "administracion central",
+          "column": "gastos de capital",
+          "value": "1.222.357.721.000",
+          "correct": true
+        },
+        {
+          "row": "administracion central",
+          "column": "total",
+          "value": "7.720.523.412.000",
+          "correct": true
+        },
+        {
+          "row": "organismos descentralizados",
+          "column": "gastos corrientes",
+          "value": "303.315.151.000",
+          "correct": true
+        },
+        {
+          "row": "organismos descentralizados",
+          "column": "gastos de capital",
+          "value": "430.981.790.000",
+          "correct": true
+        },
+        {
+          "row": "organismos descentralizados",
+          "column": "total",
+          "value": "734.296.941.000",
+          "correct": true
+        },
+        {
+          "row": "instituciones de seguridad social",
+          "column": "gastos corrientes",
+          "value": "2.011.769.655.000",
+          "correct": true
+        },
+        {
+          "row": "instituciones de seguridad social",
+          "column": "gastos de capital",
+          "value": "889.044.000",
+          "correct": true
+        },
+        {
+          "row": "instituciones de seguridad social",
+          "column": "total",
+          "value": "2.012.658.699.000",
+          "correct": true
+        },
+        {
+          "row": "totales",
+          "column": "gastos corrientes",
+          "value": "8.813.250.497.000",
+          "correct": true
+        },
+        {
+          "row": "totales",
+          "column": "gastos de capital",
+          "value": "1.654.228.555.000",
+          "correct": true
+        },
+        {
+          "row": "totales",
+          "column": "total",
+          "value": "10.467.479.052.000",
+          "correct": true
+        }
+      ],
+      "correct": 12,
+      "possible": 12
+    },
+    {
+      "provider": "luna",
+      "model": "gpt-6-luna",
+      "page": "288059-1525152-p01",
+      "repeat": 2,
+      "image_sha256": "4db0f057420bc34310b6098a10cbc418f04349989636f7515758438971961931",
+      "prompt_sha256": "6fac8b57f18547dfda0730fbfbcee8b1b76a0452165f285d1115a756b5230ff8",
+      "status": 200,
+      "finish_reason": "stop",
+      "started_at": "2026-12-10T20:47:51.324415+00:00",
+      "seconds": 11.673408000002382,
+      "id": "chatcmpl-EtfLNSM7mDwyxNbgfyBWYSyd2fgXm",
+      "usage": {
+        "prompt_tokens": 3179,
+        "completion_tokens": 1345,
+        "total_tokens": 4524,
+        "prompt_tokens_details": {
+          "cached_tokens": 3176,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 692,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "group": "new",
+      "estimated_cost_usd": 0.0007045599999999999,
+      "rate": "standard",
+      "raw": "raw/luna/288059-1525152-p01-r02.json",
+      "valid": true,
+      "cells": [
+        {
+          "row": "administracion central",
+          "column": "gastos corrientes",
+          "value": "6.498.165.691.000",
+          "correct": true
+        },
+        {
+          "row": "administracion central",
+          "column": "gastos de capital",
+          "value": "1.222.357.721.000",
+          "correct": true
+        },
+        {
+          "row": "administracion central",
+          "column": "total",
+          "value": "7.720.523.412.000",
+          "correct": true
+        },
+        {
+          "row": "organismos descentralizados",
+          "column": "gastos corrientes",
+          "value": "303.315.151.000",
+          "correct": true
+        },
+        {
+          "row": "organismos descentralizados",
+          "column": "gastos de capital",
+          "value": "430.981.790.000",
+          "correct": true
+        },
+        {
+          "row": "organismos descentralizados",
+          "column": "total",
+          "value": "734.296.941.000",
+          "correct": true
+        },
+        {
+          "row": "instituciones de seguridad social",
+          "column": "gastos corrientes",
+          "value": "2.011.769.655.000",
+          "correct": true
+        },
+        {
+          "row": "instituciones de seguridad social",
+          "column": "gastos de capital",
+          "value": "889.044.000",
+          "correct": true
+        },
+        {
+          "row": "instituciones de seguridad social",
+          "column": "total",
+          "value": "2.012.658.699.000",
+          "correct": true
+        },
+        {
+          "row": "totales",
+          "column": "gastos corrientes",
+          "value": "8.813.250.497.000",
+          "correct": true
+        },
+        {
+          "row": "totales",
+          "column": "gastos de capital",
+          "value": "1.654.228.555.000",
+          "correct": true
+        },
+        {
+          "row": "totales",
+          "column": "total",
+          "value": "10.467.479.052.000",
+          "correct": true
+        }
+      ],
+      "correct": 12,
+      "possible": 12
+    },
+    {
+      "provider": "luna",
+      "model": "gpt-6-luna",
+      "page": "288059-1525152-p04",
+      "repeat": 1,
+      "image_sha256": "3d95f0141b0fe2508677612df04d7f23008ba0b5fe1e107e42689b9ae52a1793",
+      "prompt_sha256": "6fac8b57f18547dfda0730fbfbcee8b1b76a0452165f285d1115a756b5230ff8",
+      "status": 200,
+      "finish_reason": "stop",
+      "started_at": "2026-12-10T20:47:30.898628+00:00",
+      "seconds": 10.084026699973037,
+      "id": "chatcmpl-EtfL3WFslYtTc2OD7kkaW0esC1ddK",
+      "usage": {
+        "prompt_tokens": 3108,
+        "completion_tokens": 1237,
+        "total_tokens": 4345,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 3105,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 504,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "group": "new",
+      "estimated_cost_usd": 0.0010069249999999999,
+      "rate": "standard",
+      "raw": "raw/luna/288059-1525152-p04-r01.json",
+      "valid": true,
+      "cells": [
+        {
+          "row": "administracion central",
+          "column": "total",
+          "value": "142.088",
+          "correct": true
+        },
+        {
+          "row": "administracion central",
+          "column": "permanente",
+          "value": "140.266",
+          "correct": true
+        },
+        {
+          "row": "administracion central",
+          "column": "temporario",
+          "value": "1.822",
+          "correct": true
+        },
+        {
+          "row": "organismos descentralizados",
+          "column": "total",
+          "value": "4.652",
+          "correct": true
+        },
+        {
+          "row": "organismos descentralizados",
+          "column": "permanente",
+          "value": "4.609",
+          "correct": true
+        },
+        {
+          "row": "organismos descentralizados",
+          "column": "temporario",
+          "value": "43",
+          "correct": true
+        },
+        {
+          "row": "instituciones de seguridad social",
+          "column": "total",
+          "value": "1.084",
+          "correct": true
+        },
+        {
+          "row": "instituciones de seguridad social",
+          "column": "permanente",
+          "value": "1.055",
+          "correct": true
+        },
+        {
+          "row": "instituciones de seguridad social",
+          "column": "temporario",
+          "value": "29",
+          "correct": true
+        },
+        {
+          "row": "total administracion provincial",
+          "column": "total",
+          "value": "147.824",
+          "correct": true
+        },
+        {
+          "row": "total administracion provincial",
+          "column": "permanente",
+          "value": "145.930",
+          "correct": true
+        },
+        {
+          "row": "total administracion provincial",
+          "column": "temporario",
+          "value": "1.894",
+          "correct": true
+        }
+      ],
+      "correct": 12,
+      "possible": 12
+    },
+    {
+      "provider": "luna",
+      "model": "gpt-6-luna",
+      "page": "288059-1525152-p04",
+      "repeat": 2,
+      "image_sha256": "3d95f0141b0fe2508677612df04d7f23008ba0b5fe1e107e42689b9ae52a1793",
+      "prompt_sha256": "6fac8b57f18547dfda0730fbfbcee8b1b76a0452165f285d1115a756b5230ff8",
+      "status": 200,
+      "finish_reason": "stop",
+      "started_at": "2026-12-10T20:47:51.801896+00:00",
+      "seconds": 50.638016399985645,
+      "id": "chatcmpl-EtfM3KuPsTrLH2GUTIoe6rzORjQjf",
+      "usage": {
+        "prompt_tokens": 3108,
+        "completion_tokens": 1108,
+        "total_tokens": 4216,
+        "prompt_tokens_details": {
+          "cached_tokens": 3105,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 374,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "group": "new",
+      "estimated_cost_usd": 0.00058535,
+      "rate": "standard",
+      "raw": "raw/luna/288059-1525152-p04-r02.json",
+      "valid": true,
+      "cells": [
+        {
+          "row": "administracion central",
+          "column": "total",
+          "value": "142.088",
+          "correct": true
+        },
+        {
+          "row": "administracion central",
+          "column": "permanente",
+          "value": "140.266",
+          "correct": true
+        },
+        {
+          "row": "administracion central",
+          "column": "temporario",
+          "value": "1.822",
+          "correct": true
+        },
+        {
+          "row": "organismos descentralizados",
+          "column": "total",
+          "value": "4.652",
+          "correct": true
+        },
+        {
+          "row": "organismos descentralizados",
+          "column": "permanente",
+          "value": "4.609",
+          "correct": true
+        },
+        {
+          "row": "organismos descentralizados",
+          "column": "temporario",
+          "value": "43",
+          "correct": true
+        },
+        {
+          "row": "instituciones de seguridad social",
+          "column": "total",
+          "value": "1.084",
+          "correct": true
+        },
+        {
+          "row": "instituciones de seguridad social",
+          "column": "permanente",
+          "value": "1.055",
+          "correct": true
+        },
+        {
+          "row": "instituciones de seguridad social",
+          "column": "temporario",
+          "value": "29",
+          "correct": true
+        },
+        {
+          "row": "total administracion provincial",
+          "column": "total",
+          "value": "147.824",
+          "correct": true
+        },
+        {
+          "row": "total administracion provincial",
+          "column": "permanente",
+          "value": "145.930",
+          "correct": true
+        },
+        {
+          "row": "total administracion provincial",
+          "column": "temporario",
+          "value": "1.894",
+          "correct": true
+        }
+      ],
+      "correct": 12,
+      "possible": 12
+    },
+    {
+      "provider": "luna",
+      "model": "gpt-6-luna",
+      "page": "288105-1525308-p21",
+      "repeat": 1,
+      "image_sha256": "94cbaa9fa5c23f0161ad1e206460aabd2d0fdd86fb04482c85844b9cabfbd413",
+      "prompt_sha256": "6fac8b57f18547dfda0730fbfbcee8b1b76a0452165f285d1115a756b5230ff8",
+      "status": 200,
+      "finish_reason": "stop",
+      "started_at": "2026-12-10T20:47:41.020168+00:00",
+      "seconds": 17.37060919997748,
+      "id": "chatcmpl-EtfLGtar9LucJa2Fwrq6iJ1mxjkvz",
+      "usage": {
+        "prompt_tokens": 3179,
+        "completion_tokens": 1857,
+        "total_tokens": 5036,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 3176,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1094,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "group": "new",
+      "estimated_cost_usd": 0.0013258,
+      "rate": "standard",
+      "raw": "raw/luna/288105-1525308-p21-r01.json",
+      "valid": true,
+      "cells": [
+        {
+          "row": "i",
+          "column": "hasta",
+          "value": "$6.450.000,00",
+          "correct": true
+        },
+        {
+          "row": "i",
+          "column": "impuesto mensual",
+          "value": "$8.060",
+          "correct": true
+        },
+        {
+          "row": "ii",
+          "column": "desde",
+          "value": "$6.450.000,01",
+          "correct": true
+        },
+        {
+          "row": "ii",
+          "column": "hasta",
+          "value": "$13.250.000,00",
+          "correct": true
+        },
+        {
+          "row": "ii",
+          "column": "impuesto mensual",
+          "value": "$16.600",
+          "correct": true
+        },
+        {
+          "row": "iii",
+          "column": "desde",
+          "value": "$13.250.000,01",
+          "correct": true
+        },
+        {
+          "row": "iii",
+          "column": "hasta",
+          "value": "$19.350.000,00",
+          "correct": true
+        },
+        {
+          "row": "iii",
+          "column": "impuesto mensual",
+          "value": "$28.300",
+          "correct": true
+        },
+        {
+          "row": "iv",
+          "column": "desde",
+          "value": "$19.350.000,01",
+          "correct": true
+        },
+        {
+          "row": "iv",
+          "column": "hasta",
+          "value": "$24.250.000,00",
+          "correct": true
+        },
+        {
+          "row": "iv",
+          "column": "impuesto mensual",
+          "value": "$40.450",
+          "correct": true
+        }
+      ],
+      "correct": 11,
+      "possible": 11
+    },
+    {
+      "provider": "luna",
+      "model": "gpt-6-luna",
+      "page": "288105-1525308-p21",
+      "repeat": 2,
+      "image_sha256": "94cbaa9fa5c23f0161ad1e206460aabd2d0fdd86fb04482c85844b9cabfbd413",
+      "prompt_sha256": "6fac8b57f18547dfda0730fbfbcee8b1b76a0452165f285d1115a756b5230ff8",
+      "status": 200,
+      "finish_reason": "stop",
+      "started_at": "2026-12-10T20:47:58.429198+00:00",
+      "seconds": 11.840238399978261,
+      "id": "chatcmpl-EtfLVolGP7KPfPPOoghguXf77sL3p",
+      "usage": {
+        "prompt_tokens": 3179,
+        "completion_tokens": 1263,
+        "total_tokens": 4442,
+        "prompt_tokens_details": {
+          "cached_tokens": 3176,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 512,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "group": "new",
+      "estimated_cost_usd": 0.00066356,
+      "rate": "standard",
+      "raw": "raw/luna/288105-1525308-p21-r02.json",
+      "valid": true,
+      "cells": [
+        {
+          "row": "i",
+          "column": "hasta",
+          "value": "$6.450.000,00",
+          "correct": true
+        },
+        {
+          "row": "i",
+          "column": "impuesto mensual",
+          "value": "$8.060",
+          "correct": true
+        },
+        {
+          "row": "ii",
+          "column": "desde",
+          "value": "$6.450.000,01",
+          "correct": true
+        },
+        {
+          "row": "ii",
+          "column": "hasta",
+          "value": "$13.250.000,00",
+          "correct": true
+        },
+        {
+          "row": "ii",
+          "column": "impuesto mensual",
+          "value": "$16.600",
+          "correct": true
+        },
+        {
+          "row": "iii",
+          "column": "desde",
+          "value": "$13.250.000,01",
+          "correct": true
+        },
+        {
+          "row": "iii",
+          "column": "hasta",
+          "value": "$19.350.000,00",
+          "correct": true
+        },
+        {
+          "row": "iii",
+          "column": "impuesto mensual",
+          "value": "$28.300",
+          "correct": true
+        },
+        {
+          "row": "iv",
+          "column": "desde",
+          "value": "$19.350.000,01",
+          "correct": true
+        },
+        {
+          "row": "iv",
+          "column": "hasta",
+          "value": "$24.250.000,00",
+          "correct": true
+        },
+        {
+          "row": "iv",
+          "column": "impuesto mensual",
+          "value": "$40.450",
+          "correct": true
+        }
+      ],
+      "correct": 11,
+      "possible": 11
+    }
+  ],
+  "configuration": {
+    "max_output_tokens": 7000,
+    "concurrent_requests_per_provider": 3,
+    "deepseek": {
+      "thinking": "disabled",
+      "output": "json_object"
+    },
+    "luna": {
+      "reasoning": "API default (medium)",
+      "image_detail": "high",
+      "output": "json_schema"
+    },
+    "known_repeats": 3,
+    "new_repeats": 2,
+    "raw_base": "tmp/pdfs/sin-tablas-comparacion",
+    "cost": "Estimated from reported token usage and published rates",
+    "scoring": "Exact printed value in the expected row and column. Whitespace after a currency sign is ignored. Failed or truncated responses count as incorrect."
+  }
+}

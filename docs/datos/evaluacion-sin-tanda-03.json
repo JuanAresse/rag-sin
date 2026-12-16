@@ -1,0 +1,150 @@
+{
+  "lote": "lote-sin-tanda-03.json",
+  "protocolo": "Anclas fijadas en las páginas físicas de los PDF antes de ejecutar la búsqueda.",
+  "casos": [
+    {
+      "id": "tanda03-01",
+      "tipo": "artículo",
+      "pregunta": "Según el artículo 422 de la Resolución 0036/2026, ¿cuándo se aplica supletoriamente el Régimen General a los regímenes especiales de retención y percepción?",
+      "esperado": "En lo no previsto, si no contradice el régimen especial.",
+      "evidencia": [
+        {
+          "documento": "334579-1639840",
+          "pagina_pdf": 230,
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1639840&item=334579&cod=282d7746945a14b348be33169fc63829#page=230",
+          "terminos": [
+            "aplicación supletoria",
+            "Régimen General",
+            "no se contradiga"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tanda03-02",
+      "tipo": "artículo",
+      "pregunta": "Según el artículo 423 de la Resolución 0036/2026, ¿qué prestatarios de servicios digitales de sujetos no residentes quedan alcanzados por la percepción?",
+      "esperado": "Aquellos cuyo consumo o utilización económica tiene lugar en Santa Fe.",
+      "evidencia": [
+        {
+          "documento": "334579-1639840",
+          "pagina_pdf": 230,
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1639840&item=334579&cod=282d7746945a14b348be33169fc63829#page=230",
+          "terminos": [
+            "sujetos no residentes",
+            "utilización económica o consumo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tanda03-03",
+      "tipo": "código",
+      "pregunta": "En el anexo de Normativa Unificada, ¿qué actividad corresponde al código 452700?",
+      "esperado": "Instalación y reparación de caños de escape y radiadores.",
+      "evidencia": [
+        {
+          "documento": "334579-1639840",
+          "pagina_pdf": 258,
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1639840&item=334579&cod=282d7746945a14b348be33169fc63829#page=258",
+          "terminos": [
+            "452700",
+            "caños de escape y radiadores"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tanda03-04",
+      "tipo": "presupuesto",
+      "pregunta": "¿Qué total fijó el artículo 1 de la Ley 12.705 para gastos corrientes y de capital de la Administración Provincial en 2007?",
+      "esperado": "8.147.527.381 pesos.",
+      "evidencia": [
+        {
+          "documento": "110204-225120",
+          "pagina_pdf": 1,
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?cod=9632a1291204d4dfcc7ff997f8103048&id=225120&item=110204#page=1",
+          "terminos": [
+            "8.147.527.381",
+            "gastos corrientes y de capital"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tanda03-05",
+      "tipo": "presupuesto",
+      "pregunta": "¿Qué resultado financiero superavitario para 2007 estimó el artículo 4 de la Ley 12.705?",
+      "esperado": "300.522.045 pesos.",
+      "evidencia": [
+        {
+          "documento": "110204-225120",
+          "pagina_pdf": 2,
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?cod=9632a1291204d4dfcc7ff997f8103048&id=225120&item=110204#page=2",
+          "terminos": [
+            "resultado financiero superavitario",
+            "300.522.045"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tanda03-06",
+      "tipo": "referencia",
+      "pregunta": "¿Qué decreto homologó el Acta Acuerdo 01/19 de política salarial según los considerandos del Decreto 2457/2019?",
+      "esperado": "Decreto 840/19.",
+      "evidencia": [
+        {
+          "documento": "202357-1369949",
+          "pagina_pdf": 1,
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?cod=65f7a7f4029a8f3d71d699ea1850bbbf&id=1369949&item=202357#page=1",
+          "terminos": [
+            "Comisión Paritaria Central",
+            "840/19"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tanda03-07",
+      "tipo": "organismo",
+      "pregunta": "Según el Decreto 2457/2019, ¿por medio de qué organismo se extendió la política salarial a jubilados y pensionados alcanzados?",
+      "esperado": "Caja de Jubilaciones y Pensiones de la Provincia de Santa Fe.",
+      "evidencia": [
+        {
+          "documento": "202357-1369949",
+          "pagina_pdf": 2,
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?cod=65f7a7f4029a8f3d71d699ea1850bbbf&id=1369949&item=202357#page=2",
+          "terminos": [
+            "jubilados y pensionados",
+            "Caja de Jubilaciones y Pensiones"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tanda03-08",
+      "tipo": "cruce",
+      "pregunta": "¿Qué total de gastos y qué superávit estimado establecen los artículos 1 y 4 de la Ley 12.705 para 2007?",
+      "esperado": "8.147.527.381 pesos de gastos y 300.522.045 pesos de superávit.",
+      "evidencia": [
+        {
+          "documento": "110204-225120",
+          "pagina_pdf": 1,
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?cod=9632a1291204d4dfcc7ff997f8103048&id=225120&item=110204#page=1",
+          "terminos": [
+            "8.147.527.381"
+          ]
+        },
+        {
+          "documento": "110204-225120",
+          "pagina_pdf": 2,
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?cod=9632a1291204d4dfcc7ff997f8103048&id=225120&item=110204#page=2",
+          "terminos": [
+            "300.522.045"
+          ]
+        }
+      ]
+    }
+  ]
+}

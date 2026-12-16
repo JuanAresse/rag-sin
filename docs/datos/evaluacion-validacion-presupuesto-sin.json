@@ -1,0 +1,209 @@
+{
+  "lote": "lote-validacion-presupuesto-sin.json",
+  "verificacion": "Anclas fijadas desde el texto, las tablas y las páginas físicas de los PDF oficiales. No se utilizan las respuestas de DeepSeek para fijar el esperado.",
+  "preguntas": [
+    {
+      "id": "presupuesto-01",
+      "clase": "texto",
+      "pregunta": "¿Cuál es el gasto total previsto para 2025 en el artículo 1 de la Ley 14.385?",
+      "contenido_minimo": "10.467.479.052.000 pesos.",
+      "evidencia_requerida": [
+        {
+          "documento": "14385",
+          "pagina_pdf": 1,
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?cod=53a7956d286203332bb3d9609add8f88&id=1525152&item=288059#page=1",
+          "terminos": [
+            "10.467.479.052.000",
+            "gastos corrientes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "presupuesto-02",
+      "clase": "tabla",
+      "pregunta": "Según la Ley 12.396, ¿cuánto asignó el cuadro de gastos de capital a la Administración Central?",
+      "contenido_minimo": "378.055.109 pesos, columna gastos de capital.",
+      "evidencia_requerida": [
+        {
+          "documento": "12396",
+          "pagina_pdf": 1,
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?cod=028ddd5be0839c8cd841e3498f726ca7&id=223907&item=108865#page=1",
+          "terminos": [
+            "Administración Central",
+            "378.055.109"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "presupuesto-03",
+      "clase": "tabla",
+      "pregunta": "¿Cuántos cargos temporarios tenía la Administración Central en la planta prevista para 2005?",
+      "contenido_minimo": "1.066 cargos temporarios.",
+      "evidencia_requerida": [
+        {
+          "documento": "12396",
+          "pagina_pdf": 5,
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?cod=028ddd5be0839c8cd841e3498f726ca7&id=223907&item=108865#page=5",
+          "terminos": [
+            "Administración Central",
+            "1.066"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "presupuesto-04",
+      "clase": "tabla",
+      "pregunta": "¿Cuántos cargos fijó la planilla de personal de Aguas Santafesinas S.A. en la Ley de Presupuesto 2025?",
+      "contenido_minimo": "1.421 cargos.",
+      "evidencia_requerida": [
+        {
+          "documento": "14385",
+          "pagina_pdf": 11,
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?cod=53a7956d286203332bb3d9609add8f88&id=1525152&item=288059#page=11",
+          "terminos": [
+            "Aguas Santafesinas",
+            "1.421"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "presupuesto-05",
+      "clase": "tabla",
+      "pregunta": "Para los organismos descentralizados, ¿qué recursos de capital estimaba el presupuesto de 2025?",
+      "contenido_minimo": "21.200.000.000 pesos.",
+      "evidencia_requerida": [
+        {
+          "documento": "14385",
+          "pagina_pdf": 2,
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?cod=53a7956d286203332bb3d9609add8f88&id=1525152&item=288059#page=2",
+          "terminos": [
+            "Organismos Descentralizados",
+            "21.200.000.000"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "presupuesto-06",
+      "clase": "comparación",
+      "pregunta": "Compará el gasto total fijado en el artículo 1 de las leyes 12.396 y 14.385 por ejercicio, en pesos nominales.",
+      "contenido_minimo": "2005, 4.916.801.560 pesos. 2025, 10.467.479.052.000 pesos.",
+      "evidencia_requerida": [
+        {
+          "documento": "12396",
+          "pagina_pdf": 1,
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?cod=028ddd5be0839c8cd841e3498f726ca7&id=223907&item=108865#page=1",
+          "terminos": [
+            "4.916.801.560",
+            "ejercicio 2005"
+          ]
+        },
+        {
+          "documento": "14385",
+          "pagina_pdf": 1,
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?cod=53a7956d286203332bb3d9609add8f88&id=1525152&item=288059#page=1",
+          "terminos": [
+            "10.467.479.052.000",
+            "ejercicio 2025"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "presupuesto-07",
+      "clase": "paráfrasis",
+      "pregunta": "¿Qué suba inicial preveía la Ley 14.386 para las cuotas del inmobiliario rural en 2025 y sobre qué cuota previa se calculaba?",
+      "contenido_minimo": "22 % sobre el valor de la cuota 6 de 2024 o la que hubiera correspondido.",
+      "evidencia_requerida": [
+        {
+          "documento": "14386",
+          "pagina_pdf": 1,
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1525308&item=288105&cod=99b0f145b0903397d7d4582b3db1f092#page=1",
+          "terminos": [
+            "22",
+            "cuota 6 del periodo fiscal 2024",
+            "Inmobiliario Rural"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "presupuesto-08",
+      "clase": "texto",
+      "pregunta": "¿Qué porcentaje de descuento prevé el artículo 8 de la Ley 14.386 para las parcelas rurales afectadas de más de 100 y hasta 300 hectáreas?",
+      "contenido_minimo": "30 % anual, bajo las condiciones del artículo.",
+      "evidencia_requerida": [
+        {
+          "documento": "14386",
+          "pagina_pdf": 3,
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1525308&item=288105&cod=99b0f145b0903397d7d4582b3db1f092#page=3",
+          "terminos": [
+            "descuento anual",
+            "treinta por ciento"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "presupuesto-09",
+      "clase": "comparación",
+      "pregunta": "¿Qué resultado financiero estimaba la Ley 12.396 para 2005 y qué resultado estimaba la Ley 14.385 para 2025?",
+      "contenido_minimo": "Superávit estimado de 296.661.241 pesos en 2005 y resultado positivo de 648.204.000 pesos en 2025.",
+      "evidencia_requerida": [
+        {
+          "documento": "12396",
+          "pagina_pdf": 2,
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?cod=028ddd5be0839c8cd841e3498f726ca7&id=223907&item=108865#page=2",
+          "terminos": [
+            "296.661.241",
+            "resultado financiero superavitario"
+          ]
+        },
+        {
+          "documento": "14385",
+          "pagina_pdf": 2,
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?cod=53a7956d286203332bb3d9609add8f88&id=1525152&item=288059#page=2",
+          "terminos": [
+            "648.204.000",
+            "resultado financiero positivo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "presupuesto-10",
+      "clase": "texto",
+      "pregunta": "¿Cuánto podía elevar el Ejecutivo los cupos fiscales del artículo 7 de la Ley 14.385 durante 2025?",
+      "contenido_minimo": "Hasta un 100 %, según las posibilidades financieras.",
+      "evidencia_requerida": [
+        {
+          "documento": "14385",
+          "pagina_pdf": 5,
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?cod=53a7956d286203332bb3d9609add8f88&id=1525152&item=288059#page=5",
+          "terminos": [
+            "incrementar el cupo",
+            "ciento por ciento"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "presupuesto-11",
+      "clase": "faltante",
+      "pregunta": "¿Cuánto gastó efectivamente la Administración Central de Santa Fe en 2025 según la ejecución de cierre?",
+      "contenido_minimo": "Falta la cuenta de inversión o la ejecución presupuestaria definitiva de 2025.",
+      "evidencia_requerida": []
+    },
+    {
+      "id": "presupuesto-12",
+      "clase": "faltante",
+      "pregunta": "¿Qué alícuota de Ingresos Brutos está vigente hoy para toda actividad en Santa Fe?",
+      "contenido_minimo": "Faltan la normativa y la actividad aplicable. La muestra corresponde a reglas del período fiscal 2025.",
+      "evidencia_requerida": []
+    }
+  ]
+}

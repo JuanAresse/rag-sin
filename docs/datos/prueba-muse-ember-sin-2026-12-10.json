@@ -1,0 +1,932 @@
+{
+  "model": "meta/muse-ember-1.1:free",
+  "date": "2026-12-10",
+  "dpi": 200,
+  "summary": {
+    "complete_pages": 9,
+    "expected_pages": 9,
+    "exact_anchors": 14,
+    "anchors_scored": 14,
+    "anchors_expected": 14,
+    "exact_cells": 9,
+    "cells_scored": 9,
+    "cells_expected": 9,
+    "num_present": 9,
+    "reference_fields_exact": 5,
+    "reference_fields_scored": 5,
+    "median_seconds": 32.441,
+    "request_seconds": 282.702,
+    "scans_request_seconds": 219.79,
+    "wall_seconds": 40.975395499990555,
+    "cost_usd": 0,
+    "total_wall_seconds": 158.53903929996886,
+    "total_requests": 12,
+    "total_request_seconds": 398.046,
+    "total_cost_usd": 0
+  },
+  "pages": [
+    {
+      "pdf": "108865-223907",
+      "page": 1,
+      "seconds": 21.435,
+      "provider": "Meta",
+      "model": "meta/muse-ember-1.1:free",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 4179,
+        "completion_tokens": 3575,
+        "total_tokens": 7754,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 2916,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "status": "complete",
+      "anchors": [],
+      "reference_fields": {},
+      "tables": 1,
+      "cells": [
+        {
+          "row": "administracion central",
+          "column": "gastos corrientes",
+          "expected": "3.236.376.459",
+          "exact": true,
+          "number_present": true
+        },
+        {
+          "row": "administracion central",
+          "column": "gastos de capital",
+          "expected": "378.055.109",
+          "exact": true,
+          "number_present": true
+        },
+        {
+          "row": "administracion central",
+          "column": "total",
+          "expected": "3.614.431.568",
+          "exact": true,
+          "number_present": true
+        }
+      ]
+    },
+    {
+      "pdf": "108865-223907",
+      "page": 5,
+      "seconds": 41.477,
+      "provider": "Meta",
+      "model": "meta/muse-ember-1.1:free",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 4179,
+        "completion_tokens": 4384,
+        "total_tokens": 8563,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 3825,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "status": "complete",
+      "anchors": [],
+      "reference_fields": {},
+      "tables": 1,
+      "cells": [
+        {
+          "row": "administracion central",
+          "column": "total",
+          "expected": "91.473",
+          "exact": true,
+          "number_present": true
+        },
+        {
+          "row": "administracion central",
+          "column": "permanente",
+          "expected": "90.407",
+          "exact": true,
+          "number_present": true
+        },
+        {
+          "row": "administracion central",
+          "column": "temporario",
+          "expected": "1.066",
+          "exact": true,
+          "number_present": true
+        },
+        {
+          "row": "total administracion provincial",
+          "column": "total",
+          "expected": "96.113",
+          "exact": true,
+          "number_present": true
+        },
+        {
+          "row": "total administracion provincial",
+          "column": "permanente",
+          "expected": "94.989",
+          "exact": true,
+          "number_present": true
+        },
+        {
+          "row": "total administracion provincial",
+          "column": "temporario",
+          "expected": "1.124",
+          "exact": true,
+          "number_present": true
+        }
+      ]
+    },
+    {
+      "pdf": "380121-1760535",
+      "page": 1,
+      "seconds": 53.78,
+      "provider": "Google",
+      "model": "meta/muse-ember-1.1:free",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 4179,
+        "completion_tokens": 4938,
+        "total_tokens": 9117,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 116,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 4288,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "status": "complete",
+      "anchors": [
+        {
+          "exact": true,
+          "similarity": 1.0
+        },
+        {
+          "exact": true,
+          "similarity": 1.0
+        }
+      ],
+      "reference_fields": {
+        "artículo y circuito": true
+      },
+      "tables": 0
+    },
+    {
+      "pdf": "380121-1760535",
+      "page": 2,
+      "seconds": 32.592,
+      "provider": "Google",
+      "model": "meta/muse-ember-1.1:free",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 4179,
+        "completion_tokens": 3208,
+        "total_tokens": 7387,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 2597,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "status": "complete",
+      "anchors": [
+        {
+          "exact": true,
+          "similarity": 1.0
+        },
+        {
+          "exact": true,
+          "similarity": 1.0
+        }
+      ],
+      "reference_fields": {
+        "artículo y ley": true
+      },
+      "tables": 0
+    },
+    {
+      "pdf": "380121-1760535",
+      "page": 3,
+      "seconds": 11.223,
+      "provider": "Google",
+      "model": "meta/muse-ember-1.1:free",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 4179,
+        "completion_tokens": 4161,
+        "total_tokens": 8340,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 3513,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "status": "complete",
+      "anchors": [
+        {
+          "exact": true,
+          "similarity": 1.0
+        },
+        {
+          "exact": true,
+          "similarity": 1.0
+        }
+      ],
+      "reference_fields": {
+        "inciso, artículo y ley": true
+      },
+      "tables": 0
+    },
+    {
+      "pdf": "380121-1760535",
+      "page": 4,
+      "seconds": 20.32,
+      "provider": "Meta",
+      "model": "meta/muse-ember-1.1:free",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 4179,
+        "completion_tokens": 4191,
+        "total_tokens": 8370,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 3553,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "status": "complete",
+      "anchors": [
+        {
+          "exact": true,
+          "similarity": 1.0
+        },
+        {
+          "exact": true,
+          "similarity": 1.0
+        }
+      ],
+      "reference_fields": {},
+      "tables": 0
+    },
+    {
+      "pdf": "383587-1764150",
+      "page": 4,
+      "seconds": 40.948,
+      "provider": "Meta",
+      "model": "meta/muse-ember-1.1:free",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 2239,
+        "completion_tokens": 5883,
+        "total_tokens": 8122,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 2230,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 4876,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "status": "complete",
+      "anchors": [
+        {
+          "exact": true,
+          "similarity": 1.0
+        },
+        {
+          "exact": true,
+          "similarity": 1.0
+        }
+      ],
+      "reference_fields": {
+        "fecha": true,
+        "dictamen": true
+      },
+      "tables": 0
+    },
+    {
+      "pdf": "383587-1764150",
+      "page": 5,
+      "seconds": 28.486,
+      "provider": "Meta",
+      "model": "meta/muse-ember-1.1:free",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 2239,
+        "completion_tokens": 5515,
+        "total_tokens": 7754,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 2230,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 4458,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "status": "complete",
+      "anchors": [
+        {
+          "exact": true,
+          "similarity": 1.0
+        },
+        {
+          "exact": true,
+          "similarity": 1.0
+        }
+      ],
+      "reference_fields": {},
+      "tables": 0
+    },
+    {
+      "pdf": "383587-1764150",
+      "page": 6,
+      "seconds": 32.441,
+      "provider": "Meta",
+      "model": "meta/muse-ember-1.1:free",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 2239,
+        "completion_tokens": 7090,
+        "total_tokens": 9329,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 2230,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 6137,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "status": "complete",
+      "anchors": [
+        {
+          "exact": true,
+          "similarity": 1.0
+        },
+        {
+          "exact": true,
+          "similarity": 1.0
+        }
+      ],
+      "reference_fields": {},
+      "tables": 0
+    }
+  ],
+  "first_pass": {
+    "model": "meta/muse-ember-1.1:free",
+    "date": "2026-12-10",
+    "dpi": 200,
+    "summary": {
+      "complete_pages": 6,
+      "expected_pages": 9,
+      "exact_anchors": 8,
+      "anchors_scored": 8,
+      "anchors_expected": 14,
+      "exact_cells": 9,
+      "cells_scored": 9,
+      "cells_expected": 9,
+      "num_present": 9,
+      "reference_fields_exact": 3,
+      "reference_fields_scored": 3,
+      "median_seconds": 34.267,
+      "request_seconds": 296.171,
+      "scans_request_seconds": 233.259,
+      "wall_seconds": 117.56364379997831,
+      "cost_usd": 0
+    },
+    "pages": [
+      {
+        "pdf": "108865-223907",
+        "page": 1,
+        "seconds": 21.435,
+        "provider": "Meta",
+        "model": "meta/muse-ember-1.1:free",
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 4179,
+          "completion_tokens": 3575,
+          "total_tokens": 7754,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 2916,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "status": "complete",
+        "anchors": [],
+        "reference_fields": {},
+        "tables": 1,
+        "cells": [
+          {
+            "row": "administracion central",
+            "column": "gastos corrientes",
+            "expected": "3.236.376.459",
+            "exact": true,
+            "number_present": true
+          },
+          {
+            "row": "administracion central",
+            "column": "gastos de capital",
+            "expected": "378.055.109",
+            "exact": true,
+            "number_present": true
+          },
+          {
+            "row": "administracion central",
+            "column": "total",
+            "expected": "3.614.431.568",
+            "exact": true,
+            "number_present": true
+          }
+        ]
+      },
+      {
+        "pdf": "108865-223907",
+        "page": 5,
+        "seconds": 41.477,
+        "provider": "Meta",
+        "model": "meta/muse-ember-1.1:free",
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 4179,
+          "completion_tokens": 4384,
+          "total_tokens": 8563,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 3825,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "status": "complete",
+        "anchors": [],
+        "reference_fields": {},
+        "tables": 1,
+        "cells": [
+          {
+            "row": "administracion central",
+            "column": "total",
+            "expected": "91.473",
+            "exact": true,
+            "number_present": true
+          },
+          {
+            "row": "administracion central",
+            "column": "permanente",
+            "expected": "90.407",
+            "exact": true,
+            "number_present": true
+          },
+          {
+            "row": "administracion central",
+            "column": "temporario",
+            "expected": "1.066",
+            "exact": true,
+            "number_present": true
+          },
+          {
+            "row": "total administracion provincial",
+            "column": "total",
+            "expected": "96.113",
+            "exact": true,
+            "number_present": true
+          },
+          {
+            "row": "total administracion provincial",
+            "column": "permanente",
+            "expected": "94.989",
+            "exact": true,
+            "number_present": true
+          },
+          {
+            "row": "total administracion provincial",
+            "column": "temporario",
+            "expected": "1.124",
+            "exact": true,
+            "number_present": true
+          }
+        ]
+      },
+      {
+        "pdf": "380121-1760535",
+        "page": 1,
+        "seconds": 53.78,
+        "provider": "Google",
+        "model": "meta/muse-ember-1.1:free",
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 4179,
+          "completion_tokens": 4938,
+          "total_tokens": 9117,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 116,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 4288,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "status": "complete",
+        "anchors": [
+          {
+            "exact": true,
+            "similarity": 1.0
+          },
+          {
+            "exact": true,
+            "similarity": 1.0
+          }
+        ],
+        "reference_fields": {
+          "artículo y circuito": true
+        },
+        "tables": 0
+      },
+      {
+        "pdf": "380121-1760535",
+        "page": 2,
+        "seconds": 32.592,
+        "provider": "Google",
+        "model": "meta/muse-ember-1.1:free",
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 4179,
+          "completion_tokens": 3208,
+          "total_tokens": 7387,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 2597,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "status": "complete",
+        "anchors": [
+          {
+            "exact": true,
+            "similarity": 1.0
+          },
+          {
+            "exact": true,
+            "similarity": 1.0
+          }
+        ],
+        "reference_fields": {
+          "artículo y ley": true
+        },
+        "tables": 0
+      },
+      {
+        "pdf": "380121-1760535",
+        "page": 3,
+        "seconds": 11.223,
+        "provider": "Google",
+        "model": "meta/muse-ember-1.1:free",
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 4179,
+          "completion_tokens": 4161,
+          "total_tokens": 8340,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 3513,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "status": "complete",
+        "anchors": [
+          {
+            "exact": true,
+            "similarity": 1.0
+          },
+          {
+            "exact": true,
+            "similarity": 1.0
+          }
+        ],
+        "reference_fields": {
+          "inciso, artículo y ley": true
+        },
+        "tables": 0
+      },
+      {
+        "pdf": "380121-1760535",
+        "page": 4,
+        "seconds": 20.32,
+        "provider": "Meta",
+        "model": "meta/muse-ember-1.1:free",
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 4179,
+          "completion_tokens": 4191,
+          "total_tokens": 8370,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 3553,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "status": "complete",
+        "anchors": [
+          {
+            "exact": true,
+            "similarity": 1.0
+          },
+          {
+            "exact": true,
+            "similarity": 1.0
+          }
+        ],
+        "reference_fields": {},
+        "tables": 0
+      },
+      {
+        "pdf": "383587-1764150",
+        "page": 4,
+        "seconds": 46.527,
+        "provider": "Meta",
+        "model": "meta/muse-ember-1.1:free",
+        "finish_reason": "length",
+        "usage": {
+          "prompt_tokens": 2239,
+          "completion_tokens": 7201,
+          "total_tokens": 9440,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 54,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 6549,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "status": "invalid"
+      },
+      {
+        "pdf": "383587-1764150",
+        "page": 5,
+        "seconds": 34.55,
+        "provider": "Meta",
+        "model": "meta/muse-ember-1.1:free",
+        "finish_reason": "length",
+        "usage": {
+          "prompt_tokens": 2239,
+          "completion_tokens": 7166,
+          "total_tokens": 9405,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 54,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 6304,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "status": "invalid"
+      },
+      {
+        "pdf": "383587-1764150",
+        "page": 6,
+        "seconds": 34.267,
+        "provider": "Meta",
+        "model": "meta/muse-ember-1.1:free",
+        "finish_reason": "length",
+        "usage": {
+          "prompt_tokens": 2239,
+          "completion_tokens": 7187,
+          "total_tokens": 9426,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 54,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 6998,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "status": "invalid"
+      }
+    ]
+  },
+  "retry": {
+    "max_output_tokens": 16000,
+    "pages": [
+      "383587-1764150/4",
+      "383587-1764150/5",
+      "383587-1764150/6"
+    ],
+    "wall_seconds": 40.975395499990555
+  }
+}

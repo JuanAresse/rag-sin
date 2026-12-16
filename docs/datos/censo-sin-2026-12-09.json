@@ -1,0 +1,1219 @@
+{
+  "fuente": "https://www.santafe.gov.ar/normativa/",
+  "inicio": "2026-12-09T21:04:45.339390-03:00",
+  "actualizado": "2026-12-09T21:07:30.497823-03:00",
+  "tipos": {
+    "1": {
+      "tipo": "Leyes",
+      "total_sin_filtros": 5238,
+      "total_orden_inverso": 5238,
+      "primer_anio_visible": 1934,
+      "ultimo_anio_visible": 2026,
+      "por_anio": {
+        "1934": 1,
+        "1935": 0,
+        "1936": 0,
+        "1937": 0,
+        "1938": 1,
+        "1939": 1,
+        "1940": 0,
+        "1941": 3,
+        "1942": 0,
+        "1943": 0,
+        "1944": 0,
+        "1945": 0,
+        "1946": 0,
+        "1947": 1,
+        "1948": 1,
+        "1949": 4,
+        "1950": 3,
+        "1951": 3,
+        "1952": 0,
+        "1953": 3,
+        "1954": 0,
+        "1955": 0,
+        "1956": 0,
+        "1957": 0,
+        "1958": 6,
+        "1959": 3,
+        "1960": 1,
+        "1961": 2,
+        "1962": 1,
+        "1963": 0,
+        "1964": 2,
+        "1965": 5,
+        "1966": 0,
+        "1967": 6,
+        "1968": 4,
+        "1969": 1,
+        "1970": 2,
+        "1971": 7,
+        "1972": 6,
+        "1973": 9,
+        "1974": 9,
+        "1975": 11,
+        "1976": 11,
+        "1977": 17,
+        "1978": 9,
+        "1979": 10,
+        "1980": 13,
+        "1981": 14,
+        "1982": 12,
+        "1983": 21,
+        "1984": 196,
+        "1985": 236,
+        "1986": 167,
+        "1987": 152,
+        "1988": 133,
+        "1989": 167,
+        "1990": 137,
+        "1991": 175,
+        "1992": 192,
+        "1993": 148,
+        "1994": 126,
+        "1995": 121,
+        "1996": 96,
+        "1997": 70,
+        "1998": 127,
+        "1999": 66,
+        "2000": 149,
+        "2001": 138,
+        "2002": 92,
+        "2003": 154,
+        "2004": 141,
+        "2005": 117,
+        "2006": 186,
+        "2007": 146,
+        "2008": 114,
+        "2009": 101,
+        "2010": 112,
+        "2011": 78,
+        "2012": 77,
+        "2013": 70,
+        "2014": 59,
+        "2015": 57,
+        "2016": 94,
+        "2017": 124,
+        "2018": 124,
+        "2019": 84,
+        "2020": 46,
+        "2021": 44,
+        "2022": 109,
+        "2023": 55,
+        "2024": 149,
+        "2025": 36,
+        "2026": 70
+      },
+      "por_organismo": {},
+      "errores": [],
+      "muestra_de_fichas": [
+        {
+          "url": "https://www.santafe.gov.ar/normativa/item.php?id=105490&cod=9f9a1bb1c445fe61a85541582d932cd6",
+          "fecha_mostrada": "21-12-1934",
+          "ficha": "accesible",
+          "adjuntos_de_texto_completo": 0,
+          "adjuntos_probados": []
+        },
+        {
+          "url": "https://www.santafe.gov.ar/normativa/item.php?id=105491&cod=4bc67828c00c47bd20613b02c7e70290",
+          "fecha_mostrada": "04-06-1938",
+          "ficha": "accesible",
+          "adjuntos_de_texto_completo": 0,
+          "adjuntos_probados": []
+        },
+        {
+          "url": "https://www.santafe.gov.ar/normativa/item.php?id=105692&cod=0b1fdd8bd623bc8a8fd8559d30406117",
+          "fecha_mostrada": "16-06-1939",
+          "ficha": "accesible",
+          "adjuntos_de_texto_completo": 0,
+          "adjuntos_probados": []
+        },
+        {
+          "url": "https://www.santafe.gov.ar/normativa/item.php?id=380121&cod=4cbe52561265c35715e0e8aab49a3d92",
+          "fecha_mostrada": "19-11-2026",
+          "ficha": "accesible",
+          "adjuntos_de_texto_completo": 1,
+          "adjuntos_probados": [
+            {
+              "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1760535&item=380121&cod=c4ddfd687aa36ec15591e6c557a4aecf",
+              "estado": "firma PDF"
+            }
+          ]
+        },
+        {
+          "url": "https://www.santafe.gov.ar/normativa/item.php?id=380122&cod=9310f656c1e99de0692fb48c875bc534",
+          "fecha_mostrada": "19-11-2026",
+          "ficha": "accesible",
+          "adjuntos_de_texto_completo": 1,
+          "adjuntos_probados": [
+            {
+              "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1760187&item=380122&cod=8c195778ce49c927b064298d6f553a92",
+              "estado": "firma PDF"
+            }
+          ]
+        },
+        {
+          "url": "https://www.santafe.gov.ar/normativa/item.php?id=380111&cod=5f49c893afee147a05b3b5c640083a79",
+          "fecha_mostrada": "19-11-2026",
+          "ficha": "accesible",
+          "adjuntos_de_texto_completo": 1,
+          "adjuntos_probados": [
+            {
+              "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1760533&item=380111&cod=6ef52cb49e074dce2a6420b5dad0a6de",
+              "estado": "firma PDF"
+            }
+          ]
+        }
+      ]
+    },
+    "2": {
+      "tipo": "Decretos",
+      "total_sin_filtros": 12975,
+      "total_orden_inverso": 12975,
+      "primer_anio_visible": 1954,
+      "ultimo_anio_visible": 2026,
+      "por_anio": {
+        "1954": 1,
+        "1955": 0,
+        "1956": 1,
+        "1957": 0,
+        "1958": 1,
+        "1959": 0,
+        "1960": 1,
+        "1961": 2,
+        "1962": 0,
+        "1963": 0,
+        "1964": 0,
+        "1965": 2,
+        "1966": 1,
+        "1967": 1,
+        "1968": 0,
+        "1969": 0,
+        "1970": 1,
+        "1971": 1,
+        "1972": 3,
+        "1973": 2,
+        "1974": 3,
+        "1975": 0,
+        "1976": 1,
+        "1977": 3,
+        "1978": 1,
+        "1979": 2,
+        "1980": 2,
+        "1981": 3,
+        "1982": 3,
+        "1983": 3,
+        "1984": 0,
+        "1985": 1,
+        "1986": 4,
+        "1987": 6,
+        "1988": 0,
+        "1989": 5,
+        "1990": 8,
+        "1991": 9,
+        "1992": 9,
+        "1993": 11,
+        "1994": 9,
+        "1995": 17,
+        "1996": 11,
+        "1997": 14,
+        "1998": 12,
+        "1999": 20,
+        "2000": 17,
+        "2001": 161,
+        "2002": 149,
+        "2003": 241,
+        "2004": 206,
+        "2005": 205,
+        "2006": 270,
+        "2007": 243,
+        "2008": 297,
+        "2009": 227,
+        "2010": 227,
+        "2011": 200,
+        "2012": 164,
+        "2013": 169,
+        "2014": 152,
+        "2015": 140,
+        "2016": 156,
+        "2017": 177,
+        "2018": 178,
+        "2019": 214,
+        "2020": 275,
+        "2021": 152,
+        "2022": 96,
+        "2023": 115,
+        "2024": 2135,
+        "2025": 3392,
+        "2026": 2843
+      },
+      "por_organismo": {},
+      "errores": [],
+      "muestra_de_fichas": [
+        {
+          "url": "https://www.santafe.gov.ar/normativa/item.php?id=104959&cod=be00e84fb1e4e8e8be4b85b35a32fc7a",
+          "fecha_mostrada": "30-07-1954",
+          "ficha": "accesible",
+          "adjuntos_de_texto_completo": 1,
+          "adjuntos_probados": [
+            {
+              "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=163577&item=104959&cod=fb814a6d9d8ecdbf826807522f64869e",
+              "estado": "firma PDF"
+            }
+          ]
+        },
+        {
+          "url": "https://www.santafe.gov.ar/normativa/item.php?id=104779&cod=d2554cf813627a1bfdd91db9b03a596e",
+          "fecha_mostrada": "03-10-1956",
+          "ficha": "accesible",
+          "adjuntos_de_texto_completo": 1,
+          "adjuntos_probados": [
+            {
+              "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=163321&item=104779&cod=da102207b119ec9ed456211cb7fdd5d4",
+              "estado": "firma PDF"
+            }
+          ]
+        },
+        {
+          "url": "https://www.santafe.gov.ar/normativa/item.php?id=104750&cod=c1f4a4d582e63e96c2afd27ee1eb7d5d",
+          "fecha_mostrada": "16-12-1958",
+          "ficha": "accesible",
+          "adjuntos_de_texto_completo": 1,
+          "adjuntos_probados": [
+            {
+              "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=163286&item=104750&cod=438967f3931d815e488c038d48ee946a",
+              "estado": "firma PDF"
+            }
+          ]
+        },
+        {
+          "url": "https://www.santafe.gov.ar/normativa/item.php?id=383587&cod=a5a346e19512a864d4d5b49d146e0b8a",
+          "fecha_mostrada": "09-12-2026",
+          "ficha": "accesible",
+          "adjuntos_de_texto_completo": 2,
+          "adjuntos_probados": [
+            {
+              "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1764149&item=383587&cod=fac2f1a8c20a35ed68495234c4e5e7bc",
+              "estado": "firma PDF"
+            },
+            {
+              "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1764150&item=383587&cod=1efb6d64a20d4752adb9290aad76c81a",
+              "estado": "firma PDF"
+            }
+          ]
+        },
+        {
+          "url": "https://www.santafe.gov.ar/normativa/item.php?id=383584&cod=2bf7c50c9349d875347cb396439d0443",
+          "fecha_mostrada": "09-12-2026",
+          "ficha": "accesible",
+          "adjuntos_de_texto_completo": 1,
+          "adjuntos_probados": [
+            {
+              "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1764143&item=383584&cod=e5f2130d7598603b94ed3a0ee05f569b",
+              "estado": "firma PDF"
+            }
+          ]
+        },
+        {
+          "url": "https://www.santafe.gov.ar/normativa/item.php?id=383586&cod=671c057cb3e179d27c914ec11ee3c6bb",
+          "fecha_mostrada": "09-12-2026",
+          "ficha": "accesible",
+          "adjuntos_de_texto_completo": 1,
+          "adjuntos_probados": [
+            {
+              "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1764145&item=383586&cod=53e7ad77c633e7af0aa4aaac3802eb47",
+              "estado": "firma PDF"
+            }
+          ]
+        }
+      ]
+    },
+    "4": {
+      "tipo": "Disposiciones",
+      "total_sin_filtros": 4094,
+      "total_orden_inverso": 4094,
+      "primer_anio_visible": 1978,
+      "ultimo_anio_visible": 2026,
+      "por_anio": {
+        "1978": 4,
+        "1979": 26,
+        "1980": 31,
+        "1981": 48,
+        "1982": 68,
+        "1983": 35,
+        "1984": 40,
+        "1985": 84,
+        "1986": 71,
+        "1987": 63,
+        "1988": 78,
+        "1989": 106,
+        "1990": 118,
+        "1991": 155,
+        "1992": 107,
+        "1993": 85,
+        "1994": 86,
+        "1995": 69,
+        "1996": 49,
+        "1997": 82,
+        "1998": 44,
+        "1999": 33,
+        "2000": 67,
+        "2001": 102,
+        "2002": 87,
+        "2003": 104,
+        "2004": 146,
+        "2005": 167,
+        "2006": 85,
+        "2007": 112,
+        "2008": 132,
+        "2009": 127,
+        "2010": 138,
+        "2011": 134,
+        "2012": 126,
+        "2013": 70,
+        "2014": 74,
+        "2015": 46,
+        "2016": 72,
+        "2017": 70,
+        "2018": 77,
+        "2019": 97,
+        "2020": 52,
+        "2021": 63,
+        "2022": 99,
+        "2023": 121,
+        "2024": 157,
+        "2025": 84,
+        "2026": 3
+      },
+      "por_organismo": {
+        "60": {
+          "nombre": "Empresa Provincial de la Energía",
+          "resultados": 231
+        },
+        "7": {
+          "nombre": "I.A.P.O.S.",
+          "resultados": 4094
+        },
+        "75": {
+          "nombre": "Ministerio de Justicia y Seguridad",
+          "resultados": 0
+        },
+        "146": {
+          "nombre": "Dirección Provincial del Registro Único de Aspirantes a Guarda con fines Adoptivos",
+          "resultados": 0
+        },
+        "20": {
+          "nombre": "Ministerio de Obras Públicas",
+          "resultados": 9
+        },
+        "46": {
+          "nombre": "Dirección General de Administración",
+          "resultados": 0
+        },
+        "47": {
+          "nombre": "Dirección General de Asuntos Jurídicos",
+          "resultados": 0
+        },
+        "50": {
+          "nombre": "Dirección General de Auditoría",
+          "resultados": 0
+        },
+        "51": {
+          "nombre": "Dirección General de Despacho",
+          "resultados": 1
+        },
+        "54": {
+          "nombre": "Dirección General de Registro de Licitadores",
+          "resultados": 1
+        },
+        "55": {
+          "nombre": "Dirección General de Unidad Ejecutora de Proyectos de Arquitectura",
+          "resultados": 0
+        },
+        "56": {
+          "nombre": "Dirección General de Variaciones de Costo",
+          "resultados": 0
+        },
+        "57": {
+          "nombre": "Dirección Provincial de Arquitectura e Ingeniería",
+          "resultados": 0
+        },
+        "58": {
+          "nombre": "Dirección Provincial de Planeamiento",
+          "resultados": 0
+        },
+        "69": {
+          "nombre": "Ente Regulador de Servicios Sanitarios",
+          "resultados": 211
+        },
+        "3": {
+          "nombre": "Ministerio de Salud",
+          "resultados": 4271
+        },
+        "133": {
+          "nombre": "CUDAIO",
+          "resultados": 168
+        },
+        "141": {
+          "nombre": "Dirección General de Auditoría Médica",
+          "resultados": 28
+        }
+      },
+      "errores": [],
+      "muestra_de_fichas": [
+        {
+          "url": "https://www.santafe.gov.ar/normativa/item.php?id=894&cod=9028109d683170994778947bec3af334",
+          "fecha_mostrada": "20-11-1978",
+          "ficha": "accesible",
+          "adjuntos_de_texto_completo": 1,
+          "adjuntos_probados": [
+            {
+              "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1187&item=894&cod=83d16a211b089b2f626b8c60fe1a62bc",
+              "estado": "firma PDF"
+            }
+          ]
+        },
+        {
+          "url": "https://www.santafe.gov.ar/normativa/item.php?id=879&cod=8bf2945e7c6412d39fec7d783f20c794",
+          "fecha_mostrada": "01-12-1978",
+          "ficha": "accesible",
+          "adjuntos_de_texto_completo": 1,
+          "adjuntos_probados": [
+            {
+              "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1189&item=879&cod=946ce482da583fd048009dcac5e65d44",
+              "estado": "firma PDF"
+            }
+          ]
+        },
+        {
+          "url": "https://www.santafe.gov.ar/normativa/item.php?id=881&cod=034452a17fd3edf6018ca4264b902746",
+          "fecha_mostrada": "04-12-1978",
+          "ficha": "accesible",
+          "adjuntos_de_texto_completo": 1,
+          "adjuntos_probados": [
+            {
+              "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1191&item=881&cod=91d3368d26c91b60d91c7eef7c7a2e55",
+              "estado": "firma PDF"
+            }
+          ]
+        },
+        {
+          "url": "https://www.santafe.gov.ar/normativa/item.php?id=360919&cod=d9718dc925f2b25feaa83dfbe7bab15c",
+          "fecha_mostrada": "26-08-2026",
+          "ficha": "accesible",
+          "adjuntos_de_texto_completo": 2,
+          "adjuntos_probados": [
+            {
+              "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1707705&item=360919&cod=a9957ec9c3228cb51813e0cd3c56cf0b",
+              "estado": "firma PDF"
+            },
+            {
+              "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1707725&item=360919&cod=5894c867be60b719e148aa3d9fd115fe",
+              "estado": "firma PDF"
+            }
+          ]
+        },
+        {
+          "url": "https://www.santafe.gov.ar/normativa/item.php?id=360886&cod=345f86fe52bf9961b5a6ab7e4aef4e7f",
+          "fecha_mostrada": "26-08-2026",
+          "ficha": "accesible",
+          "adjuntos_de_texto_completo": 2,
+          "adjuntos_probados": [
+            {
+              "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1707718&item=360886&cod=1b9710630e4be8b326c419cf44f8152b",
+              "estado": "firma PDF"
+            },
+            {
+              "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1707719&item=360886&cod=5e2636193c50d86ca2e8078aad7f277f",
+              "estado": "firma PDF"
+            }
+          ]
+        },
+        {
+          "url": "https://www.santafe.gov.ar/normativa/item.php?id=360901&cod=9aafad00ab57ac2d1c2166b0e23f7ab8",
+          "fecha_mostrada": "26-08-2026",
+          "ficha": "accesible",
+          "adjuntos_de_texto_completo": 2,
+          "adjuntos_probados": [
+            {
+              "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1707727&item=360901&cod=de735345a379e44d17f24e59ef5ac834",
+              "estado": "firma PDF"
+            },
+            {
+              "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1707747&item=360901&cod=1c937037e7f59dba1de2f9159dd488e7",
+              "estado": "firma PDF"
+            }
+          ]
+        }
+      ]
+    },
+    "5": {
+      "tipo": "Resoluciones",
+      "total_sin_filtros": 22408,
+      "total_orden_inverso": 22408,
+      "primer_anio_visible": 2014,
+      "ultimo_anio_visible": 2026,
+      "por_anio": {
+        "2014": 335,
+        "2015": 805,
+        "2016": 1523,
+        "2017": 1090,
+        "2018": 1572,
+        "2019": 3030,
+        "2020": 1952,
+        "2021": 3046,
+        "2022": 1152,
+        "2023": 0,
+        "2024": 1450,
+        "2025": 3813,
+        "2026": 2633
+      },
+      "por_organismo": {
+        "60": {
+          "nombre": "Empresa Provincial de la Energía",
+          "resultados": 4837
+        },
+        "16": {
+          "nombre": "Fiscalía de Estado",
+          "resultados": 4399
+        },
+        "44": {
+          "nombre": "Inspección General de Personería Jurídica",
+          "resultados": 4365
+        },
+        "78": {
+          "nombre": "Gobernación",
+          "resultados": 1060
+        },
+        "145": {
+          "nombre": "Agencia de Desarrollo Tecnológico",
+          "resultados": 5
+        },
+        "80": {
+          "nombre": "Secretaría de Comunicación",
+          "resultados": 0
+        },
+        "125": {
+          "nombre": "Secretaría de Coordinación de Transformación Digital",
+          "resultados": 0
+        },
+        "79": {
+          "nombre": "Unidad Ejecutora de Infraestructura en Materia de Seguridad Pública y Penitenciaria",
+          "resultados": 1055
+        },
+        "7": {
+          "nombre": "I.A.P.O.S.",
+          "resultados": 160
+        },
+        "99": {
+          "nombre": "Instituto Autárquico Provincial de Industrias Penitenciarias",
+          "resultados": 267
+        },
+        "61": {
+          "nombre": "Ministerio de Ambiente y Cambio Climático",
+          "resultados": 967
+        },
+        "123": {
+          "nombre": "Secretaría de Ambiente",
+          "resultados": 47
+        },
+        "124": {
+          "nombre": "Secretaría de Biodiversidad",
+          "resultados": 141
+        },
+        "93": {
+          "nombre": "Subsecretaría de Administración",
+          "resultados": 187
+        },
+        "62": {
+          "nombre": "Ministerio de Cultura",
+          "resultados": 1942
+        },
+        "140": {
+          "nombre": "Ministerio de Cultura",
+          "resultados": 1741
+        },
+        "134": {
+          "nombre": "Secretaría de Desarrollos Culturales",
+          "resultados": 10
+        },
+        "135": {
+          "nombre": "Secretaría de Gestión Cultura",
+          "resultados": 1
+        },
+        "136": {
+          "nombre": "Secretaría de Integración Cultural",
+          "resultados": 8
+        },
+        "137": {
+          "nombre": "Secretaría de Planificación y Fortalecimiento Cultural",
+          "resultados": 182
+        },
+        "138": {
+          "nombre": "Subsecretaría de Coordinación Técnica y Administrativa",
+          "resultados": 133
+        },
+        "139": {
+          "nombre": "Subsecretaría de Fortalecimiento Institucional",
+          "resultados": 49
+        },
+        "72": {
+          "nombre": "Ministerio de Desarrollo Productivo",
+          "resultados": 4086
+        },
+        "110": {
+          "nombre": "Ente Zona Franca Santafesina",
+          "resultados": 0
+        },
+        "113": {
+          "nombre": "Santa Fe Gas y Energías Renovables",
+          "resultados": 1
+        },
+        "109": {
+          "nombre": "Secretaría de Transporte y Logística",
+          "resultados": 492
+        },
+        "112": {
+          "nombre": "Aeropuerto de Sauce Viejo",
+          "resultados": 107
+        },
+        "8": {
+          "nombre": "Aeropuerto Internacional Rosario \"Islas Malvinas\"",
+          "resultados": 385
+        },
+        "98": {
+          "nombre": "Subsecretaría de Coordinación Administrativa",
+          "resultados": 30
+        },
+        "114": {
+          "nombre": "Subsecretaría de Coordinación Administrativa y Financiamiento",
+          "resultados": 151
+        },
+        "33": {
+          "nombre": "Ministerio de Economía",
+          "resultados": 1718
+        },
+        "10": {
+          "nombre": "Administración Provincial de Impuestos",
+          "resultados": 457
+        },
+        "122": {
+          "nombre": "Agencia de Cooperación Económica y Financiamiento Externo",
+          "resultados": 46
+        },
+        "86": {
+          "nombre": "Secretaría de Coordinación",
+          "resultados": 6
+        },
+        "132": {
+          "nombre": "Secretaría de Política Económica",
+          "resultados": 1
+        },
+        "59": {
+          "nombre": "Servicio de Catastro e Información Territorial",
+          "resultados": 516
+        },
+        "81": {
+          "nombre": "Subsecretaría de Contrataciones y Gestión de Bienes",
+          "resultados": 692
+        },
+        "153": {
+          "nombre": "Subsecretaría de Higiene y Salud de los Trabajadores",
+          "resultados": 0
+        },
+        "15": {
+          "nombre": "Ministerio de Educación",
+          "resultados": 6264
+        },
+        "73": {
+          "nombre": "Ministerio de Gobierno e Innovación Pública",
+          "resultados": 2347
+        },
+        "128": {
+          "nombre": "Agencia Provincial de Registro, Administración y Destino de Bienes y Derechos Patrimoniales",
+          "resultados": 46
+        },
+        "92": {
+          "nombre": "Registro De Personas Jurídicas, Empresas y Contratos",
+          "resultados": 9938
+        },
+        "96": {
+          "nombre": "Subsecretaría de Registro de Personas Jurídicas, Empresas y Contratos",
+          "resultados": 4
+        },
+        "94": {
+          "nombre": "Dirección General de Entidades Civiles",
+          "resultados": 534
+        },
+        "95": {
+          "nombre": "Dirección General de Entidades Comerciales",
+          "resultados": 9400
+        },
+        "88": {
+          "nombre": "Secretaría de Coordinación Administrativa Financiera",
+          "resultados": 531
+        },
+        "129": {
+          "nombre": "Secretaría de Gestión de Registros Provinciales",
+          "resultados": 118
+        },
+        "144": {
+          "nombre": "Secretaría de Gestión Pública",
+          "resultados": 0
+        },
+        "131": {
+          "nombre": "Secretaría de Gobierno, Municipios y Comunas",
+          "resultados": 2
+        },
+        "77": {
+          "nombre": "Secretaría de Tecnologías para la Gestión",
+          "resultados": 94
+        },
+        "74": {
+          "nombre": "Ministerio de Igualdad y Desarrollo Humano",
+          "resultados": 6581
+        },
+        "152": {
+          "nombre": "Agencia de Prevención del Consumo de Drogas y Tratamiento Integral de las Adicciones",
+          "resultados": 1
+        },
+        "111": {
+          "nombre": "Consejo Provincial del Deporte",
+          "resultados": 86
+        },
+        "154": {
+          "nombre": "Dirección Provincial de Inclusión de Personas Mayores",
+          "resultados": 3
+        },
+        "101": {
+          "nombre": "Ministro de Igualdad y Desarrollo Humano",
+          "resultados": 5887
+        },
+        "104": {
+          "nombre": "Secretaría de Deportes",
+          "resultados": 60
+        },
+        "102": {
+          "nombre": "Secretaría de los Dchos. de Niñez, Adolescencia y Familia",
+          "resultados": 16
+        },
+        "85": {
+          "nombre": "Subsecretaría de Administración y Recursos Humanos",
+          "resultados": 232
+        },
+        "100": {
+          "nombre": "Subsecretaría de Personas con Discapacidad",
+          "resultados": 296
+        },
+        "75": {
+          "nombre": "Ministerio de Justicia y Seguridad",
+          "resultados": 9635
+        },
+        "151": {
+          "nombre": "Dirección Provincial de Control de Agencias de Seguridad Privada",
+          "resultados": 19
+        },
+        "146": {
+          "nombre": "Dirección Provincial del Registro Único de Aspirantes a Guarda con fines Adoptivos",
+          "resultados": 7
+        },
+        "126": {
+          "nombre": "Secretaria de Asuntos Penales",
+          "resultados": 913
+        },
+        "130": {
+          "nombre": "Dirección General del Servicio Penitenciario",
+          "resultados": 777
+        },
+        "83": {
+          "nombre": "Secretaría de Coordinación Técnica y Administración Financiera",
+          "resultados": 1824
+        },
+        "107": {
+          "nombre": "Secretaría de Justicia",
+          "resultados": 62
+        },
+        "108": {
+          "nombre": "Dirección Provincial del Consejo de la Magistratura",
+          "resultados": 60
+        },
+        "89": {
+          "nombre": "Secretaría de Seguridad Pública",
+          "resultados": 997
+        },
+        "143": {
+          "nombre": "Subsecretaría de Centro de Acceso a la Justicia",
+          "resultados": 28
+        },
+        "20": {
+          "nombre": "Ministerio de Obras Públicas",
+          "resultados": 12546
+        },
+        "97": {
+          "nombre": "Dirección Provincial de Arquitectura e Ingeniería",
+          "resultados": 255
+        },
+        "91": {
+          "nombre": "Dirección Provincial de Vialidad",
+          "resultados": 2278
+        },
+        "105": {
+          "nombre": "Dirección Provincial de Vivienda y Urbanismo",
+          "resultados": 4705
+        },
+        "69": {
+          "nombre": "Ente Regulador de Servicios Sanitarios",
+          "resultados": 364
+        },
+        "106": {
+          "nombre": "Secretaría de Coordinación Técnica",
+          "resultados": 53
+        },
+        "118": {
+          "nombre": "Secretaría de Habitat y Vivienda",
+          "resultados": 0
+        },
+        "120": {
+          "nombre": "Subsecretaría de Planeamiento del Habitat",
+          "resultados": 0
+        },
+        "119": {
+          "nombre": "Secretaría de Obras Públicas",
+          "resultados": 0
+        },
+        "121": {
+          "nombre": "Subsecretaría de Arquitectura y Obras",
+          "resultados": 0
+        },
+        "127": {
+          "nombre": "Secretaría de Recursos Hídricos",
+          "resultados": 465
+        },
+        "103": {
+          "nombre": "Unidad Ejecutora de Proyectos de Arquitectura",
+          "resultados": 0
+        },
+        "3": {
+          "nombre": "Ministerio de Salud",
+          "resultados": 22281
+        },
+        "141": {
+          "nombre": "Dirección General de Auditoría Médica",
+          "resultados": 0
+        },
+        "142": {
+          "nombre": "Hospital Protomédico Manuel Rodriguez",
+          "resultados": 0
+        },
+        "115": {
+          "nombre": "Secretaría de Administración",
+          "resultados": 113
+        },
+        "116": {
+          "nombre": "Secretaría de Gestión Territorial del Tercer Nivel de Salud",
+          "resultados": 0
+        },
+        "117": {
+          "nombre": "Secretaría de Salud",
+          "resultados": 13
+        },
+        "150": {
+          "nombre": "Subsecretaría de Medicamentos y Tecnología Sanitaria",
+          "resultados": 1
+        },
+        "68": {
+          "nombre": "Ministerio de Trabajo, Empleo y Seguridad Social",
+          "resultados": 952
+        },
+        "147": {
+          "nombre": "Dirección Provincial de Relaciones Laborales",
+          "resultados": 128
+        },
+        "148": {
+          "nombre": "Dirección Regional Rosario",
+          "resultados": 1307
+        },
+        "149": {
+          "nombre": "Dirección Regional Santa Fe",
+          "resultados": 1017
+        },
+        "87": {
+          "nombre": "Subsecretaría de Administración",
+          "resultados": 97
+        },
+        "84": {
+          "nombre": "Secretaría de Coordinación de Transformación Digital",
+          "resultados": 0
+        },
+        "30": {
+          "nombre": "Sindicatura General de la Provincia",
+          "resultados": 22
+        },
+        "76": {
+          "nombre": "Organismos Antiguos",
+          "resultados": 1757
+        },
+        "13": {
+          "nombre": "Ministerio de Desarrollo Social",
+          "resultados": 13305
+        },
+        "64": {
+          "nombre": "Ministerio de Gobierno, Justicia, Derechos Humanos y Diversidad",
+          "resultados": 934
+        },
+        "19": {
+          "nombre": "Ministerio de Justicia y Derechos Humanos",
+          "resultados": 755
+        },
+        "36": {
+          "nombre": "Secretaría de Derechos Humanos",
+          "resultados": 0
+        },
+        "37": {
+          "nombre": "Secretaría de Justicia",
+          "resultados": 2
+        },
+        "38": {
+          "nombre": "Secretaría de Programas de Transformación de los Sistemas Judiciales",
+          "resultados": 0
+        },
+        "41": {
+          "nombre": "Secretaría Privada",
+          "resultados": 0
+        },
+        "42": {
+          "nombre": "Subsecretaría de Asuntos Institucionales",
+          "resultados": 0
+        },
+        "39": {
+          "nombre": "Subsecretaría de Asuntos Penales",
+          "resultados": 0
+        },
+        "40": {
+          "nombre": "Subsecretaría de Coordinación Técnica Administrativa",
+          "resultados": 4
+        },
+        "43": {
+          "nombre": "Subsecretaría Legal",
+          "resultados": 0
+        },
+        "21": {
+          "nombre": "Ministerio de la Producción",
+          "resultados": 1107
+        },
+        "31": {
+          "nombre": "Ministerio de Trabajo y Seguridad Social",
+          "resultados": 85
+        },
+        "45": {
+          "nombre": "Secretaría de Estado de Ciencia, Tecnología e Innovación",
+          "resultados": 898
+        }
+      },
+      "errores": [],
+      "muestra_de_fichas": [
+        {
+          "url": "https://www.santafe.gov.ar/normativa/item.php?id=332247&cod=110892592378486b23acfc915c17c01f",
+          "fecha_mostrada": "",
+          "ficha": "accesible",
+          "adjuntos_de_texto_completo": 1,
+          "adjuntos_probados": [
+            {
+              "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1634294&item=332247&cod=04402a5d8868ff1dfece1ddeaaca658f",
+              "estado": "firma PDF"
+            }
+          ]
+        },
+        {
+          "url": "https://www.santafe.gov.ar/normativa/item.php?id=115808&cod=04f42f4324cf495cf0c89ed9653e8b27",
+          "fecha_mostrada": "02-07-2014",
+          "ficha": "accesible",
+          "adjuntos_de_texto_completo": 1,
+          "adjuntos_probados": [
+            {
+              "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=236610&item=115808&cod=ae3cbddb8a6cb5edf2e731bb10f1e37e",
+              "estado": "firma PDF"
+            }
+          ]
+        },
+        {
+          "url": "https://www.santafe.gov.ar/normativa/item.php?id=122303&cod=9ff3124872dccbd77a00725b2c1037c7",
+          "fecha_mostrada": "17-09-2014",
+          "ficha": "accesible",
+          "adjuntos_de_texto_completo": 1,
+          "adjuntos_probados": [
+            {
+              "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=243431&item=122303&cod=7441736801315609910507991b02b51f",
+              "estado": "firma PDF"
+            }
+          ]
+        },
+        {
+          "url": "https://www.santafe.gov.ar/normativa/item.php?id=383518&cod=a73de06e0f26e157ef4948131baa7f3d",
+          "fecha_mostrada": "03-12-2026",
+          "ficha": "accesible",
+          "adjuntos_de_texto_completo": 1,
+          "adjuntos_probados": [
+            {
+              "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1764042&item=383518&cod=56657f5a8e6bf2a63da3e7b2be077011",
+              "estado": "firma PDF"
+            }
+          ]
+        },
+        {
+          "url": "https://www.santafe.gov.ar/normativa/item.php?id=383496&cod=c0161150f2194373f7348510132fb283",
+          "fecha_mostrada": "03-12-2026",
+          "ficha": "accesible",
+          "adjuntos_de_texto_completo": 1,
+          "adjuntos_probados": [
+            {
+              "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1764018&item=383496&cod=f7b448f25abb5268d92f1ea0cbf7151d",
+              "estado": "firma PDF"
+            }
+          ]
+        },
+        {
+          "url": "https://www.santafe.gov.ar/normativa/item.php?id=383492&cod=c654d652637bbd92eb6318ea604898ed",
+          "fecha_mostrada": "03-12-2026",
+          "ficha": "accesible",
+          "adjuntos_de_texto_completo": 1,
+          "adjuntos_probados": [
+            {
+              "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1764012&item=383492&cod=53809e841142ae62d051254dee796503",
+              "estado": "firma PDF"
+            }
+          ]
+        }
+      ]
+    },
+    "6": {
+      "tipo": "Dictámenes",
+      "total_sin_filtros": 41,
+      "total_orden_inverso": 41,
+      "primer_anio_visible": 2009,
+      "ultimo_anio_visible": 2019,
+      "por_anio": {
+        "2009": 6,
+        "2010": 8,
+        "2011": 3,
+        "2012": 1,
+        "2013": 4,
+        "2014": 2,
+        "2015": 1,
+        "2016": 3,
+        "2017": 6,
+        "2018": 4,
+        "2019": 3,
+        "2020": 0,
+        "2021": 0,
+        "2022": 0,
+        "2023": 0,
+        "2024": 0,
+        "2025": 0,
+        "2026": 0
+      },
+      "por_organismo": {},
+      "errores": [],
+      "muestra_de_fichas": [
+        {
+          "url": "https://www.santafe.gov.ar/normativa/item.php?id=119047&cod=98cad84a1e1e0a2cbc9ccf6631e1a1cd",
+          "fecha_mostrada": "17-06-2009",
+          "ficha": "accesible",
+          "adjuntos_de_texto_completo": 1,
+          "adjuntos_probados": [
+            {
+              "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=240062&item=119047&cod=f44d5395e6144f147eeba6f18e334208",
+              "estado": "firma PDF"
+            }
+          ]
+        },
+        {
+          "url": "https://www.santafe.gov.ar/normativa/item.php?id=119058&cod=4b95b69a80a8de1c6ba7339fc51468eb",
+          "fecha_mostrada": "17-06-2009",
+          "ficha": "accesible",
+          "adjuntos_de_texto_completo": 1,
+          "adjuntos_probados": [
+            {
+              "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=240069&item=119058&cod=0a1c50b2b5078b0e52443cf113867021",
+              "estado": "firma PDF"
+            }
+          ]
+        },
+        {
+          "url": "https://www.santafe.gov.ar/normativa/item.php?id=119061&cod=121b990b24147ea429698b78cb16faa4",
+          "fecha_mostrada": "01-07-2009",
+          "ficha": "accesible",
+          "adjuntos_de_texto_completo": 1,
+          "adjuntos_probados": [
+            {
+              "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=240074&item=119061&cod=9781626d9a24f2e43e95c7205e3d24f5",
+              "estado": "firma PDF"
+            }
+          ]
+        },
+        {
+          "url": "https://www.santafe.gov.ar/normativa/item.php?id=204621&cod=8cd5b8054910c413f4a41d904c336601",
+          "fecha_mostrada": "16-09-2019",
+          "ficha": "accesible",
+          "adjuntos_de_texto_completo": 1,
+          "adjuntos_probados": [
+            {
+              "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1374105&item=204621&cod=848f315b228b20fd449c0e0aa5730407",
+              "estado": "firma PDF"
+            }
+          ]
+        },
+        {
+          "url": "https://www.santafe.gov.ar/normativa/item.php?id=204619&cod=1c4d6bf48a972b416d81529387849a02",
+          "fecha_mostrada": "08-08-2019",
+          "ficha": "accesible",
+          "adjuntos_de_texto_completo": 1,
+          "adjuntos_probados": [
+            {
+              "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1374073&item=204619&cod=08f4fa2152fbe90a4c56407d85796236",
+              "estado": "firma PDF"
+            }
+          ]
+        },
+        {
+          "url": "https://www.santafe.gov.ar/normativa/item.php?id=191985&cod=be1a6eb246db1a68b2004eaf22cf3796",
+          "fecha_mostrada": "07-02-2019",
+          "ficha": "accesible",
+          "adjuntos_de_texto_completo": 1,
+          "adjuntos_probados": [
+            {
+              "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1351887&item=191985&cod=7db85b23a7ccb538cc7f34399091b246",
+              "estado": "firma PDF"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "comprobaciones": [
+    {
+      "tipo": "Resoluciones",
+      "anio": 1997,
+      "organismo": "Sin seleccionar",
+      "respuesta": {
+        "resultados": 0,
+        "fichas": []
+      }
+    },
+    {
+      "tipo": "Resoluciones",
+      "anio": 1997,
+      "organismo": "Administración Provincial de Impuestos",
+      "respuesta": {
+        "resultados": 1,
+        "fichas": [
+          {
+            "url": "https://www.santafe.gov.ar/normativa/item.php?id=165676&cod=d5b8d0d704ceebc4fcd25077ce0f71e0",
+            "fecha_mostrada": "13-11-1997"
+          }
+        ]
+      }
+    }
+  ],
+  "muestra_verificada_en": "2026-12-09T21:09:24.675796-03:00"
+}

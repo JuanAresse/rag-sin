@@ -1,0 +1,23 @@
+{
+  "name": "Segunda tanda del SIN — Normativa Unificada",
+  "pdf_files": 1,
+  "pdf_pages": 196,
+  "extraction_model": "pypdf",
+  "documents": [
+    {
+      "id": "334579-1639840",
+      "title": "Resolución 0036/2026 — Anexo de Normativa Unificada",
+      "ficha": "https://www.santafe.gov.ar/normativa/item.php?cod=e4b6c050ce9b927ab3dff9a7956b1ad6&id=334579",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1639840&item=334579&cod=282d7746945a14b348be33169fc63829",
+      "sha256": "e89d46f79c2cadbb9d189fb8f8b008f5dafe85d9b332069683ea616e239a0926",
+      "local_pdf": "tmp/pdfs/sin-tanda-01/334579-1639840.pdf",
+      "pdf_pages": 277,
+      "provider": "SIN",
+      "role": "anexo",
+      "pdf_page_range": [
+        1,
+        196
+      ]
+    }
+  ]
+}

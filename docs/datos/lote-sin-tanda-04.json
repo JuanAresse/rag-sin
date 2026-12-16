@@ -1,0 +1,124 @@
+{
+  "name": "Cuarta tanda del SIN",
+  "pdf_files": 7,
+  "pdf_pages": 206,
+  "documents": [
+    {
+      "id": "110204-225121",
+      "title": "Ley 12.705 — Presupuesto provincial 2007, planillas capítulo 1",
+      "ficha": "https://www.santafe.gov.ar/normativa/item.php?cod=dfa1650099ff639f76dd8fb943e9102a&id=110204",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=225121&item=110204&cod=c22ee9900c8f50d41a83d8a51027d063",
+      "sha256": "5e7e03b58d00ba884558d6cde66cbb51a548149a26902135d32b2d591862df3d",
+      "local_pdf": "tmp/pdfs/sin-tanda-04/110204-225121.pdf",
+      "pdf_pages": 14,
+      "provider": "SIN",
+      "role": "anexo",
+      "pdf_page_range": [
+        1,
+        14
+      ],
+      "nombre_adjunto": "presu2007-cap1.pdf",
+      "ocr_profile": "tesseract-spa-220"
+    },
+    {
+      "id": "110204-225122",
+      "title": "Ley 12.705 — Presupuesto provincial 2007, planillas capítulo 2",
+      "ficha": "https://www.santafe.gov.ar/normativa/item.php?cod=dfa1650099ff639f76dd8fb943e9102a&id=110204",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=225122&item=110204&cod=a5e66f55b0a3ab7a81d7fee1ebc16af2",
+      "sha256": "b88c342db7ae8f0b9a79352afd352c52bdc035d8d5346f9108d80423185f0f0b",
+      "local_pdf": "tmp/pdfs/sin-tanda-04/110204-225122.pdf",
+      "pdf_pages": 98,
+      "provider": "SIN",
+      "role": "anexo",
+      "pdf_page_range": [
+        1,
+        98
+      ],
+      "nombre_adjunto": "presu2007-cap2.pdf",
+      "ocr_profile": "tesseract-spa-220"
+    },
+    {
+      "id": "110204-225123",
+      "title": "Ley 12.705 — Presupuesto provincial 2007, planillas capítulo 3",
+      "ficha": "https://www.santafe.gov.ar/normativa/item.php?cod=dfa1650099ff639f76dd8fb943e9102a&id=110204",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=225123&item=110204&cod=87fc7cea94a26521f27bf73f2b7b8c85",
+      "sha256": "988b73e8d0e353fa78f7352c3443fbc6a5a4e8eda4dfe2a9287c012a117fb54f",
+      "local_pdf": "tmp/pdfs/sin-tanda-04/110204-225123.pdf",
+      "pdf_pages": 47,
+      "provider": "SIN",
+      "role": "anexo",
+      "pdf_page_range": [
+        1,
+        47
+      ],
+      "nombre_adjunto": "presu2007-cap3.pdf",
+      "ocr_profile": "tesseract-spa-220"
+    },
+    {
+      "id": "110204-225124",
+      "title": "Ley 12.705 — Presupuesto provincial 2007, planillas capítulo 3bis",
+      "ficha": "https://www.santafe.gov.ar/normativa/item.php?cod=dfa1650099ff639f76dd8fb943e9102a&id=110204",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=225124&item=110204&cod=d3fffddc94c516af89610acce832609b",
+      "sha256": "e91e49ceba43a800d3fe5a7c5c4f2cb983b6071bfd3f102be43f071d84d2b55b",
+      "local_pdf": "tmp/pdfs/sin-tanda-04/110204-225124.pdf",
+      "pdf_pages": 19,
+      "provider": "SIN",
+      "role": "anexo",
+      "pdf_page_range": [
+        1,
+        19
+      ],
+      "nombre_adjunto": "presu2007-cap3bis.pdf",
+      "ocr_profile": "tesseract-spa-220"
+    },
+    {
+      "id": "110204-225125",
+      "title": "Ley 12.705 — Presupuesto provincial 2007, planillas capítulo 4",
+      "ficha": "https://www.santafe.gov.ar/normativa/item.php?cod=dfa1650099ff639f76dd8fb943e9102a&id=110204",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=225125&item=110204&cod=ca24d6356d55601b4836e7af78600a15",
+      "sha256": "2c986b0bab02c9f371c313e905654f10e0eb47dafb3dd710a9e9df71f0309ef3",
+      "local_pdf": "tmp/pdfs/sin-tanda-04/110204-225125.pdf",
+      "pdf_pages": 22,
+      "provider": "SIN",
+      "role": "anexo",
+      "pdf_page_range": [
+        1,
+        22
+      ],
+      "nombre_adjunto": "presu2007-cap4.pdf",
+      "ocr_profile": "tesseract-spa-220"
+    },
+    {
+      "id": "109212-224260",
+      "title": "Ley 12.744",
+      "ficha": "https://www.santafe.gov.ar/normativa/item.php?cod=557dc3b084ee2da4fc054d3ff631d37f&id=109212",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=224260&item=109212&cod=6585de98f0da4dd8a056d0b82b63e3bc",
+      "sha256": "07a8127b62a70a248a9dae6a805ecfefa56ca2ffbc7845005ee9deb9af1b1f44",
+      "local_pdf": "tmp/pdfs/sin-tanda-04/109212-224260.pdf",
+      "pdf_pages": 3,
+      "provider": "SIN",
+      "role": "norma",
+      "pdf_page_range": [
+        1,
+        3
+      ],
+      "nombre_adjunto": "L1274423082007.pdf"
+    },
+    {
+      "id": "109509-224550",
+      "title": "Ley 13.040",
+      "ficha": "https://www.santafe.gov.ar/normativa/item.php?cod=638f0be0c9d9e2281a56f0a8abe914dc&id=109509",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=224550&item=109509&cod=527635f8a0229b7b8cc92c1aac9c66d1",
+      "sha256": "32fd55e756c6f620eece4284e480c203bf21086c6c2be3bf9cda43341695e4bb",
+      "local_pdf": "tmp/pdfs/sin-tanda-04/109509-224550.pdf",
+      "pdf_pages": 3,
+      "provider": "SIN",
+      "role": "norma",
+      "pdf_page_range": [
+        1,
+        3
+      ],
+      "nombre_adjunto": "L1304026112009.pdf"
+    }
+  ]
+}

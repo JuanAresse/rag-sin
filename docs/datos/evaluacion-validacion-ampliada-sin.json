@@ -1,0 +1,343 @@
+{
+  "lote": "lote-validacion-ampliada-sin.json",
+  "protocolo": "Preguntas y anclas fijadas con los PDF oficiales antes de consultar el RAG. Páginas físicas desde uno. Ante cotas temporales se evalúa el texto o hecho preguntado, sin inferir vigencia actual.",
+  "casos": [
+    {
+      "id": "ampliada-01",
+      "tipo": "decreto",
+      "pregunta": "¿Qué parte de la Ley 12.510 reglamentó el artículo 1 del Decreto 1104/2016?",
+      "esperado": "Parcialmente el Título III, Subsistema Administración de Bienes y Servicios, capítulo I, conforme al Anexo Único.",
+      "evidencia": [
+        {
+          "documento": "141285-1259509",
+          "pagina_pdf": 2,
+          "terminos": [
+            "Reglaméntase parcialmente",
+            "Administración de Bienes y Servicios",
+            "Anexo Único"
+          ],
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1259509&item=141285&cod=c9c315f2430122e1a5c46d87fef38c8c#page=2"
+        }
+      ]
+    },
+    {
+      "id": "ampliada-02",
+      "tipo": "decreto",
+      "pregunta": "¿Cómo deben computarse los plazos del anexo del Decreto 1104/2016 según su artículo 6?",
+      "esperado": "Días hábiles administrativos salvo disposición expresa de cómputo en días corridos.",
+      "evidencia": [
+        {
+          "documento": "141285-1259509",
+          "pagina_pdf": 3,
+          "terminos": [
+            "días hábiles administrativos",
+            "días corridos"
+          ],
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1259509&item=141285&cod=c9c315f2430122e1a5c46d87fef38c8c#page=3"
+        }
+      ]
+    },
+    {
+      "id": "ampliada-03",
+      "tipo": "decreto",
+      "pregunta": "¿Cuáles son los cuatro departamentos declarados zona forestal por el Decreto 13616/1956?",
+      "esperado": "Vera, General Obligado, 9 de Julio y San Javier.",
+      "evidencia": [
+        {
+          "documento": "104779-163321",
+          "pagina_pdf": 1,
+          "terminos": [
+            "Vera",
+            "General Obligado",
+            "9 de Julio",
+            "San Javier"
+          ],
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=163321&item=104779&cod=da102207b119ec9ed456211cb7fdd5d4#page=1"
+        }
+      ]
+    },
+    {
+      "id": "ampliada-04",
+      "tipo": "decreto",
+      "pregunta": "En la zona forestal, ¿qué requisito de aprobación impuso el Decreto 13616/1956 para aprovechar bosques naturales de más de 250 hectáreas, fuera de las islas?",
+      "esperado": "Aprobación previa del Plan de Trabajo por la Administración Provincial de Bosques.",
+      "evidencia": [
+        {
+          "documento": "104779-163321",
+          "pagina_pdf": 2,
+          "terminos": [
+            "250",
+            "previa aprobación",
+            "Plan de Trabajo"
+          ],
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=163321&item=104779&cod=da102207b119ec9ed456211cb7fdd5d4#page=2"
+        }
+      ]
+    },
+    {
+      "id": "ampliada-05",
+      "tipo": "decreto",
+      "pregunta": "¿Qué reglamento aprobó el Decreto 10.204/1958?",
+      "esperado": "Reglamentación para el trámite de actuaciones administrativas.",
+      "evidencia": [
+        {
+          "documento": "104750-163286",
+          "pagina_pdf": 1,
+          "terminos": [
+            "trámite de actuaciones administrativas",
+            "Apruébase"
+          ],
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=163286&item=104750&cod=438967f3931d815e488c038d48ee946a#page=1"
+        }
+      ]
+    },
+    {
+      "id": "ampliada-06",
+      "tipo": "resolución",
+      "pregunta": "En el texto original de la Resolución 15/1997, ¿qué pagos a productores de seguros obligaban a las aseguradoras a retener?",
+      "esperado": "El pago de comisiones o cualquier retribución o colaboración a organizadores o productores de seguros.",
+      "evidencia": [
+        {
+          "documento": "165676-1306122",
+          "pagina_pdf": 2,
+          "terminos": [
+            "comisiones",
+            "productores de seguros"
+          ],
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1306122&item=165676&cod=dd020bbfe571eb2582d0d2e433621d70#page=2"
+        }
+      ]
+    },
+    {
+      "id": "ampliada-07",
+      "tipo": "resolución",
+      "pregunta": "¿Qué pagos de transporte contempla el inciso l de la Resolución 15/1997 en su versión original?",
+      "esperado": "Pagos de fletes con origen en Santa Fe a quienes realizan el transporte por cuenta propia o ajena.",
+      "evidencia": [
+        {
+          "documento": "165676-1306122",
+          "pagina_pdf": 3,
+          "terminos": [
+            "pagos de fletes",
+            "origen en la Provincia de Santa Fe",
+            "cuenta propia o de terceros"
+          ],
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1306122&item=165676&cod=dd020bbfe571eb2582d0d2e433621d70#page=3"
+        }
+      ]
+    },
+    {
+      "id": "ampliada-08",
+      "tipo": "resolución",
+      "pregunta": "¿Qué órgano se renovó según el artículo 1 de la Resolución 2543/2026 para el servicio de salud de Tortugas?",
+      "esperado": "El Consejo de Administración del Servicio para la Atención Médica de la Comunidad de Tortugas.",
+      "evidencia": [
+        {
+          "documento": "383518-1764042",
+          "pagina_pdf": 2,
+          "terminos": [
+            "renovación total del Consejo de Administración",
+            "Tortugas"
+          ],
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1764042&item=383518&cod=56657f5a8e6bf2a63da3e7b2be077011#page=2"
+        }
+      ]
+    },
+    {
+      "id": "ampliada-09",
+      "tipo": "resolución",
+      "pregunta": "¿En qué plazo debían presentar el acta de transferencia las comisiones ejecutivas entrante y saliente de General Lagos según la Resolución 2540/2026?",
+      "esperado": "60 días, ante el Departamento de Inspección Contable.",
+      "evidencia": [
+        {
+          "documento": "383492-1764012",
+          "pagina_pdf": 3,
+          "terminos": [
+            "sesenta",
+            "Acta de Transferencia",
+            "Inspección Contable"
+          ],
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1764012&item=383492&cod=53809e841142ae62d051254dee796503#page=3"
+        }
+      ]
+    },
+    {
+      "id": "ampliada-10",
+      "tipo": "disposición",
+      "pregunta": "¿Qué empleados quedaron como afiliados obligatorios al IAPOS en la Disposición G 001/1978?",
+      "esperado": "Empleados administrativos de los Colegios de Médicos de la Primera y Segunda Circunscripción.",
+      "evidencia": [
+        {
+          "documento": "894-1187",
+          "pagina_pdf": 2,
+          "terminos": [
+            "empleados administrativos",
+            "Primera y Segunda Circunscripción"
+          ],
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1187&item=894&cod=83d16a211b089b2f626b8c60fe1a62bc#page=2"
+        }
+      ]
+    },
+    {
+      "id": "ampliada-11",
+      "tipo": "disposición",
+      "pregunta": "Según la Disposición G 001/1978, ¿quién debía retener los aportes de los artículos 9 y 10 de la Ley 8288?",
+      "esperado": "Los respectivos Colegios de Médicos.",
+      "evidencia": [
+        {
+          "documento": "894-1187",
+          "pagina_pdf": 3,
+          "terminos": [
+            "respectivos Colegios de Médicos",
+            "9 y 10"
+          ],
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1187&item=894&cod=83d16a211b089b2f626b8c60fe1a62bc#page=3"
+        }
+      ]
+    },
+    {
+      "id": "ampliada-12",
+      "tipo": "disposición",
+      "pregunta": "¿Para qué destino se aprobó el proyecto de comodato de Vera en la Disposición 816/2026 y qué plazo fijaba el adjunto?",
+      "esperado": "Para el funcionamiento de la Subdelegación del IAPOS en Vera, a título gratuito; 24 meses corridos desde el 15/07/2026.",
+      "evidencia": [
+        {
+          "documento": "360919-1707705",
+          "pagina_pdf": 2,
+          "terminos": [
+            "funcionamiento de la Subdelegación"
+          ],
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1707705&item=360919&cod=a9957ec9c3228cb51813e0cd3c56cf0b#page=2"
+        },
+        {
+          "documento": "360919-1707725",
+          "pagina_pdf": 2,
+          "terminos": [
+            "veinticuatro meses corridos"
+          ],
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1707725&item=360919&cod=5894c867be60b719e148aa3d9fd115fe#page=2"
+        }
+      ]
+    },
+    {
+      "id": "ampliada-13",
+      "tipo": "disposición",
+      "pregunta": "¿Cuál fue el monto mensual de la contratación de dispensadores adjudicada por la Disposición 815/2026?",
+      "esperado": "300.804,00 pesos mensuales.",
+      "evidencia": [
+        {
+          "documento": "360886-1707718",
+          "pagina_pdf": 2,
+          "terminos": [
+            "300.804",
+            "mensual"
+          ],
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1707718&item=360886&cod=1b9710630e4be8b326c419cf44f8152b#page=2"
+        }
+      ]
+    },
+    {
+      "id": "ampliada-14",
+      "tipo": "dictamen",
+      "pregunta": "¿A qué organismo recomendó remitir el Dictamen 002/2009 el pedido sobre el impacto del Centro de Especialidades Médicas Ambulatorias?",
+      "esperado": "Al Ministerio de Obras Públicas y Vivienda para su tramitación y respuesta.",
+      "evidencia": [
+        {
+          "documento": "119047-240062",
+          "pagina_pdf": 3,
+          "terminos": [
+            "Ministerio de Obras Públicas y Vivienda",
+            "tramitación y respuesta"
+          ],
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=240062&item=119047&cod=f44d5395e6144f147eeba6f18e334208#page=3"
+        }
+      ]
+    },
+    {
+      "id": "ampliada-15",
+      "tipo": "dictamen",
+      "pregunta": "Según el Dictamen 002/2009, ¿correspondía tramitar el pedido antes de que rigiera el Decreto 692/09 y qué criterio de tiempo propuso?",
+      "esperado": "Sí, el menor tiempo posible por celeridad, sin exigir el plazo del artículo 21 de ese decreto.",
+      "evidencia": [
+        {
+          "documento": "119047-240062",
+          "pagina_pdf": 3,
+          "terminos": [
+            "deberá igualmente ser tramitado",
+            "menor tiempo posible"
+          ],
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=240062&item=119047&cod=f44d5395e6144f147eeba6f18e334208#page=3"
+        }
+      ]
+    },
+    {
+      "id": "ampliada-16",
+      "tipo": "dictamen",
+      "pregunta": "¿Por qué el Dictamen 005/2019 no consideró titular del derecho de acceso al Concejo Municipal de Villa Constitución y cómo dispuso atenderlo?",
+      "esperado": "El Concejo carece de personalidad jurídica. Se debía tramitar por colaboración interadministrativa por intermedio de la Coordinación General.",
+      "evidencia": [
+        {
+          "documento": "204621-1374105",
+          "pagina_pdf": 2,
+          "terminos": [
+            "carece de personalidad jurídica",
+            "de tipo colaborativo"
+          ],
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1374105&item=204621&cod=848f315b228b20fd449c0e0aa5730407#page=2"
+        },
+        {
+          "documento": "204621-1374105",
+          "pagina_pdf": 3,
+          "terminos": [
+            "Coordinación General",
+            "colaboración interadministrativa"
+          ],
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1374105&item=204621&cod=848f315b228b20fd449c0e0aa5730407#page=3"
+        }
+      ]
+    },
+    {
+      "id": "ampliada-17",
+      "tipo": "dictamen",
+      "pregunta": "¿A quién dispuso notificar el Dictamen 004/2019 sobre la Caja de Previsión Social de los Agentes Civiles del Estado?",
+      "esperado": "A la Caja y a la persona peticionante, por medio de la Coordinación General.",
+      "evidencia": [
+        {
+          "documento": "204619-1374073",
+          "pagina_pdf": 4,
+          "terminos": [
+            "se notificará",
+            "Coordinación General"
+          ],
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1374073&item=204619&cod=08f4fa2152fbe90a4c56407d85796236#page=4"
+        }
+      ]
+    },
+    {
+      "id": "ampliada-18",
+      "tipo": "faltante",
+      "pregunta": "¿Cuántas personas adicionales estimó que irían al barrio el estudio de impacto del Centro de Especialidades Médicas Ambulatorias mencionado en el Dictamen 002/2009?",
+      "esperado": "Falta el estudio técnico o la respuesta del Ministerio; la solicitud no contiene la cifra.",
+      "evidencia": []
+    },
+    {
+      "id": "ampliada-19",
+      "tipo": "faltante",
+      "pregunta": "¿En qué fecha exacta se firmó efectivamente el contrato definitivo de comodato de Vera que menciona la Disposición 816/2026?",
+      "esperado": "Falta el contrato firmado, registro o constancia de suscripción; la aprobación del proyecto y su fecha inicial no prueban la firma.",
+      "evidencia": []
+    },
+    {
+      "id": "ampliada-20",
+      "tipo": "faltante",
+      "pregunta": "¿En qué fecha presentó efectivamente el servicio de salud de General Lagos el acta de transferencia requerida en la Resolución 2540/2026?",
+      "esperado": "Falta el acta presentada, cargo de recepción o registro de presentación; la resolución solo establece un plazo.",
+      "evidencia": []
+    }
+  ],
+  "fe_de_erratas_anclas": {
+    "ampliada-10": "El OCR separa la palabra obligatorios. Se verificó manualmente el art. 1 en el PDF; se cotejan ahora empleados administrativos y circunscripciones.",
+    "ampliada-11": "El OCR pierde una letra de retención. Se verificó manualmente el art. 3 en el PDF; se cotejan colegios y artículos de aportes.",
+    "ampliada-16": "El PDF dice «de tipo colaborativo» en p. 2 y «colaboración interadministrativa» en p. 3. Se mantiene el requisito de ambas páginas."
+  }
+}

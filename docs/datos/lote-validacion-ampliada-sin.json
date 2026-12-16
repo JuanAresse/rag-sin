@@ -1,0 +1,462 @@
+{
+  "name": "Validación ampliada de decretos, resoluciones, disposiciones y dictámenes del SIN",
+  "pdf_files": 28,
+  "pdf_pages": 181,
+  "pages_by_type": {
+    "Decretos": 92,
+    "Disposiciones": 31,
+    "Resoluciones": 32,
+    "Dictámenes": 26
+  },
+  "extraction_model": "deepseek-flash",
+  "documents": [
+    {
+      "id": "104959-163577",
+      "tipo": "Decretos",
+      "ficha": "https://www.santafe.gov.ar/normativa/item.php?id=104959&cod=be00e84fb1e4e8e8be4b85b35a32fc7a",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=163577&item=104959&cod=fb814a6d9d8ecdbf826807522f64869e",
+      "local_pdf": "tmp/pdfs/sin-tablas-comparacion/source/104959-163577.pdf",
+      "pdf_pages": 1,
+      "sha256": "ca287cf02873e04c5e1050c0d118c6fb8244c0ff95a7db5e50681416a81fa964",
+      "title": "Decreto 6316/1954",
+      "provider": "SIN",
+      "role": "norma",
+      "pdf_page_range": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "104779-163321",
+      "tipo": "Decretos",
+      "ficha": "https://www.santafe.gov.ar/normativa/item.php?id=104779&cod=d2554cf813627a1bfdd91db9b03a596e",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=163321&item=104779&cod=da102207b119ec9ed456211cb7fdd5d4",
+      "local_pdf": "tmp/pdfs/sin-tablas-comparacion/source/104779-163321.pdf",
+      "pdf_pages": 6,
+      "sha256": "5e4a54eca5c9075b992719102b1acdd1cc06182d282dd79e678fd63b0e128ab9",
+      "title": "Decreto 13616/1956",
+      "provider": "SIN",
+      "role": "norma",
+      "pdf_page_range": [
+        1,
+        6
+      ]
+    },
+    {
+      "id": "104750-163286",
+      "tipo": "Decretos",
+      "ficha": "https://www.santafe.gov.ar/normativa/item.php?id=104750&cod=c1f4a4d582e63e96c2afd27ee1eb7d5d",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=163286&item=104750&cod=438967f3931d815e488c038d48ee946a",
+      "local_pdf": "tmp/pdfs/sin-validacion-ampliada/104750-163286.pdf",
+      "pdf_pages": 17,
+      "sha256": "b3727a6c62636a61a9e951bf0275139952347029c067e45f0b4ba0511fd9815c",
+      "title": "Decreto 10204/1958",
+      "provider": "SIN",
+      "role": "norma",
+      "pdf_page_range": [
+        1,
+        17
+      ]
+    },
+    {
+      "id": "383584-1764143",
+      "tipo": "Decretos",
+      "ficha": "https://www.santafe.gov.ar/normativa/item.php?id=383584&cod=2bf7c50c9349d875347cb396439d0443",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1764143&item=383584&cod=e5f2130d7598603b94ed3a0ee05f569b",
+      "local_pdf": "tmp/pdfs/sin-validacion-ampliada/383584-1764143.pdf",
+      "pdf_pages": 3,
+      "sha256": "cf6c213f9a320b9ad7473c515d644f5f41faadcbaf07255febd4347ce5fa9fb5",
+      "title": "Decreto 2816/2026",
+      "provider": "SIN",
+      "role": "norma",
+      "pdf_page_range": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": "383586-1764145",
+      "tipo": "Decretos",
+      "ficha": "https://www.santafe.gov.ar/normativa/item.php?id=383586&cod=671c057cb3e179d27c914ec11ee3c6bb",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1764145&item=383586&cod=53e7ad77c633e7af0aa4aaac3802eb47",
+      "local_pdf": "tmp/pdfs/sin-validacion-ampliada/383586-1764145.pdf",
+      "pdf_pages": 3,
+      "sha256": "ba6d802f66e9c28b4970f6d7d4df2035a28e97b5cad253c5f57c5f58e7e707be",
+      "title": "Decreto 2805/2026",
+      "provider": "SIN",
+      "role": "norma",
+      "pdf_page_range": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": "894-1187",
+      "tipo": "Disposiciones",
+      "ficha": "https://www.santafe.gov.ar/normativa/item.php?id=894&cod=9028109d683170994778947bec3af334",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1187&item=894&cod=83d16a211b089b2f626b8c60fe1a62bc",
+      "local_pdf": "tmp/pdfs/sin-tablas-comparacion/source/894-1187.pdf",
+      "pdf_pages": 3,
+      "sha256": "0bbb7decf9c3429c1d061c2a0e34f0d95d511be6fba0b7553623f600626b290b",
+      "title": "Disposición 0001/1978",
+      "provider": "SIN",
+      "role": "norma",
+      "pdf_page_range": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": "879-1189",
+      "tipo": "Disposiciones",
+      "ficha": "https://www.santafe.gov.ar/normativa/item.php?id=879&cod=8bf2945e7c6412d39fec7d783f20c794",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1189&item=879&cod=946ce482da583fd048009dcac5e65d44",
+      "local_pdf": "tmp/pdfs/sin-validacion-ampliada/879-1189.pdf",
+      "pdf_pages": 2,
+      "sha256": "75e2c15aa6f8e1ff9df7159a27b1e98687939ab33dddd8b65e278c64635601ce",
+      "title": "Disposición 0002/1978",
+      "provider": "SIN",
+      "role": "norma",
+      "pdf_page_range": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "881-1191",
+      "tipo": "Disposiciones",
+      "ficha": "https://www.santafe.gov.ar/normativa/item.php?id=881&cod=034452a17fd3edf6018ca4264b902746",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1191&item=881&cod=91d3368d26c91b60d91c7eef7c7a2e55",
+      "local_pdf": "tmp/pdfs/sin-validacion-ampliada/881-1191.pdf",
+      "pdf_pages": 2,
+      "sha256": "3360371cdaebb3f1f04479b508e369296da0afdf1043ab2f863ee0090ab80d4a",
+      "title": "Disposición 0004/1978",
+      "provider": "SIN",
+      "role": "norma",
+      "pdf_page_range": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "360919-1707705",
+      "tipo": "Disposiciones",
+      "ficha": "https://www.santafe.gov.ar/normativa/item.php?id=360919&cod=d9718dc925f2b25feaa83dfbe7bab15c",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1707705&item=360919&cod=a9957ec9c3228cb51813e0cd3c56cf0b",
+      "local_pdf": "tmp/pdfs/sin-tablas-comparacion/source/360919-1707705.pdf",
+      "pdf_pages": 3,
+      "sha256": "3729c8b6c86acdd188b2407aa312d507073280b39efd1aa5a9eb046966f9f083",
+      "title": "Disposición 0816/2026",
+      "provider": "SIN",
+      "role": "norma",
+      "pdf_page_range": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": "360919-1707725",
+      "tipo": "Disposiciones",
+      "ficha": "https://www.santafe.gov.ar/normativa/item.php?id=360919&cod=d9718dc925f2b25feaa83dfbe7bab15c",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1707725&item=360919&cod=5894c867be60b719e148aa3d9fd115fe",
+      "local_pdf": "tmp/pdfs/sin-tablas-comparacion/source/360919-1707725.pdf",
+      "pdf_pages": 4,
+      "sha256": "be8b413034bb7a6df72afa19e17920bab6d7763f0786721a8ef5b3450ae05a3c",
+      "title": "Disposición 0816/2026 — proyecto de comodato",
+      "provider": "SIN",
+      "role": "anexo",
+      "pdf_page_range": [
+        1,
+        4
+      ]
+    },
+    {
+      "id": "360886-1707718",
+      "tipo": "Disposiciones",
+      "ficha": "https://www.santafe.gov.ar/normativa/item.php?id=360886&cod=345f86fe52bf9961b5a6ab7e4aef4e7f",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1707718&item=360886&cod=1b9710630e4be8b326c419cf44f8152b",
+      "local_pdf": "tmp/pdfs/sin-validacion-ampliada/360886-1707718.pdf",
+      "pdf_pages": 4,
+      "sha256": "35207c3e022ceb2142fac1295e9b86c5f6343696e7f1ae575e7a2e28dbc5e627",
+      "title": "Disposición 0815/2026",
+      "provider": "SIN",
+      "role": "norma",
+      "pdf_page_range": [
+        1,
+        4
+      ]
+    },
+    {
+      "id": "360886-1707719",
+      "tipo": "Disposiciones",
+      "ficha": "https://www.santafe.gov.ar/normativa/item.php?id=360886&cod=345f86fe52bf9961b5a6ab7e4aef4e7f",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1707719&item=360886&cod=5e2636193c50d86ca2e8078aad7f277f",
+      "local_pdf": "tmp/pdfs/sin-validacion-ampliada/360886-1707719.pdf",
+      "pdf_pages": 4,
+      "sha256": "51cc3955e158939af6d89973cf6cddede099016ea3bc7d0d2ccd5b732c642dc0",
+      "title": "Disposición 0815/2026 — contrato adjunto",
+      "provider": "SIN",
+      "role": "anexo",
+      "pdf_page_range": [
+        1,
+        4
+      ]
+    },
+    {
+      "id": "360901-1707727",
+      "tipo": "Disposiciones",
+      "ficha": "https://www.santafe.gov.ar/normativa/item.php?id=360901&cod=9aafad00ab57ac2d1c2166b0e23f7ab8",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1707727&item=360901&cod=de735345a379e44d17f24e59ef5ac834",
+      "local_pdf": "tmp/pdfs/sin-validacion-ampliada/360901-1707727.pdf",
+      "pdf_pages": 4,
+      "sha256": "cfeda1285d82887674d72cc1d1c778755a0fddee9c8f72fc98ea75cefd688554",
+      "title": "Disposición 0822/2026",
+      "provider": "SIN",
+      "role": "norma",
+      "pdf_page_range": [
+        1,
+        4
+      ]
+    },
+    {
+      "id": "360901-1707747",
+      "tipo": "Disposiciones",
+      "ficha": "https://www.santafe.gov.ar/normativa/item.php?id=360901&cod=9aafad00ab57ac2d1c2166b0e23f7ab8",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1707747&item=360901&cod=1c937037e7f59dba1de2f9159dd488e7",
+      "local_pdf": "tmp/pdfs/sin-validacion-ampliada/360901-1707747.pdf",
+      "pdf_pages": 5,
+      "sha256": "454cb61e492011eeff21bb0d86aa3c0608af3f7f1b7f4eac0537480f71e9c77c",
+      "title": "Disposición 0822/2026 — anexo",
+      "provider": "SIN",
+      "role": "anexo",
+      "pdf_page_range": [
+        1,
+        5
+      ]
+    },
+    {
+      "id": "332247-1634294",
+      "tipo": "Resoluciones",
+      "ficha": "https://www.santafe.gov.ar/normativa/item.php?id=332247&cod=110892592378486b23acfc915c17c01f",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1634294&item=332247&cod=04402a5d8868ff1dfece1ddeaaca658f",
+      "local_pdf": "tmp/pdfs/sin-validacion-ampliada/332247-1634294.pdf",
+      "pdf_pages": 3,
+      "sha256": "3706f32356fa619d7316c2fabd82490c461c778c004b67fa4d5316f84c2f1035",
+      "title": "Resolución 0475/2026",
+      "provider": "SIN",
+      "role": "norma",
+      "pdf_page_range": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": "115808-236610",
+      "tipo": "Resoluciones",
+      "ficha": "https://www.santafe.gov.ar/normativa/item.php?id=115808&cod=04f42f4324cf495cf0c89ed9653e8b27",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=236610&item=115808&cod=ae3cbddb8a6cb5edf2e731bb10f1e37e",
+      "local_pdf": "tmp/pdfs/sin-tablas-comparacion/source/115808-236610.pdf",
+      "pdf_pages": 2,
+      "sha256": "8a43c2e6ca8b3ae6f585b57362077d4336b86759e4157fe2cd2446d40b218643",
+      "title": "Resolución 1112/2014",
+      "provider": "SIN",
+      "role": "norma",
+      "pdf_page_range": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "122303-243431",
+      "tipo": "Resoluciones",
+      "ficha": "https://www.santafe.gov.ar/normativa/item.php?id=122303&cod=9ff3124872dccbd77a00725b2c1037c7",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=243431&item=122303&cod=7441736801315609910507991b02b51f",
+      "local_pdf": "tmp/pdfs/sin-validacion-ampliada/122303-243431.pdf",
+      "pdf_pages": 2,
+      "sha256": "be232de2890167dc92866a390c020051888e79e55464c33f127017bcb516c0ef",
+      "title": "Resolución 1549/2014",
+      "provider": "SIN",
+      "role": "norma",
+      "pdf_page_range": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "383518-1764042",
+      "tipo": "Resoluciones",
+      "ficha": "https://www.santafe.gov.ar/normativa/item.php?id=383518&cod=a73de06e0f26e157ef4948131baa7f3d",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1764042&item=383518&cod=56657f5a8e6bf2a63da3e7b2be077011",
+      "local_pdf": "tmp/pdfs/sin-tablas-comparacion/source/383518-1764042.pdf",
+      "pdf_pages": 4,
+      "sha256": "9ca585e50e25209d6a92caec88d1ae549030ec97e9dc0622e95e96039a6dbc9d",
+      "title": "Resolución 2543/2026",
+      "provider": "SIN",
+      "role": "norma",
+      "pdf_page_range": [
+        1,
+        4
+      ]
+    },
+    {
+      "id": "383496-1764018",
+      "tipo": "Resoluciones",
+      "ficha": "https://www.santafe.gov.ar/normativa/item.php?id=383496&cod=c0161150f2194373f7348510132fb283",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1764018&item=383496&cod=f7b448f25abb5268d92f1ea0cbf7151d",
+      "local_pdf": "tmp/pdfs/sin-validacion-ampliada/383496-1764018.pdf",
+      "pdf_pages": 3,
+      "sha256": "485f84b174a97cc2a62fc61acddcffe74ca3a38f261bd8689bb1fde765f1e758",
+      "title": "Resolución 2542/2026",
+      "provider": "SIN",
+      "role": "norma",
+      "pdf_page_range": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": "383492-1764012",
+      "tipo": "Resoluciones",
+      "ficha": "https://www.santafe.gov.ar/normativa/item.php?id=383492&cod=c654d652637bbd92eb6318ea604898ed",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1764012&item=383492&cod=53809e841142ae62d051254dee796503",
+      "local_pdf": "tmp/pdfs/sin-validacion-ampliada/383492-1764012.pdf",
+      "pdf_pages": 4,
+      "sha256": "1fa748c6bcfd9712c87bdaf1d9274e6b64c16bb90a0d81bdef3f2f3b60d24d09",
+      "title": "Resolución 2540/2026",
+      "provider": "SIN",
+      "role": "norma",
+      "pdf_page_range": [
+        1,
+        4
+      ]
+    },
+    {
+      "id": "119047-240062",
+      "tipo": "Dictámenes",
+      "ficha": "https://www.santafe.gov.ar/normativa/item.php?id=119047&cod=98cad84a1e1e0a2cbc9ccf6631e1a1cd",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=240062&item=119047&cod=f44d5395e6144f147eeba6f18e334208",
+      "local_pdf": "tmp/pdfs/sin-tablas-comparacion/source/119047-240062.pdf",
+      "pdf_pages": 3,
+      "sha256": "17e6378fca6a5403520dec909a031b0726cdc266392f1c28c728c11d155ffb7c",
+      "title": "Dictamen 002/2009",
+      "provider": "SIN",
+      "role": "norma",
+      "pdf_page_range": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": "119058-240069",
+      "tipo": "Dictámenes",
+      "ficha": "https://www.santafe.gov.ar/normativa/item.php?id=119058&cod=4b95b69a80a8de1c6ba7339fc51468eb",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=240069&item=119058&cod=0a1c50b2b5078b0e52443cf113867021",
+      "local_pdf": "tmp/pdfs/sin-validacion-ampliada/119058-240069.pdf",
+      "pdf_pages": 3,
+      "sha256": "3c3fe4d09134d96506d81aadbc25109b6d2c4266b18479102014bfae961648e3",
+      "title": "Dictamen 003/2009",
+      "provider": "SIN",
+      "role": "norma",
+      "pdf_page_range": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": "119061-240074",
+      "tipo": "Dictámenes",
+      "ficha": "https://www.santafe.gov.ar/normativa/item.php?id=119061&cod=121b990b24147ea429698b78cb16faa4",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=240074&item=119061&cod=9781626d9a24f2e43e95c7205e3d24f5",
+      "local_pdf": "tmp/pdfs/sin-validacion-ampliada/119061-240074.pdf",
+      "pdf_pages": 2,
+      "sha256": "3de1cc2ed025c1da85483d5b2d90a168ff94517d03d8e71e86883e8d5dbee007",
+      "title": "Dictamen 007/2009",
+      "provider": "SIN",
+      "role": "norma",
+      "pdf_page_range": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "204621-1374105",
+      "tipo": "Dictámenes",
+      "ficha": "https://www.santafe.gov.ar/normativa/item.php?id=204621&cod=8cd5b8054910c413f4a41d904c336601",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1374105&item=204621&cod=848f315b228b20fd449c0e0aa5730407",
+      "local_pdf": "tmp/pdfs/sin-tablas-comparacion/source/204621-1374105.pdf",
+      "pdf_pages": 4,
+      "sha256": "4c69b922454245550ef73e0753a8b9579fb4b87d3954f680f50eeadf94a55fec",
+      "title": "Dictamen 005/2019",
+      "provider": "SIN",
+      "role": "norma",
+      "pdf_page_range": [
+        1,
+        4
+      ]
+    },
+    {
+      "id": "204619-1374073",
+      "tipo": "Dictámenes",
+      "ficha": "https://www.santafe.gov.ar/normativa/item.php?id=204619&cod=1c4d6bf48a972b416d81529387849a02",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1374073&item=204619&cod=08f4fa2152fbe90a4c56407d85796236",
+      "local_pdf": "tmp/pdfs/sin-validacion-ampliada/204619-1374073.pdf",
+      "pdf_pages": 4,
+      "sha256": "233ee4ab05837989e0fa40e3242a46d025cf4b797158d2b471988075357a19f1",
+      "title": "Dictamen 004/2019",
+      "provider": "SIN",
+      "role": "norma",
+      "pdf_page_range": [
+        1,
+        4
+      ]
+    },
+    {
+      "id": "191985-1351887",
+      "tipo": "Dictámenes",
+      "ficha": "https://www.santafe.gov.ar/normativa/item.php?id=191985&cod=be1a6eb246db1a68b2004eaf22cf3796",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1351887&item=191985&cod=7db85b23a7ccb538cc7f34399091b246",
+      "local_pdf": "tmp/pdfs/sin-validacion-ampliada/191985-1351887.pdf",
+      "pdf_pages": 10,
+      "sha256": "43ae4236c32b944ec3626ce7c22c7aad57a204f920cc1db5ec2d7babd5b6c96c",
+      "title": "Dictamen 001/2019",
+      "provider": "SIN",
+      "role": "norma",
+      "pdf_page_range": [
+        1,
+        10
+      ]
+    },
+    {
+      "id": "141285-1259509",
+      "tipo": "Decretos",
+      "ficha": "https://www.santafe.gov.ar/normativa/item.php?cod=384b8195d1b934d5fd0aeb1681213ad0&id=141285",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1259509&item=141285&cod=c9c315f2430122e1a5c46d87fef38c8c",
+      "local_pdf": "tmp/pdfs/sin-tablas-comparacion/source/141285-1259509.pdf",
+      "pdf_pages": 62,
+      "sha256": "741d3ec77b79594cdf8c4230b07b55ba76f305194f365578bae2b308c6abd6bf",
+      "title": "Decreto 1104/2016",
+      "provider": "SIN",
+      "role": "norma",
+      "pdf_page_range": [
+        1,
+        62
+      ]
+    },
+    {
+      "id": "165676-1306122",
+      "tipo": "Resoluciones",
+      "ficha": "https://www.santafe.gov.ar/normativa/item.php?id=165676&cod=d5b8d0d704ceebc4fcd25077ce0f71e0",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1306122&item=165676&cod=dd020bbfe571eb2582d0d2e433621d70",
+      "local_pdf": "tmp/pdfs/sin-validacion-ampliada/165676-1306122.pdf",
+      "pdf_pages": 14,
+      "sha256": "59498cab9c500dd2f26add16ef0c44fcdbcd05488fc1be6b0540edd9915b5dec",
+      "title": "Resolución 0015/1997",
+      "provider": "SIN",
+      "role": "norma",
+      "pdf_page_range": [
+        1,
+        14
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "lote": "lote-sin-tanda-04.json",
+  "protocolo": "Anclas fijadas en las páginas físicas del PDF antes de evaluar el ranking.",
+  "casos": [
+    {
+      "id": "tanda04-01",
+      "tipo": "planilla",
+      "pregunta": "En la planilla del capítulo II de la Ley 12.705, ¿cuál es el gasto total del Poder Judicial provincial por naturaleza económica?",
+      "esperado": "310.520.500 pesos.",
+      "evidencia": [
+        {
+          "documento": "110204-225122",
+          "pagina_pdf": 1,
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=225122&item=110204&cod=a5e66f55b0a3ab7a81d7fee1ebc16af2#page=1",
+          "terminos": [
+            "Poder Judicial Provincial",
+            "310.520.500"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tanda04-02",
+      "tipo": "artículo",
+      "pregunta": "¿Qué proporción por partes iguales y qué reserva para proyectos urgentes fija el artículo 5 sustituido por la Ley 12.744?",
+      "esperado": "25 % por partes iguales y reserva previa de 5 %.",
+      "evidencia": [
+        {
+          "documento": "109212-224260",
+          "pagina_pdf": 2,
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=224260&item=109212&cod=6585de98f0da4dd8a056d0b82b63e3bc#page=2",
+          "terminos": [
+            "partes iguales",
+            "reserva equivalente"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tanda04-03",
+      "tipo": "artículo",
+      "pregunta": "Según el artículo 5 de la Ley 13.040, ¿qué ocurre al cierre del ejercicio con los saldos no invertidos de la Ley Nacional 24.855?",
+      "esperado": "Se transfieren automáticamente al ejercicio siguiente.",
+      "evidencia": [
+        {
+          "documento": "109509-224550",
+          "pagina_pdf": 2,
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=224550&item=109509&cod=527635f8a0229b7b8cc92c1aac9c66d1#page=2",
+          "terminos": [
+            "saldos no invertidos",
+            "transferidos automáticamente",
+            "ejercicio siguiente"
+          ]
+        }
+      ]
+    }
+  ]
+}

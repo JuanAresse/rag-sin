@@ -1,0 +1,65 @@
+{
+  "name": "Páginas pendientes de adjuntos ya declarados en el corpus del portafolio",
+  "documents": [
+    {
+      "id": "12396",
+      "title": "Ley 12.396, presupuesto provincial 2005",
+      "provider": "SIN",
+      "ficha": "https://www.santafe.gov.ar/normativa/item.php?id=108865&cod=a13144ead28f54612e14ad6d28981bcf",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?cod=028ddd5be0839c8cd841e3498f726ca7&id=223907&item=108865",
+      "pdf_pages": 16,
+      "pdf_page_range": [
+        9,
+        16
+      ],
+      "sha256": "2a76067fa95ec2853c888208a8afd17f5d4b29e571872ec2aae2b705d426d36d",
+      "local_pdf": "tmp/pdfs/sin-tablas-comparacion/source/108865-223907.pdf",
+      "role": "norma"
+    },
+    {
+      "id": "14385",
+      "title": "Ley 14.385, presupuesto provincial 2025",
+      "provider": "SIN",
+      "ficha": "https://www.santafe.gov.ar/normativa/item.php?cod=9e8454bbad775bb010cbe49bbf9efc94&id=288059",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?cod=53a7956d286203332bb3d9609add8f88&id=1525152&item=288059",
+      "pdf_pages": 304,
+      "pdf_page_range": [
+        13,
+        304
+      ],
+      "sha256": "49f3bc44f0bd787c2f1301517e6dc61d9bd68c9174780ec132870999505be003",
+      "local_pdf": "tmp/pdfs/sin-tablas-comparacion/source/288059-1525152.pdf",
+      "role": "norma"
+    },
+    {
+      "id": "14386",
+      "title": "Ley 14.386, política tributaria 2025",
+      "provider": "SIN",
+      "ficha": "https://www.santafe.gov.ar/normativa/item.php?cod=91ede31e9723240262d21f226837c229&id=288105",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1525308&item=288105&cod=99b0f145b0903397d7d4582b3db1f092",
+      "pdf_pages": 55,
+      "pdf_page_range": [
+        9,
+        55
+      ],
+      "sha256": "e554bfc2bcfb813925da6240a3a248472af64bcc874c4ec36a291c371521ae1e",
+      "local_pdf": "tmp/pdfs/sin-tablas-comparacion/source/288105-1525308.pdf",
+      "role": "norma"
+    },
+    {
+      "id": "110050-225007",
+      "title": "Ley 12.510, administración, eficiencia y control del Estado (texto original)",
+      "provider": "SIN",
+      "ficha": "https://www.santafe.gov.ar/normativa/item.php?cod=5023e9ee9150308cfa5252a56f40d02e&id=110050",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=225007&item=110050&cod=dee37fc0c95c15dae951a3a5d0da92b2",
+      "pdf_pages": 97,
+      "pdf_page_range": [
+        1,
+        97
+      ],
+      "sha256": "f62ff58f4ceb42d87bab70abcb044180a5b6654ee62ae00bc13013c5a70d731d",
+      "local_pdf": "tmp/pdfs/sin-completar-adjuntos/110050-225007.pdf",
+      "role": "norma"
+    }
+  ]
+}

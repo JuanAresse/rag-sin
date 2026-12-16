@@ -1,0 +1,341 @@
+{
+  "lote": "lote-piloto-organizacion-judicial-sin.json",
+  "criterios": {
+    "preguntas": 20,
+    "respondibles_con_el_corpus": 16,
+    "evidencia_insuficiente": 4,
+    "respondibles_con_evidencia_esperada_entre_primeros_cinco_minimo": 15,
+    "afirmaciones_normativas_con_cita_que_las_respalde": "todas",
+    "casos_insuficientes_que_identifican_evidencia_faltante": 4,
+    "momento_de_fijacion": "antes de indexar"
+  },
+  "protocolo": {
+    "paginacion": "Página física del PDF, empezando en uno.",
+    "consultas_con_varias_fuentes": "La recuperación acierta cuando encuentra todos los pasajes requeridos entre los cinco primeros resultados.",
+    "verificacion": "Anclas verificadas en la capa de texto de los PDF o en la transcripción de referencia del benchmark para las páginas escaneadas de la Ley 14.500.",
+    "ejecucion": "Banco de referencia preparado antes de indexar. Todavía no ejecutado contra un RAG."
+  },
+  "preguntas": [
+    {
+      "pregunta": "Según el artículo 1 de la Ley 10.160, ¿qué determina que la competencia sea material?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "La materia sobre la que versa la pretensión.",
+      "evidencia_requerida": [
+        {
+          "documento": "10160-to-14418",
+          "pagina_pdf": 1,
+          "articulo": "1.2",
+          "enlace": "https://www.justiciasantafe.gov.ar/wp-content/uploads/2026/05/Texto-Actualizado-Ley-N%C2%B0-10160-1.pdf#page=1",
+          "ancla_de_control": "La materia sobre la cual versa la pretensión"
+        }
+      ],
+      "id": "sin-judicial-01"
+    },
+    {
+      "pregunta": "¿En cuántas circunscripciones divide la provincia el artículo 6 del texto ordenado hasta la Ley 14.418?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "Cinco.",
+      "evidencia_requerida": [
+        {
+          "documento": "10160-to-14418",
+          "pagina_pdf": 8,
+          "articulo": "6",
+          "enlace": "https://www.justiciasantafe.gov.ar/wp-content/uploads/2026/05/Texto-Actualizado-Ley-N%C2%B0-10160-1.pdf#page=8",
+          "ancla_de_control": "Las Circunscripciones Judiciales son cinco"
+        }
+      ],
+      "id": "sin-judicial-02"
+    },
+    {
+      "pregunta": "En el texto ordenado hasta la Ley 14.418, ¿dónde tenía sede el Circuito Judicial 38?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "En Gobernador Crespo, según esa versión.",
+      "evidencia_requerida": [
+        {
+          "documento": "10160-to-14418",
+          "pagina_pdf": 6,
+          "articulo": "4.38",
+          "enlace": "https://www.justiciasantafe.gov.ar/wp-content/uploads/2026/05/Texto-Actualizado-Ley-N%C2%B0-10160-1.pdf#page=6",
+          "ancla_de_control": "Circuito N° 38: Con sede en la localidad de Gobernador Crespo"
+        }
+      ],
+      "id": "sin-judicial-03"
+    },
+    {
+      "pregunta": "¿Qué transformación dispuso la Ley 14.500 para el Juzgado de Circuito 38?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "Lo transformó en un Juzgado de Primera Instancia de Distrito en lo Civil, Comercial y Laboral, con asiento en Gobernador Crespo.",
+      "evidencia_requerida": [
+        {
+          "documento": "14500",
+          "pagina_pdf": 1,
+          "articulo": "1",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1760535&item=380121&cod=c4ddfd687aa36ec15591e6c557a4aecf#page=1",
+          "ancla_de_control": "en un Juzgado de Primera Instancia de Distrito en lo Civil, Comercial y Laboral, con asiento en la localidad de Gobernador Crespo"
+        }
+      ],
+      "id": "sin-judicial-04"
+    },
+    {
+      "pregunta": "¿Qué circuito integra el Distrito Judicial 25 creado por la reforma y dónde tiene sede?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "Circuito 38, con sede en Gobernador Crespo, según el inciso 25 incorporado por la Ley 14.500.",
+      "evidencia_requerida": [
+        {
+          "documento": "14500",
+          "pagina_pdf": 2,
+          "articulo": "7",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1760535&item=380121&cod=c4ddfd687aa36ec15591e6c557a4aecf#page=2",
+          "ancla_de_control": "Distrito N° 25: con sede en la localidad de Gobernador Crespo, comprende el Circuito Judicial N° 38"
+        }
+      ],
+      "id": "sin-judicial-05"
+    },
+    {
+      "pregunta": "¿Cómo se reemplazan entre sí los jueces de los distritos 18 y 25 según la Ley 14.500?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "Se suplen automáticamente entre sí, según la modificación al artículo 78 de la Ley 10.160.",
+      "evidencia_requerida": [
+        {
+          "documento": "14500",
+          "pagina_pdf": 3,
+          "articulo": "13",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1760535&item=380121&cod=c4ddfd687aa36ec15591e6c557a4aecf#page=3",
+          "ancla_de_control": "Modifícase el artículo 78 de la Ley 10160"
+        },
+        {
+          "documento": "14500",
+          "pagina_pdf": 4,
+          "articulo": "13, continuación",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1760535&item=380121&cod=c4ddfd687aa36ec15591e6c557a4aecf#page=4",
+          "ancla_de_control": "se suplen automáticamente entre sí"
+        }
+      ],
+      "id": "sin-judicial-06"
+    },
+    {
+      "pregunta": "Según la Ley 14.500, ¿qué circuito comprende el Distrito Judicial 18 y dónde tiene sede?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "Comprende el Circuito 27 y tiene sede en la ciudad de San Justo.",
+      "evidencia_requerida": [
+        {
+          "documento": "14500",
+          "pagina_pdf": 2,
+          "articulo": "6",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1760535&item=380121&cod=c4ddfd687aa36ec15591e6c557a4aecf#page=2",
+          "ancla_de_control": "con sede en la ciudad de San Justo, comprende el Circuito Judicial N° 27"
+        }
+      ],
+      "id": "sin-judicial-07"
+    },
+    {
+      "pregunta": "¿Qué clase de juzgado creó la Ley 14.229 en Esperanza y a qué distrito corresponde?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "Un Juzgado de Primera Instancia de Distrito en lo Laboral, en el Distrito 19.",
+      "evidencia_requerida": [
+        {
+          "documento": "14229",
+          "pagina_pdf": 1,
+          "articulo": "1",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1476248&item=267842&cod=391645d1f3f550e51811566148c1acb0#page=1",
+          "ancla_de_control": "en lo Laboral, en el Distrito N° 19 de la Provincia con sede en la ciudad de Esperanza"
+        }
+      ],
+      "id": "sin-judicial-08"
+    },
+    {
+      "pregunta": "La Ley 14.229, además del juzgado laboral, ¿qué cargo judicial creó en Esperanza?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "Un cargo de Juez Penal de Primera Instancia en el Distrito 19.",
+      "evidencia_requerida": [
+        {
+          "documento": "14229",
+          "pagina_pdf": 1,
+          "articulo": "2",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1476248&item=267842&cod=391645d1f3f550e51811566148c1acb0#page=1",
+          "ancla_de_control": "un cargo de Juez Penal de Primera Instancia"
+        }
+      ],
+      "id": "sin-judicial-09"
+    },
+    {
+      "pregunta": "Según el texto del artículo 77 introducido por la Ley 14.229, ¿en qué ciudades se ubicaban los juzgados civiles, comerciales y laborales del Distrito 10?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "En San Cristóbal y Ceres, uno en cada ciudad.",
+      "evidencia_requerida": [
+        {
+          "documento": "14229",
+          "pagina_pdf": 5,
+          "articulo": "6, continuación",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1476248&item=267842&cod=391645d1f3f550e51811566148c1acb0#page=5",
+          "ancla_de_control": "Comercial y Laboral en la ciudad de San Cristóbal y otro en la ciudad de Ceres"
+        }
+      ],
+      "id": "sin-judicial-10"
+    },
+    {
+      "pregunta": "¿Cuántos jueces civiles, comerciales y laborales del Distrito 10 figuran en la versión del artículo 7 publicada por la Ley 14.264?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "Tres, en el apartado 4.10 del texto publicado por esa ley.",
+      "evidencia_requerida": [
+        {
+          "documento": "14264",
+          "pagina_pdf": 2,
+          "articulo": "1, continuación, apartado 4.10",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?cod=610ce679961cb7516ef0a8b9f53e41f5&id=1488301&item=273110#page=2",
+          "ancla_de_control": "tres en lo Civil, Comercial y Laboral"
+        }
+      ],
+      "id": "sin-judicial-11"
+    },
+    {
+      "pregunta": "¿Qué plazo fija el artículo 53 de la Ley 14.264 para la entrada en vigencia de esa ley?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "Ciento ochenta días corridos después de su publicación. La pregunta pide el plazo, no calcular una fecha calendario.",
+      "evidencia_requerida": [
+        {
+          "documento": "14264",
+          "pagina_pdf": 18,
+          "articulo": "53",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?cod=610ce679961cb7516ef0a8b9f53e41f5&id=1488301&item=273110#page=18",
+          "ancla_de_control": "ochenta (180) días corridos después de su publicación"
+        }
+      ],
+      "id": "sin-judicial-12"
+    },
+    {
+      "pregunta": "¿En qué ciudad y departamento creó la Ley 14.418 un juzgado de primera instancia?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "San Guillermo, departamento San Cristóbal. El juzgado es en lo Civil, Comercial y Laboral.",
+      "evidencia_requerida": [
+        {
+          "documento": "14418",
+          "pagina_pdf": 1,
+          "articulo": "1",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?cod=849847ad5599253239c1c45125fd8758&id=1595145&item=316957#page=1",
+          "ancla_de_control": "San Guillermo, departamento San Cristóbal"
+        }
+      ],
+      "id": "sin-judicial-13"
+    },
+    {
+      "pregunta": "¿Cómo cambió la distribución de los juzgados civiles, comerciales y laborales del Distrito 10 entre los textos del artículo 77 de las leyes 14.229 y 14.418?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "La 14.229 consigna uno en San Cristóbal y uno en Ceres. La 14.418 consigna dos en San Cristóbal, uno en Ceres y uno en San Guillermo.",
+      "evidencia_requerida": [
+        {
+          "documento": "14229",
+          "pagina_pdf": 5,
+          "articulo": "6, continuación",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1476248&item=267842&cod=391645d1f3f550e51811566148c1acb0#page=5",
+          "ancla_de_control": "en la ciudad de San Cristóbal y otro en la ciudad de Ceres"
+        },
+        {
+          "documento": "14418",
+          "pagina_pdf": 1,
+          "articulo": "3",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?cod=849847ad5599253239c1c45125fd8758&id=1595145&item=316957#page=1",
+          "ancla_de_control": "dos de ellos en la ciudad de San Cristóbal, uno en la ciudad de Ceres y uno en la ciudad de San Guillermo"
+        }
+      ],
+      "id": "sin-judicial-14"
+    },
+    {
+      "pregunta": "¿Qué diferencia hay entre las sedes del Distrito 15 en el texto ordenado hasta la Ley 14.418 y en la Ley 14.463?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "El texto ordenado enumera Tostado. La 14.463 enumera Tostado y Villa Minetti. En ambos textos se menciona el Circuito 32.",
+      "evidencia_requerida": [
+        {
+          "documento": "10160-to-14418",
+          "pagina_pdf": 7,
+          "articulo": "5.15",
+          "enlace": "https://www.justiciasantafe.gov.ar/wp-content/uploads/2026/05/Texto-Actualizado-Ley-N%C2%B0-10160-1.pdf#page=7",
+          "ancla_de_control": "con sede en la ciudad de Tostado, comprende el Circuito Judicial N° 32"
+        },
+        {
+          "documento": "14463",
+          "pagina_pdf": 1,
+          "articulo": "1",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1686033&item=351818&cod=f16aec73a46077f3f88acfbe5ea5d8d5#page=1",
+          "ancla_de_control": "con sedes en las ciudades de Tostado y Villa Minetti"
+        }
+      ],
+      "id": "sin-judicial-15"
+    },
+    {
+      "pregunta": "¿Dónde ubica la Ley 14.463 los dos juzgados civiles, comerciales y laborales del Distrito 15?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "Uno en Tostado y uno en Villa Minetti.",
+      "evidencia_requerida": [
+        {
+          "documento": "14463",
+          "pagina_pdf": 1,
+          "articulo": "2",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1686033&item=351818&cod=f16aec73a46077f3f88acfbe5ea5d8d5#page=1",
+          "ancla_de_control": "uno con asiento en Tostado y uno con asiento en Villa Minetti"
+        }
+      ],
+      "id": "sin-judicial-16"
+    },
+    {
+      "pregunta": "¿Qué día empezó a atender al público el juzgado de Gobernador Crespo previsto por la Ley 14.500?",
+      "resultado_esperado": "evidencia_insuficiente",
+      "evidencia_faltante": "Un acto o comunicación oficial de habilitación o inicio de atención.",
+      "evidencia_parcial": [
+        {
+          "documento": "14500",
+          "pagina_pdf": 4,
+          "articulo": "14",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1760535&item=380121&cod=c4ddfd687aa36ec15591e6c557a4aecf#page=4",
+          "ancla_de_control": "dotar de los recursos humanos y materiales al nuevo Juzgado"
+        }
+      ],
+      "id": "sin-judicial-17"
+    },
+    {
+      "pregunta": "¿Quién fue la primera persona designada para el juzgado civil de Villa Minetti previsto por la Ley 14.463?",
+      "resultado_esperado": "evidencia_insuficiente",
+      "evidencia_faltante": "El acto de designación o una constancia oficial equivalente.",
+      "evidencia_parcial": [
+        {
+          "documento": "14463",
+          "pagina_pdf": 1,
+          "articulo": "3",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1686033&item=351818&cod=f16aec73a46077f3f88acfbe5ea5d8d5#page=1",
+          "ancla_de_control": "Créase un cargo de Juez de Primera Instancia de Distrito"
+        }
+      ],
+      "id": "sin-judicial-18"
+    },
+    {
+      "pregunta": "¿Cuánto dinero se ejecutó efectivamente para poner en funcionamiento el juzgado previsto por la Ley 14.500 durante su primer año?",
+      "resultado_esperado": "evidencia_insuficiente",
+      "evidencia_faltante": "Registros oficiales de ejecución presupuestaria del juzgado y del período consultado.",
+      "evidencia_parcial": [
+        {
+          "documento": "14500",
+          "pagina_pdf": 4,
+          "articulo": "15",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1760535&item=380121&cod=c4ddfd687aa36ec15591e6c557a4aecf#page=4",
+          "ancla_de_control": "Autorízase al Poder Ejecutivo a realizar las modificaciones presupuestarias"
+        }
+      ],
+      "id": "sin-judicial-19"
+    },
+    {
+      "pregunta": "¿Cuál es el texto íntegro del artículo 1 de la Ley 13.018, mencionada en la redacción del artículo 7 bis de la Ley 10.160?",
+      "resultado_esperado": "evidencia_insuficiente",
+      "evidencia_faltante": "El texto oficial de la Ley 13.018, en la revisión pertinente.",
+      "evidencia_parcial": [
+        {
+          "documento": "14264",
+          "pagina_pdf": 2,
+          "articulo": "2",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?cod=610ce679961cb7516ef0a8b9f53e41f5&id=1488301&item=273110#page=2",
+          "ancla_de_control": "dispuesto en las Leyes N° 13.018"
+        }
+      ],
+      "id": "sin-judicial-20"
+    }
+  ]
+}

@@ -1,0 +1,1131 @@
+{
+  "date": "2026-12-10",
+  "dpi": 200,
+  "hardware": "AMD Ryzen 7 5700U, CPU, Windows",
+  "timing": "Duraciones por llamada durante un lote con ejecuciones solapadas.",
+  "sample": {
+    "documents": 15,
+    "pages": 134,
+    "native_pages": 121,
+    "scan_pages": 7,
+    "control_pages": 6,
+    "scan_passages": 14,
+    "table_cells": 9
+  },
+  "manifest": [
+    {
+      "tipo": "Leyes",
+      "id": "380121-1760535",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1760535&item=380121&cod=c4ddfd687aa36ec15591e6c557a4aecf",
+      "pages": 8,
+      "sha256": "c00f43d611acfb74dcf25006758b2801ef6e3f6c0a62302698f0640dbe6f7374"
+    },
+    {
+      "tipo": "Leyes",
+      "id": "380122-1760187",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1760187&item=380122&cod=8c195778ce49c927b064298d6f553a92",
+      "pages": 5,
+      "sha256": "0eb5344ee52a15f99f13269d6c505cd39cd690c91f40166a69b50282ecd2a42b"
+    },
+    {
+      "tipo": "Decretos",
+      "id": "104959-163577",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=163577&item=104959&cod=fb814a6d9d8ecdbf826807522f64869e",
+      "pages": 1,
+      "sha256": "ca287cf02873e04c5e1050c0d118c6fb8244c0ff95a7db5e50681416a81fa964"
+    },
+    {
+      "tipo": "Decretos",
+      "id": "104779-163321",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=163321&item=104779&cod=da102207b119ec9ed456211cb7fdd5d4",
+      "pages": 6,
+      "sha256": "5e4a54eca5c9075b992719102b1acdd1cc06182d282dd79e678fd63b0e128ab9"
+    },
+    {
+      "tipo": "Decretos",
+      "id": "383587-1764149",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1764149&item=383587&cod=fac2f1a8c20a35ed68495234c4e5e7bc",
+      "pages": 3,
+      "sha256": "f29b2a7a7deaaf918794d9afbece6eed8c25e5e4b64bdde47bb0c3dbbd74c09b"
+    },
+    {
+      "tipo": "Decretos",
+      "id": "383587-1764150",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1764150&item=383587&cod=1efb6d64a20d4752adb9290aad76c81a",
+      "pages": 10,
+      "sha256": "118789289c62dc9f6fee88780654dbe7de36945edd006fe13ad8ff5c3d0e65f9"
+    },
+    {
+      "tipo": "Disposiciones",
+      "id": "894-1187",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1187&item=894&cod=83d16a211b089b2f626b8c60fe1a62bc",
+      "pages": 3,
+      "sha256": "0bbb7decf9c3429c1d061c2a0e34f0d95d511be6fba0b7553623f600626b290b"
+    },
+    {
+      "tipo": "Disposiciones",
+      "id": "360919-1707705",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1707705&item=360919&cod=a9957ec9c3228cb51813e0cd3c56cf0b",
+      "pages": 3,
+      "sha256": "3729c8b6c86acdd188b2407aa312d507073280b39efd1aa5a9eb046966f9f083"
+    },
+    {
+      "tipo": "Disposiciones",
+      "id": "360919-1707725",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1707725&item=360919&cod=5894c867be60b719e148aa3d9fd115fe",
+      "pages": 4,
+      "sha256": "be8b413034bb7a6df72afa19e17920bab6d7763f0786721a8ef5b3450ae05a3c"
+    },
+    {
+      "tipo": "Resoluciones",
+      "id": "115808-236610",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=236610&item=115808&cod=ae3cbddb8a6cb5edf2e731bb10f1e37e",
+      "pages": 2,
+      "sha256": "8a43c2e6ca8b3ae6f585b57362077d4336b86759e4157fe2cd2446d40b218643"
+    },
+    {
+      "tipo": "Resoluciones",
+      "id": "383518-1764042",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1764042&item=383518&cod=56657f5a8e6bf2a63da3e7b2be077011",
+      "pages": 4,
+      "sha256": "9ca585e50e25209d6a92caec88d1ae549030ec97e9dc0622e95e96039a6dbc9d"
+    },
+    {
+      "tipo": "Dictámenes",
+      "id": "119047-240062",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=240062&item=119047&cod=f44d5395e6144f147eeba6f18e334208",
+      "pages": 3,
+      "sha256": "17e6378fca6a5403520dec909a031b0726cdc266392f1c28c728c11d155ffb7c"
+    },
+    {
+      "tipo": "Dictámenes",
+      "id": "204621-1374105",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1374105&item=204621&cod=848f315b228b20fd449c0e0aa5730407",
+      "pages": 4,
+      "sha256": "4c69b922454245550ef73e0753a8b9579fb4b87d3954f680f50eeadf94a55fec"
+    },
+    {
+      "tipo": "Decretos",
+      "id": "141285-1259509",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1259509&item=141285&cod=c9c315f2430122e1a5c46d87fef38c8c",
+      "pages": 62,
+      "sha256": "741d3ec77b79594cdf8c4230b07b55ba76f305194f365578bae2b308c6abd6bf"
+    },
+    {
+      "tipo": "Leyes",
+      "id": "108865-223907",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?cod=028ddd5be0839c8cd841e3498f726ca7&id=223907&item=108865",
+      "pages": 16,
+      "sha256": "2a76067fa95ec2853c888208a8afd17f5d4b29e571872ec2aae2b705d426d36d"
+    }
+  ],
+  "engine_configurations": {
+    "rapid-tiny": "RapidOCR 3.10.1, PP-OCRv6-tiny, ONNX Runtime 1.32.0",
+    "rapid-small": "RapidOCR 3.10.1, PP-OCRv6-small, ONNX Runtime 1.32.0",
+    "tesseract-js": "Tesseract.js 7.0.0, spa, tessdata_fast, Node 22.12.0",
+    "docling": "Docling 2.157.0, TableFormer Accurate, Docling Parse, RapidOCR en español, CPU con 4 hilos",
+    "paddle": "PP-StructureV3, PaddleOCR 3.8.0, PaddlePaddle 3.3.1, PP-OCRv5 mobile en español, una página por lote, OCR con ONNX Runtime 1.32.0, detección hasta 1280 px en la ruta general, detección adicional de regiones desactivada, tablas habilitadas, oneDNN desactivado",
+    "mineru": "MinerU 4.4.2 Basic, ONNX CPU, OCR automático, reconocimiento de fórmulas propio del nivel Basic"
+  },
+  "engine_metrics": {
+    "docling": {
+      "documents": 15,
+      "pages": 134,
+      "elapsed_seconds": 999.108,
+      "median_unit_seconds": 29.365,
+      "exact_anchors": 13,
+      "anchors_scored": 14,
+      "anchor_similarity": 0.9998,
+      "scanned_content_seconds": null,
+      "native_page_count": 121,
+      "native_tokens_found": 34071,
+      "native_reference_tokens": 35737,
+      "native_output_tokens": 38048,
+      "blank_control_tokens": 0,
+      "signature_control_tokens": {
+        "360919-1707705/3": 0,
+        "360919-1707725/4": 0,
+        "383518-1764042/4": 0,
+        "383587-1764149/3": 0,
+        "383587-1764150/10": 0
+      },
+      "errors": [],
+      "files": {
+        "104779-163321": {
+          "seconds": 29.365,
+          "pages": 6
+        },
+        "104959-163577": {
+          "seconds": 5.702,
+          "pages": 1
+        },
+        "108865-223907": {
+          "seconds": 84.669,
+          "pages": 16
+        },
+        "115808-236610": {
+          "seconds": 34.431,
+          "pages": 2
+        },
+        "119047-240062": {
+          "seconds": 41.98,
+          "pages": 3
+        },
+        "141285-1259509": {
+          "seconds": 518.039,
+          "pages": 62
+        },
+        "204621-1374105": {
+          "seconds": 31.44,
+          "pages": 4
+        },
+        "360919-1707705": {
+          "seconds": 7.056,
+          "pages": 3
+        },
+        "360919-1707725": {
+          "seconds": 7.862,
+          "pages": 4
+        },
+        "380121-1760535": {
+          "seconds": 119.33,
+          "pages": 8
+        },
+        "380122-1760187": {
+          "seconds": 19.308,
+          "pages": 5
+        },
+        "383518-1764042": {
+          "seconds": 7.837,
+          "pages": 4
+        },
+        "383587-1764149": {
+          "seconds": 13.634,
+          "pages": 3
+        },
+        "383587-1764150": {
+          "seconds": 56.038,
+          "pages": 10
+        },
+        "894-1187": {
+          "seconds": 22.415,
+          "pages": 3
+        }
+      },
+      "anchor_similarity_by_page": {
+        "380121-1760535/1": [
+          0.9978,
+          1.0
+        ],
+        "380121-1760535/2": [
+          1.0,
+          1.0
+        ],
+        "380121-1760535/3": [
+          1.0,
+          1.0
+        ],
+        "380121-1760535/4": [
+          1.0,
+          1.0
+        ],
+        "383587-1764150/4": [
+          1.0,
+          1.0
+        ],
+        "383587-1764150/5": [
+          1.0,
+          1.0
+        ],
+        "383587-1764150/6": [
+          1.0,
+          1.0
+        ]
+      },
+      "missing_page_labels": []
+    },
+    "mineru": {
+      "documents": 15,
+      "pages": 134,
+      "elapsed_seconds": 1103.333,
+      "median_unit_seconds": 29.801,
+      "exact_anchors": 11,
+      "anchors_scored": 14,
+      "anchor_similarity": 0.985,
+      "scanned_content_seconds": null,
+      "native_page_count": 121,
+      "native_tokens_found": 34050,
+      "native_reference_tokens": 35737,
+      "native_output_tokens": 35658,
+      "blank_control_tokens": 0,
+      "signature_control_tokens": {
+        "360919-1707705/3": 0,
+        "360919-1707725/4": 0,
+        "383518-1764042/4": 0,
+        "383587-1764149/3": 0,
+        "383587-1764150/10": 0
+      },
+      "errors": [],
+      "files": {
+        "104779-163321": {
+          "seconds": 17.397,
+          "pages": 6
+        },
+        "104959-163577": {
+          "seconds": 2.237,
+          "pages": 1
+        },
+        "108865-223907": {
+          "seconds": 173.31,
+          "pages": 16
+        },
+        "115808-236610": {
+          "seconds": 10.069,
+          "pages": 2
+        },
+        "119047-240062": {
+          "seconds": 70.308,
+          "pages": 3
+        },
+        "141285-1259509": {
+          "seconds": 492.659,
+          "pages": 62
+        },
+        "204621-1374105": {
+          "seconds": 29.801,
+          "pages": 4
+        },
+        "360919-1707705": {
+          "seconds": 11.033,
+          "pages": 3
+        },
+        "360919-1707725": {
+          "seconds": 34.499,
+          "pages": 4
+        },
+        "380121-1760535": {
+          "seconds": 68.805,
+          "pages": 8
+        },
+        "380122-1760187": {
+          "seconds": 25.494,
+          "pages": 5
+        },
+        "383518-1764042": {
+          "seconds": 24.324,
+          "pages": 4
+        },
+        "383587-1764149": {
+          "seconds": 61.513,
+          "pages": 3
+        },
+        "383587-1764150": {
+          "seconds": 58.283,
+          "pages": 10
+        },
+        "894-1187": {
+          "seconds": 23.601,
+          "pages": 3
+        }
+      },
+      "anchor_similarity_by_page": {
+        "380121-1760535/1": [
+          0.9978,
+          1.0
+        ],
+        "380121-1760535/2": [
+          1.0,
+          1.0
+        ],
+        "380121-1760535/3": [
+          1.0,
+          1.0
+        ],
+        "380121-1760535/4": [
+          1.0,
+          1.0
+        ],
+        "383587-1764150/4": [
+          1.0,
+          1.0
+        ],
+        "383587-1764150/5": [
+          0.8615,
+          1.0
+        ],
+        "383587-1764150/6": [
+          0.9313,
+          1.0
+        ]
+      },
+      "missing_page_labels": []
+    },
+    "paddle": {
+      "documents": 15,
+      "pages": 134,
+      "elapsed_seconds": 2315.65,
+      "median_unit_seconds": 57.813,
+      "exact_anchors": 12,
+      "anchors_scored": 14,
+      "anchor_similarity": 0.9392,
+      "scanned_content_seconds": null,
+      "native_page_count": 121,
+      "native_tokens_found": 32912,
+      "native_reference_tokens": 35737,
+      "native_output_tokens": 34714,
+      "blank_control_tokens": 0,
+      "signature_control_tokens": {
+        "360919-1707705/3": 47,
+        "360919-1707725/4": 47,
+        "383518-1764042/4": 29,
+        "383587-1764149/3": 34,
+        "383587-1764150/10": 29
+      },
+      "errors": [],
+      "files": {
+        "104779-163321": {
+          "seconds": 82.102,
+          "pages": 6
+        },
+        "104959-163577": {
+          "seconds": 13.969,
+          "pages": 1
+        },
+        "108865-223907": {
+          "seconds": 413.073,
+          "pages": 16
+        },
+        "115808-236610": {
+          "seconds": 26.93,
+          "pages": 2
+        },
+        "119047-240062": {
+          "seconds": 44.086,
+          "pages": 3
+        },
+        "141285-1259509": {
+          "seconds": 1125.136,
+          "pages": 62
+        },
+        "204621-1374105": {
+          "seconds": 57.361,
+          "pages": 4
+        },
+        "360919-1707705": {
+          "seconds": 44.011,
+          "pages": 3
+        },
+        "360919-1707725": {
+          "seconds": 69.27,
+          "pages": 4
+        },
+        "380121-1760535": {
+          "seconds": 107.222,
+          "pages": 8
+        },
+        "380122-1760187": {
+          "seconds": 65.579,
+          "pages": 5
+        },
+        "383518-1764042": {
+          "seconds": 57.813,
+          "pages": 4
+        },
+        "383587-1764149": {
+          "seconds": 42.174,
+          "pages": 3
+        },
+        "383587-1764150": {
+          "seconds": 116.563,
+          "pages": 10
+        },
+        "894-1187": {
+          "seconds": 50.362,
+          "pages": 3
+        }
+      },
+      "anchor_similarity_by_page": {
+        "380121-1760535/1": [
+          1.0,
+          1.0
+        ],
+        "380121-1760535/2": [
+          1.0,
+          1.0
+        ],
+        "380121-1760535/3": [
+          1.0,
+          1.0
+        ],
+        "380121-1760535/4": [
+          1.0,
+          1.0
+        ],
+        "383587-1764150/4": [
+          1.0,
+          1.0
+        ],
+        "383587-1764150/5": [
+          0.4505,
+          1.0
+        ],
+        "383587-1764150/6": [
+          0.6981,
+          1.0
+        ]
+      },
+      "missing_page_labels": []
+    },
+    "rapid-small": {
+      "documents": 15,
+      "pages": 134,
+      "elapsed_seconds": 933.13,
+      "median_unit_seconds": 7.299,
+      "exact_anchors": 13,
+      "anchors_scored": 14,
+      "anchor_similarity": 0.9998,
+      "scanned_content_seconds": 55.457,
+      "native_page_count": 121,
+      "native_tokens_found": 33944,
+      "native_reference_tokens": 35737,
+      "native_output_tokens": 35483,
+      "blank_control_tokens": 0,
+      "signature_control_tokens": {
+        "360919-1707705/3": 52,
+        "360919-1707725/4": 52,
+        "383518-1764042/4": 28,
+        "383587-1764149/3": 34,
+        "383587-1764150/10": 29
+      },
+      "errors": [],
+      "files": {
+        "104779-163321": {
+          "seconds": 44.707,
+          "pages": 6
+        },
+        "104959-163577": {
+          "seconds": 3.714,
+          "pages": 1
+        },
+        "108865-223907": {
+          "seconds": 128.296,
+          "pages": 16
+        },
+        "115808-236610": {
+          "seconds": 8.697,
+          "pages": 2
+        },
+        "119047-240062": {
+          "seconds": 13.669,
+          "pages": 3
+        },
+        "141285-1259509": {
+          "seconds": 492.883,
+          "pages": 62
+        },
+        "204621-1374105": {
+          "seconds": 26.029,
+          "pages": 4
+        },
+        "360919-1707705": {
+          "seconds": 19.037,
+          "pages": 3
+        },
+        "360919-1707725": {
+          "seconds": 22.883,
+          "pages": 4
+        },
+        "380121-1760535": {
+          "seconds": 43.19,
+          "pages": 8
+        },
+        "380122-1760187": {
+          "seconds": 16.883,
+          "pages": 5
+        },
+        "383518-1764042": {
+          "seconds": 24.382,
+          "pages": 4
+        },
+        "383587-1764149": {
+          "seconds": 18.051,
+          "pages": 3
+        },
+        "383587-1764150": {
+          "seconds": 51.785,
+          "pages": 10
+        },
+        "894-1187": {
+          "seconds": 18.923,
+          "pages": 3
+        }
+      },
+      "anchor_similarity_by_page": {
+        "380121-1760535/1": [
+          0.9978,
+          1.0
+        ],
+        "380121-1760535/2": [
+          1.0,
+          1.0
+        ],
+        "380121-1760535/3": [
+          1.0,
+          1.0
+        ],
+        "380121-1760535/4": [
+          1.0,
+          1.0
+        ],
+        "383587-1764150/4": [
+          1.0,
+          1.0
+        ],
+        "383587-1764150/5": [
+          1.0,
+          1.0
+        ],
+        "383587-1764150/6": [
+          1.0,
+          1.0
+        ]
+      },
+      "missing_page_labels": []
+    },
+    "rapid-tiny": {
+      "documents": 15,
+      "pages": 134,
+      "elapsed_seconds": 347.897,
+      "median_unit_seconds": 2.79,
+      "exact_anchors": 12,
+      "anchors_scored": 14,
+      "anchor_similarity": 0.9994,
+      "scanned_content_seconds": 13.14,
+      "native_page_count": 121,
+      "native_tokens_found": 33825,
+      "native_reference_tokens": 35737,
+      "native_output_tokens": 35195,
+      "blank_control_tokens": 0,
+      "signature_control_tokens": {
+        "360919-1707705/3": 53,
+        "360919-1707725/4": 53,
+        "383518-1764042/4": 28,
+        "383587-1764149/3": 34,
+        "383587-1764150/10": 29
+      },
+      "errors": [],
+      "files": {
+        "104779-163321": {
+          "seconds": 11.67,
+          "pages": 6
+        },
+        "104959-163577": {
+          "seconds": 1.55,
+          "pages": 1
+        },
+        "108865-223907": {
+          "seconds": 33.786,
+          "pages": 16
+        },
+        "115808-236610": {
+          "seconds": 3.582,
+          "pages": 2
+        },
+        "119047-240062": {
+          "seconds": 8.679,
+          "pages": 3
+        },
+        "141285-1259509": {
+          "seconds": 206.118,
+          "pages": 62
+        },
+        "204621-1374105": {
+          "seconds": 10.265,
+          "pages": 4
+        },
+        "360919-1707705": {
+          "seconds": 7.123,
+          "pages": 3
+        },
+        "360919-1707725": {
+          "seconds": 9.34,
+          "pages": 4
+        },
+        "380121-1760535": {
+          "seconds": 12.749,
+          "pages": 8
+        },
+        "380122-1760187": {
+          "seconds": 8.307,
+          "pages": 5
+        },
+        "383518-1764042": {
+          "seconds": 9.182,
+          "pages": 4
+        },
+        "383587-1764149": {
+          "seconds": 5.286,
+          "pages": 3
+        },
+        "383587-1764150": {
+          "seconds": 12.153,
+          "pages": 10
+        },
+        "894-1187": {
+          "seconds": 8.107,
+          "pages": 3
+        }
+      },
+      "anchor_similarity_by_page": {
+        "380121-1760535/1": [
+          0.9978,
+          1.0
+        ],
+        "380121-1760535/2": [
+          1.0,
+          1.0
+        ],
+        "380121-1760535/3": [
+          1.0,
+          0.9945
+        ],
+        "380121-1760535/4": [
+          1.0,
+          1.0
+        ],
+        "383587-1764150/4": [
+          1.0,
+          1.0
+        ],
+        "383587-1764150/5": [
+          1.0,
+          1.0
+        ],
+        "383587-1764150/6": [
+          1.0,
+          1.0
+        ]
+      },
+      "missing_page_labels": []
+    },
+    "tesseract-js": {
+      "documents": 15,
+      "pages": 134,
+      "elapsed_seconds": 589.036,
+      "median_unit_seconds": 4.427,
+      "exact_anchors": 9,
+      "anchors_scored": 14,
+      "anchor_similarity": 0.9478,
+      "scanned_content_seconds": 47.049,
+      "native_page_count": 121,
+      "native_tokens_found": 33414,
+      "native_reference_tokens": 35737,
+      "native_output_tokens": 35010,
+      "blank_control_tokens": 0,
+      "signature_control_tokens": {
+        "360919-1707705/3": 54,
+        "360919-1707725/4": 54,
+        "383518-1764042/4": 30,
+        "383587-1764149/3": 35,
+        "383587-1764150/10": 30
+      },
+      "errors": [],
+      "files": {
+        "104779-163321": {
+          "seconds": 26.609,
+          "pages": 6
+        },
+        "104959-163577": {
+          "seconds": 3.285,
+          "pages": 1
+        },
+        "108865-223907": {
+          "seconds": 79.051,
+          "pages": 16
+        },
+        "115808-236610": {
+          "seconds": 6.976,
+          "pages": 2
+        },
+        "119047-240062": {
+          "seconds": 11.709,
+          "pages": 3
+        },
+        "141285-1259509": {
+          "seconds": 301.516,
+          "pages": 62
+        },
+        "204621-1374105": {
+          "seconds": 12.518,
+          "pages": 4
+        },
+        "360919-1707705": {
+          "seconds": 9.863,
+          "pages": 3
+        },
+        "360919-1707725": {
+          "seconds": 16.822,
+          "pages": 4
+        },
+        "380121-1760535": {
+          "seconds": 26.705,
+          "pages": 8
+        },
+        "380122-1760187": {
+          "seconds": 8.663,
+          "pages": 5
+        },
+        "383518-1764042": {
+          "seconds": 15.847,
+          "pages": 4
+        },
+        "383587-1764149": {
+          "seconds": 13.074,
+          "pages": 3
+        },
+        "383587-1764150": {
+          "seconds": 39.903,
+          "pages": 10
+        },
+        "894-1187": {
+          "seconds": 16.497,
+          "pages": 3
+        }
+      },
+      "anchor_similarity_by_page": {
+        "380121-1760535/1": [
+          0.9978,
+          1.0
+        ],
+        "380121-1760535/2": [
+          1.0,
+          1.0
+        ],
+        "380121-1760535/3": [
+          1.0,
+          0.9945
+        ],
+        "380121-1760535/4": [
+          1.0,
+          1.0
+        ],
+        "383587-1764150/4": [
+          1.0,
+          1.0
+        ],
+        "383587-1764150/5": [
+          0.6957,
+          1.0
+        ],
+        "383587-1764150/6": [
+          0.8545,
+          0.7273
+        ]
+      },
+      "missing_page_labels": []
+    }
+  },
+  "table_metrics": {
+    "docling": [
+      {
+        "page": 1,
+        "row": "administracion central",
+        "column": "gastos corrientes",
+        "value": "3.236.376.459",
+        "correct": true,
+        "present_in_text": true
+      },
+      {
+        "page": 1,
+        "row": "administracion central",
+        "column": "gastos de capital",
+        "value": "378.055.109",
+        "correct": true,
+        "present_in_text": true
+      },
+      {
+        "page": 1,
+        "row": "administracion central",
+        "column": "total",
+        "value": "3.614.431.568",
+        "correct": true,
+        "present_in_text": true
+      },
+      {
+        "page": 5,
+        "row": "administracion central",
+        "column": "total",
+        "value": "91.473",
+        "correct": true,
+        "present_in_text": true
+      },
+      {
+        "page": 5,
+        "row": "administracion central",
+        "column": "permanente",
+        "value": "90.407",
+        "correct": true,
+        "present_in_text": true
+      },
+      {
+        "page": 5,
+        "row": "administracion central",
+        "column": "temporario",
+        "value": "1.066",
+        "correct": true,
+        "present_in_text": true
+      },
+      {
+        "page": 5,
+        "row": "total administracion provincial",
+        "column": "total",
+        "value": "96.113",
+        "correct": true,
+        "present_in_text": true
+      },
+      {
+        "page": 5,
+        "row": "total administracion provincial",
+        "column": "permanente",
+        "value": "94.989",
+        "correct": true,
+        "present_in_text": true
+      },
+      {
+        "page": 5,
+        "row": "total administracion provincial",
+        "column": "temporario",
+        "value": "1.124",
+        "correct": true,
+        "present_in_text": true
+      }
+    ],
+    "paddle": [
+      {
+        "page": 1,
+        "row": "administracion central",
+        "column": "gastos corrientes",
+        "value": "3.236.376.459",
+        "correct": true,
+        "present_in_text": true
+      },
+      {
+        "page": 1,
+        "row": "administracion central",
+        "column": "gastos de capital",
+        "value": "378.055.109",
+        "correct": true,
+        "present_in_text": true
+      },
+      {
+        "page": 1,
+        "row": "administracion central",
+        "column": "total",
+        "value": "3.614.431.568",
+        "correct": true,
+        "present_in_text": true
+      },
+      {
+        "page": 5,
+        "row": "administracion central",
+        "column": "total",
+        "value": "91.473",
+        "correct": true,
+        "present_in_text": true
+      },
+      {
+        "page": 5,
+        "row": "administracion central",
+        "column": "permanente",
+        "value": "90.407",
+        "correct": false,
+        "present_in_text": true
+      },
+      {
+        "page": 5,
+        "row": "administracion central",
+        "column": "temporario",
+        "value": "1.066",
+        "correct": false,
+        "present_in_text": true
+      },
+      {
+        "page": 5,
+        "row": "total administracion provincial",
+        "column": "total",
+        "value": "96.113",
+        "correct": true,
+        "present_in_text": true
+      },
+      {
+        "page": 5,
+        "row": "total administracion provincial",
+        "column": "permanente",
+        "value": "94.989",
+        "correct": false,
+        "present_in_text": true
+      },
+      {
+        "page": 5,
+        "row": "total administracion provincial",
+        "column": "temporario",
+        "value": "1.124",
+        "correct": false,
+        "present_in_text": true
+      }
+    ],
+    "mineru": [
+      {
+        "page": 1,
+        "row": "administracion central",
+        "column": "gastos corrientes",
+        "value": "3.236.376.459",
+        "correct": true,
+        "present_in_text": true
+      },
+      {
+        "page": 1,
+        "row": "administracion central",
+        "column": "gastos de capital",
+        "value": "378.055.109",
+        "correct": true,
+        "present_in_text": true
+      },
+      {
+        "page": 1,
+        "row": "administracion central",
+        "column": "total",
+        "value": "3.614.431.568",
+        "correct": true,
+        "present_in_text": true
+      },
+      {
+        "page": 5,
+        "row": "administracion central",
+        "column": "total",
+        "value": "91.473",
+        "correct": true,
+        "present_in_text": true
+      },
+      {
+        "page": 5,
+        "row": "administracion central",
+        "column": "permanente",
+        "value": "90.407",
+        "correct": false,
+        "present_in_text": true
+      },
+      {
+        "page": 5,
+        "row": "administracion central",
+        "column": "temporario",
+        "value": "1.066",
+        "correct": false,
+        "present_in_text": true
+      },
+      {
+        "page": 5,
+        "row": "total administracion provincial",
+        "column": "total",
+        "value": "96.113",
+        "correct": false,
+        "present_in_text": true
+      },
+      {
+        "page": 5,
+        "row": "total administracion provincial",
+        "column": "permanente",
+        "value": "94.989",
+        "correct": false,
+        "present_in_text": true
+      },
+      {
+        "page": 5,
+        "row": "total administracion provincial",
+        "column": "temporario",
+        "value": "1.124",
+        "correct": false,
+        "present_in_text": true
+      }
+    ]
+  },
+  "native_reference_timing": {
+    "104779-163321": {
+      "elapsed": 1.964,
+      "pages": 6
+    },
+    "104959-163577": {
+      "elapsed": 0.737,
+      "pages": 1
+    },
+    "108865-223907": {
+      "elapsed": 4.987,
+      "pages": 16
+    },
+    "115808-236610": {
+      "elapsed": 0.386,
+      "pages": 2
+    },
+    "119047-240062": {
+      "elapsed": 0.544,
+      "pages": 3
+    },
+    "141285-1259509": {
+      "elapsed": 18.864,
+      "pages": 62
+    },
+    "204621-1374105": {
+      "elapsed": 0.828,
+      "pages": 4
+    },
+    "360919-1707705": {
+      "elapsed": 0.58,
+      "pages": 3
+    },
+    "360919-1707725": {
+      "elapsed": 2.614,
+      "pages": 4
+    },
+    "380121-1760535": {
+      "elapsed": 0.302,
+      "pages": 8
+    },
+    "380122-1760187": {
+      "elapsed": 0.804,
+      "pages": 5
+    },
+    "383518-1764042": {
+      "elapsed": 0.972,
+      "pages": 4
+    },
+    "383587-1764149": {
+      "elapsed": 0.654,
+      "pages": 3
+    },
+    "383587-1764150": {
+      "elapsed": 0.652,
+      "pages": 10
+    },
+    "894-1187": {
+      "elapsed": 0.5,
+      "pages": 3
+    }
+  },
+  "isolated_timing": {
+    "rapid-tiny": {
+      "units": 7,
+      "total": 10.792,
+      "median": 1.544
+    },
+    "rapid-small": {
+      "units": 7,
+      "total": 31.258,
+      "median": 4.688
+    },
+    "tesseract-js": {
+      "units": 7,
+      "total": 23.698,
+      "median": 3.223
+    }
+  }
+}

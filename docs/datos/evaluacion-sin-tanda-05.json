@@ -1,0 +1,150 @@
+{
+  "lote": "lote-sin-tanda-05.json",
+  "protocolo": "Anclas fijadas por artículo o sección y página física del PDF oficial antes de evaluar la recuperación.",
+  "casos": [
+    {
+      "id": "tanda05-01",
+      "tipo": "alcance",
+      "pregunta": "¿La Ley 13.230 incluye dentro de la función pública una tarea temporal y ad honorem al servicio del Estado provincial?",
+      "esperado": "Sí. El artículo 1 incluye actividades temporales u honorarias realizadas en nombre o al servicio del Estado provincial o de sus entidades.",
+      "evidencia": [
+        {
+          "documento": "109699-224730",
+          "pagina_pdf": 1,
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=224730&item=109699&cod=28359457cb98818565323563bbaea289#page=1",
+          "terminos": [
+            "actividad temporal o permanente",
+            "remunerada u honoraria"
+          ],
+          "articulo": "1"
+        }
+      ]
+    },
+    {
+      "id": "tanda05-02",
+      "tipo": "incompatibilidad",
+      "pregunta": "Según la Ley 13.230, ¿en qué período previo al ingreso o posterior al egreso cuentan las causas de incompatibilidad de los artículos anteriores?",
+      "esperado": "En los dos años inmediatamente anteriores al ingreso o en los dos años inmediatamente posteriores al egreso, respectivamente.",
+      "evidencia": [
+        {
+          "documento": "109699-224730",
+          "pagina_pdf": 3,
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=224730&item=109699&cod=28359457cb98818565323563bbaea289#page=3",
+          "terminos": [
+            "precedan o sobrevengan",
+            "dos años inmediatamente anteriores o posteriores"
+          ],
+          "articulo": "6"
+        }
+      ]
+    },
+    {
+      "id": "tanda05-03",
+      "tipo": "autoridad histórica",
+      "pregunta": "En 2020, ¿qué dependencia designó el Decreto 0356/2020 como autoridad de aplicación del Decreto 0692/2009 en materia de acceso a la información pública?",
+      "esperado": "La Secretaría de Gobierno del Ministerio de Gobierno, Justicia, Derechos Humanos y Diversidad.",
+      "evidencia": [
+        {
+          "documento": "218484-1389213",
+          "pagina_pdf": 2,
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1389213&item=218484&cod=594cf3a30bddcb1e331e73d8b40c9b13#page=2",
+          "terminos": [
+            "Secretaría de Gobierno del Ministerio",
+            "autoridad de aplicación"
+          ],
+          "articulo": "1"
+        }
+      ]
+    },
+    {
+      "id": "tanda05-04",
+      "tipo": "competencia de rechazo",
+      "pregunta": "Conforme al Decreto 1507/2011, ¿a quién le corresponde dictar el acto si se rechaza una solicitud de acceso al Archivo Provincial de la Memoria?",
+      "esperado": "A la Secretaría de Derechos Humanos, dependiente del Ministerio de Justicia y Derechos Humanos, según el artículo 3.",
+      "evidencia": [
+        {
+          "documento": "28928-64845",
+          "pagina_pdf": 6,
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=64845&item=28928&cod=48468495d64e8daadcb53c004b2679f7#page=6",
+          "terminos": [
+            "corresponda rechazar la solicitud",
+            "Secretaría de Derechos Humanos"
+          ],
+          "articulo": "3"
+        }
+      ]
+    },
+    {
+      "id": "tanda05-05",
+      "tipo": "trámite en un expediente",
+      "pregunta": "En el expediente que resolvió la Disposición 0069/2009, ¿qué plazo se dio para subsanar la presentación y qué se preveía si los solicitantes guardaban silencio?",
+      "esperado": "Cinco días para subsanar, con la prevención de tener por desistido el pedido en caso de silencio.",
+      "evidencia": [
+        {
+          "documento": "113981-233698",
+          "pagina_pdf": 3,
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=233698&item=113981&cod=021624087ba4f867102636182abf089a#page=3",
+          "terminos": [
+            "plazo de 5 días",
+            "desistido el pedido en caso de silencio"
+          ],
+          "articulo": "2"
+        }
+      ]
+    },
+    {
+      "id": "tanda05-06",
+      "tipo": "criterio de un dictamen",
+      "pregunta": "Según el Dictamen 003/2013, ¿qué plazo aplicaba a la respuesta del pedido de copia del expediente y podía prorrogarse?",
+      "esperado": "Veinte días hábiles, con posibilidad de solicitar una prórroga en los términos del artículo 21 del Decreto 0692/2009.",
+      "evidencia": [
+        {
+          "documento": "118150-239213",
+          "pagina_pdf": 3,
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=239213&item=118150&cod=69157fdc4bf744468ac82896aa4e27b5#page=3",
+          "terminos": [
+            "20 días hábiles",
+            "requerir prórroga"
+          ],
+          "seccion": "II. Consideraciones y opinión legal"
+        }
+      ]
+    },
+    {
+      "id": "tanda05-07",
+      "tipo": "participación ciudadana",
+      "pregunta": "Al tratar los pliegos, ¿qué mecanismo de participación manda prever la Ley 14.292 antes del dictamen de la Comisión de Acuerdos?",
+      "esperado": "Una instancia abierta para que la ciudadanía y las organizaciones de la sociedad civil presenten preguntas y observaciones.",
+      "evidencia": [
+        {
+          "documento": "283421-1513019",
+          "pagina_pdf": 2,
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1513019&item=283421&cod=f7a74835cf4e6bdcf246056f13b51c81#page=2",
+          "terminos": [
+            "una instancia abierta",
+            "preguntas y observaciones"
+          ],
+          "articulo": "3"
+        }
+      ]
+    },
+    {
+      "id": "tanda05-08",
+      "tipo": "referencia entre normas",
+      "pregunta": "De acuerdo con la Ley 14.292, ¿qué decisiones judiciales se deben difundir en especial y qué artículo de la Ley 14.256 debe resguardarse?",
+      "esperado": "Las decisiones de todas las instancias y fueros del Poder Judicial de Santa Fe, con el resguardo de las previsiones del artículo 52 de la Ley 14.256.",
+      "evidencia": [
+        {
+          "documento": "283421-1513019",
+          "pagina_pdf": 3,
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1513019&item=283421&cod=f7a74835cf4e6bdcf246056f13b51c81#page=3",
+          "terminos": [
+            "decisiones judiciales de todas las instancias y fueros",
+            "artículo 52"
+          ],
+          "articulo": "9"
+        }
+      ]
+    }
+  ]
+}

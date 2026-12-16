@@ -1,0 +1,53 @@
+{
+  "name": "Tercera tanda del SIN",
+  "pdf_files": 3,
+  "pdf_pages": 78,
+  "extraction_model": "pypdf",
+  "documents": [
+    {
+      "id": "334579-1639840",
+      "title": "Resolución 0036/2026 — Anexo de Normativa Unificada",
+      "ficha": "https://www.santafe.gov.ar/normativa/item.php?cod=e4b6c050ce9b927ab3dff9a7956b1ad6&id=334579",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1639840&item=334579&cod=282d7746945a14b348be33169fc63829",
+      "sha256": "e89d46f79c2cadbb9d189fb8f8b008f5dafe85d9b332069683ea616e239a0926",
+      "local_pdf": "tmp/pdfs/sin-tanda-01/334579-1639840.pdf",
+      "pdf_pages": 277,
+      "provider": "SIN",
+      "role": "anexo",
+      "pdf_page_range": [
+        230,
+        277
+      ]
+    },
+    {
+      "id": "110204-225120",
+      "title": "Ley 12.705",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?cod=9632a1291204d4dfcc7ff997f8103048&id=225120&item=110204",
+      "sha256": "b612e0b0a2d98e302c94020bd8a723ba38032ca94a23baa0d2ef078bf9da8d31",
+      "local_pdf": "tmp/pdfs/sin-tablas-formatos/source/110204-225120.pdf",
+      "pdf_pages": 21,
+      "provider": "SIN",
+      "role": "norma",
+      "pdf_page_range": [
+        1,
+        21
+      ],
+      "ficha": "https://www.santafe.gov.ar/normativa/item.php?cod=dfa1650099ff639f76dd8fb943e9102a&id=110204"
+    },
+    {
+      "id": "202357-1369949",
+      "title": "Decreto 2457/2019",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?cod=65f7a7f4029a8f3d71d699ea1850bbbf&id=1369949&item=202357",
+      "sha256": "529a61e1ee0e5916f2846d3d09bc65f40edc4643ff54e5a3e140687f266b3b4b",
+      "local_pdf": "tmp/pdfs/sin-tablas-formatos/source/202357-1369949.pdf",
+      "pdf_pages": 9,
+      "provider": "SIN",
+      "role": "norma",
+      "pdf_page_range": [
+        1,
+        9
+      ],
+      "ficha": "https://www.santafe.gov.ar/normativa/item.php?id=202357&cod=c7650765f843249dad982b3ce3ea954b"
+    }
+  ]
+}

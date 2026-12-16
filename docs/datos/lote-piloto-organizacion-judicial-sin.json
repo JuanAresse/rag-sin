@@ -1,0 +1,127 @@
+{
+  "name": "Piloto de organización judicial provincial y reformas asociadas",
+  "verified_on": "2026-12-10",
+  "status": "fuentes_verificadas",
+  "pdf_files": 6,
+  "pdf_pages": 138,
+  "pages_by_publisher": {
+    "Poder Judicial de Santa Fe": 95,
+    "SIN": 43
+  },
+  "page_count_basis": "Páginas físicas de los seis PDF completos, incluida la documentación de promulgación cuando integra el adjunto.",
+  "extraction_model": "deepseek-flash",
+  "documents": [
+    {
+      "id": "10160-to-14418",
+      "title": "Ley 10.160, texto ordenado actualizado hasta la Ley 14.418",
+      "provider": "Poder Judicial de Santa Fe",
+      "ficha": "https://www.santafe.gov.ar/normativa/item.php?cod=a4e3fff4a0ed38db14cd8f1d16454bdb&id=106626",
+      "url": "https://www.justiciasantafe.gov.ar/wp-content/uploads/2026/05/Texto-Actualizado-Ley-N%C2%B0-10160-1.pdf",
+      "pdf_pages": 95,
+      "sha256": "8aab6f2252ae409bf8172016e423c8da58a5da6a2ef53c36b1876883c5f39154",
+      "role": "texto_ordenado_de_referencia",
+      "pdf_page_range": [
+        1,
+        95
+      ],
+      "local_pdf": "tmp/pdfs/sin-piloto-judicial/10160-to-14418.pdf"
+    },
+    {
+      "id": "14229",
+      "title": "Ley 14.229",
+      "provider": "SIN",
+      "ficha": "https://www.santafe.gov.ar/normativa/item.php?cod=ddf0f1d380b5a7c8dd31add92f72495e&id=267842",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1476248&item=267842&cod=391645d1f3f550e51811566148c1acb0",
+      "pdf_pages": 6,
+      "sha256": "0e3b8ba2f9aada96dadba3867b60d082e5a2c68c6b57a880c414466daae586f5",
+      "role": "modificatoria",
+      "pdf_page_range": [
+        1,
+        6
+      ],
+      "local_pdf": "tmp/pdfs/sin-piloto-judicial/14229.pdf"
+    },
+    {
+      "id": "14264",
+      "title": "Ley 14.264",
+      "provider": "SIN",
+      "ficha": null,
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?cod=610ce679961cb7516ef0a8b9f53e41f5&id=1488301&item=273110",
+      "pdf_pages": 20,
+      "sha256": "89d3644e10e1cddb39aa1bac47621b18007aecd7335c0b782566fd16af618dbb",
+      "role": "reforma_judicial_y_procesal",
+      "pdf_page_range": [
+        1,
+        20
+      ],
+      "local_pdf": "tmp/pdfs/sin-piloto-judicial/14264.pdf"
+    },
+    {
+      "id": "14418",
+      "title": "Ley 14.418",
+      "provider": "SIN",
+      "ficha": "https://www.santafe.gov.ar/normativa/item.php?cod=5987ff6b83c3cf9b85911b7e8c55960b&id=316957",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?cod=849847ad5599253239c1c45125fd8758&id=1595145&item=316957",
+      "pdf_pages": 4,
+      "sha256": "e1a363407e7693fd8ad6abdcb94264e4c4b3abc269f6103072066f18004573f0",
+      "role": "modificatoria",
+      "pdf_page_range": [
+        1,
+        4
+      ],
+      "local_pdf": "tmp/pdfs/sin-piloto-judicial/14418.pdf"
+    },
+    {
+      "id": "14463",
+      "title": "Ley 14.463",
+      "provider": "SIN",
+      "ficha": "https://www.santafe.gov.ar/normativa/item.php?cod=a43076bc4b7aa0e86e265a965b472f7d&id=351818",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1686033&item=351818&cod=f16aec73a46077f3f88acfbe5ea5d8d5",
+      "pdf_pages": 5,
+      "sha256": "0720644715227ce88a587c28c01a9cc7006789e2997dffd0215301970d51bb84",
+      "role": "modificatoria",
+      "pdf_page_range": [
+        1,
+        5
+      ],
+      "local_pdf": "tmp/pdfs/sin-piloto-judicial/14463.pdf"
+    },
+    {
+      "id": "14500",
+      "title": "Ley 14.500",
+      "provider": "SIN",
+      "ficha": "https://www.santafe.gov.ar/normativa/item.php?id=380121&cod=4cbe52561265c35715e0e8aab49a3d92",
+      "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1760535&item=380121&cod=c4ddfd687aa36ec15591e6c557a4aecf",
+      "pdf_pages": 8,
+      "sha256": "c00f43d611acfb74dcf25006758b2801ef6e3f6c0a62302698f0640dbe6f7374",
+      "role": "modificatoria",
+      "pdf_page_range": [
+        1,
+        8
+      ],
+      "local_pdf": "tmp/pdfs/sin-piloto-judicial/14500.pdf"
+    }
+  ],
+  "primera_entrega": {
+    "interface": "FastAPI",
+    "web_interface": "posterior a la primera entrega",
+    "citation_fields": [
+      "norma",
+      "artículo o inciso cuando esté identificado",
+      "página del PDF",
+      "enlace al PDF"
+    ],
+    "comparacion_temporal": "Comparar los textos efectivamente publicados en distintas fechas e identificar las fuentes correspondientes.",
+    "vigencia_y_puesta_en_funcionamiento": "Afirmar vigencia o puesta en funcionamiento solo si existe evidencia explícita. Si falta, indicar qué evidencia se necesita y dar una respuesta parcial cuando corresponda.",
+    "evaluacion": {
+      "preguntas": 20,
+      "respondibles_con_el_corpus": 16,
+      "evidencia_insuficiente": 4,
+      "respondibles_con_evidencia_esperada_entre_primeros_cinco_minimo": 15,
+      "afirmaciones_normativas_con_cita_que_las_respalde": "todas",
+      "casos_insuficientes_que_identifican_evidencia_faltante": 4,
+      "momento_de_fijacion": "antes de indexar",
+      "archivo_de_referencia": "evaluacion-piloto-organizacion-judicial-sin.json"
+    }
+  }
+}
