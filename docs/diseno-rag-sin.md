@@ -47,6 +47,8 @@ FastEmbed ejecuta MiniLM multilingüe en forma local. Cada pasaje publicado apor
 
 La revisión `fc6504b8a67a5cc9311bce2c` agrega exclusivamente dos pasajes de cotejo documental a la revisión de cierre. La ruta temática combina el orden fusionado con el reranking por términos, amplía vocabulario administrativo y puede seleccionar un pasaje cercano del mismo PDF y revisión. Se mantienen el presupuesto final de cinco pasajes y las rutas estructuradas. El [informe de recuperación semántica](recuperacion-semantica-sin.md) conserva los resultados por familia, configuraciones, latencias y decisiones.
 
+El flujo de consulta profundiza la recuperación con ramas por norma, relaciones documentadas y búsquedas dirigidas a faltantes temporales dentro del mismo presupuesto de evidencia. El [informe multietapa](recuperacion-multietapa-sin.md) registra los límites y la comparación de cada contribución.
+
 ```mermaid
 flowchart TD
     A[Consulta] --> B{Referencias estructuradas}

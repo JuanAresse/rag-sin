@@ -30,7 +30,7 @@ BANKS = (
 )
 DATABASE = Path(".data/cierre-sin/qdrant-final")
 ALIAS = "sin_portafolio_recuperacion"
-MODES = ("lexica", "densa", "hibrida", "estructurada", "reranking", "expansion", "lexica_actual", "semantica", "balance", "contexto", "terminos", "terminos_contexto")
+MODES = ("lexica", "densa", "hibrida", "estructurada", "reranking", "expansion", "lexica_actual", "semantica", "balance", "contexto", "terminos", "terminos_contexto", "descomposicion", "relaciones", "adicional", "multietapa")
 LIMIT = 5
 
 
@@ -169,6 +169,10 @@ def main():
             "contexto": context.search,
             "terminos": terms.search,
             "terminos_contexto": terms_context.search,
+            "descomposicion": lambda q, trace=None: terms_context.search_multistage(q, relations=False, followup=False, trace=trace),
+            "relaciones": lambda q, trace=None: terms_context.search_multistage(q, decompose=False, followup=False, trace=trace),
+            "adicional": lambda q, trace=None: terms_context.search_multistage(q, decompose=False, relations=False, trace=trace),
+            "multietapa": terms_context.search_multistage,
         }
         for mode in args.modes:
             methods[mode]("Normativa de Santa Fe")
@@ -177,12 +181,16 @@ def main():
             order = args.modes[i % len(args.modes):] + args.modes[:i % len(args.modes)]
             for mode in order:
                 start = perf_counter()
-                hits = methods[mode](case["pregunta"])
+                trace = []
+                hits = (methods[mode](case["pregunta"], trace=trace)
+                        if mode in {"descomposicion", "relaciones", "adicional", "multietapa"}
+                        else methods[mode](case["pregunta"]))
                 ms = round(1000 * (perf_counter() - start), 3)
                 verify_provenance(hits, catalog)
                 positions = rank_evidence(case, change, hits)
                 variants[mode] = {
                     "acierto": bool(positions) and all(positions), "posiciones": positions, "ms": ms,
+                    "busquedas_adicionales": trace,
                     "top5": [{key: hit[key] for key in ("id", "document_id", "page", "article", "url", "revision", "continuation")} for hit in hits],
                 }
             rows.append({"id": case["id"], "lote": group, "familia": family(case),
@@ -200,6 +208,7 @@ def main():
         ("estructurada", "reranking"), ("reranking", "expansion"), ("expansion", "balance"),
         ("balance", "contexto"), ("balance", "terminos"), ("terminos", "terminos_contexto"),
         ("expansion", "terminos_contexto"), ("expansion", "semantica"),
+        *(("terminos_contexto", mode) for mode in ("descomposicion", "relaciones", "adicional", "multietapa")),
     ):
         if before not in args.modes or after not in args.modes:
             continue

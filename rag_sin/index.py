@@ -4,6 +4,7 @@ from collections import Counter
 from hashlib import blake2s, sha256
 import json
 from math import log, sqrt
+from time import monotonic
 import re
 import unicodedata
 from collections.abc import Callable, Iterable
@@ -167,16 +168,16 @@ def search_vectors(text: str) -> dict[str, models.SparseVector]:
 
 
 def sparse_candidates(client: QdrantClient, collection: str, vectors: dict,
-                      count: int, filters=None) -> list:
+                      count: int, filters=None, *, timeout: int | None = None) -> list:
     fields = [models.Prefetch(query=vector, using=name, filter=filters, limit=count * 4)
               for name, vector in vectors.items() if vector.indices]
     if not fields:
         return []
     if len(fields) == 1:
         return client.query_points(collection, query=fields[0].query, using=fields[0].using,
-                                   query_filter=filters, limit=count, with_payload=True).points
+                                   query_filter=filters, limit=count, with_payload=True, timeout=timeout).points
     return client.query_points(collection, prefetch=fields, query=models.FusionQuery(fusion=models.Fusion.RRF),
-                               limit=count, with_payload=True).points
+                               limit=count, with_payload=True, timeout=timeout).points
 
 
 def main_reference(title: str) -> str | None:
@@ -696,6 +697,182 @@ class Index:
             selected = selected[:limit]
             if complement := self._nearby_context(collection, vectors, selected):
                 selected = selected[:limit - 1] + [complement]
+        return selected[:limit]
+
+    def search_multistage(self, question: str, limit: int = 5, *, decompose: bool = True,
+                          relations: bool = True, followup: bool = True,
+                          max_searches: int = 4, time_budget: float = 2.0,
+                          trace: list[dict] | None = None) -> list[dict]:
+        """Retrieve complementary original passages with bounded additional searches."""
+        if limit <= 0:
+            return []
+        started = monotonic()
+        collection = published_collection(self.client, self.alias)
+        # Pin the physical collection for every branch, even if the public alias changes.
+        index = Index(self.client, collection, self.dense, self.semantic_ranker,
+                      balance_thematic=self.balance_thematic,
+                      contextual_expansion=self.contextual_expansion, expand_terms=self.expand_terms)
+        selected = index.search(question, limit)
+        remaining = max(0, max_searches - 1)
+        protected = set()
+        attempted = set()
+        refs = norm_references(question)
+        version, base = _version_scope(question)
+        normal = _plain_text(question)
+        comparison = bool(re.search(r"\b(?:compar\w*|contrast\w*|entre|cambi\w*|convirti\w*|modific\w*|diferenc\w*)\b", normal))
+
+        def extra(stage, query, conditions, source=None):
+            nonlocal remaining
+            seconds = int(time_budget - (monotonic() - started))
+            filters = models.Filter(must=conditions) if conditions else None
+            filter_json = filters.model_dump(mode="json", exclude_none=True) if filters else None
+            key = (query, json.dumps(filter_json, sort_keys=True))
+            if remaining <= 0 or seconds < 1 or key in attempted:
+                return []
+            remaining -= 1
+            attempted.add(key)
+            points = sparse_candidates(self.client, collection, search_vectors(query), CANDIDATE_LIMIT,
+                                       filters, timeout=seconds)
+            hits = _rerank(query, [dict(point.payload, id=str(point.id)) for point in points])
+            if trace is not None:
+                trace.append({"etapa": stage, "consulta": query, "filtro": filter_json,
+                              "pasaje_relacion": source, "candidatos": len(hits)})
+            return hits
+
+        def include(hit):
+            if hit["id"] in {row["id"] for row in selected}:
+                protected.add(hit["id"])
+                return
+            if len(selected) >= limit:
+                replace = next((i for i in range(len(selected) - 1, 0, -1)
+                                if selected[i]["id"] not in protected), None)
+                if replace is None:
+                    return
+                selected.pop(replace)
+            selected.append(hit)
+            protected.add(hit["id"])
+
+        def matches_reference(row, reference, year):
+            return (row.get("norma_referencia") == reference
+                    and (year is None or row.get("norma_anio") == year
+                         or (year < 100 and (row.get("norma_anio") or 0) % 100 == year)))
+
+        branches = {}
+        for match in NORM_NUMBER.finditer(question):
+            reference = _reference(match)
+            year_match = NORM_YEAR.match(question, match.end())
+            year = int(year_match[1]) if year_match else None
+            source_query = match.group() + (year_match.group() if year_match else "")
+            end = year_match.end() if year_match else match.end()
+            preceding = re.search(rf"art[ií]culo\s+({ARTICLE_LABEL})\s+de\s+(?:la|el)\s+$", question[:match.start()], re.I)
+            following = re.match(rf"\s*,?\s*art[ií]culo\s+({ARTICLE_LABEL})", question[end:], re.I)
+            article = preceding or following
+            if article:
+                source_query += " artículo " + article[1]
+            branches[reference, year] = source_query
+        for reference in sorted(refs - {key[0] for key in branches}):
+            branches[reference, None] = question
+
+        if decompose and comparison and len(branches) > 1:
+            # One branch per named act, retaining its own year and any shared article.
+            if version:
+                protected.update(row["id"] for row in selected if row.get("norma_version_hasta") == version)
+            for (reference, year), source_query in branches.items():
+                if reference in {version, base}:
+                    continue
+                scope = _norm_conditions(source_query, reference)
+                articles = _article_references(source_query) or _article_references(question)
+                if len(articles) == 1:
+                    scope.append(models.FieldCondition(key="article", match=models.MatchValue(value=next(iter(articles)))))
+                existing = next((row for row in selected if matches_reference(row, reference, year)
+                                 and (len(articles) != 1 or row.get("article") in articles)), None)
+                if existing:
+                    protected.add(existing["id"])
+                elif hits := extra("descomposicion", question, scope):
+                    include(hits[0])
+                allowed_years = {branch_year for ref, branch_year in branches if ref == reference}
+                if None not in allowed_years:
+                    selected[:] = [row for row in selected if row.get("norma_referencia") != reference
+                                   or any(matches_reference(row, reference, allowed) for allowed in allowed_years)]
+
+        if decompose and not (refs or _article_references(question) or TABLE_QUERY.search(question)
+                              or FISCAL_YEAR.search(question) or CLAUSE_QUERY.search(question) or CODE_QUERY.search(question)):
+            # Keep the original context with every question fragment. A fragment with
+            # already represented terms does not require another search.
+            clauses = re.split(r"\?\s*¿|[,;]?\s+y\s+(?=(?:c[oó]mo|qu[eé]|cu[aá]nto|por cu[aá]nto|d[oó]nde|cu[aá]ndo)\b)", question, flags=re.I)
+            if len(clauses) > 1:
+                for clause in clauses[:3]:
+                    terms = _rank_terms(_words(_thematic_query(clause)))
+                    if len(terms) < 3:
+                        continue
+                    def coverage(row):
+                        return len(terms & _rank_terms(_words(row["text"])))
+                    existing = max(selected, key=coverage, default=None)
+                    if existing and coverage(existing) >= max(2, len(terms) // 2):
+                        protected.add(existing["id"])
+                        continue
+                    query = _thematic_query(question + " " + clause)
+                    hits = extra("descomposicion", query, [])
+                    candidate = max(hits[:5], key=coverage, default=None)
+                    if candidate and coverage(candidate) > (coverage(existing) if existing else 0):
+                        include(candidate)
+
+        temporal_terms = (
+            (r"\b(?:vigencia|vigente|entr\w* en vigor|rige)\b", r"\b(?:vigencia|entr\w* en vigor|regira)\b", "entrada en vigencia"),
+            (r"\b(?:publicacion|publicad\w*|publico)\b", r"\b(?:publicacion|publicad\w*|boletin oficial)\b", "publicación Boletín Oficial"),
+            (r"\b(?:sancion|sancionad\w*)\b", r"\b(?:sancion|sancionad\w*|sanciona)\b", "fecha de sanción"),
+            (r"\b(?:funcionamiento|habilitacion|empezo a funcionar)\b", r"\b(?:funcionamiento|habilitacion|habilit\w*)\b", "puesta en funcionamiento habilitación"),
+        )
+        temporal = [(evidence_pattern, terms) for pattern, evidence_pattern, terms in temporal_terms
+                    if re.search(pattern, normal)]
+        if relations and (comparison or temporal or re.search(r"\b(?:reglament\w*|remite|relacion\w*|derog\w*)\b", normal)):
+            for source in selected[:2]:
+                for sentence in re.split(r"[;\n]|(?<=\.)\s+", source["text"]):
+                    if not re.search(r"\b(?:modific\w*|sustitu\w*|derog\w*|reglament\w*|conforme|establecid\w*|previst\w*)\b", _plain_text(sentence)):
+                        continue
+                    for reference in sorted(norm_references(sentence) - refs - {source.get("norma_referencia")}):
+                        if refs and source.get("norma_referencia") not in refs:
+                            continue
+                        year = _reference_year(sentence, reference)
+                        if any(matches_reference(row, reference, year) for row in selected):
+                            continue
+                        if hits := extra("relaciones", question + " " + sentence, _norm_conditions(sentence, reference), source["id"]):
+                            protected.add(source["id"])
+                            include(hits[0])
+                            break
+                    if remaining <= 0:
+                        break
+
+        transformation = re.search(r"\b(?:convirti\w*|transform\w*|conversion)\b", normal)
+        if followup and transformation and refs:
+            # A comparison can retrieve both acts while missing the operative provision.
+            # Look for the transformation in the act beyond the consolidated version.
+            for (reference, year), source_query in branches.items():
+                if reference in {version, base}:
+                    continue
+                pattern = r"\b(?:transform\w*|conviert\w*|conversion)\b"
+                if any(matches_reference(row, reference, year) and re.search(pattern, _plain_text(row["text"]))
+                       for row in selected):
+                    continue
+                scope = _norm_conditions(source_query, reference)
+                hits = extra("adicional", question + " transformación transfórmese", scope)
+                candidate = next((row for row in hits if re.search(pattern, _plain_text(row["text"]))), None)
+                if candidate:
+                    include(candidate)
+
+        if followup and temporal and refs and not version:
+            # Each requested legal date has its own evidence requirement and source scope.
+            for (reference, year), source_query in branches.items():
+                scope = _norm_conditions(source_query, reference)
+                for pattern, terms in temporal:
+                    existing = next((row for row in selected if matches_reference(row, reference, year)
+                                     and re.search(pattern, _plain_text(row["text"]))), None)
+                    if existing:
+                        protected.add(existing["id"])
+                    elif hits := extra("adicional", question + " " + terms, scope):
+                        candidate = next((row for row in hits if re.search(pattern, _plain_text(row["text"]))), None)
+                        if candidate:
+                            include(candidate)
         return selected[:limit]
 
     def _rank_thematic(self, question, candidates, ranked):

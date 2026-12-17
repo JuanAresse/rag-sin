@@ -194,3 +194,99 @@ def test_expansion_tematica_incorpora_contexto_de_la_misma_revision():
         expanded = index.search(question, limit=3)
         assert expanded[:2] == initial[:2]
         assert (expanded[2]["document_id"], expanded[2]["page"], expanded[2]["revision"]) == ("1", 2, "a")
+
+
+def test_multistage_recovers_each_explicit_norm_with_its_year_and_keeps_budget():
+    passages = [
+        Passage(str(i), "Decreto 22/2024", "a", str(i), 1, f"https://example.org/{i}#page=1",
+                "Habilitación del juzgado, publicación y funcionamiento.") for i in range(1, 7)
+    ] + [
+        Passage("old", "Decreto 22/2023", "b", "1", 1, "https://example.org/old#page=1", "Publicación del juzgado."),
+        Passage("other", "Resolución 33/2024", "c", "1", 1, "https://example.org/other#page=1", "Puesta en funcionamiento."),
+    ]
+    with closing(QdrantClient(":memory:")) as client:
+        index = Index(client)
+        index.publish(passages)
+        hits = index.search_multistage("Compará el Decreto 22/2024 y la Resolución 33/2024 sobre el juzgado")
+        assert len(hits) <= 5
+        assert {hit["norma_referencia"] for hit in hits} == {"decreto:22", "resolucion:33"}
+        assert all(hit["document_id"] != "old" for hit in hits)
+
+
+def test_multistage_follows_a_documented_relation_with_the_referenced_year():
+    passages = [
+        Passage("act", "Ley 100", "a", "1", 1, "https://example.org/act#page=1",
+                "Se reglamenta el régimen establecido por el Decreto 22/2024."),
+        Passage("target", "Decreto 22/2024", "b", "1", 1, "https://example.org/target#page=1",
+                "El régimen comprende las oficinas de atención."),
+        Passage("wrong", "Decreto 22/2023", "c", "1", 1, "https://example.org/wrong#page=1",
+                "Reglamentación del régimen de la Ley 100."),
+    ]
+    with closing(QdrantClient(":memory:")) as client:
+        index = Index(client)
+        index.publish(passages)
+        hits = index.search_multistage("Según la Ley 100, ¿qué régimen reglamenta?", limit=2)
+        assert {hit["document_id"] for hit in hits} == {"act", "target"}
+        assert all(hit["url"].endswith("#page=1") for hit in hits)
+        assert len(index.search_multistage("Según la Ley 100, ¿qué régimen reglamenta?", limit=2,
+                                           max_searches=1)) <= 2
+
+
+def test_multistage_distinguishes_same_act_number_in_different_years():
+    passages = [
+        Passage(str(i), "Decreto 22/2024", "a", str(i), 1, f"https://example.org/{i}#page=1",
+                "Régimen de publicación del juzgado.") for i in range(1, 7)
+    ] + [
+        Passage("old", "Decreto 22/2023", "b", "1", 1, "https://example.org/old#page=1",
+                "Habilitación del juzgado."),
+    ]
+    with closing(QdrantClient(":memory:")) as client:
+        index = Index(client)
+        index.publish(passages)
+        hits = index.search_multistage("Compará el Decreto 22/2024 y el Decreto 22/2023 sobre el juzgado")
+        assert {row["norma_anio"] for row in hits} == {2023, 2024}
+
+
+def test_api_recupera_el_acto_referenciado_y_conserva_su_cita():
+    passages = [
+        Passage("act", "Ley 100", "a", "1", 1, "https://example.org/act#page=1",
+                "Se reglamenta el régimen establecido por el Decreto 22/2024."),
+        Passage("target", "Decreto 22/2024", "b", "1", 2, "https://example.org/target#page=2",
+                "El régimen comprende las oficinas de atención."),
+    ]
+    with closing(QdrantClient(":memory:")) as client:
+        index = Index(client)
+        index.publish(passages)
+        def answer(question, evidence):
+            references = [row["id"] for row in evidence if row["documento"] in {"act", "target"}]
+            return {"estado": "completa", "afirmaciones": [
+                {"texto": "El régimen comprende las oficinas de atención.", "evidencias": references}],
+                "evidencia_faltante": None}
+        with TestClient(api.create_app(index, answer)) as http:
+            response = http.post("/consultas", json={"pregunta": "Según la Ley 100, ¿qué régimen reglamenta?"})
+        assert response.status_code == 200
+        result = response.json()
+        assert any(row["documento"] == "target" and row["pagina_pdf"] == 2
+                   and row["url"].endswith("#page=2") for row in result["pasajes_recuperados"])
+
+
+def test_multistage_busca_evidencia_temporal_en_la_norma_solicitada():
+    passages = [
+        Passage(str(i), "Ley 100", "a", str(i), 1, f"https://example.org/{i}#page=1",
+                "Publicación del régimen de habilitación del juzgado.") for i in range(1, 6)
+    ] + [
+        Passage("valid", "Ley 100", "b", "6", 2, "https://example.org/valid#page=2",
+                "La vigencia se iniciará el día indicado en el decreto reglamentario."),
+        Passage("different", "Ley 200", "c", "1", 1, "https://example.org/different#page=1",
+                "La vigencia de la Ley 200 será inmediata."),
+    ]
+    with closing(QdrantClient(":memory:")) as client:
+        index = Index(client)
+        index.publish(passages)
+        trace = []
+        hits = index.search_multistage("Según la Ley 100, ¿cuál es su fecha de publicación y vigencia?",
+                                       limit=3, trace=trace)
+        assert any(row["document_id"] == "valid" for row in hits)
+        assert all(row["document_id"] != "different" for row in hits)
+        assert len(trace) <= 3
+        assert len(hits) <= 3

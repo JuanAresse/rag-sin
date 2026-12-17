@@ -200,7 +200,8 @@ def build_graph(index: Index, answer):
 
     def retrieve(state: Estado) -> Estado:
         try:
-            return {"evidence": index.search(state["pregunta"])}
+            return {"evidence": (index.search_multistage(state["pregunta"])
+                                 if isinstance(index, Index) else index.search(state["pregunta"]))}
         except IndexEmpty:
             if LEGAL.search(normalized_question(state["pregunta"])):
                 raise
