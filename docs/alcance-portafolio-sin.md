@@ -1,5 +1,7 @@
 # Alcance del corpus para el portafolio del SIN
 
+El [cierre del corpus](cierre-corpus-sin.md) documenta la revisión de entrega cotejada, su inventario, su reproducción y el alias que debe usarse en las siguientes etapas de evaluación y recuperación.
+
 El corpus existente, incluido el cierre de los adjuntos ya declarados, alcanza para el portafolio. El corpus permite demostrar ingesta de texto digital y escaneado, recuperación en las cinco categorías del SIN, cotejo de planillas, comparación de versiones, respuestas con citas y abstención ante evidencia insuficiente. La prioridad es evaluar y desplegar el sistema sobre una misma revisión. El objetivo vigente es una demostración con evidencia medible. [Misión del proyecto](../MISSION.md) · [Quinta tanda](ingesta-sin-tanda-05.md)
 
 ## Corpus y cobertura

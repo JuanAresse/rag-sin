@@ -1,0 +1,32 @@
+[
+  {
+    "documento": "334579-1639489",
+    "pagina": 1,
+    "sha256": "98da8f3bcf9d9d6fe9d6332decb46dfc0818f7d0b17a35793dd4ae3b68b5a657",
+    "celdas_numericas": 1
+  },
+  {
+    "documento": "360886-1707718",
+    "pagina": 1,
+    "sha256": "35207c3e022ceb2142fac1295e9b86c5f6343696e7f1ae575e7a2e28dbc5e627",
+    "celdas_numericas": 1
+  },
+  {
+    "documento": "360886-1707718",
+    "pagina": 2,
+    "sha256": "35207c3e022ceb2142fac1295e9b86c5f6343696e7f1ae575e7a2e28dbc5e627",
+    "celdas_numericas": 2
+  },
+  {
+    "documento": "360886-1707718",
+    "pagina": 3,
+    "sha256": "35207c3e022ceb2142fac1295e9b86c5f6343696e7f1ae575e7a2e28dbc5e627",
+    "celdas_numericas": 3
+  },
+  {
+    "documento": "360901-1707727",
+    "pagina": 2,
+    "sha256": "cfeda1285d82887674d72cc1d1c778755a0fddee9c8f72fc98ea75cefd688554",
+    "celdas_numericas": 2
+  }
+]
