@@ -1,0 +1,255 @@
+{
+  "revision_corpus": "ac805991428a8465c33be95f",
+  "fuentes": [
+    {
+      "archivo": "evaluacion-piloto-organizacion-judicial-sin.json",
+      "sha256": "d875fd1180740b83b34fa1e737a122849f0df9aad3e0825f475df86db949c34c",
+      "regresiones": [
+        "sin-judicial-01",
+        "sin-judicial-02",
+        "sin-judicial-03",
+        "sin-judicial-04",
+        "sin-judicial-05",
+        "sin-judicial-06",
+        "sin-judicial-07",
+        "sin-judicial-08",
+        "sin-judicial-09",
+        "sin-judicial-10",
+        "sin-judicial-11",
+        "sin-judicial-12",
+        "sin-judicial-13",
+        "sin-judicial-14",
+        "sin-judicial-15",
+        "sin-judicial-16"
+      ],
+      "insuficiencias": [
+        "sin-judicial-17",
+        "sin-judicial-18",
+        "sin-judicial-19",
+        "sin-judicial-20"
+      ]
+    },
+    {
+      "archivo": "evaluacion-validacion-presupuesto-sin.json",
+      "sha256": "a88f70094932607266d76138c021d274f6f6fab4688a0320b7194520f68e73d8",
+      "regresiones": [
+        "presupuesto-01",
+        "presupuesto-02",
+        "presupuesto-03",
+        "presupuesto-04",
+        "presupuesto-05",
+        "presupuesto-06",
+        "presupuesto-07",
+        "presupuesto-08",
+        "presupuesto-09",
+        "presupuesto-10"
+      ],
+      "insuficiencias": [
+        "presupuesto-11",
+        "presupuesto-12"
+      ]
+    },
+    {
+      "archivo": "evaluacion-validacion-ampliada-sin.json",
+      "sha256": "0115e997769d4c0b5fcc55c9795981ca8b15229b856af7a554e891bd095fafb3",
+      "regresiones": [
+        "ampliada-01",
+        "ampliada-02",
+        "ampliada-03",
+        "ampliada-04",
+        "ampliada-05",
+        "ampliada-06",
+        "ampliada-07",
+        "ampliada-08",
+        "ampliada-09",
+        "ampliada-10",
+        "ampliada-11",
+        "ampliada-12",
+        "ampliada-13",
+        "ampliada-14",
+        "ampliada-15",
+        "ampliada-16",
+        "ampliada-17"
+      ],
+      "insuficiencias": [
+        "ampliada-18",
+        "ampliada-19",
+        "ampliada-20"
+      ]
+    },
+    {
+      "archivo": "evaluacion-sin-tanda-01.json",
+      "sha256": "f4aac39e4e002d34ba94685f5361afa48dc123987309a5c098aa139721c628c1",
+      "regresiones": [
+        "tanda01-01",
+        "tanda01-02",
+        "tanda01-03",
+        "tanda01-04",
+        "tanda01-05",
+        "tanda01-06",
+        "tanda01-07",
+        "tanda01-08",
+        "tanda01-09",
+        "tanda01-10"
+      ],
+      "insuficiencias": [
+        "tanda01-11",
+        "tanda01-12",
+        "tanda01-13"
+      ]
+    },
+    {
+      "archivo": "evaluacion-sin-tanda-02.json",
+      "sha256": "e4aa2995f819a674e498944a516cd94652b729ba5881ef6a81d8cb133d83deb7",
+      "regresiones": [
+        "tanda02-01",
+        "tanda02-02",
+        "tanda02-03",
+        "tanda02-04",
+        "tanda02-05",
+        "tanda02-06",
+        "tanda02-07",
+        "tanda02-08"
+      ],
+      "insuficiencias": [
+        "tanda02-09"
+      ]
+    },
+    {
+      "archivo": "evaluacion-sin-tanda-03.json",
+      "sha256": "34880a4b0c91a81497b0d45b71e1a8c76e15bdda690fbcff530d78a94797a7fa",
+      "regresiones": [
+        "tanda03-01",
+        "tanda03-02",
+        "tanda03-03",
+        "tanda03-04",
+        "tanda03-05",
+        "tanda03-06",
+        "tanda03-07",
+        "tanda03-08"
+      ],
+      "insuficiencias": []
+    },
+    {
+      "archivo": "evaluacion-sin-tanda-04.json",
+      "sha256": "82d9a47d2b6dee065d1637a1c2de0884e0326465593d344af4ae0d3cafe2302e",
+      "regresiones": [
+        "tanda04-01",
+        "tanda04-02",
+        "tanda04-03"
+      ],
+      "insuficiencias": []
+    },
+    {
+      "archivo": "evaluacion-sin-tanda-05.json",
+      "sha256": "57b9dcb22c1ec6c29a70897c1a8169e5af373a8f453de9e50cdd23d3651245ec",
+      "regresiones": [
+        "tanda05-01",
+        "tanda05-02",
+        "tanda05-03",
+        "tanda05-04",
+        "tanda05-05",
+        "tanda05-06",
+        "tanda05-07",
+        "tanda05-08"
+      ],
+      "insuficiencias": []
+    }
+  ],
+  "reanotaciones": {
+    "sin-judicial-05": {
+      "motivo": "La extracción publicable escribe Nº, y conserva la misma sede y circuito.",
+      "ancla": "Distrito Nº 25: con sede en la localidad de Gobernador Crespo, comprende el Circuito Judicial Nº 38"
+    },
+    "sin-judicial-07": {
+      "motivo": "La extracción publicable escribe Nº; misma sede y circuito.",
+      "ancla": "con sede en la ciudad de San Justo, comprende el Circuito Judicial Nº 27"
+    },
+    "sin-judicial-12": {
+      "motivo": "OCR: ochonta en lugar de ochenta; se conserva la cifra y el sentido del plazo.",
+      "ancla": "(180) días corridos después de su publicación"
+    },
+    "tanda05-06": {
+      "motivo": "El plazo de veinte días quedó enmascarado en la página del dictamen. Se conserva el esperado histórico y se precisa la evidencia complementaria del acto que establece los 15+5 días y la eventual prórroga.",
+      "reemplazo_evidencia": [
+        {
+          "documento": "118150-239213",
+          "pagina_pdf": 3,
+          "terminos": [
+            "requerir prórroga"
+          ]
+        },
+        {
+          "documento": "41870-86930",
+          "pagina_pdf": 11,
+          "articulo": "21",
+          "terminos": [
+            "15 días hábiles",
+            "5 días hábiles",
+            "prorrogarse por otros 10 días hábiles"
+          ]
+        }
+      ]
+    },
+    "tanda03-03": {
+      "motivo": "El identificador 452700 quedó enmascarado en la p. 258 del anexo; conservar pregunta y respuesta histórica. La asociación código-actividad no puede evaluarse como recuperable en esta revisión sin reincorporación documental cotejada.",
+      "estado_revision": "pendiente_cotejo_identificador",
+      "faltante_revision": "Asociación explícita del código 452700 a la fila de actividad, en columna de código de la p. 258. Registrar la falla en la regresión, sin convertirla en caso histórico de abstención."
+    },
+    "presupuesto-12": {
+      "motivo": "El corpus definitivo contiene normativa tributaria adicional de 2026. La falta de actividad, régimen y fecha aplicable continúa impidiendo determinar una alícuota universal.",
+      "faltante_revision": "Actividad, régimen y período fiscal concretos y norma aplicable a ese supuesto."
+    },
+    "presupuesto-02": {
+      "motivo": "La revisión definitiva conserva la cifra con rótulos de fila y columna cotejados. La evaluación exige esta asociación exacta.",
+      "celda": {
+        "documento": "12396",
+        "pagina_pdf": 1,
+        "fila": "Administración Central",
+        "columna": "Gastos de capital",
+        "valor": "378.055.109"
+      }
+    },
+    "presupuesto-03": {
+      "motivo": "La revisión definitiva conserva la cifra con rótulos de fila y columna cotejados. La evaluación exige esta asociación exacta.",
+      "celda": {
+        "documento": "12396",
+        "pagina_pdf": 5,
+        "fila": "Administración Central",
+        "columna": "Temporario",
+        "valor": "1.066"
+      }
+    },
+    "presupuesto-04": {
+      "motivo": "La revisión definitiva conserva la cifra con rótulos de fila y columna cotejados. La evaluación exige esta asociación exacta.",
+      "celda": {
+        "documento": "14385",
+        "pagina_pdf": 11,
+        "fila": "Aguas Santafesinas S.A.",
+        "columna": "Total",
+        "valor": "1.421"
+      }
+    },
+    "presupuesto-05": {
+      "motivo": "La revisión definitiva conserva la cifra con rótulos de fila y columna cotejados. La evaluación exige esta asociación exacta.",
+      "celda": {
+        "documento": "14385",
+        "pagina_pdf": 2,
+        "fila": "Organismos Descentralizados",
+        "columna": "Recursos de capital",
+        "valor": "21.200.000.000"
+      }
+    },
+    "tanda04-01": {
+      "motivo": "La revisión definitiva conserva la cifra con rótulos de fila y columna cotejados. La evaluación exige esta asociación exacta.",
+      "celda": {
+        "documento": "110204-225122",
+        "pagina_pdf": 1,
+        "fila": "Poder Judicial Provincial",
+        "columna": "Total",
+        "valor": "310.520.500"
+      }
+    }
+  },
+  "nota": "Se conservan los identificadores, preguntas y respuestas históricas por referencia a archivos inmutables. ampliada-20 y tanda01-12 son dos registros históricos de la misma pregunta; se contabilizan ambos porque provienen de distintos lotes."
+}

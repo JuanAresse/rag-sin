@@ -1,0 +1,13 @@
+{
+  "formato": 1,
+  "revision_corpus": "ac805991428a8465c33be95f",
+  "fecha_congelacion": "2026-12-17",
+  "sha256_banco": "2ab6372719362bfda51287439793c003c7776a24bdb6b6d794131be39b0872fb",
+  "sha256_registro_desarrollo": "72066c5bccb6d24d21f8bb08ff19d203ecebf5efcabe1266df4534c9ea20be60",
+  "sha256_instantanea": "38c17c495fb5c94ac9c5fd6d892c35ac0b4707e351574e595b38476e365a6472",
+  "respondibles": 40,
+  "insuficiencias": 20,
+  "regresiones": 80,
+  "insuficiencias_historicas": 13,
+  "normalizacion_json": "UTF-8, saltos LF; restantes bytes sin cambios"
+}

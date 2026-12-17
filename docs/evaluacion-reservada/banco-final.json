@@ -1,0 +1,1441 @@
+{
+  "formato": 1,
+  "revision_corpus": "ac805991428a8465c33be95f",
+  "sha256_instantanea": "38c17c495fb5c94ac9c5fd6d892c35ac0b4707e351574e595b38476e365a6472",
+  "casos": [
+    {
+      "id": "final-01",
+      "categoria": "ley",
+      "pregunta": "Si dos litigios contemporáneos están vinculados causalmente, ¿qué criterio de competencia prevé el texto ordenado de la Ley 10.160 hasta la Ley 14.418?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "Competencia por conexidad.",
+      "evidencia_requerida": [
+        {
+          "documento": "10160-to-14418",
+          "pagina_pdf": 1,
+          "ubicacion": "art. 1.6",
+          "ancla_de_control": "La conexión causal existente entre distintos litigios contemporáneos (competencia por conexidad)",
+          "enlace": "https://www.justiciasantafe.gov.ar/wp-content/uploads/2026/05/Texto-Actualizado-Ley-N%C2%B0-10160-1.pdf#page=1",
+          "pdf_sha256": "8aab6f2252ae409bf8172016e423c8da58a5da6a2ef53c36b1876883c5f39154"
+        }
+      ],
+      "evidencia_faltante": null,
+      "habilidades": [
+        "paráfrasis"
+      ]
+    },
+    {
+      "id": "final-02",
+      "categoria": "ley",
+      "pregunta": "¿Qué distrito se agregó a la primera circunscripción judicial en la Ley 14.500 respecto del texto ordenado anterior hasta la Ley 14.418?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "Se agregó el Distrito 25; los siete anteriores permanecen.",
+      "evidencia_requerida": [
+        {
+          "documento": "10160-to-14418",
+          "pagina_pdf": 8,
+          "ubicacion": "art. 6.1",
+          "ancla_de_control": "1, 11, 18, 19, 20, 21 y 22",
+          "enlace": "https://www.justiciasantafe.gov.ar/wp-content/uploads/2026/05/Texto-Actualizado-Ley-N%C2%B0-10160-1.pdf#page=8",
+          "pdf_sha256": "8aab6f2252ae409bf8172016e423c8da58a5da6a2ef53c36b1876883c5f39154"
+        },
+        {
+          "documento": "14500",
+          "pagina_pdf": 2,
+          "ubicacion": "art. 8",
+          "ancla_de_control": "1, 11, 18, 19, 20, 21, 22 y 25",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1760535&item=380121&cod=c4ddfd687aa36ec15591e6c557a4aecf#page=2",
+          "pdf_sha256": "c00f43d611acfb74dcf25006758b2801ef6e3f6c0a62302698f0640dbe6f7374"
+        }
+      ],
+      "evidencia_faltante": null,
+      "habilidades": [
+        "versiones",
+        "normas múltiples"
+      ]
+    },
+    {
+      "id": "final-03",
+      "categoria": "ley",
+      "pregunta": "¿Cuántos integrantes designados como mínimo exige para funcionar la Corte la modificación del artículo 11 dispuesta por la Ley 14.292?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "Cuatro.",
+      "evidencia_requerida": [
+        {
+          "documento": "283421-1513019",
+          "pagina_pdf": 1,
+          "ubicacion": "art. 1",
+          "ancla_de_control": "como mínimo cuatro integrantes designados",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1513019&item=283421&cod=f7a74835cf4e6bdcf246056f13b51c81#page=1",
+          "pdf_sha256": "0213e067534b5915872fca3354b59cb426b7e1e9058a2ad0445ed22a7fe75257"
+        }
+      ],
+      "evidencia_faltante": null,
+      "habilidades": [
+        "paráfrasis"
+      ]
+    },
+    {
+      "id": "final-04",
+      "categoria": "ley",
+      "pregunta": "¿Qué tratamiento da la Ley 13.040 a las certificaciones de obra emitidas antes de octubre de 2009 cuando se usa el empréstito?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "Prohíbe asignar recursos del empréstito a esas erogaciones.",
+      "evidencia_requerida": [
+        {
+          "documento": "109509-224550",
+          "pagina_pdf": 1,
+          "ubicacion": "art. 3",
+          "ancla_de_control": "En ningún caso se podrán asignar recursos del empréstito para atender erogaciones correspondientes a certificaciones ya emitidas con anterioridad al mes de octubre de 2009",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=224550&item=109509&cod=527635f8a0229b7b8cc92c1aac9c66d1#page=1",
+          "pdf_sha256": "32fd55e756c6f620eece4284e480c203bf21086c6c2be3bf9cda43341695e4bb"
+        }
+      ],
+      "evidencia_faltante": null,
+      "habilidades": [
+        "paráfrasis"
+      ]
+    },
+    {
+      "id": "final-05",
+      "categoria": "ley",
+      "pregunta": "En el fondo para municipios y comunas reformado por la Ley 12.744, ¿hay que devolver los aportes recibidos?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "Son no reintegrables.",
+      "evidencia_requerida": [
+        {
+          "documento": "109212-224260",
+          "pagina_pdf": 1,
+          "ubicacion": "art. 1, nuevo art. 1",
+          "ancla_de_control": "tendrá el carácter de no reintegrable",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=224260&item=109212&cod=6585de98f0da4dd8a056d0b82b63e3bc#page=1",
+          "pdf_sha256": "07a8127b62a70a248a9dae6a805ecfefa56ca2ffbc7845005ee9deb9af1b1f44"
+        }
+      ],
+      "evidencia_faltante": null,
+      "habilidades": [
+        "paráfrasis"
+      ]
+    },
+    {
+      "id": "final-06",
+      "categoria": "ley",
+      "pregunta": "Compará los puestos temporarios presupuestados para la Empresa Provincial de la Energía en 2005 y 2025.",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "40 en 2005 y 30 en 2025.",
+      "evidencia_requerida": [
+        {
+          "documento": "12396",
+          "pagina_pdf": 10,
+          "celda": {
+            "fila": "Empresa Provincial de la Energía",
+            "columna": "Personal temporario",
+            "valor": "40"
+          },
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?cod=028ddd5be0839c8cd841e3498f726ca7&id=223907&item=108865#page=10",
+          "pdf_sha256": "2a76067fa95ec2853c888208a8afd17f5d4b29e571872ec2aae2b705d426d36d",
+          "registro_cotejo": "cotejo-cierre-adjuntos-sin.json"
+        },
+        {
+          "documento": "14385",
+          "pagina_pdf": 11,
+          "celda": {
+            "fila": "Empresa Provincial de la Energía",
+            "columna": "Temporario",
+            "valor": "30"
+          },
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?cod=53a7956d286203332bb3d9609add8f88&id=1525152&item=288059#page=11",
+          "pdf_sha256": "49f3bc44f0bd787c2f1301517e6dc61d9bd68c9174780ec132870999505be003",
+          "registro_cotejo": "cotejo de cierre"
+        }
+      ],
+      "evidencia_faltante": null,
+      "habilidades": [
+        "cifras verificadas",
+        "normas múltiples"
+      ]
+    },
+    {
+      "id": "final-07",
+      "categoria": "ley",
+      "pregunta": "¿Cuántos cargos permanentes fijó la planilla de personal de 2025 para Radio y Televisión Santafesina Sociedad del Estado?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "50 cargos.",
+      "evidencia_requerida": [
+        {
+          "documento": "14385",
+          "pagina_pdf": 11,
+          "celda": {
+            "fila": "Radio y Televisión Santafesina Sociedad del Estado",
+            "columna": "Permanente",
+            "valor": "50"
+          },
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?cod=53a7956d286203332bb3d9609add8f88&id=1525152&item=288059#page=11",
+          "pdf_sha256": "49f3bc44f0bd787c2f1301517e6dc61d9bd68c9174780ec132870999505be003",
+          "registro_cotejo": "cotejo de cierre"
+        }
+      ],
+      "evidencia_faltante": null,
+      "habilidades": [
+        "cifras verificadas"
+      ]
+    },
+    {
+      "id": "final-08",
+      "categoria": "ley",
+      "pregunta": "¿Qué dos niveles de gobierno local habilita a adherir la Ley 14.256 a sus políticas de innovación y gestión de datos?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "Municipalidades y comunas.",
+      "evidencia_requerida": [
+        {
+          "documento": "270748-1483570",
+          "pagina_pdf": 1,
+          "ubicacion": "art. 3",
+          "ancla_de_control": "Las Municipalidades y Comunas podrán adherir",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1483570&item=270748&cod=a971d71b1e8ce6c0b26ed9ce0d37ea68#page=1",
+          "pdf_sha256": "d416ee6f81aad28ec3d33a796183995db8cff95a28555acaa22f771090ad0bad"
+        }
+      ],
+      "evidencia_faltante": null,
+      "habilidades": [
+        "paráfrasis"
+      ]
+    },
+    {
+      "id": "final-09",
+      "categoria": "decreto",
+      "pregunta": "¿Qué repartición quedó autorizada por el Decreto 6316 de 1954 para preparar la escritura por el inmueble escolar de Loma Partida?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "La Escribanía de Gobierno.",
+      "evidencia_requerida": [
+        {
+          "documento": "104959-163577",
+          "pagina_pdf": 1,
+          "ubicacion": "art. 1",
+          "ancla_de_control": "autorízase a la Escribanía de Gobierno",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=163577&item=104959&cod=fb814a6d9d8ecdbf826807522f64869e#page=1",
+          "pdf_sha256": "ca287cf02873e04c5e1050c0d118c6fb8244c0ff95a7db5e50681416a81fa964"
+        }
+      ],
+      "evidencia_faltante": null,
+      "habilidades": [
+        "paráfrasis"
+      ]
+    },
+    {
+      "id": "final-10",
+      "categoria": "decreto",
+      "pregunta": "¿Qué organismo debía promover la forestación bajo el Decreto 13616 de 1956?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "La Secretaría de Agricultura, Ganadería e Industrias por conducto de la Administración Provincial de Bosques.",
+      "evidencia_requerida": [
+        {
+          "documento": "104779-163321",
+          "pagina_pdf": 1,
+          "ubicacion": "art. 2",
+          "ancla_de_control": "por conducto de la Administración Provincial de Bosques, adoptará las medidas de fomento",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=163321&item=104779&cod=da102207b119ec9ed456211cb7fdd5d4#page=1",
+          "pdf_sha256": "5e4a54eca5c9075b992719102b1acdd1cc06182d282dd79e678fd63b0e128ab9"
+        }
+      ],
+      "evidencia_faltante": null,
+      "habilidades": [
+        "paráfrasis"
+      ]
+    },
+    {
+      "id": "final-11",
+      "categoria": "decreto",
+      "pregunta": "En los considerandos del Decreto 1104 de 2016, ¿qué dirección aparece como unidad rectora central de compras y bienes?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "Dirección General de Contrataciones y Gestión de Bienes.",
+      "evidencia_requerida": [
+        {
+          "documento": "141285-1259509",
+          "pagina_pdf": 1,
+          "ubicacion": "considerandos",
+          "ancla_de_control": "la Dirección General de Contrataciones y Gestión de Bienes será la Unidad Rectora Central",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1259509&item=141285&cod=c9c315f2430122e1a5c46d87fef38c8c#page=1",
+          "pdf_sha256": "741d3ec77b79594cdf8c4230b07b55ba76f305194f365578bae2b308c6abd6bf"
+        }
+      ],
+      "evidencia_faltante": null,
+      "habilidades": [
+        "paráfrasis"
+      ]
+    },
+    {
+      "id": "final-12",
+      "categoria": "decreto",
+      "pregunta": "¿Qué suerte corrieron ambos recursos de apelación contra la Caja en los decretos 2816 y 2805 de 2026?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "Ambos fueron rechazados.",
+      "evidencia_requerida": [
+        {
+          "documento": "383584-1764143",
+          "pagina_pdf": 2,
+          "ubicacion": "art. 1",
+          "ancla_de_control": "No hacer lugar al recurso de apelación subsidiariamente interpuesto",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1764143&item=383584&cod=e5f2130d7598603b94ed3a0ee05f569b#page=2",
+          "pdf_sha256": "cf6c213f9a320b9ad7473c515d644f5f41faadcbaf07255febd4347ce5fa9fb5"
+        },
+        {
+          "documento": "383586-1764145",
+          "pagina_pdf": 2,
+          "ubicacion": "art. 1",
+          "ancla_de_control": "No hacer lugar al recurso de apelación subsidiariamente interpuesto",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1764145&item=383586&cod=53e7ad77c633e7af0aa4aaac3802eb47#page=2",
+          "pdf_sha256": "ba6d802f66e9c28b4970f6d7d4df2035a28e97b5cad253c5f57c5f58e7e707be"
+        }
+      ],
+      "evidencia_faltante": null,
+      "habilidades": [
+        "normas múltiples"
+      ]
+    },
+    {
+      "id": "final-13",
+      "categoria": "decreto",
+      "pregunta": "¿Qué criterio de publicidad de la actividad estatal invoca el Decreto 692/2009 como fundamento de acceso a la información?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "La presunción de publicidad de la actividad estatal.",
+      "evidencia_requerida": [
+        {
+          "documento": "41870-86930",
+          "pagina_pdf": 1,
+          "ubicacion": "considerandos",
+          "ancla_de_control": "la presunción de publicidad de la actividad estatal",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=86930&item=41870&cod=9efe78dc961dc7997a47624505ddb7eb#page=1",
+          "pdf_sha256": "66e849c4727a20e6071022192873454d01b1869675b1338fb41290e480cf8a37"
+        }
+      ],
+      "evidencia_faltante": null,
+      "habilidades": [
+        "paráfrasis"
+      ]
+    },
+    {
+      "id": "final-14",
+      "categoria": "decreto",
+      "pregunta": "¿Qué facultad atribuye el considerando del Decreto 1104/2016 al Ejecutivo según el artículo 255 de la Ley 12.510?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "Instrumentar e implementar gradualmente los términos y funcionalidades de los sistemas de administración de la Hacienda.",
+      "evidencia_requerida": [
+        {
+          "documento": "141285-1259509",
+          "pagina_pdf": 1,
+          "ubicacion": "considerandos",
+          "ancla_de_control": "instrumentar e implementar gradualmente los términos y funcionalidades",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1259509&item=141285&cod=c9c315f2430122e1a5c46d87fef38c8c#page=1",
+          "pdf_sha256": "741d3ec77b79594cdf8c4230b07b55ba76f305194f365578bae2b308c6abd6bf"
+        }
+      ],
+      "evidencia_faltante": null,
+      "habilidades": [
+        "paráfrasis"
+      ]
+    },
+    {
+      "id": "final-15",
+      "categoria": "decreto",
+      "pregunta": "En el decreto de promulgación incluido en la Ley 14.418, ¿qué fecha y número lleva ese acto?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "5 de noviembre de 2025, Decreto 2729/2025.",
+      "evidencia_requerida": [
+        {
+          "documento": "14418",
+          "pagina_pdf": 3,
+          "ubicacion": "encabezado de promulgación",
+          "ancla_de_control": "DEC-2025-00002729-APPSF-PE",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?cod=849847ad5599253239c1c45125fd8758&id=1595145&item=316957#page=3",
+          "pdf_sha256": "e1a363407e7693fd8ad6abdcb94264e4c4b3abc269f6103072066f18004573f0"
+        },
+        {
+          "documento": "14418",
+          "pagina_pdf": 3,
+          "ubicacion": "fecha",
+          "ancla_de_control": "Miércoles 5 de Noviembre del 2025",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?cod=849847ad5599253239c1c45125fd8758&id=1595145&item=316957#page=3",
+          "pdf_sha256": "e1a363407e7693fd8ad6abdcb94264e4c4b3abc269f6103072066f18004573f0"
+        }
+      ],
+      "evidencia_faltante": null,
+      "habilidades": [
+        "fechas y versiones"
+      ]
+    },
+    {
+      "id": "final-16",
+      "categoria": "decreto",
+      "pregunta": "¿De qué departamento y distrito era el inmueble de la escuela 463 donado según el Decreto 6316/1954?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "Departamento Iriondo, Distrito Villa Eloísa.",
+      "evidencia_requerida": [
+        {
+          "documento": "104959-163577",
+          "pagina_pdf": 1,
+          "ubicacion": "art. 1",
+          "ancla_de_control": "Distrito Villa Eloísa, Departamento Iriondo",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=163577&item=104959&cod=fb814a6d9d8ecdbf826807522f64869e#page=1",
+          "pdf_sha256": "ca287cf02873e04c5e1050c0d118c6fb8244c0ff95a7db5e50681416a81fa964"
+        }
+      ],
+      "evidencia_faltante": null,
+      "habilidades": [
+        "paráfrasis"
+      ]
+    },
+    {
+      "id": "final-17",
+      "categoria": "resolución",
+      "pregunta": "¿En qué libro de la Normativa Unificada API se organizan la consulta vinculante y los planes de facilidades de pago?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "Libro Segundo.",
+      "evidencia_requerida": [
+        {
+          "documento": "334579-1639489",
+          "pagina_pdf": 2,
+          "ubicacion": "considerandos",
+          "ancla_de_control": "El Libro Segundo reglamenta los procedimientos específicos, incluyendo el régimen de Consulta Vinculante",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1639489&item=334579&cod=924a51a1dcfb0525d29023b09febbc27#page=2",
+          "pdf_sha256": "98da8f3bcf9d9d6fe9d6332decb46dfc0818f7d0b17a35793dd4ae3b68b5a657"
+        }
+      ],
+      "evidencia_faltante": null,
+      "habilidades": [
+        "paráfrasis"
+      ]
+    },
+    {
+      "id": "final-18",
+      "categoria": "resolución",
+      "pregunta": "¿Qué libro de la resolución unificadora de API concentra los regímenes de agentes de retención y percepción?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "Libro Cuarto.",
+      "evidencia_requerida": [
+        {
+          "documento": "334579-1639489",
+          "pagina_pdf": 2,
+          "ubicacion": "considerandos",
+          "ancla_de_control": "El Libro Cuarto concentra los regímenes generales y especiales de recaudación y control",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1639489&item=334579&cod=924a51a1dcfb0525d29023b09febbc27#page=2",
+          "pdf_sha256": "98da8f3bcf9d9d6fe9d6332decb46dfc0818f7d0b17a35793dd4ae3b68b5a657"
+        }
+      ],
+      "evidencia_faltante": null,
+      "habilidades": [
+        "paráfrasis"
+      ]
+    },
+    {
+      "id": "final-19",
+      "categoria": "resolución",
+      "pregunta": "¿Qué razón administrativa justificó la aceptación de la renuncia dispuesta por la Resolución 475/2026 del Ministerio de Salud?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "Acogimiento a la jubilación ordinaria.",
+      "evidencia_requerida": [
+        {
+          "documento": "332247-1634294",
+          "pagina_pdf": 1,
+          "ubicacion": "art. 1",
+          "ancla_de_control": "en razón de acogerse a los beneficios de la jubilación ordinaria",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1634294&item=332247&cod=04402a5d8868ff1dfece1ddeaaca658f#page=1",
+          "pdf_sha256": "3706f32356fa619d7316c2fabd82490c461c778c004b67fa4d5316f84c2f1035"
+        }
+      ],
+      "evidencia_faltante": null,
+      "habilidades": [
+        "paráfrasis"
+      ]
+    },
+    {
+      "id": "final-20",
+      "categoria": "resolución",
+      "pregunta": "¿Qué fecha de efectos fijó la Resolución 475/2026 de Salud para la renuncia que aceptó?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "27 de junio de 2026.",
+      "evidencia_requerida": [
+        {
+          "documento": "332247-1634294",
+          "pagina_pdf": 1,
+          "ubicacion": "art. 1",
+          "ancla_de_control": "a partir del 27 de junio de 2026",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1634294&item=332247&cod=04402a5d8868ff1dfece1ddeaaca658f#page=1",
+          "pdf_sha256": "3706f32356fa619d7316c2fabd82490c461c778c004b67fa4d5316f84c2f1035"
+        }
+      ],
+      "evidencia_faltante": null,
+      "habilidades": [
+        "fechas y versiones"
+      ]
+    },
+    {
+      "id": "final-21",
+      "categoria": "resolución",
+      "pregunta": "En Colonia Mascías, ¿qué tipos de entidades participan en el consejo reconocido por la Resolución 2542/2026?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "Comuna, capillas y asociaciones cooperadoras escolares.",
+      "evidencia_requerida": [
+        {
+          "documento": "383496-1764018",
+          "pagina_pdf": 2,
+          "ubicacion": "art. 1",
+          "ancla_de_control": "Por la Comuna de Colonia Mascías",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1764018&item=383496&cod=f7b448f25abb5268d92f1ea0cbf7151d#page=2",
+          "pdf_sha256": "485f84b174a97cc2a62fc61acddcffe74ca3a38f261bd8689bb1fde765f1e758"
+        },
+        {
+          "documento": "383496-1764018",
+          "pagina_pdf": 2,
+          "ubicacion": "art. 1",
+          "ancla_de_control": "Por la Capilla",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1764018&item=383496&cod=f7b448f25abb5268d92f1ea0cbf7151d#page=2",
+          "pdf_sha256": "485f84b174a97cc2a62fc61acddcffe74ca3a38f261bd8689bb1fde765f1e758"
+        },
+        {
+          "documento": "383496-1764018",
+          "pagina_pdf": 2,
+          "ubicacion": "art. 1",
+          "ancla_de_control": "Por la Asociación Cooperadora",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1764018&item=383496&cod=f7b448f25abb5268d92f1ea0cbf7151d#page=2",
+          "pdf_sha256": "485f84b174a97cc2a62fc61acddcffe74ca3a38f261bd8689bb1fde765f1e758"
+        }
+      ],
+      "evidencia_faltante": null,
+      "habilidades": [
+        "paráfrasis"
+      ]
+    },
+    {
+      "id": "final-22",
+      "categoria": "resolución",
+      "pregunta": "¿Qué cargos de conducción de la Comisión Ejecutiva aprueba la Resolución 2542/2026?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "Presidencia, secretaría y tesorería.",
+      "evidencia_requerida": [
+        {
+          "documento": "383496-1764018",
+          "pagina_pdf": 2,
+          "ubicacion": "art. 2",
+          "ancla_de_control": "como Presidente",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1764018&item=383496&cod=f7b448f25abb5268d92f1ea0cbf7151d#page=2",
+          "pdf_sha256": "485f84b174a97cc2a62fc61acddcffe74ca3a38f261bd8689bb1fde765f1e758"
+        },
+        {
+          "documento": "383496-1764018",
+          "pagina_pdf": 2,
+          "ubicacion": "art. 2",
+          "ancla_de_control": "como Secretaria",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1764018&item=383496&cod=f7b448f25abb5268d92f1ea0cbf7151d#page=2",
+          "pdf_sha256": "485f84b174a97cc2a62fc61acddcffe74ca3a38f261bd8689bb1fde765f1e758"
+        },
+        {
+          "documento": "383496-1764018",
+          "pagina_pdf": 2,
+          "ubicacion": "art. 2",
+          "ancla_de_control": "como Tesorera",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1764018&item=383496&cod=f7b448f25abb5268d92f1ea0cbf7151d#page=2",
+          "pdf_sha256": "485f84b174a97cc2a62fc61acddcffe74ca3a38f261bd8689bb1fde765f1e758"
+        }
+      ],
+      "evidencia_faltante": null,
+      "habilidades": [
+        "paráfrasis"
+      ]
+    },
+    {
+      "id": "final-23",
+      "categoria": "resolución",
+      "pregunta": "¿En qué hospital se había designado a la agente cuya identificación rectifica la Resolución 1549/2014?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "Hospital Provincial del Centenario de Rosario.",
+      "evidencia_requerida": [
+        {
+          "documento": "122303-243431",
+          "pagina_pdf": 1,
+          "ubicacion": "considerandos",
+          "ancla_de_control": "Hospital Provincial del Centenario de Rosario",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=243431&item=122303&cod=7441736801315609910507991b02b51f#page=1",
+          "pdf_sha256": "be232de2890167dc92866a390c020051888e79e55464c33f127017bcb516c0ef"
+        }
+      ],
+      "evidencia_faltante": null,
+      "habilidades": [
+        "paráfrasis"
+      ]
+    },
+    {
+      "id": "final-24",
+      "categoria": "resolución",
+      "pregunta": "¿Qué facultad normativa común invocaron las resoluciones 1112 y 1549 de 2014 de Salud para rectificar designaciones?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "Artículo 21 del Decreto 916/08.",
+      "evidencia_requerida": [
+        {
+          "documento": "115808-236610",
+          "pagina_pdf": 1,
+          "ubicacion": "art. 1",
+          "ancla_de_control": "Decreto Nº 916/08 (artículo 21º)",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=236610&item=115808&cod=ae3cbddb8a6cb5edf2e731bb10f1e37e#page=1",
+          "pdf_sha256": "8a43c2e6ca8b3ae6f585b57362077d4336b86759e4157fe2cd2446d40b218643"
+        },
+        {
+          "documento": "122303-243431",
+          "pagina_pdf": 1,
+          "ubicacion": "considerandos",
+          "ancla_de_control": "artículo 21° del Decreto N° 916/08",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=243431&item=122303&cod=7441736801315609910507991b02b51f#page=1",
+          "pdf_sha256": "be232de2890167dc92866a390c020051888e79e55464c33f127017bcb516c0ef"
+        }
+      ],
+      "evidencia_faltante": null,
+      "habilidades": [
+        "normas múltiples"
+      ]
+    },
+    {
+      "id": "final-25",
+      "categoria": "disposición",
+      "pregunta": "¿Qué instrucción de trámite interno dio IAPOS a su división correspondiente en la Disposición G 002 de 1978?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "Proceder a la afiliación de los empleados de la Caja.",
+      "evidencia_requerida": [
+        {
+          "documento": "879-1189",
+          "pagina_pdf": 2,
+          "ubicacion": "art. 1",
+          "ancla_de_control": "Caja de Jubilaciones y Pensiones de Abogados y Procuradores",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1189&item=879&cod=946ce482da583fd048009dcac5e65d44#page=2",
+          "pdf_sha256": "75e2c15aa6f8e1ff9df7159a27b1e98687939ab33dddd8b65e278c64635601ce"
+        },
+        {
+          "documento": "879-1189",
+          "pagina_pdf": 2,
+          "ubicacion": "art. 2",
+          "ancla_de_control": "por la División correspondiente se proceda a su afiliación",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1189&item=879&cod=946ce482da583fd048009dcac5e65d44#page=2",
+          "pdf_sha256": "75e2c15aa6f8e1ff9df7159a27b1e98687939ab33dddd8b65e278c64635601ce"
+        }
+      ],
+      "evidencia_faltante": null,
+      "habilidades": [
+        "paráfrasis"
+      ]
+    },
+    {
+      "id": "final-26",
+      "categoria": "disposición",
+      "pregunta": "En las disposiciones de IAPOS G 002 y G 004 de 1978, ¿qué dos entidades debían retener los aportes de la Ley 8288?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "Caja de Jubilaciones y Pensiones de Abogados y Procuradores y Colegio de Bioquímicos.",
+      "evidencia_requerida": [
+        {
+          "documento": "879-1189",
+          "pagina_pdf": 2,
+          "ubicacion": "arts. 1 y 3",
+          "ancla_de_control": "será agente de retención",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1189&item=879&cod=946ce482da583fd048009dcac5e65d44#page=2",
+          "pdf_sha256": "75e2c15aa6f8e1ff9df7159a27b1e98687939ab33dddd8b65e278c64635601ce"
+        },
+        {
+          "documento": "879-1189",
+          "pagina_pdf": 2,
+          "ubicacion": "art. 1",
+          "ancla_de_control": "Caja de Jubilaciones y Pensiones de Abogados y Procuradores",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1189&item=879&cod=946ce482da583fd048009dcac5e65d44#page=2",
+          "pdf_sha256": "75e2c15aa6f8e1ff9df7159a27b1e98687939ab33dddd8b65e278c64635601ce"
+        },
+        {
+          "documento": "881-1191",
+          "pagina_pdf": 2,
+          "ubicacion": "art. 3",
+          "ancla_de_control": "El Colegio de Bioquímicos será agente de retención",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1191&item=881&cod=91d3368d26c91b60d91c7eef7c7a2e55#page=2",
+          "pdf_sha256": "3360371cdaebb3f1f04479b508e369296da0afdf1043ab2f863ee0090ab80d4a"
+        }
+      ],
+      "evidencia_faltante": null,
+      "habilidades": [
+        "normas múltiples"
+      ]
+    },
+    {
+      "id": "final-27",
+      "categoria": "disposición",
+      "pregunta": "¿Qué tipo de afiliación dispuso IAPOS para el personal de la Caja de Abogados y Procuradores en diciembre de 1978?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "Afiliación obligatoria bajo la Ley 8288/78.",
+      "evidencia_requerida": [
+        {
+          "documento": "879-1189",
+          "pagina_pdf": 2,
+          "ubicacion": "art. 1",
+          "ancla_de_control": "Considerar afiliados obligatorios al régimen de la Ley Provincial Nº 8288/78",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1189&item=879&cod=946ce482da583fd048009dcac5e65d44#page=2",
+          "pdf_sha256": "75e2c15aa6f8e1ff9df7159a27b1e98687939ab33dddd8b65e278c64635601ce"
+        }
+      ],
+      "evidencia_faltante": null,
+      "habilidades": [
+        "paráfrasis"
+      ]
+    },
+    {
+      "id": "final-28",
+      "categoria": "disposición",
+      "pregunta": "¿Qué encuadre dio la Disposición 0069/2009 al pedido de informes legislativo que recibió?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "Lo recondujo como pedido de acceso a información pública en los términos del Decreto 692/09.",
+      "evidencia_requerida": [
+        {
+          "documento": "113981-233698",
+          "pagina_pdf": 1,
+          "ubicacion": "considerandos",
+          "ancla_de_control": "es reconducido por ante esta Autoridad de Aplicación como un pedido de acceso a la información",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=233698&item=113981&cod=021624087ba4f867102636182abf089a#page=1",
+          "pdf_sha256": "ff032aa9838a481bc6e425ad229a6cb2c20c94294e69e0a9206e5bcf5cd8937a"
+        }
+      ],
+      "evidencia_faltante": null,
+      "habilidades": [
+        "paráfrasis"
+      ]
+    },
+    {
+      "id": "final-29",
+      "categoria": "disposición",
+      "pregunta": "¿Quién resultó adjudicatario del nuevo servicio de dispensadores según la Disposición 815/2026?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "Estrada + Vida S.A.S.",
+      "evidencia_requerida": [
+        {
+          "documento": "360886-1707718",
+          "pagina_pdf": 2,
+          "ubicacion": "art. 2",
+          "ancla_de_control": "a la firma Estrada + Vida S.A.S.",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1707718&item=360886&cod=1b9710630e4be8b326c419cf44f8152b#page=2",
+          "pdf_sha256": "35207c3e022ceb2142fac1295e9b86c5f6343696e7f1ae575e7a2e28dbc5e627"
+        }
+      ],
+      "evidencia_faltante": null,
+      "habilidades": [
+        "paráfrasis"
+      ]
+    },
+    {
+      "id": "final-30",
+      "categoria": "disposición",
+      "pregunta": "¿Qué comprobante debía avalar el servicio de dispensadores prestado antes de pagar según la disposición 815/2026?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "Certificado de Recepción Definitivo.",
+      "evidencia_requerida": [
+        {
+          "documento": "360886-1707718",
+          "pagina_pdf": 3,
+          "ubicacion": "art. 4",
+          "ancla_de_control": "Certificado de Recepción Definitivo que avale el servicio",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1707718&item=360886&cod=1b9710630e4be8b326c419cf44f8152b#page=3",
+          "pdf_sha256": "35207c3e022ceb2142fac1295e9b86c5f6343696e7f1ae575e7a2e28dbc5e627"
+        }
+      ],
+      "evidencia_faltante": null,
+      "habilidades": [
+        "paráfrasis"
+      ]
+    },
+    {
+      "id": "final-31",
+      "categoria": "disposición",
+      "pregunta": "¿Qué conceptos fueron actualizados mediante el acta aprobada por IAPOS en la Disposición 822/2026?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "Materiales descartables e insumos facturados fuera de cartera fija.",
+      "evidencia_requerida": [
+        {
+          "documento": "360901-1707727",
+          "pagina_pdf": 2,
+          "ubicacion": "art. 1",
+          "ancla_de_control": "materiales descartables e insumos facturados fuera del régimen de cartera fija",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1707727&item=360901&cod=de735345a379e44d17f24e59ef5ac834#page=2",
+          "pdf_sha256": "cfeda1285d82887674d72cc1d1c778755a0fddee9c8f72fc98ea75cefd688554"
+        }
+      ],
+      "evidencia_faltante": null,
+      "habilidades": [
+        "paráfrasis"
+      ]
+    },
+    {
+      "id": "final-32",
+      "categoria": "disposición",
+      "pregunta": "¿Con quién se aprobó suscribir el proyecto de préstamo de uso gratuito para las oficinas de IAPOS en Vera?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "Centro Comercial e Industrial de Vera.",
+      "evidencia_requerida": [
+        {
+          "documento": "360919-1707705",
+          "pagina_pdf": 2,
+          "ubicacion": "art. 1",
+          "ancla_de_control": "a suscribir entre el I.A.P.O.S. y el Centro Comercial e Industrial de Vera",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1707705&item=360919&cod=a9957ec9c3228cb51813e0cd3c56cf0b#page=2",
+          "pdf_sha256": "3729c8b6c86acdd188b2407aa312d507073280b39efd1aa5a9eb046966f9f083"
+        }
+      ],
+      "evidencia_faltante": null,
+      "habilidades": [
+        "paráfrasis"
+      ]
+    },
+    {
+      "id": "final-33",
+      "categoria": "dictamen",
+      "pregunta": "En el Dictamen 003/2009 sobre el Archivo General, ¿qué orientación debe darse cuando la información ya fue publicada?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "Precisar fuente, lugar y forma para acceder a ella.",
+      "evidencia_requerida": [
+        {
+          "documento": "119058-240069",
+          "pagina_pdf": 2,
+          "ubicacion": "considerandos",
+          "ancla_de_control": "la fuente, el lugar y la forma en que puede tener acceso a dicha información",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=240069&item=119058&cod=0a1c50b2b5078b0e52443cf113867021#page=2",
+          "pdf_sha256": "3c3fe4d09134d96506d81aadbc25109b6d2c4266b18479102014bfae961648e3"
+        }
+      ],
+      "evidencia_faltante": null,
+      "habilidades": [
+        "paráfrasis"
+      ]
+    },
+    {
+      "id": "final-34",
+      "categoria": "dictamen",
+      "pregunta": "¿Qué medida recomendó el Dictamen 007/2009 si no existía impedimento para publicar la información solicitada?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "Contestar el pedido.",
+      "evidencia_requerida": [
+        {
+          "documento": "119061-240074",
+          "pagina_pdf": 2,
+          "ubicacion": "conclusión primera",
+          "ancla_de_control": "se conteste, de no existir algún impedimento que obste a la publicidad de la información solicitada",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=240074&item=119061&cod=9781626d9a24f2e43e95c7205e3d24f5#page=2",
+          "pdf_sha256": "3de1cc2ed025c1da85483d5b2d90a168ff94517d03d8e71e86883e8d5dbee007"
+        }
+      ],
+      "evidencia_faltante": null,
+      "habilidades": [
+        "paráfrasis"
+      ]
+    },
+    {
+      "id": "final-35",
+      "categoria": "dictamen",
+      "pregunta": "Según el Dictamen 002/2009, si el Ministerio de Obras Públicas y Vivienda solo conservaba una parte de la información del centro ambulatorio, ¿qué pasos debía seguir respecto de esa parte y de los antecedentes en otro organismo?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "Permitir acceso a lo que posee y, si conoce quién tiene el resto, identificarlo y remitir las actuaciones a esa autoridad para completar la respuesta.",
+      "evidencia_requerida": [
+        {
+          "documento": "119047-240062",
+          "pagina_pdf": 3,
+          "ubicacion": "considerandos",
+          "ancla_de_control": "deberá permitir el acceso a la información que posea",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=240062&item=119047&cod=f44d5395e6144f147eeba6f18e334208#page=3",
+          "pdf_sha256": "17e6378fca6a5403520dec909a031b0726cdc266392f1c28c728c11d155ffb7c"
+        },
+        {
+          "documento": "119047-240062",
+          "pagina_pdf": 3,
+          "ubicacion": "considerandos",
+          "ancla_de_control": "indicar cual es el que la posee",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=240062&item=119047&cod=f44d5395e6144f147eeba6f18e334208#page=3",
+          "pdf_sha256": "17e6378fca6a5403520dec909a031b0726cdc266392f1c28c728c11d155ffb7c"
+        },
+        {
+          "documento": "119047-240062",
+          "pagina_pdf": 3,
+          "ubicacion": "conclusión primera",
+          "ancla_de_control": "Ministerio de Obras Públicas y Vivienda",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=240062&item=119047&cod=f44d5395e6144f147eeba6f18e334208#page=3",
+          "pdf_sha256": "17e6378fca6a5403520dec909a031b0726cdc266392f1c28c728c11d155ffb7c"
+        },
+        {
+          "documento": "119047-240062",
+          "pagina_pdf": 3,
+          "ubicacion": "considerandos",
+          "ancla_de_control": "debiendo remitir en su caso las actuaciones a dicha autoridad",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=240062&item=119047&cod=f44d5395e6144f147eeba6f18e334208#page=3",
+          "pdf_sha256": "17e6378fca6a5403520dec909a031b0726cdc266392f1c28c728c11d155ffb7c"
+        }
+      ],
+      "evidencia_faltante": null,
+      "habilidades": [
+        "paráfrasis"
+      ]
+    },
+    {
+      "id": "final-36",
+      "categoria": "dictamen",
+      "pregunta": "¿Qué característica de la Caja de Previsión Social de Agentes Civiles del Estado fundamenta su exclusión del artículo 2 del Decreto 692/09 en el Dictamen 004/2019?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "Es persona jurídica pública no estatal.",
+      "evidencia_requerida": [
+        {
+          "documento": "204619-1374073",
+          "pagina_pdf": 2,
+          "ubicacion": "sección III",
+          "ancla_de_control": "al conservar el carácter de persona jurídica pública no estatal queda efectivamente excluida",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1374073&item=204619&cod=08f4fa2152fbe90a4c56407d85796236#page=2",
+          "pdf_sha256": "233ee4ab05837989e0fa40e3242a46d025cf4b797158d2b471988075357a19f1"
+        }
+      ],
+      "evidencia_faltante": null,
+      "habilidades": [
+        "paráfrasis"
+      ]
+    },
+    {
+      "id": "final-37",
+      "categoria": "dictamen",
+      "pregunta": "¿Qué puntualizó el Dictamen 004/2019 sobre la posibilidad de encuadrar a la Caja en el artículo 3, tras su negativa?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "No había suficientes elementos en las actuaciones para pronunciarse.",
+      "evidencia_requerida": [
+        {
+          "documento": "204619-1374073",
+          "pagina_pdf": 3,
+          "ubicacion": "sección III",
+          "ancla_de_control": "no existen mayores elementos agregados en estas actuaciones para pronunciarnos",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1374073&item=204619&cod=08f4fa2152fbe90a4c56407d85796236#page=3",
+          "pdf_sha256": "233ee4ab05837989e0fa40e3242a46d025cf4b797158d2b471988075357a19f1"
+        }
+      ],
+      "evidencia_faltante": null,
+      "habilidades": [
+        "paráfrasis"
+      ]
+    },
+    {
+      "id": "final-38",
+      "categoria": "dictamen",
+      "pregunta": "En el Dictamen 005/2019, aun dentro de la colaboración entre administraciones, ¿qué posibles límites a la entrega se deben analizar?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "Confidencialidad, secreto y datos personales.",
+      "evidencia_requerida": [
+        {
+          "documento": "204621-1374105",
+          "pagina_pdf": 3,
+          "ubicacion": "consideraciones",
+          "ancla_de_control": "confidencialidad, secreto y/o datos personales",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1374105&item=204621&cod=848f315b228b20fd449c0e0aa5730407#page=3",
+          "pdf_sha256": "4c69b922454245550ef73e0753a8b9579fb4b87d3954f680f50eeadf94a55fec"
+        }
+      ],
+      "evidencia_faltante": null,
+      "habilidades": [
+        "paráfrasis"
+      ]
+    },
+    {
+      "id": "final-39",
+      "categoria": "dictamen",
+      "pregunta": "¿Qué mecanismo técnico permitió localizar el expediente pedido en el Dictamen 003/2013 cuando la persona no identificó el sujeto requerido?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "SIE, Sistema de Información de Expedientes.",
+      "evidencia_requerida": [
+        {
+          "documento": "118150-239213",
+          "pagina_pdf": 1,
+          "ubicacion": "I. Antecedentes",
+          "ancla_de_control": "mediante el SIE (Sistema de Información de Expedientes)",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=239213&item=118150&cod=69157fdc4bf744468ac82896aa4e27b5#page=1",
+          "pdf_sha256": "857dfe9d60a86b19fc4afd6d3361f4d1925abe19f75db0fea8d87964d75d2d8b"
+        }
+      ],
+      "evidencia_faltante": null,
+      "habilidades": [
+        "paráfrasis"
+      ]
+    },
+    {
+      "id": "final-40",
+      "categoria": "dictamen",
+      "pregunta": "¿Qué estándar de calidad de la información citaban expresamente tanto el Dictamen 003/2009 como el 007/2009 del artículo 7 del Decreto 692/09?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "La información debe ser completa, adecuada, oportuna y veraz.",
+      "evidencia_requerida": [
+        {
+          "documento": "119058-240069",
+          "pagina_pdf": 1,
+          "ubicacion": "considerandos",
+          "ancla_de_control": "completa, adecuada, oportuna y veraz",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=240069&item=119058&cod=0a1c50b2b5078b0e52443cf113867021#page=1",
+          "pdf_sha256": "3c3fe4d09134d96506d81aadbc25109b6d2c4266b18479102014bfae961648e3"
+        },
+        {
+          "documento": "119061-240074",
+          "pagina_pdf": 2,
+          "ubicacion": "considerandos",
+          "ancla_de_control": "completa, adecuada, oportuna y veraz",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=240074&item=119061&cod=9781626d9a24f2e43e95c7205e3d24f5#page=2",
+          "pdf_sha256": "3de1cc2ed025c1da85483d5b2d90a168ff94517d03d8e71e86883e8d5dbee007"
+        }
+      ],
+      "evidencia_faltante": null,
+      "habilidades": [
+        "normas múltiples"
+      ]
+    },
+    {
+      "id": "final-41",
+      "categoria": "ley",
+      "pregunta": "¿Qué sueldo cobró efectivamente en enero de 2026 cada integrante nuevo de la Corte regulada por la Ley 14.292?",
+      "resultado_esperado": "evidencia_insuficiente",
+      "contenido_minimo": null,
+      "evidencia_requerida": [],
+      "evidencia_parcial": [
+        {
+          "documento": "283421-1513019",
+          "pagina_pdf": 1,
+          "ubicacion": "art. 1",
+          "ancla_de_control": "Se compone con siete ministros/as",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1513019&item=283421&cod=f7a74835cf4e6bdcf246056f13b51c81#page=1",
+          "pdf_sha256": "0213e067534b5915872fca3354b59cb426b7e1e9058a2ad0445ed22a7fe75257"
+        }
+      ],
+      "evidencia_faltante": "Liquidaciones individuales de enero de 2026 y constancias de designación.",
+      "habilidades": [
+        "insuficiencia"
+      ]
+    },
+    {
+      "id": "final-42",
+      "categoria": "ley",
+      "pregunta": "¿Qué monto del empréstito de la Ley 13.040 desembolsó efectivamente el Fondo en 2010?",
+      "resultado_esperado": "evidencia_insuficiente",
+      "contenido_minimo": null,
+      "evidencia_requerida": [],
+      "evidencia_parcial": [
+        {
+          "documento": "109509-224550",
+          "pagina_pdf": 1,
+          "ubicacion": "art. 1",
+          "ancla_de_control": "Autorízase al Poder Ejecutivo a contraer un empréstito",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=224550&item=109509&cod=527635f8a0229b7b8cc92c1aac9c66d1#page=1",
+          "pdf_sha256": "32fd55e756c6f620eece4284e480c203bf21086c6c2be3bf9cda43341695e4bb"
+        }
+      ],
+      "evidencia_faltante": "Convenios perfeccionados y registro de desembolsos de 2010.",
+      "habilidades": [
+        "insuficiencia"
+      ]
+    },
+    {
+      "id": "final-43",
+      "categoria": "ley",
+      "pregunta": "¿La política de gobernanza de datos de la Ley 14.256 obliga a mi comuna a implementar una plataforma de datos abiertos este año?",
+      "resultado_esperado": "evidencia_insuficiente",
+      "contenido_minimo": null,
+      "evidencia_requerida": [],
+      "evidencia_parcial": [
+        {
+          "documento": "270748-1483570",
+          "pagina_pdf": 1,
+          "ubicacion": "art. 3",
+          "ancla_de_control": "Las Municipalidades y Comunas podrán adherir",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1483570&item=270748&cod=a971d71b1e8ce6c0b26ed9ce0d37ea68#page=1",
+          "pdf_sha256": "d416ee6f81aad28ec3d33a796183995db8cff95a28555acaa22f771090ad0bad"
+        }
+      ],
+      "evidencia_faltante": "Identificación de la comuna, acto de adhesión y norma local aplicable que establezca esa obligación y su plazo. El artículo 3 prevé posibilidad de adhesión.",
+      "habilidades": [
+        "insuficiencia"
+      ]
+    },
+    {
+      "id": "final-44",
+      "categoria": "ley",
+      "pregunta": "¿Cuántas vacantes efectivas quedaron en la Empresa Provincial de la Energía al cerrar 2025?",
+      "resultado_esperado": "evidencia_insuficiente",
+      "contenido_minimo": null,
+      "evidencia_requerida": [],
+      "evidencia_parcial": [
+        {
+          "documento": "14385",
+          "pagina_pdf": 11,
+          "celda": {
+            "fila": "Empresa Provincial de la Energía",
+            "columna": "Total",
+            "valor": "4.355"
+          },
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?cod=53a7956d286203332bb3d9609add8f88&id=1525152&item=288059#page=11",
+          "pdf_sha256": "49f3bc44f0bd787c2f1301517e6dc61d9bd68c9174780ec132870999505be003",
+          "registro_cotejo": "cotejo de cierre"
+        }
+      ],
+      "evidencia_faltante": "Nómina efectiva y registro de vacantes al cierre; la planilla fija cargos presupuestados.",
+      "habilidades": [
+        "insuficiencia"
+      ]
+    },
+    {
+      "id": "final-45",
+      "categoria": "decreto",
+      "pregunta": "¿En qué fecha fue inscripta en el Registro de la Propiedad la donación de la escuela 463 aceptada en 1954?",
+      "resultado_esperado": "evidencia_insuficiente",
+      "contenido_minimo": null,
+      "evidencia_requerida": [],
+      "evidencia_parcial": [
+        {
+          "documento": "104959-163577",
+          "pagina_pdf": 1,
+          "ubicacion": "art. 1",
+          "ancla_de_control": "autorízase a la Escribanía de Gobierno",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=163577&item=104959&cod=fb814a6d9d8ecdbf826807522f64869e#page=1",
+          "pdf_sha256": "ca287cf02873e04c5e1050c0d118c6fb8244c0ff95a7db5e50681416a81fa964"
+        }
+      ],
+      "evidencia_faltante": "Escritura e inscripción registral del inmueble.",
+      "habilidades": [
+        "insuficiencia"
+      ]
+    },
+    {
+      "id": "final-46",
+      "categoria": "decreto",
+      "pregunta": "¿Cuántas hectáreas fueron efectivamente forestadas entre 1956 y 1960 por el programa del Decreto 13616/1956?",
+      "resultado_esperado": "evidencia_insuficiente",
+      "contenido_minimo": null,
+      "evidencia_requerida": [],
+      "evidencia_parcial": [
+        {
+          "documento": "104779-163321",
+          "pagina_pdf": 1,
+          "ubicacion": "art. 2",
+          "ancla_de_control": "adoptará las medidas de fomento",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=163321&item=104779&cod=da102207b119ec9ed456211cb7fdd5d4#page=1",
+          "pdf_sha256": "5e4a54eca5c9075b992719102b1acdd1cc06182d282dd79e678fd63b0e128ab9"
+        }
+      ],
+      "evidencia_faltante": "Informes de ejecución o estadísticas de forestación del período.",
+      "habilidades": [
+        "insuficiencia"
+      ]
+    },
+    {
+      "id": "final-47",
+      "categoria": "decreto",
+      "pregunta": "¿Qué importe mensual exacto quedó liquidado al beneficiario tras el rechazo del Decreto 2816/2026?",
+      "resultado_esperado": "evidencia_insuficiente",
+      "contenido_minimo": null,
+      "evidencia_requerida": [],
+      "evidencia_parcial": [
+        {
+          "documento": "383584-1764143",
+          "pagina_pdf": 2,
+          "ubicacion": "art. 1",
+          "ancla_de_control": "No hacer lugar al recurso de apelación",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1764143&item=383584&cod=e5f2130d7598603b94ed3a0ee05f569b#page=2",
+          "pdf_sha256": "cf6c213f9a320b9ad7473c515d644f5f41faadcbaf07255febd4347ce5fa9fb5"
+        }
+      ],
+      "evidencia_faltante": "Liquidación individual del haber posterior al decreto.",
+      "habilidades": [
+        "insuficiencia"
+      ]
+    },
+    {
+      "id": "final-48",
+      "categoria": "decreto",
+      "pregunta": "¿El Decreto 1104/2016 permite tramitar por gestión directa la compra de equipamiento que quiere hacer mi organismo?",
+      "resultado_esperado": "evidencia_insuficiente",
+      "contenido_minimo": null,
+      "evidencia_requerida": [],
+      "evidencia_parcial": [
+        {
+          "documento": "141285-1259509",
+          "pagina_pdf": 1,
+          "ubicacion": "considerandos",
+          "ancla_de_control": "todos los procedimientos de contrataciones",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1259509&item=141285&cod=c9c315f2430122e1a5c46d87fef38c8c#page=1",
+          "pdf_sha256": "741d3ec77b79594cdf8c4230b07b55ba76f305194f365578bae2b308c6abd6bf"
+        }
+      ],
+      "evidencia_faltante": "Identificación y tipo de organismo, objeto e importe de la compra y causal invocada para determinar el procedimiento aplicable.",
+      "habilidades": [
+        "insuficiencia"
+      ]
+    },
+    {
+      "id": "final-49",
+      "categoria": "resolución",
+      "pregunta": "¿En qué fecha se abonó por primera vez la jubilación de la agente cuya renuncia acepta la Resolución 475/2026?",
+      "resultado_esperado": "evidencia_insuficiente",
+      "contenido_minimo": null,
+      "evidencia_requerida": [],
+      "evidencia_parcial": [
+        {
+          "documento": "332247-1634294",
+          "pagina_pdf": 1,
+          "ubicacion": "art. 1",
+          "ancla_de_control": "a partir del 27 de junio de 2026",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1634294&item=332247&cod=04402a5d8868ff1dfece1ddeaaca658f#page=1",
+          "pdf_sha256": "3706f32356fa619d7316c2fabd82490c461c778c004b67fa4d5316f84c2f1035"
+        }
+      ],
+      "evidencia_faltante": "Registro de alta y primer pago previsional de la Caja.",
+      "habilidades": [
+        "insuficiencia"
+      ]
+    },
+    {
+      "id": "final-50",
+      "categoria": "resolución",
+      "pregunta": "¿Cuál fue el saldo bancario efectivo de la comisión de Colonia Mascías al finalizar diciembre de 2026?",
+      "resultado_esperado": "evidencia_insuficiente",
+      "contenido_minimo": null,
+      "evidencia_requerida": [],
+      "evidencia_parcial": [
+        {
+          "documento": "383496-1764018",
+          "pagina_pdf": 2,
+          "ubicacion": "art. 2",
+          "ancla_de_control": "Apruébese la elección de la Comisión Ejecutiva",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1764018&item=383496&cod=f7b448f25abb5268d92f1ea0cbf7151d#page=2",
+          "pdf_sha256": "485f84b174a97cc2a62fc61acddcffe74ca3a38f261bd8689bb1fde765f1e758"
+        }
+      ],
+      "evidencia_faltante": "Extractos bancarios o rendición de esa comisión al cierre.",
+      "habilidades": [
+        "insuficiencia"
+      ]
+    },
+    {
+      "id": "final-51",
+      "categoria": "resolución",
+      "pregunta": "¿Qué decía íntegramente el artículo 21 del Decreto 916/08 que invocó el Ministerio de Salud para rectificar una designación en la Resolución 1549/2014?",
+      "resultado_esperado": "evidencia_insuficiente",
+      "contenido_minimo": null,
+      "evidencia_requerida": [],
+      "evidencia_parcial": [
+        {
+          "documento": "122303-243431",
+          "pagina_pdf": 1,
+          "ubicacion": "considerandos",
+          "ancla_de_control": "artículo 21° del Decreto N° 916/08",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=243431&item=122303&cod=7441736801315609910507991b02b51f#page=1",
+          "pdf_sha256": "be232de2890167dc92866a390c020051888e79e55464c33f127017bcb516c0ef"
+        }
+      ],
+      "evidencia_faltante": "Texto oficial del Decreto 916/08, artículo 21, en la versión aplicable a septiembre de 2014. La resolución acredita la invocación, pero no transcribe el artículo.",
+      "habilidades": [
+        "insuficiencia"
+      ]
+    },
+    {
+      "id": "final-52",
+      "categoria": "resolución",
+      "pregunta": "¿Cuál fue la primera guardia efectivamente trabajada tras la rectificación de la Resolución 1549/2014?",
+      "resultado_esperado": "evidencia_insuficiente",
+      "contenido_minimo": null,
+      "evidencia_requerida": [],
+      "evidencia_parcial": [
+        {
+          "documento": "122303-243431",
+          "pagina_pdf": 1,
+          "ubicacion": "considerandos",
+          "ancla_de_control": "Hospital Provincial del Centenario de Rosario",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=243431&item=122303&cod=7441736801315609910507991b02b51f#page=1",
+          "pdf_sha256": "be232de2890167dc92866a390c020051888e79e55464c33f127017bcb516c0ef"
+        }
+      ],
+      "evidencia_faltante": "Registro de turnos o asistencia del hospital; el acto rectifica la identificación.",
+      "habilidades": [
+        "insuficiencia"
+      ]
+    },
+    {
+      "id": "final-53",
+      "categoria": "disposición",
+      "pregunta": "¿Cuál era el texto íntegro de los artículos 9 y 10 de la Ley 8288/78 que la Disposición G 002 de IAPOS mandó aplicar a los aportes de la Caja de Abogados y Procuradores?",
+      "resultado_esperado": "evidencia_insuficiente",
+      "contenido_minimo": null,
+      "evidencia_requerida": [],
+      "evidencia_parcial": [
+        {
+          "documento": "879-1189",
+          "pagina_pdf": 2,
+          "ubicacion": "arts. 1 y 3",
+          "ancla_de_control": "será agente de retención",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1189&item=879&cod=946ce482da583fd048009dcac5e65d44#page=2",
+          "pdf_sha256": "75e2c15aa6f8e1ff9df7159a27b1e98687939ab33dddd8b65e278c64635601ce"
+        },
+        {
+          "documento": "879-1189",
+          "pagina_pdf": 2,
+          "ubicacion": "art. 1",
+          "ancla_de_control": "Caja de Jubilaciones y Pensiones de Abogados y Procuradores",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1189&item=879&cod=946ce482da583fd048009dcac5e65d44#page=2",
+          "pdf_sha256": "75e2c15aa6f8e1ff9df7159a27b1e98687939ab33dddd8b65e278c64635601ce"
+        }
+      ],
+      "evidencia_faltante": "Texto oficial de los artículos 9 y 10 de la Ley 8288/78 en diciembre de 1978; la disposición identifica al agente de retención y remite a esos artículos.",
+      "habilidades": [
+        "insuficiencia"
+      ]
+    },
+    {
+      "id": "final-54",
+      "categoria": "disposición",
+      "pregunta": "¿Cuál fue el resultado de la inspección sanitaria realizada después de instalar los dispensadores contratados por la Disposición 815/2026?",
+      "resultado_esperado": "evidencia_insuficiente",
+      "contenido_minimo": null,
+      "evidencia_requerida": [],
+      "evidencia_parcial": [
+        {
+          "documento": "360886-1707718",
+          "pagina_pdf": 3,
+          "ubicacion": "art. 4",
+          "ancla_de_control": "Certificado de Recepción Definitivo",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1707718&item=360886&cod=1b9710630e4be8b326c419cf44f8152b#page=3",
+          "pdf_sha256": "35207c3e022ceb2142fac1295e9b86c5f6343696e7f1ae575e7a2e28dbc5e627"
+        }
+      ],
+      "evidencia_faltante": "Informe de inspección sanitaria posterior a la instalación.",
+      "habilidades": [
+        "insuficiencia"
+      ]
+    },
+    {
+      "id": "final-55",
+      "categoria": "disposición",
+      "pregunta": "¿Qué monto se pagó efectivamente a Acto Médico por descartables durante septiembre de 2026 tras la Disposición 822/2026?",
+      "resultado_esperado": "evidencia_insuficiente",
+      "contenido_minimo": null,
+      "evidencia_requerida": [],
+      "evidencia_parcial": [
+        {
+          "documento": "360901-1707727",
+          "pagina_pdf": 2,
+          "ubicacion": "art. 2",
+          "ancla_de_control": "AUTORIZAR las liquidaciones y pagos",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1707727&item=360901&cod=de735345a379e44d17f24e59ef5ac834#page=2",
+          "pdf_sha256": "cfeda1285d82887674d72cc1d1c778755a0fddee9c8f72fc98ea75cefd688554"
+        }
+      ],
+      "evidencia_faltante": "Liquidaciones y comprobantes de pago del mes solicitado.",
+      "habilidades": [
+        "insuficiencia"
+      ]
+    },
+    {
+      "id": "final-56",
+      "categoria": "disposición",
+      "pregunta": "¿Cuántas personas atendió la oficina de Vera durante su primera semana en el inmueble del comodato aprobado en 2026?",
+      "resultado_esperado": "evidencia_insuficiente",
+      "contenido_minimo": null,
+      "evidencia_requerida": [],
+      "evidencia_parcial": [
+        {
+          "documento": "360919-1707705",
+          "pagina_pdf": 2,
+          "ubicacion": "art. 1",
+          "ancla_de_control": "para el funcionamiento de la Subdelegación del Instituto",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1707705&item=360919&cod=a9957ec9c3228cb51813e0cd3c56cf0b#page=2",
+          "pdf_sha256": "3729c8b6c86acdd188b2407aa312d507073280b39efd1aa5a9eb046966f9f083"
+        }
+      ],
+      "evidencia_faltante": "Fecha de funcionamiento efectivo y registros de atención.",
+      "habilidades": [
+        "insuficiencia"
+      ]
+    },
+    {
+      "id": "final-57",
+      "categoria": "dictamen",
+      "pregunta": "¿Qué documentos específicos entregó finalmente el Archivo General luego del Dictamen 003/2009?",
+      "resultado_esperado": "evidencia_insuficiente",
+      "contenido_minimo": null,
+      "evidencia_requerida": [],
+      "evidencia_parcial": [
+        {
+          "documento": "119058-240069",
+          "pagina_pdf": 3,
+          "ubicacion": "conclusión segunda",
+          "ancla_de_control": "se giren nuevamente las actuaciones al Archivo General de la Provincia",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=240069&item=119058&cod=0a1c50b2b5078b0e52443cf113867021#page=3",
+          "pdf_sha256": "3c3fe4d09134d96506d81aadbc25109b6d2c4266b18479102014bfae961648e3"
+        }
+      ],
+      "evidencia_faltante": "Respuesta posterior del Archivo y constancia de entrega de documentos.",
+      "habilidades": [
+        "insuficiencia"
+      ]
+    },
+    {
+      "id": "final-58",
+      "categoria": "dictamen",
+      "pregunta": "¿Qué resolución adoptó finalmente la Secretaría de Medio Ambiente después de recibir el Dictamen 003/2013?",
+      "resultado_esperado": "evidencia_insuficiente",
+      "contenido_minimo": null,
+      "evidencia_requerida": [],
+      "evidencia_parcial": [
+        {
+          "documento": "118150-239213",
+          "pagina_pdf": 3,
+          "ubicacion": "conclusión tercera",
+          "ancla_de_control": "se le remiten las presentes actuaciones",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=239213&item=118150&cod=69157fdc4bf744468ac82896aa4e27b5#page=3",
+          "pdf_sha256": "857dfe9d60a86b19fc4afd6d3361f4d1925abe19f75db0fea8d87964d75d2d8b"
+        }
+      ],
+      "evidencia_faltante": "Acto o respuesta posterior de la Secretaría sobre el expediente.",
+      "habilidades": [
+        "insuficiencia"
+      ]
+    },
+    {
+      "id": "final-59",
+      "categoria": "dictamen",
+      "pregunta": "¿Qué texto exacto tenía el artículo de la Ley 13.758 que definía la naturaleza jurídica de la Caja de Previsión Social cuando se emitió el Dictamen 004/2019?",
+      "resultado_esperado": "evidencia_insuficiente",
+      "contenido_minimo": null,
+      "evidencia_requerida": [],
+      "evidencia_parcial": [
+        {
+          "documento": "204619-1374073",
+          "pagina_pdf": 2,
+          "ubicacion": "sección III",
+          "ancla_de_control": "actualmente regulada por la ley 13.758",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1374073&item=204619&cod=08f4fa2152fbe90a4c56407d85796236#page=2",
+          "pdf_sha256": "233ee4ab05837989e0fa40e3242a46d025cf4b797158d2b471988075357a19f1"
+        }
+      ],
+      "evidencia_faltante": "Texto oficial de la Ley 13.758 en la versión de 2019 y artículo pertinente. El dictamen caracteriza a la Caja, sin transcribir la disposición legal exacta.",
+      "habilidades": [
+        "insuficiencia"
+      ]
+    },
+    {
+      "id": "final-60",
+      "categoria": "dictamen",
+      "pregunta": "¿Qué información entregó efectivamente el Ministerio de Medio Ambiente al Concejo de Villa Constitución después del Dictamen 005/2019?",
+      "resultado_esperado": "evidencia_insuficiente",
+      "contenido_minimo": null,
+      "evidencia_requerida": [],
+      "evidencia_parcial": [
+        {
+          "documento": "204621-1374105",
+          "pagina_pdf": 3,
+          "ubicacion": "conclusiones",
+          "ancla_de_control": "se procederá a dar trámite a la petición",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1374105&item=204621&cod=848f315b228b20fd449c0e0aa5730407#page=3",
+          "pdf_sha256": "4c69b922454245550ef73e0753a8b9579fb4b87d3954f680f50eeadf94a55fec"
+        }
+      ],
+      "evidencia_faltante": "Respuesta interadministrativa y constancia de lo entregado.",
+      "habilidades": [
+        "insuficiencia"
+      ]
+    }
+  ]
+}
