@@ -34,6 +34,17 @@ El 15 de diciembre se autorizó incorporar las 6.889 celdas pendientes de este l
 
 La revisión `f4c74b900fbd7a94e375403b` corrigió el IVA de origen nacional de la Administración Central a **2.418.917.714.000 pesos**, según la fila «Valor Agregado» de la página física 44. Se corrigieron también sus totales asociados y se retiró una columna duplicada por la extracción en esa fila. Los importes corregidos se pueden recuperar con los rótulos de fila y columna verificados. [PDF oficial, p. 44](https://www.santafe.gov.ar/normativa/getFile.php?cod=53a7956d286203332bb3d9609add8f88&id=1525152&item=288059#page=44) · [Evaluación de preguntas naturales](../.data/sin-completar-adjuntos/prueba-preguntas-naturales/regresion-mejora.json)
 
+### Revisión candidata de cierre
+
+El [ticket de cierre del corpus](https://github.com/JuanAresse/rag-sin/issues/3) exige cotejar las cifras admitidas y mantener las pendientes fuera de la revisión de entrega. El [registro de cotejo de cierre](datos/cotejo-cierre-adjuntos-sin.json) versiona las verificaciones existentes y añade las 25 cifras de la Planilla Anexa 9 B, página física 244 de la Ley 14.385, cotejadas visualmente. Para preparar una candidata que conserve los 61 PDF y reservar las cifras pendientes de los 444 folios añadidos, ejecutar:
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 scripts/preparar_cierre_adjuntos_sin.py
+.\.venv\Scripts\python.exe -X utf8 scripts/publicar_cierre_adjuntos_sin.py --candidata
+```
+
+La preparación registra la huella de los archivos de extracción de las 444 páginas y el publicador comprueba esas huellas antes de publicar. El alias `sin_portafolio_cierre_candidato` y el [informe de revisión candidata](../.data/sin-completar-adjuntos/revision-candidata.json) permiten auditar el candidato y conservar aparte la revisión histórica evaluada. El informe identifica el SHA-256 del [plan de cotejo generado](../.data/sin-completar-adjuntos/cotejo-tablas.json). La candidata requiere completar la auditoría de las cifras y la procedencia de los lotes anteriores antes de promoverla a revisión final.
+
 ## Qué evidencia falta
 
 | Capacidad | Evidencia disponible | Verificación del cierre |

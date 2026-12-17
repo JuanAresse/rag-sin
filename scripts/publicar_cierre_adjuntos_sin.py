@@ -4,6 +4,7 @@ import argparse
 from collections import defaultdict
 from contextlib import closing
 from dataclasses import replace
+from hashlib import sha256
 import json
 from pathlib import Path
 import sys
@@ -11,7 +12,7 @@ import sys
 from qdrant_client import QdrantClient
 
 sys.path.insert(0, str(Path.cwd()))
-from rag_sin.corpus import IndexedDocument, document_catalog, manifest, passages, read_json, write_atomic
+from rag_sin.corpus import IndexedDocument, cache_path, document_catalog, manifest, passages, read_json, write_atomic
 from rag_sin.index import Index
 from scripts.publicar_tanda_04_sin import CACHE, documents_for_tanda, page_batches
 from scripts.publicar_tanda_05_sin import DATABASE, MANIFEST as TANDA_05_MANIFEST, OUTPUT as TANDA_05
@@ -22,12 +23,20 @@ OUTPUT = Path(".data/sin-completar-adjuntos")
 REVIEWED_CACHE = OUTPUT / "cache-para-indexar"
 UNCHECKED_CACHE = OUTPUT / "cache-tablas-sin-cotejo"
 ALIAS = "sin_portafolio_deepseek_validacion"
+CANDIDATE_ALIAS = "sin_portafolio_cierre_candidato"
+CANDIDATE_REPORT = OUTPUT / "revision-candidata.json"
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--incluir-sin-cotejo", action="store_true")
-    include_unchecked = parser.parse_args().incluir_sin_cotejo
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--incluir-sin-cotejo", action="store_true")
+    modes.add_argument("--candidata", action="store_true",
+                       help="Publica el cierre cotejado en un alias y un informe de validación separados")
+    args = parser.parse_args()
+    include_unchecked = args.incluir_sin_cotejo
+    alias = CANDIDATE_ALIAS if args.candidata else ALIAS
+    report_path = CANDIDATE_REPORT if args.candidata else OUTPUT / "revision.json"
     previous = read_json(TANDA_05 / "revision.json")
     evaluated = read_json(TANDA_05 / "evaluacion-completa.json")
     if previous["indice"]["revision"] != evaluated["revision"] or evaluated["resumen"]["faltantes"]:
@@ -43,7 +52,9 @@ def main():
         raise ValueError("El manifiesto de partida difiere del inventario publicado")
 
     additions = manifest(MANIFEST, None)
-    plan = read_json(OUTPUT / ("tablas-sin-cotejo.json" if include_unchecked else "cotejo-tablas.json"))
+    plan_path = OUTPUT / ("tablas-sin-cotejo.json" if include_unchecked else "cotejo-tablas.json")
+    plan_bytes = plan_path.read_bytes()
+    plan = json.loads(plan_bytes.decode("utf-8-sig"))
     prepared_cache = UNCHECKED_CACHE if include_unchecked else REVIEWED_CACHE
     reviewed = {(row["documento"], row["pagina"]): row for row in plan["paginas"]}
     targets = {(doc.id, page) for doc in additions for page in doc.wanted_pages(None)}
@@ -52,6 +63,13 @@ def main():
     for doc in additions:
         if any(reviewed[doc.id, page]["pdf_sha256"] != doc.sha256 for page in doc.wanted_pages(None)):
             raise ValueError(f"El cotejo no corresponde a la huella de {doc.id}")
+        if args.candidata:
+            for page in doc.wanted_pages(None):
+                row = reviewed[doc.id, page]
+                cache = prepared_cache if row["copia_revisada"] else CACHE
+                extraction = cache_path(cache, doc, 200, 7000, page)
+                if sha256(extraction.read_bytes()).hexdigest() != row.get("sha256_extraccion_indexable"):
+                    raise ValueError(f"La extracción difiere del cotejo de {doc.id}, página {page}")
 
     chunks = [chunk for doc, cache, dpi, pages in page_batches(prior_docs)
               for chunk in passages([doc], cache, pages=pages, dpi=dpi)]
@@ -76,13 +94,14 @@ def main():
             chunks.extend(chunk for chunk in passages([full], cache, pages=pages) if chunk.page in new_pages)
 
     with closing(QdrantClient(path=str(DATABASE))) as database:
-        index = Index(database, alias=ALIAS)
+        index = Index(database, alias=alias)
         result = index.publish(chunks, list(complete.values()))
         inventory = index.documents()
     assert len(inventory) == 61 and sum(len(row["paginas_procesadas"]) for row in inventory) == 1502
-    report = dict(indice=result, alias=ALIAS, revision_base=evaluated["revision"],
-                  inventario=inventory, control_tablas=plan["resumen"])
-    write_atomic(OUTPUT / "revision.json", json.dumps(report, ensure_ascii=False, indent=2).encode())
+    report = dict(indice=result, alias=alias, revision_base=evaluated["revision"],
+                  inventario=inventory, control_tablas=plan["resumen"],
+                  cotejo_sha256=sha256(plan_bytes).hexdigest())
+    write_atomic(report_path, json.dumps(report, ensure_ascii=False, indent=2).encode())
     print(json.dumps(result, ensure_ascii=False))
 
 

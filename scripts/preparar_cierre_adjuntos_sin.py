@@ -17,14 +17,19 @@ from scripts.publicar_cierre_adjuntos_sin import CACHE, MANIFEST, OUTPUT, REVIEW
 
 NUMBER = re.compile(r"\d[ \d.,]*\d|\d")
 MARKER = "[cifra pendiente de cotejo]"
+COTEJO_CIERRE = Path("docs/datos/cotejo-cierre-adjuntos-sin.json")
+NORMATIVE_HEADING_REFERENCE = re.compile(
+    r"\b(?:planilla\s+anexa|anexo)\s+(?:n[°º.]\s*)?\d+[º°ª]?(?:\s+[a-z]\b)?"
+    r"|\bart[ií]culo\s+\d+[º°ª]?", re.I,
+)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--incluir-sin-cotejo", action="store_true")
     include_unchecked = parser.parse_args().incluir_sin_cotejo
-    source = OUTPUT / "celdas-cotejadas.json"
-    findings = read_json(source) if source.is_file() else []
+    source = OUTPUT / "celdas-cotejadas.json" if include_unchecked else COTEJO_CIERRE
+    findings = read_json(source) if source.is_file() or not include_unchecked else []
     keys = ("documento", "pagina", "tabla", "fila", "columna")
     review = {tuple(row[key] for key in keys): row for row in findings}
     if len(review) != len(findings):
@@ -71,6 +76,7 @@ def main():
             schedule = doc.id == "14385" and page >= 41
             continuation = doc.id == "12396" and page == 10
             revised = bool(reserved or schedule or continuation or confirmed)
+            target = cache_path(CACHE, doc, 200, 7000, page)
             if revised:
                 text = original["transcription"]
                 if reserved or schedule or continuation:
@@ -86,8 +92,9 @@ def main():
                 corrected_cells = [
                     finding for finding in confirmed
                     if finding["valor_pdf"] and finding["valor_pdf"] != finding["deepseek"]
+                    and (include_unchecked or NUMBER.fullmatch(finding["valor_pdf"]))
                 ]
-                if include_unchecked and corrected_cells:
+                if corrected_cells:
                     cells = (
                         "<tr>" + "".join(f"<td>{escape(finding[field])}</td>"
                                          for field in ("fila_pdf", "columna_pdf", "valor_pdf")) + "</tr>"
@@ -98,13 +105,19 @@ def main():
                         "<tr><th>Fila</th><th>Columna</th><th>Importe</th></tr>"
                         + "".join(cells) + "</table>"
                     )
+                heading = table_heading(original["transcription"])
+                if heading and not include_unchecked:
+                    annex, title = heading.split("\n", 1)
+                    references = NORMATIVE_HEADING_REFERENCE.findall(annex)
+                    heading = "\n".join([" ".join(references), NUMBER.sub(MARKER, title)])
                 row = original | {"transcription": text, "tables_html": tables,
-                                  "table_heading": table_heading(original["transcription"])}
+                                  "table_heading": heading}
                 cache = UNCHECKED_CACHE if include_unchecked else REVIEWED_CACHE
                 target = cache_path(cache, doc, 200, 7000, page)
                 write_atomic(target, json.dumps(row, ensure_ascii=False).encode())
             reports.append(dict(documento=doc.id, pagina=page, pdf_sha256=doc.sha256,
                                 url=f"{doc.url}#page={page}", copia_revisada=revised,
+                                sha256_extraccion_indexable=sha256(target.read_bytes()).hexdigest(),
                                 celdas_confirmadas=confirmed, celdas_reservadas=reserved,
                                 reserva_transcripcion=bool(reserved or schedule or continuation)))
     if used != set(review):
