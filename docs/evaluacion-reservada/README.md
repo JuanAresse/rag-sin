@@ -25,3 +25,7 @@ Las preguntas se construyeron leyendo las extracciones publicables de la revisi�
 6. Registrar por caso pregunta, revisión, configuración, pasajes y posiciones, respuesta, afirmaciones y citas, juicio de completitud, exactitud y respaldo de cada afirmación, error temporal o de cifra cuando corresponda, faltante, latencia y tokens/costo. Agregar resultados por categoría y habilidad, latencia p50/p95 y errores. Conservar salidas brutas y decisiones del evaluador con el hash del banco. Los resultados o fallas finales no deben reutilizarse para ajustar el sistema y volver a declarar una evaluación reservada sobre este mismo banco.
 
 No se ejecutaron consultas contra el buscador ni contra el generador al construir el banco. Los casos finales son nuevos respecto de los históricos y se diferencian por el hecho consultado y/o las relaciones documentales requeridas. La anotación se basa en la instantánea documental cerrada previamente; la evaluación de recuperación y de respuesta corresponde a tickets posteriores.
+
+## Revisión derivada del ticket #5
+
+La [publicación suplementaria](../recuperacion-semantica-sin.md) conserva la revisión documental usada para anotar este banco y agrega dos pasajes cotejados del mismo inventario bajo el alias `sin_portafolio_recuperacion` (revisión `fc6504b8a67a5cc9311bce2c`). Si se utiliza para la evaluación final, registrar esa revisión efectiva junto a la revisión base y las huellas congeladas. Las consultas y sus anotaciones se mantienen fijadas; no se emplearon para el ajuste de recuperación.

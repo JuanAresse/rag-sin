@@ -45,6 +45,8 @@ flowchart LR
 
 FastEmbed ejecuta MiniLM multilingüe en forma local. Cada pasaje publicado aporta un vector a una colección asociada a su revisión. Para preguntas temáticas, el buscador recupera hasta 20 candidatos de palabras y trigramas de Qdrant y hasta 20 candidatos densos. RRF ordena la unión y elimina duplicados. El reranking recibe hasta 40 candidatos y selecciona evidencia para los cinco pasajes de la respuesta. Las consultas con una norma, artículo, versión, cláusula, código, tabla o presupuesto con año usan la recuperación exacta y las reglas específicas de esas fuentes. Todas las rutas recuperan las citas desde los pasajes originales. Los vectores de tablas se calculan a partir de su texto sin cifras.
 
+La revisión `fc6504b8a67a5cc9311bce2c` agrega exclusivamente dos pasajes de cotejo documental a la revisión de cierre. La ruta temática combina el orden fusionado con el reranking por términos, amplía vocabulario administrativo y puede seleccionar un pasaje cercano del mismo PDF y revisión. Se mantienen el presupuesto final de cinco pasajes y las rutas estructuradas. El [informe de recuperación semántica](recuperacion-semantica-sin.md) conserva los resultados por familia, configuraciones, latencias y decisiones.
+
 ```mermaid
 flowchart TD
     A[Consulta] --> B{Referencias estructuradas}

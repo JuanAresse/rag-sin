@@ -1,0 +1,16 @@
+{
+  "sin-judicial-11": {
+    "motivo": "Ancla histórica precisada en evaluar_tanda_05_sin.py: incluye el apartado 4.10 para vincular la cantidad al Distrito 10.",
+    "ancla": "4.10) N° 10: tres en lo Civil, Comercial y Laboral"
+  },
+  "ampliada-05": {
+    "motivo": "La validación ampliada ya comprobó manualmente como evidencia equivalente el encabezado de la página física 1 que identifica el reglamento aprobado.",
+    "evidencia_alternativa": [
+      {
+        "documento": "104750-163286",
+        "pagina_pdf": 1,
+        "terminos": ["aprueba reglamento para el tramite de actuaciones administrativas"]
+      }
+    ]
+  }
+}

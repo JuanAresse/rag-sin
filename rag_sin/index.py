@@ -6,7 +6,7 @@ import json
 from math import log, sqrt
 import re
 import unicodedata
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
 from urllib.parse import urldefrag
 from uuid import NAMESPACE_URL, uuid5
 
@@ -87,11 +87,45 @@ DECISIVE_QUESTION = re.compile(
     r"(?:debe|debia|corresponde|tiene que) (?:comprobar|verificar|analizar))\b"
 )
 CONCLUSION = re.compile(r"(?im)^\s*(?:[IVXLCDM]+[\s.–—-]+)?CONCLUSI[ÓO]N(?:ES)?\b")
+# Normalized legal vocabulary for thematic queries. Add synonyms without removing user terms.
+THEMATIC_TERMS = (
+    (r"\b(?:ocult\w*|tach\w*|reservad\w*|protegidos?)\b", "información parcial excepciones"),
+    (r"\b(?:interrogaci[oó]n|interrogantes?)\b", "preguntas solicitud información"),
+    (r"\bdesestim\w*\b", "rechazo solicitud"),
+    (r"\b(?:mail|email|e-mail)\b", "correo electrónico"),
+    (r"\b(?:casas?|viviendas?)\b", "inmobiliario inmueble"),
+    (r"\b(?:autos?|automoviles?)\b", "patente vehículos"),
+    (r"\brentas\b", "administración provincial impuestos"),
+    (r"\bidentidad provincial\b", "id ciudadana"),
+    (r"\b(?:agrand\w*|ampliacion\w*)\b", "ampliaciones reformas construcción inmueble"),
+    (r"\b(?:deriv\w*|reenvi\w*)\b", "remitir actuaciones"),
+    (r"\b(?:descont\w*|deduc\w*)\b", "retención aportes"),
+    (r"\bprestamo de uso\b", "comodato"),
+    (r"\b(?:retirad\w*|jubil\w*)\b", "jubilados pensionados"),
+    (r"\b(?:traspas\w*)\b", "transferencia acta"),
+    (r"\bcontaduria\b", "inspección contable"),
+    (r"\b(?:reproduccion|fotocopia)\b", "copia actuaciones expediente"),
+    (r"\b(?:fallos?|sentencias?)\b", "decisiones judiciales"),
+    (r"\b(?:intermediari\w*|corredor\w*)\b", "productor intermediación"),
+    (r"\bseguros?\b", "aseguradoras productores seguros"),
+    (r"\b(?:aval\w*|fianz\w*|caucion\w*)\b", "garantías aval bancario caución"),
+    (r"\bobra social provincial\b", "instituto autárquico provincial obra social iapos afiliación"),
+    (r"\b(?:comunicar\w*|comunicacion\w*)\b", "notificar notificación"),
+    (r"\bpersonalidad propia\b", "personalidad jurídica"),
+    (r"\bcanaliz\w*\b", "tramitar remitir"),
+    (r"\bextend\w*\b.*\b(?:plazo|tiempo)\b", "prórroga plazo"),
+    (r"\b(?:aceptad\w*|aceptacion)\b.*\b(?:silencio|sin manifest\w*)\b", "aceptación tácita"),
+    (r"\b(?:servicios?|prestaciones?)\b.*\b(?:internet|en linea)\b", "servicios digitales"),
+    (r"\b(?:exterior|extranjero\w*)\b", "sujetos no residentes"),
+)
+
+
 RANK_STOP = STOP_WORDS | {
     "articulo", "ley", "leyes", "norma", "texto", "ordenado", "actualizado", "hasta", "cual",
     "cuales", "cuantas", "cuantos", "judicial", "judiciales", "esa", "esas", "esta",
 }
 CANDIDATE_LIMIT = 20
+SEMANTIC_RERANK_LIMIT = 16
 EXPLICIT_SOURCE = re.compile(r"\bseg[uú]n\s+(?:la\s+|el\s+)?", re.I)
 
 
@@ -130,6 +164,19 @@ def search_vectors(text: str) -> dict[str, models.SparseVector]:
     grams = (word[i:i + 3] for word in padded_words for i in range(len(word) - 2))
     numbers = {match.group("numero").replace(".", "") for match in NORM_NUMBER.finditer(text)}
     return {"lexica": _sparse([*words, *sorted(numbers)]), "trigramas": _sparse(grams)}
+
+
+def sparse_candidates(client: QdrantClient, collection: str, vectors: dict,
+                      count: int, filters=None) -> list:
+    fields = [models.Prefetch(query=vector, using=name, filter=filters, limit=count * 4)
+              for name, vector in vectors.items() if vector.indices]
+    if not fields:
+        return []
+    if len(fields) == 1:
+        return client.query_points(collection, query=fields[0].query, using=fields[0].using,
+                                   query_filter=filters, limit=count, with_payload=True).points
+    return client.query_points(collection, prefetch=fields, query=models.FusionQuery(fusion=models.Fusion.RRF),
+                               limit=count, with_payload=True).points
 
 
 def main_reference(title: str) -> str | None:
@@ -266,6 +313,12 @@ def _search_text(passage: Passage) -> str:
     return f"{passage.title}\n{article}\n{passage.text}"
 
 
+def _thematic_query(question: str) -> str:
+    normalized = " ".join(_words(question))
+    matches = [terms for pattern, terms in THEMATIC_TERMS if re.search(pattern, normalized)]
+    return " ".join([question, *matches])
+
+
 def _fiscal_table_query(question: str) -> tuple[str, list[str]]:
     query = " ".join(_words(question))
     phrases = [phrase for pattern, phrase in FISCAL_TERMS if re.search(pattern, query)]
@@ -324,10 +377,17 @@ def published_collection(client: QdrantClient, alias: str) -> str:
 
 
 class Index:
-    def __init__(self, client: QdrantClient, alias: str = ALIAS, dense: DenseIndex | None = None):
+    def __init__(self, client: QdrantClient, alias: str = ALIAS, dense: DenseIndex | None = None,
+                 semantic_ranker: Callable[[str, list[str]], Iterable[float]] | None = None,
+                 balance_thematic: bool = True, contextual_expansion: bool = True,
+                 expand_terms: bool = True):
         self.client = client
         self.alias = alias
         self.dense = dense
+        self.semantic_ranker = semantic_ranker
+        self.balance_thematic = balance_thematic
+        self.contextual_expansion = contextual_expansion
+        self.expand_terms = expand_terms
 
     def publish(self, passages: list[Passage], documents: list[IndexedDocument] | None = None) -> dict:
         catalog = _documents_from_passages(passages) if documents is None else documents
@@ -413,7 +473,7 @@ class Index:
             raise IndexUnavailable("El índice necesita reconstruirse para consultar su inventario")
         return sorted(entries, key=lambda entry: (entry["titulo"].casefold(), entry["documento"]))
 
-    def search(self, question: str, limit: int = 5) -> list[dict]:
+    def search(self, question: str, limit: int = 5, *, rerank: bool = True, expand: bool = True) -> list[dict]:
         collection = published_collection(self.client, self.alias)
         if not self.client.collection_exists(collection):
             raise IndexEmpty("Todavía no hay un índice judicial publicado")
@@ -463,6 +523,8 @@ class Index:
         codes = set(CODE_QUERY.findall(question))
         years = set(FISCAL_YEAR.findall(question))
         explicit_table = bool(TABLE_QUERY.search(question))
+        if explicit_table and re.search(r"\bactividades?\b", question, re.I):
+            codes.update(re.findall(r"\bn[uú]mero\s+(\d{4,})\b", question, re.I))
         personnel_table = bool(PERSONNEL_TABLE.search(question))
         fiscal_query, fiscal_phrases = _fiscal_table_query(question)
         budget = "presupuesto" in fiscal_query.split()
@@ -472,21 +534,14 @@ class Index:
             refs or version or articles or clauses or codes or explicit_table or personnel_table or (budget and years)
         )
         dense_vector = self.dense.query_vector(question) if self.dense and not structured else None
+        rank_question = question
+        if dense_vector is not None and expand and self.expand_terms:
+            rank_question = _thematic_query(question)
+            vectors = {name: vector for name, vector in search_vectors(rank_question).items() if vector.indices}
 
         def retrieve(filter_=None, count=candidate_limit, query_vectors=None):
             selected_vectors = vectors if query_vectors is None else query_vectors
-            fields = [models.Prefetch(query=vector, using=name, filter=filter_, limit=count * 4)
-                      for name, vector in selected_vectors.items() if vector.indices]
-            if len(fields) == 1:
-                found = self.client.query_points(
-                    collection, query=fields[0].query, using=fields[0].using,
-                    query_filter=filter_, limit=count, with_payload=True,
-                ).points
-            else:
-                found = self.client.query_points(
-                    collection, prefetch=fields, query=models.FusionQuery(fusion=models.Fusion.RRF),
-                    limit=count, with_payload=True,
-                ).points
+            found = sparse_candidates(self.client, collection, selected_vectors, count, filter_)
             if dense_vector is not None and query_vectors is None:
                 return self.dense.fuse(collection, dense_vector, found, filter_, count)
             return found
@@ -603,7 +658,9 @@ class Index:
         if budget_amount and fiscal_documents:
             scoped = [row for row in candidates if row["document_id"] in fiscal_documents]
             candidates = scoped or candidates
-        ranked = _rerank(question, candidates)
+        ranked = _rerank(rank_question, candidates) if rerank else candidates
+        if rerank and dense_vector is not None:
+            ranked = self._rank_thematic(question, candidates, ranked)
         required = []
         evidence_groups = [[point] for point in preferred] + article_groups
         if len(groups) > 1:
@@ -623,7 +680,7 @@ class Index:
             required_ids = {row["id"] for row in required}
             ranked = required + [row for row in ranked if row["id"] not in required_ids]
         selected = ranked[:limit]
-        if selected and limit > 1:
+        if expand and selected and limit > 1:
             anchor = next((
                 i for i, row in enumerate(selected[:2])
                 if row.get("continuation") and (i == 0 or row.get("norma_referencia") in refs)
@@ -635,7 +692,53 @@ class Index:
                 if neighbor and len(required) < limit and all(row["id"] != neighbor["id"] for row in selected):
                     position = min(max(anchor + 1, len(required)), limit - 1)
                     selected.insert(position, neighbor)
+        if expand and self.contextual_expansion and dense_vector is not None and limit >= 3 and selected:
+            selected = selected[:limit]
+            if complement := self._nearby_context(collection, vectors, selected):
+                selected = selected[:limit - 1] + [complement]
         return selected[:limit]
+
+    def _rank_thematic(self, question, candidates, ranked):
+        if self.balance_thematic:
+            lexical_ranks = {row["id"]: rank for rank, row in enumerate(ranked, 1)}
+            fused_ranks = {row["id"]: rank for rank, row in enumerate(candidates, 1)}
+            ranked = sorted(candidates, key=lambda row: (
+                0.7 / (4 + fused_ranks[row["id"]]) + 0.3 / (4 + lexical_ranks[row["id"]])
+            ), reverse=True)
+        if self.semantic_ranker and ranked:
+            shortlist = candidates[:SEMANTIC_RERANK_LIMIT]
+            documents = [f"{row['title']}\n{row['text']}" for row in shortlist]
+            scored = list(zip(shortlist, self.semantic_ranker(question, documents), strict=True))
+            semantic = [row for row, _ in sorted(scored, key=lambda item: item[1], reverse=True)]
+            semantic_ids = {row["id"] for row in semantic}
+            ranked = semantic + [row for row in ranked if row["id"] not in semantic_ids]
+        return ranked
+
+    def _nearby_context(self, collection, vectors, selected):
+        """Find one additional page in an anchor's document and observed revision."""
+        represented = {(row["document_id"], row["page"]) for row in selected}
+        for anchor in selected[:2]:
+            scope = models.Filter(must=[
+                models.FieldCondition(key="document_id", match=models.MatchValue(value=anchor["document_id"])),
+                models.FieldCondition(key="revision", match=models.MatchValue(value=anchor["revision"])),
+                models.FieldCondition(key="page", range=models.Range(
+                    gte=max(1, anchor["page"] - 2), lte=anchor["page"] + 2)),
+            ])
+            nearby = sparse_candidates(self.client, collection, vectors, 6, scope)
+            complement = next((point for point in nearby
+                               if (point.payload["document_id"], point.payload["page"]) not in represented), None)
+            if complement is None:
+                adjacent, _ = self.client.scroll(collection, scroll_filter=scope, limit=16,
+                                                 with_payload=True, with_vectors=False)
+                eligible = [point for point in adjacent
+                            if (point.payload["document_id"], point.payload["page"]) not in represented]
+                # When the text has no lexical overlap, prefer the nearest physical page.
+                complement = min(eligible, key=lambda point: (
+                    abs(point.payload["page"] - anchor["page"]), point.payload["page"], str(point.id)
+                ), default=None)
+            if complement:
+                return dict(complement.payload, id=str(complement.id))
+        return None
 
     def _article_neighbor(self, collection: str, first: dict) -> dict | None:
         if not first["article"] or "continuation" not in first or first.get("kind") != "articulo":

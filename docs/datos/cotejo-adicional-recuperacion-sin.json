@@ -1,0 +1,96 @@
+{
+  "revision_base": "ac805991428a8465c33be95f",
+  "snapshot_sha256": "38c17c495fb5c94ac9c5fd6d892c35ac0b4707e351574e595b38476e365a6472",
+  "tablas": [
+    {
+      "documento": "334579-1639840",
+      "pagina_pdf": 258,
+      "pdf_sha256": "e89d46f79c2cadbb9d189fb8f8b008f5dafe85d9b332069683ea616e239a0926",
+      "extraccion_origen_sha256": "b82cacd32436665fc2a14bc16db525aed963c42def80bd9b8f0969eee2888981",
+      "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1639840&item=334579&cod=282d7746945a14b348be33169fc63829#page=258",
+      "metodo": "Cotejo visual de la página física completa del PDF original identificado por SHA-256.",
+      "tabla": 1,
+      "columna": 1,
+      "rotulo_columna": "Código de actividad (primera columna física)",
+      "filas": [
+        {
+          "fila": 1,
+          "descripcion": "Tapizado y retapizado de automotores",
+          "valor": "452500"
+        },
+        {
+          "fila": 2,
+          "descripcion": "Reparación y pintura de carrocerías; colocación y reparación de guardabarros y protecciones exteriores",
+          "valor": "452600"
+        },
+        {
+          "fila": 3,
+          "descripcion": "Instalación y reparación de caños de escape y radiadores",
+          "valor": "452700"
+        },
+        {
+          "fila": 4,
+          "descripcion": "Mantenimiento y reparación de frenos y embragues",
+          "valor": "452800"
+        },
+        {
+          "fila": 5,
+          "descripcion": "Instalación y reparación de equipos de GNC",
+          "valor": "452910"
+        },
+        {
+          "fila": 6,
+          "descripcion": "Mantenimiento y reparación del motor n.c.p.; mecánica integral",
+          "valor": "452990"
+        },
+        {
+          "fila": 7,
+          "descripcion": "Venta al por mayor de partes, piezas y accesorios de vehículos automotores",
+          "valor": "453100"
+        },
+        {
+          "fila": 8,
+          "descripcion": "Venta al por menor de cámaras y cubiertas",
+          "valor": "453210"
+        },
+        {
+          "fila": 9,
+          "descripcion": "Venta al por menor de baterías",
+          "valor": "453220"
+        },
+        {
+          "fila": 10,
+          "descripcion": "Venta al por menor de partes, piezas y accesorios nuevos n.c.p.",
+          "valor": "453291"
+        },
+        {
+          "fila": 11,
+          "descripcion": "Venta al por menor de partes, piezas y accesorios usados n.c.p.",
+          "valor": "453292"
+        },
+        {
+          "fila": 12,
+          "descripcion": "Venta de motocicletas y de sus partes, piezas y accesorios, excepto en comisión",
+          "valor": "454011"
+        },
+        {
+          "fila": 13,
+          "descripcion": "Venta al por mayor de tejidos (telas)",
+          "valor": "464111"
+        }
+      ]
+    }
+  ],
+  "prosa": [
+    {
+      "documento": "118150-239213",
+      "pagina_pdf": 3,
+      "pdf_sha256": "857dfe9d60a86b19fc4afd6d3361f4d1925abe19f75db0fea8d87964d75d2d8b",
+      "extraccion_origen_sha256": "6e43ab5a83b33227b4e0622398617a4602011661cd7e702644e70cd844ed6fdd",
+      "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=239213&item=118150&cod=69157fdc4bf744468ac82896aa4e27b5#page=3",
+      "metodo": "Cotejo visual de la página física completa del PDF original identificado por SHA-256.",
+      "seccion": "II. Consideraciones y opinión legal, primer párrafo",
+      "texto": "En efecto, la petición de acceso a la información pública, de conformidad con lo que dispone el art. 21 del decreto 692/09, debe ser respondida en un plazo de 20 días hábiles, y habiendo sido recibida por el sujeto que posee la información/sujeto obligado (Mesa de Entradas del Ministerio de Aguas, Servicios Públicos y Medio Ambiente) en fecha 20/12/2012 (fs. 02 vta.), el plazo de respuesta vencía en fecha 23/01/2013, con posibilidad incluso de requerir prórroga conforme lo dispone el mismo artículo."
+    }
+  ]
+}

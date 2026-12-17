@@ -123,3 +123,74 @@ def test_api_usa_la_coleccion_densa_publicada_si_no_se_desactiva(monkeypatch, pr
 
         assert response.status_code == 200
         assert [hit["documento"] for hit in response.json()["pasajes_recuperados"]] == expected
+
+def test_reranking_semantico_prioriza_el_pasaje_pertinente_y_conserva_su_cita():
+    question = "¿Puedo pedir una copia de los papeles del gobierno?"
+    calls = []
+
+    def embed(texts):
+        for text in texts:
+            yield [1.0, 0.0] if text == question or "acceso documental" in text else [0.0, 1.0]
+
+    def score(query, documents):
+        calls.append(query)
+        return [10.0 if "acceso documental" in text else -10.0 for text in documents]
+
+    passages = [
+        Passage(str(i), f"Ley {12000 + i}", "a", "1", 1, f"https://example.org/{i}#page=1",
+                "Papeles del gobierno. Copia de documentos para uso administrativo.")
+        for i in range(1, 8)
+    ]
+    passages.append(Passage("8", "Ley 12008", "b", "2", 3, "https://example.org/8#page=3",
+                            "Se garantiza el acceso documental a la ciudadanía."))
+    with closing(QdrantClient(":memory:")) as database:
+        lexical = Index(database)
+        lexical.publish(passages)
+        dense = DenseIndex(database, embed, size=2)
+        dense.prepare(lexical.alias)
+        ranked = Index(database, dense=dense, semantic_ranker=score,
+                       balance_thematic=False, contextual_expansion=False, expand_terms=False)
+        hits = ranked.search(question)
+
+        assert calls == [question]
+        assert len(hits) == 5
+        assert hits[0]["document_id"] == "8"
+        assert hits[0]["url"] == "https://example.org/8#page=3"
+        assert hits[0]["revision"] == "b"
+        ranked.search("Según la Ley 12001, ¿qué dispone el artículo 1?")
+        assert calls == [question]
+
+def test_expansion_tematica_incorpora_contexto_de_la_misma_revision():
+    question = "¿Cómo puedo acceder al expediente?"
+
+    def embed(texts):
+        for text in texts:
+            if "constancia" in text:
+                yield [0.0, 1.0]
+            elif "otro trámite" in text:
+                yield [0.8, 0.6]
+            else:
+                yield [1.0, 0.0]
+
+    passages = [
+        Passage("1", "Dictamen 1", "a", None, 1, "https://example.org/1#page=1",
+                "Cómo puedo acceder al expediente: se admite el pedido de información."),
+        Passage("1", "Dictamen 1", "a", None, 2, "https://example.org/1#page=2",
+                "La constancia se entrega por escrito."),
+        Passage("2", "Dictamen 2", "b", None, 1, "https://example.org/2#page=1",
+                "Acceder al expediente de otro trámite."),
+        Passage("3", "Dictamen 3", "c", None, 1, "https://example.org/3#page=1",
+                "Acceder a otro trámite administrativo."),
+    ]
+    with closing(QdrantClient(":memory:")) as database:
+        lexical = Index(database)
+        lexical.publish(passages)
+        dense = DenseIndex(database, embed, size=2)
+        dense.prepare(lexical.alias)
+        index = Index(database, dense=dense, expand_terms=False)
+        initial = index.search(question, limit=3, expand=False)
+        assert {p["document_id"] for p in initial} == {"1", "2", "3"}
+        assert any(p["document_id"] == "1" for p in initial[:2])
+        expanded = index.search(question, limit=3)
+        assert expanded[:2] == initial[:2]
+        assert (expanded[2]["document_id"], expanded[2]["page"], expanded[2]["revision"]) == ("1", 2, "a")

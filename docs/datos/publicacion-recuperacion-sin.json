@@ -1,0 +1,38 @@
+{
+  "revision_base": "ac805991428a8465c33be95f",
+  "revision": "fc6504b8a67a5cc9311bce2c",
+  "alias": "sin_portafolio_recuperacion",
+  "pasajes_base": 4959,
+  "pasajes_adicionales": 2,
+  "pasajes": 4961,
+  "modelo": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "denso": {
+    "origen": "sin_judicial_fc6504b8a67a5cc9311bce2c",
+    "coleccion": "sin_judicial_fc6504b8a67a5cc9311bce2c_minilm_multilingue_v1",
+    "reutilizada": false,
+    "pasajes": 4961,
+    "ids_iguales": true
+  },
+  "cotejo_sha256": "a5e6f449496c3f0b84816936eec73b915b631ee596c32e2ec8335e09cceda0d6",
+  "snapshot_sha256": "38c17c495fb5c94ac9c5fd6d892c35ac0b4707e351574e595b38476e365a6472",
+  "reutilizada": false,
+  "republicacion": {
+    "revision_base": "ac805991428a8465c33be95f",
+    "revision": "fc6504b8a67a5cc9311bce2c",
+    "alias": "sin_portafolio_recuperacion",
+    "pasajes_base": 4959,
+    "pasajes_adicionales": 2,
+    "pasajes": 4961,
+    "reutilizada": true,
+    "modelo": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "denso": {
+      "origen": "sin_judicial_fc6504b8a67a5cc9311bce2c",
+      "coleccion": "sin_judicial_fc6504b8a67a5cc9311bce2c_minilm_multilingue_v1",
+      "reutilizada": true,
+      "pasajes": 4961,
+      "ids_iguales": true
+    },
+    "cotejo_sha256": "a5e6f449496c3f0b84816936eec73b915b631ee596c32e2ec8335e09cceda0d6",
+    "snapshot_sha256": "38c17c495fb5c94ac9c5fd6d892c35ac0b4707e351574e595b38476e365a6472"
+  }
+}

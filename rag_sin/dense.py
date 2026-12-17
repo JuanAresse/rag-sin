@@ -7,6 +7,7 @@ from qdrant_client import QdrantClient, models
 
 
 MODEL = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+RERANK_MODEL = "BAAI/bge-reranker-v2-m3-int8"
 LAYOUT = "minilm_multilingue_v1"
 RRF_K = 60
 FILTER_FIELDS = (
@@ -116,3 +117,10 @@ class DenseIndex:
         if not all(point_id in points for point_id in ranked):
             raise DenseUnavailable("La colección densa contiene pasajes ajenos a la revisión publicada")
         return [points[point_id] for point_id in ranked]
+
+
+def local_semantic_ranker():
+    from fastembed.rerank.cross_encoder import TextCrossEncoder
+
+    model = TextCrossEncoder(RERANK_MODEL, cache_dir=".data/fastembed", threads=4, lazy_load=True)
+    return partial(model.rerank, batch_size=8)
