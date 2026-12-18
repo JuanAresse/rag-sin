@@ -28,7 +28,7 @@ Con el índice local publicado y la variable del proveedor configurada:
 
 ```powershell
 $env:HF_HUB_OFFLINE = '1'
-python -X utf8 scripts/evaluar_respuestas_sin.py --final --workers 4 --output .data/cierre-sin/evaluacion-final.json
+python -X utf8 scripts/evaluar_respuestas_sin.py --final --version-banco 2 --workers 4 --output .data/cierre-sin/evaluacion-final-v2.json
 ```
 
 Ejecutar una sola evaluación por configuración congelada. Si se interrumpe, reanudar usando el mismo archivo, commit y parámetros. Registrar las métricas y publicar los fallos sin usar los casos reservados para ajustar el sistema. Los criterios del ticket #10 son 80/80 regresiones con evidencia completa, 34/40 respondibles finales con evidencia completa entre cinco pasajes y 19/20 insuficiencias correctamente identificadas. El informe también registra la corrección de las respuestas y las citas.

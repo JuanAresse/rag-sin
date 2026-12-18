@@ -61,7 +61,7 @@ def development_bank():
                 yield 'insuficiencia', case, registry['reanotaciones'].get(case['id'], {})
 
 
-def final_bank(version=1):
+def final_bank(version=2):
     from scripts.verificar_banco_reservado_sin import main as verify
     verify(version)
     yield from (entry for entry in development_cases() if entry[0] == 'regresion')
@@ -224,7 +224,7 @@ def main():
     parser.add_argument('--output', required=True, type=Path)
     parser.add_argument('--workers', type=int, default=4)
     parser.add_argument('--final', action='store_true', help='Evaluación reservada de configuración congelada')
-    parser.add_argument('--version-banco', type=int, choices=[1, 2], default=1,
+    parser.add_argument('--version-banco', type=int, choices=[1, 2], default=2,
                         help='Versión congelada del banco final')
     parser.add_argument('--revisiones', type=Path, help='Revisiones de respuestas concretas, vinculadas por SHA-256')
     parser.add_argument('--rates', nargs=3, type=float, default=(0.003, 0.15, 0.6), metavar=('HIT', 'MISS', 'OUTPUT'))
@@ -256,7 +256,8 @@ def main():
         if args.final:
             if physical != 'sin_judicial_fc6504b8a67a5cc9311bce2c':
                 parser.error('La revisión física no coincide con la configuración final')
-            meta.update(commit=frozen_commit, presupuesto_pasajes=5,
+            meta.update(commit=frozen_commit, presupuesto_pasajes=5, version_banco=args.version_banco,
+                        banco_expuesto=args.version_banco == 1,
                         configuracion={'modelo': FLASH, 'embedding': MODEL, 'hibrida': True,
                                        'descomposicion': True, 'relaciones': True, 'busqueda_adicional': True},
                         dependencias={name: version(name) for name in ('fastapi', 'langgraph', 'qdrant-client', 'fastembed', 'httpx')},
@@ -267,7 +268,8 @@ def main():
         if args.output.exists():
             prior = read_json(args.output)
             keys = ('coleccion', 'modelo', 'auditor', 'tarifas_usd_millon', 'bancos_sha256', 'workers')
-            for key in (*keys, 'commit', 'banco_final_sha256', 'configuracion', 'dependencias', 'qdrant_servidor'):
+            for key in (*keys, 'commit', 'banco_final_sha256', 'version_banco', 'banco_expuesto',
+                        'configuracion', 'dependencias', 'qdrant_servidor'):
                 if prior.get(key) != meta.get(key):
                     raise ValueError(f'La corrida anterior difiere en {key}')
             meta = {key: prior[key] for key in meta}

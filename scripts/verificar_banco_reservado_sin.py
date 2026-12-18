@@ -121,6 +121,9 @@ def main(version=1):
         previous_bank = RESERVED / "banco-final.json"
         assert manifest["sha256_banco_previo"] == digest(previous_bank)
         development_questions.update(normalize(row["pregunta"]) for row in read(previous_bank)["casos"])
+        development_result = DATA / "evaluacion-recuperacion-v2-dev.json"
+        if development_result.exists():
+            development_questions.update(normalize(row["pregunta"]) for row in read(development_result)["casos"])
 
     cases = bank["casos"]
     assert len(cases) == len({case["id"] for case in cases}) == 60

@@ -745,16 +745,13 @@ class Index:
                               "pasaje_relacion": source, "candidatos": len(hits)})
             return hits
 
-        def include(hit, source_scope=None):
+        def include(hit):
             if hit["id"] in {row["id"] for row in selected}:
                 protected.add(hit["id"])
                 return
             if len(selected) >= limit:
-                replaceable = [i for i in range(len(selected) - 1, 0, -1)
-                               if selected[i]["id"] not in protected]
-                replace = next((i for i in replaceable if source_scope
-                                and not matches_reference(selected[i], *source_scope)),
-                               next(iter(replaceable), None))
+                replace = next((i for i in range(len(selected) - 1, 0, -1)
+                                if selected[i]["id"] not in protected), None)
                 if replace is None:
                     return
                 selected.pop(replace)
@@ -797,18 +794,6 @@ class Index:
                                  and (len(articles) != 1 or row.get("article") in articles)), None)
                 if existing:
                     protected.add(existing["id"])
-                    if not articles and not version and len(branches) <= 3:
-                        # An act may be represented by background text while the
-                        # operative fact remains outside the initial shortlist.
-                        scoped = extra("descomposicion", question, scope)
-                        terms = _rank_terms(_words(question))
-                        represented = [row for row in selected if matches_reference(row, reference, year)]
-                        best_coverage = max(len(terms & _rank_terms(_words(row["text"])))
-                                            for row in represented)
-                        candidate = next((row for row in scoped[:3]
-                                          if len(terms & _rank_terms(_words(row["text"]))) > best_coverage), None)
-                        if candidate:
-                            include(candidate, (reference, year))
                 elif hits := extra("descomposicion", question, scope):
                     include(hits[0])
                 allowed_years = {branch_year for ref, branch_year in branches if ref == reference}
@@ -824,7 +809,7 @@ class Index:
             if len(clauses) > 1:
                 common_scope = []
                 sources = Counter((row.get("norma_referencia"), row.get("norma_anio"))
-                                  for row in selected if row.get("norma_referencia"))
+                                  for row in selected[:3] if row.get("norma_referencia"))
                 if sources:
                     (reference, year), count = sources.most_common(1)[0]
                 else:
@@ -843,17 +828,11 @@ class Index:
                     def coverage(row):
                         return len(terms & _rank_terms(_words(row["text"])))
                     existing = max(selected, key=coverage, default=None)
-                    if common_scope:
-                        hits = extra("descomposicion", _thematic_query(clause), common_scope)
-                        candidate = next((row for row in hits if coverage(row) > 0), None)
-                        if candidate:
-                            include(candidate)
-                            continue
                     if existing and coverage(existing) >= max(2, len(terms) // 2):
                         protected.add(existing["id"])
                         continue
                     query = _thematic_query(question + " " + clause)
-                    hits = extra("descomposicion", query, [])
+                    hits = extra("descomposicion", query, common_scope)
                     candidate = max(hits[:5], key=coverage, default=None)
                     if candidate and coverage(candidate) > (coverage(existing) if existing else 0):
                         include(candidate)

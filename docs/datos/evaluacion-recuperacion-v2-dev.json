@@ -17,14 +17,14 @@
     "multietapa": {
       "aciertos": 117,
       "total": 121,
-      "p95_ms": 300.325
+      "p95_ms": 295.448
     }
   },
   "bancos_tematicos": {
     "multietapa": {
       "aciertos": 37,
       "total": 41,
-      "p95_ms": 338.831
+      "p95_ms": 345.481
     }
   },
   "bancos_sha256": {
@@ -41,28 +41,28 @@
       "multietapa": {
         "aciertos": 80,
         "total": 80,
-        "p95_ms": 241.66
+        "p95_ms": 248.277
       }
     },
     "evaluacion-hibrida-sin.json": {
       "multietapa": {
         "aciertos": 17,
         "total": 18,
-        "p95_ms": 297.797
+        "p95_ms": 346.524
       }
     },
     "evaluacion-hibrida-candidatos-sin.json": {
       "multietapa": {
         "aciertos": 9,
         "total": 11,
-        "p95_ms": 359.523
+        "p95_ms": 309.259
       }
     },
     "evaluacion-hibrida-ajuste-sin.json": {
       "multietapa": {
         "aciertos": 11,
         "total": 12,
-        "p95_ms": 340.683
+        "p95_ms": 305.531
       }
     }
   },
@@ -71,217 +71,217 @@
       "multietapa": {
         "aciertos": 16,
         "total": 16,
-        "p95_ms": 264.378
+        "p95_ms": 234.659
       }
     },
     "texto": {
       "multietapa": {
         "aciertos": 3,
         "total": 3,
-        "p95_ms": 198.827
+        "p95_ms": 164.987
       }
     },
     "tabla": {
       "multietapa": {
         "aciertos": 8,
         "total": 8,
-        "p95_ms": 278.442
+        "p95_ms": 243.691
       }
     },
     "comparacion": {
       "multietapa": {
         "aciertos": 7,
         "total": 7,
-        "p95_ms": 234.035
+        "p95_ms": 281.585
       }
     },
     "parafrasis": {
       "multietapa": {
         "aciertos": 20,
         "total": 22,
-        "p95_ms": 319.617
+        "p95_ms": 352.086
       }
     },
     "decreto": {
       "multietapa": {
         "aciertos": 7,
         "total": 7,
-        "p95_ms": 212.029
+        "p95_ms": 192.423
       }
     },
     "resolucion": {
       "multietapa": {
         "aciertos": 5,
         "total": 5,
-        "p95_ms": 151.883
+        "p95_ms": 132.15
       }
     },
     "disposicion": {
       "multietapa": {
         "aciertos": 4,
         "total": 4,
-        "p95_ms": 91.61
+        "p95_ms": 108.743
       }
     },
     "dictamen": {
       "multietapa": {
         "aciertos": 4,
         "total": 4,
-        "p95_ms": 193.713
+        "p95_ms": 138.178
       }
     },
     "ley": {
       "multietapa": {
         "aciertos": 3,
         "total": 3,
-        "p95_ms": 193.136
+        "p95_ms": 181.201
       }
     },
     "anexo": {
       "multietapa": {
         "aciertos": 3,
         "total": 3,
-        "p95_ms": 187.254
+        "p95_ms": 176.461
       }
     },
     "articulo": {
       "multietapa": {
         "aciertos": 5,
         "total": 5,
-        "p95_ms": 174.666
+        "p95_ms": 172.761
       }
     },
     "lista": {
       "multietapa": {
         "aciertos": 1,
         "total": 1,
-        "p95_ms": 241.351
+        "p95_ms": 260.067
       }
     },
     "procedimiento": {
       "multietapa": {
         "aciertos": 1,
         "total": 1,
-        "p95_ms": 129.95
+        "p95_ms": 147.732
       }
     },
     "definicion": {
       "multietapa": {
         "aciertos": 1,
         "total": 1,
-        "p95_ms": 169.86
+        "p95_ms": 197.341
       }
     },
     "referencia": {
       "multietapa": {
         "aciertos": 7,
         "total": 7,
-        "p95_ms": 211.208
+        "p95_ms": 243.222
       }
     },
     "condicion": {
       "multietapa": {
         "aciertos": 1,
         "total": 1,
-        "p95_ms": 235.666
+        "p95_ms": 247.668
       }
     },
     "cruce": {
       "multietapa": {
         "aciertos": 2,
         "total": 2,
-        "p95_ms": 208.875
+        "p95_ms": 105.948
       }
     },
     "codigo": {
       "multietapa": {
         "aciertos": 1,
         "total": 1,
-        "p95_ms": 90.316
+        "p95_ms": 117.414
       }
     },
     "presupuesto": {
       "multietapa": {
         "aciertos": 2,
         "total": 2,
-        "p95_ms": 199.543
+        "p95_ms": 156.644
       }
     },
     "organismo": {
       "multietapa": {
         "aciertos": 1,
         "total": 1,
-        "p95_ms": 133.634
+        "p95_ms": 121.129
       }
     },
     "planilla": {
       "multietapa": {
         "aciertos": 1,
         "total": 1,
-        "p95_ms": 144.704
+        "p95_ms": 94.322
       }
     },
     "alcance": {
       "multietapa": {
         "aciertos": 1,
         "total": 1,
-        "p95_ms": 118.597
+        "p95_ms": 74.519
       }
     },
     "incompatibilidad": {
       "multietapa": {
         "aciertos": 1,
         "total": 1,
-        "p95_ms": 94.18
+        "p95_ms": 122.94
       }
     },
     "autoridad historica": {
       "multietapa": {
         "aciertos": 1,
         "total": 1,
-        "p95_ms": 128.634
+        "p95_ms": 78.251
       }
     },
     "competencia de rechazo": {
       "multietapa": {
         "aciertos": 1,
         "total": 1,
-        "p95_ms": 130.75
+        "p95_ms": 136.988
       }
     },
     "tramite en un expediente": {
       "multietapa": {
         "aciertos": 1,
         "total": 1,
-        "p95_ms": 184.014
+        "p95_ms": 106.82
       }
     },
     "criterio de un dictamen": {
       "multietapa": {
         "aciertos": 1,
         "total": 1,
-        "p95_ms": 135.454
+        "p95_ms": 89.573
       }
     },
     "participacion ciudadana": {
       "multietapa": {
         "aciertos": 1,
         "total": 1,
-        "p95_ms": 125.877
+        "p95_ms": 110.191
       }
     },
     "referencia entre normas": {
       "multietapa": {
         "aciertos": 1,
         "total": 1,
-        "p95_ms": 108.113
+        "p95_ms": 108.358
       }
     },
     "tematica": {
       "multietapa": {
         "aciertos": 6,
         "total": 8,
-        "p95_ms": 365.73
+        "p95_ms": 304.929
       }
     }
   },
@@ -297,7 +297,7 @@
           "posiciones": [
             1
           ],
-          "ms": 99.184,
+          "ms": 162.174,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -360,7 +360,7 @@
           "posiciones": [
             1
           ],
-          "ms": 137.518,
+          "ms": 137.959,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -423,7 +423,7 @@
           "posiciones": [
             1
           ],
-          "ms": 154.421,
+          "ms": 200.303,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -486,7 +486,7 @@
           "posiciones": [
             1
           ],
-          "ms": 97.452,
+          "ms": 182.83,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -549,25 +549,8 @@
           "posiciones": [
             1
           ],
-          "ms": 314.904,
-          "busquedas_adicionales": [
-            {
-              "etapa": "descomposicion",
-              "consulta": "¿Qué circuito integra el Distrito Judicial 25 creado por la reforma",
-              "filtro": {
-                "must": [
-                  {
-                    "key": "norma_referencia",
-                    "match": {
-                      "value": "ley:14500"
-                    }
-                  }
-                ]
-              },
-              "pasaje_relacion": null,
-              "candidatos": 20
-            }
-          ],
+          "ms": 209.906,
+          "busquedas_adicionales": [],
           "top5": [
             {
               "id": "4dec70a4-cb02-5273-8ea4-d48794ffcd62",
@@ -630,7 +613,7 @@
             2,
             1
           ],
-          "ms": 154.449,
+          "ms": 216.63,
           "busquedas_adicionales": [
             {
               "etapa": "relaciones",
@@ -710,7 +693,7 @@
           "posiciones": [
             1
           ],
-          "ms": 93.631,
+          "ms": 86.37,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -773,7 +756,7 @@
           "posiciones": [
             1
           ],
-          "ms": 185.734,
+          "ms": 145.532,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -836,7 +819,7 @@
           "posiciones": [
             2
           ],
-          "ms": 145.962,
+          "ms": 145.439,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -899,7 +882,7 @@
           "posiciones": [
             1
           ],
-          "ms": 162.586,
+          "ms": 161.878,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -962,7 +945,7 @@
           "posiciones": [
             3
           ],
-          "ms": 231.322,
+          "ms": 264.472,
           "busquedas_adicionales": [
             {
               "etapa": "relaciones",
@@ -1058,7 +1041,7 @@
           "posiciones": [
             1
           ],
-          "ms": 139.84,
+          "ms": 121.755,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -1121,7 +1104,7 @@
           "posiciones": [
             1
           ],
-          "ms": 153.262,
+          "ms": 83.686,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -1185,7 +1168,7 @@
             2,
             1
           ],
-          "ms": 235.22,
+          "ms": 224.722,
           "busquedas_adicionales": [
             {
               "etapa": "descomposicion",
@@ -1294,7 +1277,7 @@
             3,
             2
           ],
-          "ms": 247.536,
+          "ms": 200.942,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -1357,7 +1340,7 @@
           "posiciones": [
             3
           ],
-          "ms": 120.751,
+          "ms": 118.441,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -1420,7 +1403,7 @@
           "posiciones": [
             1
           ],
-          "ms": 155.78,
+          "ms": 141.553,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -1483,7 +1466,7 @@
           "posiciones": [
             1
           ],
-          "ms": 152.941,
+          "ms": 108.146,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -1546,7 +1529,7 @@
           "posiciones": [
             1
           ],
-          "ms": 273.528,
+          "ms": 259.855,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -1577,21 +1560,21 @@
               "continuation": false
             },
             {
-              "id": "e94d7ca2-ef39-561b-b96f-809e3f1e62c8",
-              "document_id": "110204-225121",
-              "page": 13,
-              "article": null,
-              "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=225121&item=110204&cod=c22ee9900c8f50d41a83d8a51027d063#page=13",
-              "revision": "5e7e03b58d00ba884558d6cde66cbb51a548149a26902135d32b2d591862df3d",
-              "continuation": false
-            },
-            {
               "id": "adb1d1a7-cbc0-534b-a97a-5de01cab6866",
               "document_id": "110050-229608",
               "page": 16,
               "article": "57",
               "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=229608&item=110050&cod=0a6dceeabc26e6e3fdbb0027765cfa85#page=16",
               "revision": "a9796c17a6a469853d2b3965aaabcade3b839941c28d975e58249e0704ad8b99",
+              "continuation": false
+            },
+            {
+              "id": "e94d7ca2-ef39-561b-b96f-809e3f1e62c8",
+              "document_id": "110204-225121",
+              "page": 13,
+              "article": null,
+              "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=225121&item=110204&cod=c22ee9900c8f50d41a83d8a51027d063#page=13",
+              "revision": "5e7e03b58d00ba884558d6cde66cbb51a548149a26902135d32b2d591862df3d",
               "continuation": false
             }
           ]
@@ -1609,7 +1592,7 @@
           "posiciones": [
             1
           ],
-          "ms": 281.088,
+          "ms": 212.712,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -1672,7 +1655,7 @@
           "posiciones": [
             5
           ],
-          "ms": 93.684,
+          "ms": 106.635,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -1736,7 +1719,7 @@
             1,
             2
           ],
-          "ms": 100.417,
+          "ms": 195.271,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -1799,7 +1782,7 @@
           "posiciones": [
             4
           ],
-          "ms": 142.558,
+          "ms": 164.212,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -1862,7 +1845,7 @@
           "posiciones": [
             1
           ],
-          "ms": 200.145,
+          "ms": 167.591,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -1926,7 +1909,7 @@
             1,
             2
           ],
-          "ms": 184.231,
+          "ms": 146.2,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -1989,7 +1972,7 @@
           "posiciones": [
             1
           ],
-          "ms": 186.967,
+          "ms": 129.194,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -2052,7 +2035,7 @@
           "posiciones": [
             1
           ],
-          "ms": 59.584,
+          "ms": 65.227,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -2115,7 +2098,7 @@
           "posiciones": [
             1
           ],
-          "ms": 154.86,
+          "ms": 193.373,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -2178,7 +2161,7 @@
           "posiciones": [
             1
           ],
-          "ms": 71.901,
+          "ms": 108.669,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -2241,7 +2224,7 @@
           "posiciones": [
             1
           ],
-          "ms": 114.634,
+          "ms": 156.362,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -2304,7 +2287,7 @@
           "posiciones": [
             3
           ],
-          "ms": 153.404,
+          "ms": 105.642,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -2367,7 +2350,7 @@
           "posiciones": [
             1
           ],
-          "ms": 151.61,
+          "ms": 87.722,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -2430,7 +2413,7 @@
           "posiciones": [
             3
           ],
-          "ms": 95.596,
+          "ms": 88.242,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -2493,7 +2476,7 @@
           "posiciones": [
             1
           ],
-          "ms": 151.951,
+          "ms": 99.865,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -2556,7 +2539,7 @@
           "posiciones": [
             1
           ],
-          "ms": 150.374,
+          "ms": 138.053,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -2619,7 +2602,7 @@
           "posiciones": [
             3
           ],
-          "ms": 63.314,
+          "ms": 94.904,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -2682,7 +2665,7 @@
           "posiciones": [
             2
           ],
-          "ms": 52.9,
+          "ms": 61.178,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -2746,7 +2729,7 @@
             1,
             5
           ],
-          "ms": 94.072,
+          "ms": 109.71,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -2809,7 +2792,7 @@
           "posiciones": [
             2
           ],
-          "ms": 77.656,
+          "ms": 103.265,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -2872,7 +2855,7 @@
           "posiciones": [
             2
           ],
-          "ms": 133.166,
+          "ms": 144.608,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -2926,7 +2909,7 @@
           "posiciones": [
             1
           ],
-          "ms": 96.754,
+          "ms": 95.907,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -2990,7 +2973,7 @@
             4,
             1
           ],
-          "ms": 200.425,
+          "ms": 89.769,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -3053,7 +3036,7 @@
           "posiciones": [
             1
           ],
-          "ms": 155.675,
+          "ms": 101.744,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -3116,7 +3099,7 @@
           "posiciones": [
             1
           ],
-          "ms": 213.973,
+          "ms": 161.263,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -3179,7 +3162,7 @@
           "posiciones": [
             1
           ],
-          "ms": 196.956,
+          "ms": 143.967,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -3243,7 +3226,7 @@
             1,
             2
           ],
-          "ms": 89.732,
+          "ms": 142.115,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -3306,7 +3289,7 @@
           "posiciones": [
             1
           ],
-          "ms": 207.494,
+          "ms": 190.207,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -3369,7 +3352,7 @@
           "posiciones": [
             1
           ],
-          "ms": 189.625,
+          "ms": 179.12,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -3432,7 +3415,7 @@
           "posiciones": [
             1
           ],
-          "ms": 149.132,
+          "ms": 108.54,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -3495,7 +3478,7 @@
           "posiciones": [
             1
           ],
-          "ms": 78.998,
+          "ms": 99.973,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -3558,7 +3541,7 @@
           "posiciones": [
             1
           ],
-          "ms": 165.918,
+          "ms": 152.531,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -3621,7 +3604,7 @@
           "posiciones": [
             1
           ],
-          "ms": 158.76,
+          "ms": 150.924,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -3684,7 +3667,7 @@
           "posiciones": [
             1
           ],
-          "ms": 116.642,
+          "ms": 184.565,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -3724,11 +3707,11 @@
               "continuation": false
             },
             {
-              "id": "8cc12b87-bc6d-5fb0-9bbe-e880c6919fba",
+              "id": "7c55045d-9ef7-5fec-b988-300cfda732ea",
               "document_id": "110050-229608",
-              "page": 4,
-              "article": "9",
-              "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=229608&item=110050&cod=0a6dceeabc26e6e3fdbb0027765cfa85#page=4",
+              "page": 23,
+              "article": "77",
+              "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=229608&item=110050&cod=0a6dceeabc26e6e3fdbb0027765cfa85#page=23",
               "revision": "a9796c17a6a469853d2b3965aaabcade3b839941c28d975e58249e0704ad8b99",
               "continuation": true
             }
@@ -3747,7 +3730,7 @@
           "posiciones": [
             1
           ],
-          "ms": 178.12,
+          "ms": 123.624,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -3810,7 +3793,7 @@
           "posiciones": [
             1
           ],
-          "ms": 234.377,
+          "ms": 208.593,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -3873,7 +3856,7 @@
           "posiciones": [
             3
           ],
-          "ms": 241.351,
+          "ms": 260.067,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -3936,7 +3919,7 @@
           "posiciones": [
             3
           ],
-          "ms": 129.95,
+          "ms": 147.732,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -3999,7 +3982,7 @@
           "posiciones": [
             1
           ],
-          "ms": 169.86,
+          "ms": 197.341,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -4062,7 +4045,7 @@
           "posiciones": [
             4
           ],
-          "ms": 215.182,
+          "ms": 264.741,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -4125,7 +4108,7 @@
           "posiciones": [
             3
           ],
-          "ms": 235.666,
+          "ms": 247.668,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -4189,7 +4172,7 @@
             2,
             3
           ],
-          "ms": 91.653,
+          "ms": 99.72,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -4252,7 +4235,7 @@
           "posiciones": [
             1
           ],
-          "ms": 137.446,
+          "ms": 162.321,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -4315,7 +4298,7 @@
           "posiciones": [
             1
           ],
-          "ms": 114.241,
+          "ms": 175.371,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -4378,7 +4361,7 @@
           "posiciones": [
             1
           ],
-          "ms": 90.316,
+          "ms": 117.414,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -4441,7 +4424,7 @@
           "posiciones": [
             1
           ],
-          "ms": 200.347,
+          "ms": 160.129,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -4504,7 +4487,7 @@
           "posiciones": [
             1
           ],
-          "ms": 184.263,
+          "ms": 90.432,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -4567,7 +4550,7 @@
           "posiciones": [
             1
           ],
-          "ms": 93.16,
+          "ms": 96.406,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -4630,7 +4613,7 @@
           "posiciones": [
             1
           ],
-          "ms": 133.634,
+          "ms": 121.129,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -4694,7 +4677,7 @@
             2,
             1
           ],
-          "ms": 215.045,
+          "ms": 106.276,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -4757,7 +4740,7 @@
           "posiciones": [
             2
           ],
-          "ms": 144.704,
+          "ms": 94.322,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -4820,7 +4803,7 @@
           "posiciones": [
             1
           ],
-          "ms": 160.848,
+          "ms": 139.776,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -4883,7 +4866,7 @@
           "posiciones": [
             1
           ],
-          "ms": 96.604,
+          "ms": 94.433,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -4946,7 +4929,7 @@
           "posiciones": [
             1
           ],
-          "ms": 118.597,
+          "ms": 74.519,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -5009,7 +4992,7 @@
           "posiciones": [
             1
           ],
-          "ms": 94.18,
+          "ms": 122.94,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -5072,7 +5055,7 @@
           "posiciones": [
             1
           ],
-          "ms": 128.634,
+          "ms": 78.251,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -5135,7 +5118,7 @@
           "posiciones": [
             1
           ],
-          "ms": 130.75,
+          "ms": 136.988,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -5175,11 +5158,11 @@
               "continuation": false
             },
             {
-              "id": "d7320680-7b1e-56eb-9f92-e9c28b4131cc",
+              "id": "69380351-8230-5758-8f44-9e4b36fa9f3e",
               "document_id": "28928-64845",
-              "page": 5,
+              "page": 1,
               "article": null,
-              "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=64845&item=28928&cod=48468495d64e8daadcb53c004b2679f7#page=5",
+              "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=64845&item=28928&cod=48468495d64e8daadcb53c004b2679f7#page=1",
               "revision": "487c691fd262fe8c93cc146c0345de247d0f202904e6ca4928f2ed9460be577e",
               "continuation": false
             }
@@ -5198,7 +5181,7 @@
           "posiciones": [
             1
           ],
-          "ms": 184.014,
+          "ms": 106.82,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -5261,7 +5244,7 @@
           "posiciones": [
             3
           ],
-          "ms": 135.454,
+          "ms": 89.573,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -5324,7 +5307,7 @@
           "posiciones": [
             1
           ],
-          "ms": 125.877,
+          "ms": 110.191,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -5387,7 +5370,7 @@
           "posiciones": [
             1
           ],
-          "ms": 108.113,
+          "ms": 108.358,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -5450,7 +5433,7 @@
           "posiciones": [
             2
           ],
-          "ms": 241.868,
+          "ms": 196.025,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -5514,7 +5497,7 @@
             3,
             5
           ],
-          "ms": 292.028,
+          "ms": 230.21,
           "busquedas_adicionales": [
             {
               "etapa": "conclusion",
@@ -5574,13 +5557,13 @@
               "continuation": false
             },
             {
-              "id": "7b46759d-6a3d-562d-a1b3-21b83327bbe1",
-              "document_id": "41870-86930",
-              "page": 11,
-              "article": "18",
-              "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=86930&item=41870&cod=9efe78dc961dc7997a47624505ddb7eb#page=11",
-              "revision": "66e849c4727a20e6071022192873454d01b1869675b1338fb41290e480cf8a37",
-              "continuation": true
+              "id": "34804eff-27b1-526c-91ed-8182563b89b8",
+              "document_id": "270748-1483570",
+              "page": 13,
+              "article": "50",
+              "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1483570&item=270748&cod=a971d71b1e8ce6c0b26ed9ce0d37ea68#page=13",
+              "revision": "d416ee6f81aad28ec3d33a796183995db8cff95a28555acaa22f771090ad0bad",
+              "continuation": false
             },
             {
               "id": "818d439a-3fad-5a4c-be39-9da9c678d0df",
@@ -5606,53 +5589,8 @@
           "posiciones": [
             3
           ],
-          "ms": 319.785,
-          "busquedas_adicionales": [
-            {
-              "etapa": "descomposicion",
-              "consulta": "¿Puedo dejar de recibir en papel el impuesto de mi casa y el del auto y hacer que me lleguen al mail correo electrónico inmobiliario inmueble patente vehículos",
-              "filtro": {
-                "must": [
-                  {
-                    "key": "norma_referencia",
-                    "match": {
-                      "value": "resolucion:36"
-                    }
-                  },
-                  {
-                    "key": "norma_anio",
-                    "match": {
-                      "value": 2026
-                    }
-                  }
-                ]
-              },
-              "pasaje_relacion": null,
-              "candidatos": 20
-            },
-            {
-              "etapa": "descomposicion",
-              "consulta": "Cómo se llama el servicio provincial?",
-              "filtro": {
-                "must": [
-                  {
-                    "key": "norma_referencia",
-                    "match": {
-                      "value": "resolucion:36"
-                    }
-                  },
-                  {
-                    "key": "norma_anio",
-                    "match": {
-                      "value": 2026
-                    }
-                  }
-                ]
-              },
-              "pasaje_relacion": null,
-              "candidatos": 20
-            }
-          ],
+          "ms": 208.844,
+          "busquedas_adicionales": [],
           "top5": [
             {
               "id": "b66f61c8-7927-5fab-a8b4-7c7b09813782",
@@ -5691,13 +5629,13 @@
               "continuation": false
             },
             {
-              "id": "9331202e-fdcc-52b9-ab3d-191024ee05b9",
+              "id": "be58e7ae-de6d-5467-be53-ac5946cc0cbf",
               "document_id": "334579-1639840",
-              "page": 41,
-              "article": "68",
-              "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1639840&item=334579&cod=282d7746945a14b348be33169fc63829#page=41",
+              "page": 19,
+              "article": "18",
+              "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1639840&item=334579&cod=282d7746945a14b348be33169fc63829#page=19",
               "revision": "e89d46f79c2cadbb9d189fb8f8b008f5dafe85d9b332069683ea616e239a0926",
-              "continuation": false
+              "continuation": true
             }
           ]
         }
@@ -5714,7 +5652,7 @@
           "posiciones": [
             1
           ],
-          "ms": 268.297,
+          "ms": 219.177,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -5777,7 +5715,7 @@
           "posiciones": [
             1
           ],
-          "ms": 203.157,
+          "ms": 260.063,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -5840,7 +5778,7 @@
           "posiciones": [
             2
           ],
-          "ms": 176.854,
+          "ms": 213.373,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -5903,7 +5841,7 @@
           "posiciones": [
             1
           ],
-          "ms": 171.417,
+          "ms": 201.746,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -5966,7 +5904,7 @@
           "posiciones": [
             2
           ],
-          "ms": 234.261,
+          "ms": 278.917,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -6029,7 +5967,7 @@
           "posiciones": [
             5
           ],
-          "ms": 193.85,
+          "ms": 240.79,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -6092,7 +6030,7 @@
           "posiciones": [
             3
           ],
-          "ms": 293.917,
+          "ms": 345.481,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -6155,7 +6093,7 @@
           "posiciones": [
             1
           ],
-          "ms": 244.058,
+          "ms": 239.618,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -6219,11 +6157,11 @@
             null,
             5
           ],
-          "ms": 273.862,
+          "ms": 352.434,
           "busquedas_adicionales": [
             {
               "etapa": "descomposicion",
-              "consulta": "En Vera se aprobó un préstamo de uso de un inmueble. ¿Qué oficina debía instalarse allí comodato dependencia sede subdelegación funcionamiento",
+              "consulta": "En Vera se aprobó un préstamo de uso de un inmueble. ¿Qué oficina debía instalarse allí y por cuánto tiempo se cedía el inmueble? En Vera se aprobó un préstamo de uso de un inmueble. ¿Qué oficina debía instalarse allí comodato dependencia sede subdelegación funcionamiento plazo termino duración",
               "filtro": {
                 "must": [
                   {
@@ -6245,7 +6183,7 @@
             },
             {
               "etapa": "descomposicion",
-              "consulta": "por cuánto tiempo se cedía el inmueble? plazo termino duración",
+              "consulta": "En Vera se aprobó un préstamo de uso de un inmueble. ¿Qué oficina debía instalarse allí y por cuánto tiempo se cedía el inmueble? por cuánto tiempo se cedía el inmueble? comodato dependencia sede subdelegación funcionamiento plazo termino duración",
               "filtro": {
                 "must": [
                   {
@@ -6327,7 +6265,7 @@
           "posiciones": [
             1
           ],
-          "ms": 177.509,
+          "ms": 190.166,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -6390,7 +6328,7 @@
           "posiciones": [
             1
           ],
-          "ms": 143.216,
+          "ms": 187.804,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -6453,7 +6391,7 @@
           "posiciones": [
             3
           ],
-          "ms": 154.237,
+          "ms": 147.564,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -6516,7 +6454,7 @@
           "posiciones": [
             1
           ],
-          "ms": 121.577,
+          "ms": 136.687,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -6580,41 +6518,8 @@
             2,
             1
           ],
-          "ms": 172.643,
-          "busquedas_adicionales": [
-            {
-              "etapa": "descomposicion",
-              "consulta": "En el Distrito 10, ¿qué cambió para San Guillermo entre la redacción de la Ley 14.229 y la de la Ley 14.418 y cómo quedaron los otros asientos?",
-              "filtro": {
-                "must": [
-                  {
-                    "key": "norma_referencia",
-                    "match": {
-                      "value": "ley:14229"
-                    }
-                  }
-                ]
-              },
-              "pasaje_relacion": null,
-              "candidatos": 17
-            },
-            {
-              "etapa": "descomposicion",
-              "consulta": "En el Distrito 10, ¿qué cambió para San Guillermo entre la redacción de la Ley 14.229 y la de la Ley 14.418 y cómo quedaron los otros asientos?",
-              "filtro": {
-                "must": [
-                  {
-                    "key": "norma_referencia",
-                    "match": {
-                      "value": "ley:14418"
-                    }
-                  }
-                ]
-              },
-              "pasaje_relacion": null,
-              "candidatos": 9
-            }
-          ],
+          "ms": 174.08,
+          "busquedas_adicionales": [],
           "top5": [
             {
               "id": "911c5210-3bb2-5c8d-af38-5e8909e73889",
@@ -6677,7 +6582,7 @@
             1,
             2
           ],
-          "ms": 110.219,
+          "ms": 207.996,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -6740,7 +6645,7 @@
           "posiciones": [
             1
           ],
-          "ms": 300.325,
+          "ms": 304.064,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -6803,7 +6708,7 @@
           "posiciones": [
             null
           ],
-          "ms": 226.886,
+          "ms": 145.352,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -6866,7 +6771,7 @@
           "posiciones": [
             5
           ],
-          "ms": 338.831,
+          "ms": 295.448,
           "busquedas_adicionales": [
             {
               "etapa": "conclusion",
@@ -6958,51 +6863,14 @@
           "posiciones": [
             1
           ],
-          "ms": 380.214,
+          "ms": 305.394,
           "busquedas_adicionales": [
             {
               "etapa": "descomposicion",
-              "consulta": "¿Puede el organismo dar por abandonado el pedido de información si, después de intimar a corregir la presentación, los solicitantes guardan silencio",
-              "filtro": {
-                "must": [
-                  {
-                    "key": "norma_referencia",
-                    "match": {
-                      "value": "disposicion:69"
-                    }
-                  },
-                  {
-                    "key": "norma_anio",
-                    "match": {
-                      "value": 2009
-                    }
-                  }
-                ]
-              },
+              "consulta": "¿Puede el organismo dar por abandonado el pedido de información si, después de intimar a corregir la presentación, los solicitantes guardan silencio? ¿Qué plazo se dio en ese expediente? ¿Puede el organismo dar por abandonado el pedido de información si, después de intimar a corregir la presentación, los solicitantes guardan silencio",
+              "filtro": null,
               "pasaje_relacion": null,
-              "candidatos": 9
-            },
-            {
-              "etapa": "descomposicion",
-              "consulta": "Qué plazo se dio en ese expediente?",
-              "filtro": {
-                "must": [
-                  {
-                    "key": "norma_referencia",
-                    "match": {
-                      "value": "disposicion:69"
-                    }
-                  },
-                  {
-                    "key": "norma_anio",
-                    "match": {
-                      "value": 2009
-                    }
-                  }
-                ]
-              },
-              "pasaje_relacion": null,
-              "candidatos": 9
+              "candidatos": 20
             }
           ],
           "top5": [
@@ -7066,7 +6934,7 @@
           "posiciones": [
             3
           ],
-          "ms": 281.153,
+          "ms": 269.23,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -7129,7 +6997,7 @@
           "posiciones": [
             3
           ],
-          "ms": 283.028,
+          "ms": 204.625,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -7192,7 +7060,7 @@
           "posiciones": [
             2
           ],
-          "ms": 249.377,
+          "ms": 272.15,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -7256,51 +7124,14 @@
             null,
             1
           ],
-          "ms": 273.859,
+          "ms": 238.303,
           "busquedas_adicionales": [
             {
               "etapa": "descomposicion",
-              "consulta": "¿Quién queda fuera del mecanismo de acceso a la información por ser un concejo municipal sin personalidad propia personalidad jurídica colaboración interadministrativa",
-              "filtro": {
-                "must": [
-                  {
-                    "key": "norma_referencia",
-                    "match": {
-                      "value": "dictamen:5"
-                    }
-                  },
-                  {
-                    "key": "norma_anio",
-                    "match": {
-                      "value": 2019
-                    }
-                  }
-                ]
-              },
+              "consulta": "¿Quién queda fuera del mecanismo de acceso a la información por ser un concejo municipal sin personalidad propia y cómo se debe canalizar su pedido? cómo se debe canalizar su pedido? personalidad jurídica colaboración interadministrativa tramitar remitir",
+              "filtro": null,
               "pasaje_relacion": null,
-              "candidatos": 6
-            },
-            {
-              "etapa": "descomposicion",
-              "consulta": "cómo se debe canalizar su pedido? tramitar remitir",
-              "filtro": {
-                "must": [
-                  {
-                    "key": "norma_referencia",
-                    "match": {
-                      "value": "dictamen:5"
-                    }
-                  },
-                  {
-                    "key": "norma_anio",
-                    "match": {
-                      "value": 2019
-                    }
-                  }
-                ]
-              },
-              "pasaje_relacion": null,
-              "candidatos": 5
+              "candidatos": 20
             }
           ],
           "top5": [
@@ -7341,12 +7172,12 @@
               "continuation": false
             },
             {
-              "id": "1e6ad8f7-5146-587a-ac05-8fc149767c2d",
-              "document_id": "204621-1374105",
+              "id": "631fd78f-57f0-5297-b1a4-39a64173cc9a",
+              "document_id": "191985-1351887",
               "page": 1,
               "article": null,
-              "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1374105&item=204621&cod=848f315b228b20fd449c0e0aa5730407#page=1",
-              "revision": "4c69b922454245550ef73e0753a8b9579fb4b87d3954f680f50eeadf94a55fec",
+              "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1351887&item=191985&cod=7db85b23a7ccb538cc7f34399091b246#page=1",
+              "revision": "43ae4236c32b944ec3626ce7c22c7aad57a204f920cc1db5ec2d7babd5b6c96c",
               "continuation": false
             }
           ]
@@ -7364,7 +7195,7 @@
           "posiciones": [
             1
           ],
-          "ms": 201.934,
+          "ms": 193.01,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -7427,7 +7258,7 @@
           "posiciones": [
             2
           ],
-          "ms": 130.518,
+          "ms": 99.172,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -7491,7 +7322,7 @@
             1,
             5
           ],
-          "ms": 255.38,
+          "ms": 313.123,
           "busquedas_adicionales": [
             {
               "etapa": "adicional",
@@ -7571,7 +7402,7 @@
           "posiciones": [
             2
           ],
-          "ms": 290.816,
+          "ms": 263.595,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -7634,53 +7465,8 @@
           "posiciones": [
             null
           ],
-          "ms": 281.335,
-          "busquedas_adicionales": [
-            {
-              "etapa": "descomposicion",
-              "consulta": "¿Se puede extender el tiempo para contestar el pedido de una reproducción del expediente copia actuaciones expediente acceso información pública prórroga plazo",
-              "filtro": {
-                "must": [
-                  {
-                    "key": "norma_referencia",
-                    "match": {
-                      "value": "decreto:692"
-                    }
-                  },
-                  {
-                    "key": "norma_anio",
-                    "match": {
-                      "value": 2009
-                    }
-                  }
-                ]
-              },
-              "pasaje_relacion": null,
-              "candidatos": 20
-            },
-            {
-              "etapa": "descomposicion",
-              "consulta": "qué tiempo da el criterio legal de ese caso?",
-              "filtro": {
-                "must": [
-                  {
-                    "key": "norma_referencia",
-                    "match": {
-                      "value": "decreto:692"
-                    }
-                  },
-                  {
-                    "key": "norma_anio",
-                    "match": {
-                      "value": 2009
-                    }
-                  }
-                ]
-              },
-              "pasaje_relacion": null,
-              "candidatos": 20
-            }
-          ],
+          "ms": 250.083,
+          "busquedas_adicionales": [],
           "top5": [
             {
               "id": "0ec16bec-6daa-5b8c-a0ce-76bd5f5962fe",
@@ -7710,20 +7496,20 @@
               "continuation": false
             },
             {
+              "id": "0f18787f-9e89-5edf-b76b-db8967cb4436",
+              "document_id": "191985-1351887",
+              "page": 6,
+              "article": null,
+              "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1351887&item=191985&cod=7db85b23a7ccb538cc7f34399091b246#page=6",
+              "revision": "43ae4236c32b944ec3626ce7c22c7aad57a204f920cc1db5ec2d7babd5b6c96c",
+              "continuation": false
+            },
+            {
               "id": "7b46759d-6a3d-562d-a1b3-21b83327bbe1",
               "document_id": "41870-86930",
               "page": 11,
               "article": "18",
               "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=86930&item=41870&cod=9efe78dc961dc7997a47624505ddb7eb#page=11",
-              "revision": "66e849c4727a20e6071022192873454d01b1869675b1338fb41290e480cf8a37",
-              "continuation": true
-            },
-            {
-              "id": "2e781827-2506-5ff5-a8ae-f82aa832ec32",
-              "document_id": "41870-86930",
-              "page": 8,
-              "article": "13",
-              "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=86930&item=41870&cod=9efe78dc961dc7997a47624505ddb7eb#page=8",
               "revision": "66e849c4727a20e6071022192873454d01b1869675b1338fb41290e480cf8a37",
               "continuation": true
             }
@@ -7742,7 +7528,7 @@
           "posiciones": [
             4
           ],
-          "ms": 177.036,
+          "ms": 195.097,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -7805,7 +7591,7 @@
           "posiciones": [
             1
           ],
-          "ms": 229.191,
+          "ms": 263.674,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -7868,7 +7654,7 @@
           "posiciones": [
             3
           ],
-          "ms": 169.913,
+          "ms": 245.311,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -7931,33 +7717,11 @@
           "posiciones": [
             1
           ],
-          "ms": 370.341,
+          "ms": 356.69,
           "busquedas_adicionales": [
             {
               "etapa": "descomposicion",
-              "consulta": "¿Cómo siguió el aumento salarial para la gente retirada y las personas que cobran una pensión jubilados pensionados",
-              "filtro": {
-                "must": [
-                  {
-                    "key": "norma_referencia",
-                    "match": {
-                      "value": "decreto:2457"
-                    }
-                  },
-                  {
-                    "key": "norma_anio",
-                    "match": {
-                      "value": 2019
-                    }
-                  }
-                ]
-              },
-              "pasaje_relacion": null,
-              "candidatos": 20
-            },
-            {
-              "etapa": "descomposicion",
-              "consulta": "Qué institución lo canalizó? tramitar remitir",
+              "consulta": "¿Cómo siguió el aumento salarial para la gente retirada y las personas que cobran una pensión? ¿Qué institución lo canalizó? ¿Cómo siguió el aumento salarial para la gente retirada y las personas que cobran una pensión jubilados pensionados tramitar remitir",
               "filtro": {
                 "must": [
                   {
@@ -7980,7 +7744,22 @@
             {
               "etapa": "descomposicion",
               "consulta": "¿Cómo siguió el aumento salarial para la gente retirada y las personas que cobran una pensión? ¿Qué institución lo canalizó? Qué institución lo canalizó? jubilados pensionados tramitar remitir",
-              "filtro": null,
+              "filtro": {
+                "must": [
+                  {
+                    "key": "norma_referencia",
+                    "match": {
+                      "value": "decreto:2457"
+                    }
+                  },
+                  {
+                    "key": "norma_anio",
+                    "match": {
+                      "value": 2019
+                    }
+                  }
+                ]
+              },
               "pasaje_relacion": null,
               "candidatos": 20
             }
@@ -8023,12 +7802,12 @@
               "continuation": false
             },
             {
-              "id": "4bc0ff26-2264-5d3d-859c-0a7d0e94b08d",
-              "document_id": "191985-1351887",
-              "page": 9,
+              "id": "d9db5738-731e-5330-b252-9838318df76d",
+              "document_id": "202357-1369949",
+              "page": 1,
               "article": null,
-              "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1351887&item=191985&cod=7db85b23a7ccb538cc7f34399091b246#page=9",
-              "revision": "43ae4236c32b944ec3626ce7c22c7aad57a204f920cc1db5ec2d7babd5b6c96c",
+              "url": "https://www.santafe.gov.ar/normativa/getFile.php?cod=65f7a7f4029a8f3d71d699ea1850bbbf&id=1369949&item=202357#page=1",
+              "revision": "529a61e1ee0e5916f2846d3d09bc65f40edc4643ff54e5a3e140687f266b3b4b",
               "continuation": false
             }
           ]
@@ -8046,7 +7825,7 @@
           "posiciones": [
             3
           ],
-          "ms": 183.32,
+          "ms": 234.166,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -8109,37 +7888,12 @@
           "posiciones": [
             3
           ],
-          "ms": 316.417,
+          "ms": 249.366,
           "busquedas_adicionales": [
             {
               "etapa": "descomposicion",
-              "consulta": "¿Qué tienen que publicar de los fallos de los tribunales provinciales decisiones judiciales publicación decisiones judiciales transparencia activa",
-              "filtro": {
-                "must": [
-                  {
-                    "key": "norma_referencia",
-                    "match": {
-                      "value": "ley:14256"
-                    }
-                  }
-                ]
-              },
-              "pasaje_relacion": null,
-              "candidatos": 20
-            },
-            {
-              "etapa": "descomposicion",
-              "consulta": "cómo contemplan las excepciones al acceso a la información?",
-              "filtro": {
-                "must": [
-                  {
-                    "key": "norma_referencia",
-                    "match": {
-                      "value": "ley:14256"
-                    }
-                  }
-                ]
-              },
+              "consulta": "¿Qué tienen que publicar de los fallos de los tribunales provinciales, y cómo contemplan las excepciones al acceso a la información? ¿Qué tienen que publicar de los fallos de los tribunales provinciales decisiones judiciales publicación decisiones judiciales transparencia activa",
+              "filtro": null,
               "pasaje_relacion": null,
               "candidatos": 20
             }
@@ -8173,22 +7927,22 @@
               "continuation": false
             },
             {
-              "id": "14bea876-9911-57ca-a267-4d5a6d25e4b4",
-              "document_id": "270748-1483570",
-              "page": 14,
-              "article": "53",
-              "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1483570&item=270748&cod=a971d71b1e8ce6c0b26ed9ce0d37ea68#page=14",
-              "revision": "d416ee6f81aad28ec3d33a796183995db8cff95a28555acaa22f771090ad0bad",
+              "id": "7de29ce0-93f2-55ed-8972-86db9445ab02",
+              "document_id": "110204-225123",
+              "page": 15,
+              "article": null,
+              "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=225123&item=110204&cod=87fc7cea94a26521f27bf73f2b7b8c85#page=15",
+              "revision": "988b73e8d0e353fa78f7352c3443fbc6a5a4e8eda4dfe2a9287c012a117fb54f",
               "continuation": false
             },
             {
-              "id": "0b736acb-51f8-5551-9f02-398a05b3b891",
-              "document_id": "270748-1483570",
-              "page": 13,
-              "article": "51",
-              "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1483570&item=270748&cod=a971d71b1e8ce6c0b26ed9ce0d37ea68#page=13",
-              "revision": "d416ee6f81aad28ec3d33a796183995db8cff95a28555acaa22f771090ad0bad",
-              "continuation": false
+              "id": "f97270df-a3e6-5b16-93a9-065cf1f4fcf0",
+              "document_id": "10160-to-14418",
+              "page": 15,
+              "article": "19",
+              "url": "https://www.justiciasantafe.gov.ar/wp-content/uploads/2026/05/Texto-Actualizado-Ley-N%C2%B0-10160-1.pdf#page=15",
+              "revision": "8aab6f2252ae409bf8172016e423c8da58a5da6a2ef53c36b1876883c5f39154",
+              "continuation": true
             }
           ]
         }
@@ -8205,7 +7959,7 @@
           "posiciones": [
             1
           ],
-          "ms": 183.67,
+          "ms": 192.038,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -8268,7 +8022,7 @@
           "posiciones": [
             1
           ],
-          "ms": 180.854,
+          "ms": 174.564,
           "busquedas_adicionales": [
             {
               "etapa": "relaciones",
@@ -8316,21 +8070,21 @@
               "continuation": false
             },
             {
-              "id": "767365b7-62ed-520b-8beb-4b1e95a35fc3",
-              "document_id": "14264",
-              "page": 20,
-              "article": null,
-              "url": "https://www.santafe.gov.ar/normativa/getFile.php?cod=610ce679961cb7516ef0a8b9f53e41f5&id=1488301&item=273110#page=20",
-              "revision": "89d3644e10e1cddb39aa1bac47621b18007aecd7335c0b782566fd16af618dbb",
-              "continuation": false
-            },
-            {
               "id": "c05b8d52-43bf-523c-99d4-f7a51bf2a5f7",
               "document_id": "104750-163286",
               "page": 6,
               "article": "19",
               "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=163286&item=104750&cod=438967f3931d815e488c038d48ee946a#page=6",
               "revision": "b3727a6c62636a61a9e951bf0275139952347029c067e45f0b4ba0511fd9815c",
+              "continuation": false
+            },
+            {
+              "id": "767365b7-62ed-520b-8beb-4b1e95a35fc3",
+              "document_id": "14264",
+              "page": 20,
+              "article": null,
+              "url": "https://www.santafe.gov.ar/normativa/getFile.php?cod=610ce679961cb7516ef0a8b9f53e41f5&id=1488301&item=273110#page=20",
+              "revision": "89d3644e10e1cddb39aa1bac47621b18007aecd7335c0b782566fd16af618dbb",
               "continuation": false
             }
           ]
@@ -8348,7 +8102,7 @@
           "posiciones": [
             1
           ],
-          "ms": 145.012,
+          "ms": 213.672,
           "busquedas_adicionales": [],
           "top5": [
             {
@@ -8412,7 +8166,7 @@
             1,
             2
           ],
-          "ms": 135.781,
+          "ms": 144.936,
           "busquedas_adicionales": [],
           "top5": [
             {

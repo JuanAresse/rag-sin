@@ -31,6 +31,8 @@ def main():
     connection = QdrantClient(url=args.url, timeout=120) if args.url else QdrantClient(path=str(args.database))
     with closing(connection) as client:
         physical = published_collection(client, ALIAS)
+        if physical != "sin_judicial_fc6504b8a67a5cc9311bce2c":
+            raise ValueError("La comparación requiere la revisión física del banco publicado")
         dense = DenseIndex.local(client)
         if not dense.is_prepared(client, physical):
             raise ValueError("La revisión no cuenta con índice denso publicado")
