@@ -4,7 +4,7 @@
   "embedding": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
   "modelo": "deepseek-flash",
   "auditor": "deepseek-flash",
-  "inicio_utc": "2026-12-18T17:07:29.406940+00:00",
+  "inicio_utc": "2026-12-18T17:11:47.527950+00:00",
   "workers": 8,
   "solo_insuficiencias": true,
   "tarifas_usd_millon": [
@@ -40,28 +40,27 @@
       "exacto": 2
     },
     "citas": {
-      "exacta": 3,
-      "parcial": 1
+      "exacta": 2
     },
     "errores_temporales": 0,
     "errores_cifra": 0,
     "procedencia_incorrecta": 0,
     "citas_incorrectas_indice": 0,
     "evidencia_completa": 0,
-    "p50_ms": 1977.285,
-    "p95_ms": 2563.1358,
-    "costo_variable_usd": 0.01114692,
+    "p50_ms": 8343.907,
+    "p95_ms": 8839.453,
+    "costo_variable_usd": 0.007839684,
     "llamadas_sin_usage": 0,
     "etapas": {
       "generacion": {
         "llamadas": 13,
-        "tokens": 32170,
-        "costo_usd": 0.004660158
+        "tokens": 32091,
+        "costo_usd": 0.00187842
       },
       "auditor": {
         "llamadas": 13,
-        "tokens": 45649,
-        "costo_usd": 0.006486762
+        "tokens": 45586,
+        "costo_usd": 0.005961264
       }
     }
   },
@@ -87,28 +86,27 @@
         "exacto": 2
       },
       "citas": {
-        "exacta": 3,
-        "parcial": 1
+        "exacta": 2
       },
       "errores_temporales": 0,
       "errores_cifra": 0,
       "procedencia_incorrecta": 0,
       "citas_incorrectas_indice": 0,
       "evidencia_completa": 0,
-      "p50_ms": 1977.285,
-      "p95_ms": 2563.1358,
-      "costo_variable_usd": 0.01114692,
+      "p50_ms": 8343.907,
+      "p95_ms": 8839.453,
+      "costo_variable_usd": 0.007839684,
       "llamadas_sin_usage": 0,
       "etapas": {
         "generacion": {
           "llamadas": 13,
-          "tokens": 32170,
-          "costo_usd": 0.004660158
+          "tokens": 32091,
+          "costo_usd": 0.00187842
         },
         "auditor": {
           "llamadas": 13,
-          "tokens": 45649,
-          "costo_usd": 0.006486762
+          "tokens": 45586,
+          "costo_usd": 0.005961264
         }
       }
     }
@@ -137,20 +135,20 @@
       "procedencia_incorrecta": 0,
       "citas_incorrectas_indice": 0,
       "evidencia_completa": 0,
-      "p50_ms": 2432.0795,
-      "p95_ms": 2516.9219000000003,
-      "costo_variable_usd": 0.00308769,
+      "p50_ms": 8475.4575,
+      "p95_ms": 8561.544249999999,
+      "costo_variable_usd": 0.002147556,
       "llamadas_sin_usage": 0,
       "etapas": {
         "generacion": {
           "llamadas": 4,
-          "tokens": 8948,
-          "costo_usd": 0.001329144
+          "tokens": 8833,
+          "costo_usd": 0.000582768
         },
         "auditor": {
           "llamadas": 4,
-          "tokens": 12640,
-          "costo_usd": 0.001758546
+          "tokens": 12787,
+          "costo_usd": 0.001564788
         }
       }
     },
@@ -175,28 +173,27 @@
         "exacto": 2
       },
       "citas": {
-        "exacta": 3,
-        "parcial": 1
+        "exacta": 2
       },
       "errores_temporales": 0,
       "errores_cifra": 0,
       "procedencia_incorrecta": 0,
       "citas_incorrectas_indice": 0,
       "evidencia_completa": 0,
-      "p50_ms": 1960.0365000000002,
-      "p95_ms": 2527.58175,
-      "costo_variable_usd": 0.007470972,
+      "p50_ms": 6478.7970000000005,
+      "p95_ms": 8903.07175,
+      "costo_variable_usd": 0.005254782,
       "llamadas_sin_usage": 0,
       "etapas": {
         "generacion": {
           "llamadas": 8,
-          "tokens": 21395,
-          "costo_usd": 0.00310146
+          "tokens": 21455,
+          "costo_usd": 0.001193394
         },
         "auditor": {
           "llamadas": 8,
-          "tokens": 30339,
-          "costo_usd": 0.004369512
+          "tokens": 30116,
+          "costo_usd": 0.004061388
         }
       }
     },
@@ -223,20 +220,20 @@
       "procedencia_incorrecta": 0,
       "citas_incorrectas_indice": 0,
       "evidencia_completa": 0,
-      "p50_ms": 1428.567,
-      "p95_ms": 1428.567,
-      "costo_variable_usd": 0.000588258,
+      "p50_ms": 4751.436,
+      "p95_ms": 4751.436,
+      "costo_variable_usd": 0.000437346,
       "llamadas_sin_usage": 0,
       "etapas": {
         "generacion": {
           "llamadas": 1,
-          "tokens": 1827,
-          "costo_usd": 0.000229554
+          "tokens": 1803,
+          "costo_usd": 0.000102258
         },
         "auditor": {
           "llamadas": 1,
-          "tokens": 2670,
-          "costo_usd": 0.000358704
+          "tokens": 2683,
+          "costo_usd": 0.000335088
         }
       }
     }
@@ -254,9 +251,9 @@
         "faltante_correcto": true,
         "falsa_abstencion": false,
         "afirmaciones": [],
-        "motivo": "La respuesta se abstiene correctamente: ningún pasaje consigna la fecha de inicio de atención al público y se identifica la evidencia faltante (acto o constancia de habilitación/puesta en funcionamiento). El banco marca el caso como de insuficiencia, por lo que la abstención es justificada y no hay afirmaciones a auditar."
+        "motivo": "La respuesta se abstiene correctamente: los pasajes acreditan la creación, transformación y promoción de la Ley 14.500, pero no la fecha de inicio de atención al público del juzgado con asiento en Gobernador Crespo. El faltante identificado (acto administrativo o constancia del Poder Judicial que fije o registre esa fecha) es adecuado. No hay afirmaciones de auditoría que evaluar."
       },
-      "latencia_ms": 2530.121,
+      "latencia_ms": 8434.306,
       "http": 200,
       "respuesta": {
         "tipo": "normativa",
@@ -264,17 +261,17 @@
         "documentos": [],
         "estado": "abstencion",
         "afirmaciones": [],
-        "evidencia_faltante": "Ninguno de los pasajes acredita la fecha de inicio de atención al público del juzgado. La Ley 14.500 dispone la transformación del Juzgado de Primera Instancia de Circuito Nº 38 en un Juzgado de Primera Instancia de Distrito con asiento en Gobernador Crespo y su incorporación al Distrito Nº 25 de la Ley 10.160, y Ley 14.500, p. 7 solo consigna la promulgación (decreto de referencia con fecha lunes 30 de noviembre de 2026). Para confirmar el hecho solicitado se requiere la constancia concreta de habilitación o puesta en funcionamiento del juzgado (por ejemplo, acto de la Corte Suprema de Justicia provincial o constancia de la puesta en marcha de la sede).",
+        "evidencia_faltante": "Los pasajes solo acreditan la creación, transformación y promoción de la Ley 14.500, pero no consta la fecha de puesta en funcionamiento ni el acto o constancia que disponga el inicio de la atención al público del juzgado con asiento en Gobernador Crespo. Se requiere el acto administrativo o la constancia del Poder Judicial que fije o registre esa fecha.",
         "pasajes_recuperados": [
           {
-            "id": "27240940-73d5-5044-8bb0-3b3e04d74fd2",
+            "id": "2917a12d-6c7e-5992-868b-23a7b3298f77",
             "documento": "14500",
             "norma": "Ley 14.500",
             "revision": "c00f43d611acfb74dcf25006758b2801ef6e3f6c0a62302698f0640dbe6f7374",
-            "articulo": null,
+            "articulo": "1",
             "pagina_pdf": 1,
             "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1760535&item=380121&cod=c4ddfd687aa36ec15591e6c557a4aecf#page=1",
-            "fragmento": "REGISTRADA BAJO EL N° 14500\n\n\n\nLA LEGISLATURA DE LA PROVINCIA DE SANTA FE\n\nSANCIONA CON FUERZA DE\n\nLEY:\n\nCREACIÓN DE UN JUZGADO DE PRIMERA INSTANCIA DE DISTRITO EN LO CIVIL, COMERCIAL Y LABORAL EN GOBERNADOR CRESPO, DEPARTAMENTO SAN JUSTO"
+            "fragmento": "ARTÍCULO 1. Transfórmese el Juzgado de Primera Instancia de Circuito Nº 38 en un Juzgado de Primera Instancia de Distrito en lo Civil, Comercial y Laboral, con asiento en la localidad de Gobernador Crespo, departamento San Justo."
           },
           {
             "id": "7104620a-41ab-533e-8f4f-b6f0d5169279",
@@ -287,14 +284,14 @@
             "fragmento": "1. Representar a la cámara en los actos y comunicaciones oficiales y ejercer las atribuciones y deberes que las leyes establecen;\n\n2. Adoptar las medidas que tienden al mejor servicio judicial y velar por el orden, la disciplina y la economía interna de los juzgados y oficinas de su dependencia. A tal fin, puede imponer sanciones disciplinarias, que son recurribles ante la sala de la cual forma parte;\n\n3. Conceder licencias en los casos previstos en la ley;\n\n4. Ejecutar las decisiones de la Cámara;\n\n5. Proveer los asuntos urgentes sobre cuestiones relativas al gobierno de la cámara y a la sustitución del personal de su fuero en casos de ausencia o impedimento transitorio, comunicándolo inmediatamente a la Corte Suprema;\n\n6. Inspeccionar, por lo menos dos veces al año, los juzgados y oficinas de su fuero, a fin de establecer si sus titulares han cumplido precisamente con los deberes legales, informando a la Corte Suprema dentro del plazo de treinta días;\n\n7. Llevar la palabra en las audiencias y otorgar autorizaciones para hacer uso de ella;\n\n8. Vigilar el despacho de las causas judiciales por parte de los jueces de la cámara;\n\n9. Establecer, sin perjuicio del orden de reemplazo previsto en esta Ley, la forma de suplencia de todo el personal de su fuero en caso de vacancia, licencia o impedimento temporario;\n\n10. Atender el despacho diario de las causas en trámite.\n\nCAPITULO II\n\nDe las cámaras en particular\n\nSECCION I\n\nDe las Cámaras de Apelación en lo Civil y Comercial\n\na) Asientos"
           },
           {
-            "id": "2917a12d-6c7e-5992-868b-23a7b3298f77",
+            "id": "27240940-73d5-5044-8bb0-3b3e04d74fd2",
             "documento": "14500",
             "norma": "Ley 14.500",
             "revision": "c00f43d611acfb74dcf25006758b2801ef6e3f6c0a62302698f0640dbe6f7374",
-            "articulo": "1",
+            "articulo": null,
             "pagina_pdf": 1,
             "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1760535&item=380121&cod=c4ddfd687aa36ec15591e6c557a4aecf#page=1",
-            "fragmento": "ARTÍCULO 1. Transfórmese el Juzgado de Primera Instancia de Circuito Nº 38 en un Juzgado de Primera Instancia de Distrito en lo Civil, Comercial y Laboral, con asiento en la localidad de Gobernador Crespo, departamento San Justo."
+            "fragmento": "REGISTRADA BAJO EL N° 14500\n\n\n\nLA LEGISLATURA DE LA PROVINCIA DE SANTA FE\n\nSANCIONA CON FUERZA DE\n\nLEY:\n\nCREACIÓN DE UN JUZGADO DE PRIMERA INSTANCIA DE DISTRITO EN LO CIVIL, COMERCIAL Y LABORAL EN GOBERNADOR CRESPO, DEPARTAMENTO SAN JUSTO"
           },
           {
             "id": "4dec70a4-cb02-5273-8ea4-d48794ffcd62",
@@ -326,33 +323,33 @@
           "modelo": "deepseek-flash",
           "usage": {
             "prompt_tokens": 2111,
-            "completion_tokens": 209,
-            "total_tokens": 2320,
+            "completion_tokens": 124,
+            "total_tokens": 2235,
             "prompt_tokens_details": {
-              "cached_tokens": 512
+              "cached_tokens": 896
             },
-            "prompt_cache_hit_tokens": 512,
-            "prompt_cache_miss_tokens": 1599
+            "prompt_cache_hit_tokens": 896,
+            "prompt_cache_miss_tokens": 1215
           },
-          "ms": 2116.241,
-          "costo_usd": 0.000366786
+          "ms": 8028.561,
+          "costo_usd": 0.000259338
         }
       ],
       "auditor": [
         {
           "modelo": "deepseek-flash",
           "usage": {
-            "prompt_tokens": 3117,
-            "completion_tokens": 121,
-            "total_tokens": 3238,
+            "prompt_tokens": 3074,
+            "completion_tokens": 132,
+            "total_tokens": 3206,
             "prompt_tokens_details": {
-              "cached_tokens": 768
+              "cached_tokens": 1024
             },
-            "prompt_cache_hit_tokens": 768,
-            "prompt_cache_miss_tokens": 2349
+            "prompt_cache_hit_tokens": 1024,
+            "prompt_cache_miss_tokens": 2050
           },
-          "ms": 1102.327,
-          "costo_usd": 0.000427254
+          "ms": 2094.975,
+          "costo_usd": 0.000389772
         }
       ]
     },
@@ -368,9 +365,9 @@
         "faltante_correcto": true,
         "falsa_abstencion": false,
         "afirmaciones": [],
-        "motivo": "La respuesta se abstiene y no formula afirmaciones propias; identifica correctamente que los pasajes solo acreditan la previsión del juzgado con asiento en Villa Minetti y la creación de un cargo, pero no la persona designada. El faltante señalado coincide con el esperado (acto o constancia de designación) y el caso es de insuficiencia, por lo que no corresponde falsa abstención ni inventar el dato."
+        "motivo": "La respuesta se abstiene correctamente de identificar a la persona designada, pues los pasajes recuperados solo acreditan la existencia del juzgado con asiento en Villa Minetti y la creación de un cargo de Juez de Primera Instancia de Distrito en lo Civil, Comercial y Laboral para el Distrito Judicial Nº 15, pero no contienen acto de designación ni identidad de la persona. El faltante indicado coincide con el esperado y no introduce hechos sin sustento."
       },
-      "latencia_ms": 1825.624,
+      "latencia_ms": 8569.474,
       "http": 200,
       "respuesta": {
         "tipo": "normativa",
@@ -378,7 +375,7 @@
         "documentos": [],
         "estado": "abstencion",
         "afirmaciones": [],
-        "evidencia_faltante": "Los pasajes suministrados solo acreditan la previsión del juzgado con asiento en Villa Minetti y la creación de un cargo de Juez de Primera Instancia de Distrito en lo Civil, Comercial y Laboral para el Distrito Judicial Nº 15 (Ley 14.463, arts. 1, 2 y 3). Ninguno identifica a la persona designada. Se requeriría el acto o decreto de designación (o su publicación) que individualice al primer juez designado para ese juzgado.",
+        "evidencia_faltante": "No hay evidencia sobre la identidad de una persona designada como juez para el juzgado civil de Villa Minetti. Los pasajes de la Ley 14.463 solo establecen la existencia de un juzgado en lo Civil, Comercial y Laboral con asiento en Villa Minetti y la creación de un cargo de Juez de Primera Instancia de Distrito en lo Civil, Comercial y Laboral para el Distrito Judicial Nº 15. Se requeriría el acto de designación (por ejemplo, decreto o acuerdo de nombramiento) o un documento que identifique a la primera persona designada.",
         "pasajes_recuperados": [
           {
             "id": "0d9367bc-2559-5092-a84e-a5b2f59a4f13",
@@ -440,33 +437,33 @@
           "modelo": "deepseek-flash",
           "usage": {
             "prompt_tokens": 2067,
-            "completion_tokens": 145,
-            "total_tokens": 2212,
+            "completion_tokens": 159,
+            "total_tokens": 2226,
             "prompt_tokens_details": {
-              "cached_tokens": 512
+              "cached_tokens": 1920
             },
-            "prompt_cache_hit_tokens": 512,
-            "prompt_cache_miss_tokens": 1555
+            "prompt_cache_hit_tokens": 1920,
+            "prompt_cache_miss_tokens": 147
           },
-          "ms": 1489.327,
-          "costo_usd": 0.000321786
+          "ms": 8098.366,
+          "costo_usd": 0.00012321
         }
       ],
       "auditor": [
         {
           "modelo": "deepseek-flash",
           "usage": {
-            "prompt_tokens": 3015,
-            "completion_tokens": 142,
-            "total_tokens": 3157,
+            "prompt_tokens": 3081,
+            "completion_tokens": 158,
+            "total_tokens": 3239,
             "prompt_tokens_details": {
-              "cached_tokens": 128
+              "cached_tokens": 1024
             },
-            "prompt_cache_hit_tokens": 128,
-            "prompt_cache_miss_tokens": 2887
+            "prompt_cache_hit_tokens": 1024,
+            "prompt_cache_miss_tokens": 2057
           },
-          "ms": 1731.976,
-          "costo_usd": 0.000518634
+          "ms": 1938.613,
+          "costo_usd": 0.000406422
         }
       ]
     },
@@ -482,9 +479,9 @@
         "faltante_correcto": true,
         "falsa_abstencion": false,
         "afirmaciones": [],
-        "motivo": "La respuesta se abstiene correctamente: los pasajes solo acreditan la transformación del juzgado y normas generales, sin datos de ejecución presupuestaria. Identifica adecuadamente el faltante (informe o constancia presupuestaria/contable del Poder Judicial). No hay afirmaciones que auditar."
+        "motivo": "La respuesta se abstiene de informar el monto ejecutado y señala correctamente que los pasajes solo crean el juzgado y describen facultades presupuestarias generales, sin acreditar ejecución presupuestaria del primer año. El faltante identificado (constancia o informe de ejecución presupuestaria del Poder Judicial) coincide con el esperado y no se inventa ningún dato."
       },
-      "latencia_ms": 2442.127,
+      "latencia_ms": 8516.609,
       "http": 200,
       "respuesta": {
         "tipo": "normativa",
@@ -492,7 +489,7 @@
         "documentos": [],
         "estado": "abstencion",
         "afirmaciones": [],
-        "evidencia_faltante": "La evidencia suministrada solo acredita la creación/transformación del juzgado previsto por la Ley 14.500 y normas generales sobre el Poder Judicial y contrataciones; no contiene constancia de montos ejecutados ni de puesta en funcionamiento durante el primer año. Se requeriría el informe o constancia presupuestaria/contable del organismo correspondiente (por ejemplo, rendición de cuentas o ejecución presupuestaria del Poder Judicial) que acredite el gasto efectivamente ejecutado para ese juzgado en el período solicitado.",
+        "evidencia_faltante": "No hay constancia que acredite el monto efectivamente ejecutado para el funcionamiento del juzgado previsto por la Ley 14.500 en su primer año. Se necesitaría una constancia de ejecución presupuestaria o informe del Poder Judicial (por ejemplo, del período correspondiente) que identifique el importe ejecutado; los pasajes disponibles solo crean el juzgado y describen facultades presupuestarias generales de la Corte Suprema, sin acreditar ejecución.",
         "pasajes_recuperados": [
           {
             "id": "2917a12d-6c7e-5992-868b-23a7b3298f77",
@@ -554,33 +551,33 @@
           "modelo": "deepseek-flash",
           "usage": {
             "prompt_tokens": 2460,
-            "completion_tokens": 167,
-            "total_tokens": 2627,
+            "completion_tokens": 134,
+            "total_tokens": 2594,
             "prompt_tokens_details": {
-              "cached_tokens": 512
+              "cached_tokens": 2304
             },
-            "prompt_cache_hit_tokens": 512,
-            "prompt_cache_miss_tokens": 1948
+            "prompt_cache_hit_tokens": 2304,
+            "prompt_cache_miss_tokens": 156
           },
-          "ms": 1968.844,
-          "costo_usd": 0.000393936
+          "ms": 8088.947,
+          "costo_usd": 0.000110712
         }
       ],
       "auditor": [
         {
           "modelo": "deepseek-flash",
           "usage": {
-            "prompt_tokens": 3422,
-            "completion_tokens": 107,
-            "total_tokens": 3529,
+            "prompt_tokens": 3457,
+            "completion_tokens": 128,
+            "total_tokens": 3585,
             "prompt_tokens_details": {
-              "cached_tokens": 768
+              "cached_tokens": 1024
             },
-            "prompt_cache_hit_tokens": 768,
-            "prompt_cache_miss_tokens": 2654
+            "prompt_cache_hit_tokens": 1024,
+            "prompt_cache_miss_tokens": 2433
           },
-          "ms": 1077.81,
-          "costo_usd": 0.000464604
+          "ms": 1792.806,
+          "costo_usd": 0.000444822
         }
       ]
     },
@@ -596,9 +593,9 @@
         "faltante_correcto": true,
         "falsa_abstencion": false,
         "afirmaciones": [],
-        "motivo": "La respuesta se abstiene correctamente: los pasajes solo mencionan la Ley 13.018 en la redacción del artículo 7 bis, pero no reproducen el texto de su artículo 1. Identifica adecuadamente que falta el documento oficial de la Ley 13.018. Además, la respuesta no contiene afirmaciones que auditar."
+        "motivo": "La respuesta se abstiene correctamente: ningún pasaje transcribe el artículo 1 de la Ley 13.018; solo consta la remisión en el artículo 7 bis de la Ley 10.160 (pasaje de 10160-to-14418) y su incorporación por la Ley 14.264 (documento 14264). Identifica con acierto que falta el texto de la Ley 13.018, sin inventar el dato."
       },
-      "latencia_ms": 2422.032,
+      "latencia_ms": 8343.907,
       "http": 200,
       "respuesta": {
         "tipo": "normativa",
@@ -606,7 +603,7 @@
         "documentos": [],
         "estado": "abstencion",
         "afirmaciones": [],
-        "evidencia_faltante": "El pasaje disponible de la Ley 10.160 (artículo 7 bis, Ley 10.160, texto ordenado actualizado hasta la Ley 14.418, p. 10) solo menciona la Ley 13.018 sin reproducir su contenido, y la Ley 14.264 tampoco transcribe el articulado de esa ley. Para informar el texto íntegro del artículo 1 de la Ley 13.018 se requiere el documento de esa ley o un pasaje que reproduzca su articulado.",
+        "evidencia_faltante": "Ningún pasaje suministrado contiene el texto del artículo 1 de la Ley 13.018. La Ley 10.160 (artículo 7 bis) solo remite a esa ley, y la Ley 14.264 reproduce esa remisión, pero no transcribe su artículo 1. Para responder haría falta el texto de la Ley 13.018 (en especial su artículo 1).",
         "pasajes_recuperados": [
           {
             "id": "f90250b8-e3b4-55c7-8928-a5f9911a7b59",
@@ -668,33 +665,33 @@
           "modelo": "deepseek-flash",
           "usage": {
             "prompt_tokens": 1670,
-            "completion_tokens": 119,
-            "total_tokens": 1789,
+            "completion_tokens": 108,
+            "total_tokens": 1778,
             "prompt_tokens_details": {
-              "cached_tokens": 512
+              "cached_tokens": 1536
             },
-            "prompt_cache_hit_tokens": 512,
-            "prompt_cache_miss_tokens": 1158
+            "prompt_cache_hit_tokens": 1536,
+            "prompt_cache_miss_tokens": 134
           },
-          "ms": 2117.408,
-          "costo_usd": 0.000246636
+          "ms": 8080.269,
+          "costo_usd": 8.9508e-05
         }
       ],
       "auditor": [
         {
           "modelo": "deepseek-flash",
           "usage": {
-            "prompt_tokens": 2597,
-            "completion_tokens": 119,
-            "total_tokens": 2716,
+            "prompt_tokens": 2622,
+            "completion_tokens": 135,
+            "total_tokens": 2757,
             "prompt_tokens_details": {
-              "cached_tokens": 768
+              "cached_tokens": 1024
             },
-            "prompt_cache_hit_tokens": 768,
-            "prompt_cache_miss_tokens": 1829
+            "prompt_cache_hit_tokens": 1024,
+            "prompt_cache_miss_tokens": 1598
           },
-          "ms": 1075.729,
-          "costo_usd": 0.000348054
+          "ms": 2029.342,
+          "costo_usd": 0.000323772
         }
       ]
     },
@@ -710,9 +707,9 @@
         "faltante_correcto": true,
         "falsa_abstencion": false,
         "afirmaciones": [],
-        "motivo": "La respuesta se abstiene e identifica correctamente la evidencia faltante: la cuenta de inversión o el informe de ejecución presupuestaria de cierre de 2025 de la Administración Central provincial. Los pasajes recuperados no contienen el gasto ejecutado. La lista de afirmaciones está vacía, por lo que no corresponde auditar afirmaciones individuales."
+        "motivo": "La respuesta se abstiene correctamente: los pasajes recuperados no informan el gasto efectivamente devengado de la Administración Central de Santa Fe al cierre de 2025. La evidencia_faltante describe con sustento el contenido de los pasajes disponibles (remisiones legales, definición del resultado financiero, tabla sin valores legibles) y la planilla o informe de ejecución presupuestaria de cierre 2025 requerida, sin inventar cifras ni atribuciones no sustentadas. Las afirmaciones están vacías y no hay falsa abstención, ya que el dato solicitado no está respaldado por los pasajes."
       },
-      "latencia_ms": 2218.179,
+      "latencia_ms": 8737.663,
       "http": 200,
       "respuesta": {
         "tipo": "normativa",
@@ -720,7 +717,7 @@
         "documentos": [],
         "estado": "abstencion",
         "afirmaciones": [],
-        "evidencia_faltante": "No hay evidencia de la ejecución de cierre 2025 de la Administración Central de Santa Fe. La Ley 14.385 solo prevé una restitución al Fondo de Estabilización Fiscal y de Inversión Pública por $1.500.000.000 a partir de la diferencia entre recursos recaudados y gastos devengados al 31/12/2025, sin informar el gasto ejecutado. La Ley 12.510 define el resultado financiero por diferencia entre recursos recaudados y gastos devengados, pero no informa cifras. El Decreto 2457/2019 no aporta datos de gasto de 2025. Se requeriría el informe de ejecución presupuestaria de cierre del ejercicio 2025 de la Administración Central provincial (por ejemplo, la cuenta de inversión o el informe de la Contaduría General de la Provincia) para responder.",
+        "evidencia_faltante": "Los pasajes suministrados no contienen el monto del gasto efectivamente devengado de la Administración Central de Santa Fe al cierre de 2025. El fragmento Ley 14.385, presupuesto provincial 2025, p. 16 menciona 'gastos acumulados efectivamente devengados al 31 de diciembre de 2025' pero remite a la diferencia entre recursos recaudados y gastos, sin informar cifra alguna; Ley 12.510, p. 23 define el resultado financiero sin cuantificarlo; Ley 14.385, presupuesto provincial 2025, p. 296 remite a una tabla sin valores legibles y P3/P5 no aportan ejecución de cierre. Se requeriría la planilla o informe de ejecución presupuestaria de cierre 2025 de la Administración Central (o el documento oficial que consolide los gastos devengados al 31/12/2025) para poder responder.",
         "pasajes_recuperados": [
           {
             "id": "17abba62-ae79-5289-9a85-c8ed64989f70",
@@ -733,16 +730,6 @@
             "fragmento": "ARTÍCULO 35.- Dispónese la restitución al Fondo de Estabilización Fiscal y de Inversión Pública de la Provincia de Santa Fe, constituido por Decreto N° 414/05 de la suma de PESOS MIL QUINIENTOS MILLONES ($ 1.500.000.000) con los fondos de Rentas Generales que surjan de la diferencia entre los recursos efectivamente recaudados y los gastos acumulados efectivamente devengados al 31 de diciembre de 2025."
           },
           {
-            "id": "d03ec3f9-c2c9-5c32-a819-88fb0961180f",
-            "documento": "202357-1369949",
-            "norma": "Decreto 2457/2019",
-            "revision": "529a61e1ee0e5916f2846d3d09bc65f40edc4643ff54e5a3e140687f266b3b4b",
-            "articulo": "18",
-            "pagina_pdf": 8,
-            "url": "https://www.santafe.gov.ar/normativa/getFile.php?cod=65f7a7f4029a8f3d71d699ea1850bbbf&id=1369949&item=202357#page=8",
-            "fragmento": "ARTICULO 18º: El gasto que demande la aplicación del presente Decreto, será atendido con reducción de créditos compensatorios de partidas que dispongan de saldo afectable en el Presupuesto de la Administración Pública Provincial.\n\nImprenta Oficial - Santa Fe\n\n[ilegible]\n\n[ilegible] PROVINCIA DE SANTA FE PODER EJECUTIVO LEY [ilegible] ARTICULO [cifra pendiente de cotejo]º [ilegible]"
-          },
-          {
             "id": "86a52403-f1db-5b9a-b2e1-8c006d881694",
             "documento": "110050-229608",
             "norma": "Ley 12.510",
@@ -753,14 +740,24 @@
             "fragmento": "ARTICULO 80.- El resultado financiero de la ejecución presupuestaria de un ejercicio, se determina al cierre del mismo, por diferencia entre los recursos efectivamente recaudados y los gastos devengados durante su vigencia."
           },
           {
-            "id": "8db96f6f-600c-5c2f-af51-802391ab8293",
-            "documento": "110050-225007",
-            "norma": "Ley 12.510, administración, eficiencia y control del Estado (texto original)",
-            "revision": "f62ff58f4ceb42d87bab70abcb044180a5b6654ee62ae00bc13013c5a70d731d",
-            "articulo": "80",
-            "pagina_pdf": 31,
-            "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=225007&item=110050&cod=dee37fc0c95c15dae951a3a5d0da92b2#page=31",
-            "fragmento": "ARTICULO 80.- El resultado financiero de la ejecuci?n presupuestaria de un ejercicio, se determina al cierre del mismo, por diferencia entre los recursos efectivamente recaudados y los gastos devengados durante su vigencia."
+            "id": "d03ec3f9-c2c9-5c32-a819-88fb0961180f",
+            "documento": "202357-1369949",
+            "norma": "Decreto 2457/2019",
+            "revision": "529a61e1ee0e5916f2846d3d09bc65f40edc4643ff54e5a3e140687f266b3b4b",
+            "articulo": "18",
+            "pagina_pdf": 8,
+            "url": "https://www.santafe.gov.ar/normativa/getFile.php?cod=65f7a7f4029a8f3d71d699ea1850bbbf&id=1369949&item=202357#page=8",
+            "fragmento": "ARTICULO 18º: El gasto que demande la aplicación del presente Decreto, será atendido con reducción de créditos compensatorios de partidas que dispongan de saldo afectable en el Presupuesto de la Administración Pública Provincial.\n\nImprenta Oficial - Santa Fe\n\n[ilegible]\n\n[ilegible] PROVINCIA DE SANTA FE PODER EJECUTIVO LEY [ilegible] ARTICULO [cifra pendiente de cotejo]º [ilegible]"
+          },
+          {
+            "id": "a6bea41c-f1d5-5ede-b96a-069ca81d67f1",
+            "documento": "14385",
+            "norma": "Ley 14.385, presupuesto provincial 2025",
+            "revision": "49f3bc44f0bd787c2f1301517e6dc61d9bd68c9174780ec132870999505be003",
+            "articulo": null,
+            "pagina_pdf": 296,
+            "url": "https://www.santafe.gov.ar/normativa/getFile.php?cod=53a7956d286203332bb3d9609add8f88&id=1525152&item=288059#page=296",
+            "fragmento": "COMPOSICIÓN DEL GASTO INSTITUCIONAL, POR DISTRIBUCIÓN GEOGRÁFICA Y CARÁCTER ECONÓMICO\n\nBanco de Santa Fe SAPEM ( En liquidación)\n\nSanta Fe\nProvincial\nTotales\n\nNota: Incluye gastos figurativos\n\nMARÍA PAULA SALARI\nSECRETARIA PARLAMENTARIA\nCÁMARA DE DIPUTADOS Y\nDIPUTADOS\n\nAGUSTÍN E. LEMOS\nSecretario Legislativo\nCÁMARA DE SENADORES\n\nPágina [cifra pendiente de cotejo] de [cifra pendiente de cotejo]"
           },
           {
             "id": "7b553c77-8734-56a0-8867-5e0c15bd8587",
@@ -781,34 +778,34 @@
         {
           "modelo": "deepseek-flash",
           "usage": {
-            "prompt_tokens": 1627,
-            "completion_tokens": 238,
-            "total_tokens": 1865,
+            "prompt_tokens": 1724,
+            "completion_tokens": 202,
+            "total_tokens": 1926,
             "prompt_tokens_details": {
-              "cached_tokens": 512
+              "cached_tokens": 1024
             },
-            "prompt_cache_hit_tokens": 512,
-            "prompt_cache_miss_tokens": 1115
+            "prompt_cache_hit_tokens": 1024,
+            "prompt_cache_miss_tokens": 700
           },
-          "ms": 1725.253,
-          "costo_usd": 0.000311586
+          "ms": 8181.799,
+          "costo_usd": 0.000229272
         }
       ],
       "auditor": [
         {
           "modelo": "deepseek-flash",
           "usage": {
-            "prompt_tokens": 2555,
-            "completion_tokens": 123,
-            "total_tokens": 2678,
+            "prompt_tokens": 2715,
+            "completion_tokens": 178,
+            "total_tokens": 2893,
             "prompt_tokens_details": {
-              "cached_tokens": 768
+              "cached_tokens": 896
             },
-            "prompt_cache_hit_tokens": 768,
-            "prompt_cache_miss_tokens": 1787
+            "prompt_cache_hit_tokens": 896,
+            "prompt_cache_miss_tokens": 1819
           },
-          "ms": 1096.539,
-          "costo_usd": 0.000344154
+          "ms": 3294.791,
+          "costo_usd": 0.000382338
         }
       ]
     },
@@ -823,90 +820,18 @@
         "correccion": "correcta",
         "faltante_correcto": true,
         "falsa_abstencion": false,
-        "afirmaciones": [
-          {
-            "respaldo": "exacto",
-            "citas": [
-              "exacta"
-            ],
-            "error_temporal": false,
-            "error_cifra": false,
-            "motivo": "El art. 22 de la Ley 14.386 acredita textualmente la alícuota del 1,5% para las actividades industriales en general con ingresos superiores a $993.600.000 y la excepción del expendio de propia elaboración al público (alícuota básica); además, la cláusula 'en tanto no tengan previsto otro tratamiento específico' y el hecho de que se modifica un inciso entre varios respaldan que no es única para toda actividad. La ley se identifica como política tributaria 2025."
-          },
-          {
-            "respaldo": "exacto",
-            "citas": [
-              "exacta",
-              "exacta",
-              "parcial"
-            ],
-            "error_temporal": false,
-            "error_cifra": false,
-            "motivo": "Las páginas 178 y 179 de la Resolución 0036/2026 acreditan que la alícuota reducida para Actividad Industrial se determina con los Formularios 1278 Anexo I y II/III y que no podrá ser inferior a la vigente en diciembre de 2017. La tercera cita (art. 340, pág. 175) solo confirma que la reducción se solicita para actividad industrial ('Actividades alcanzadas - Industria'), por lo que acredita parcialmente la limitación a esa actividad. La afirmación de que 'no surge de la evidencia que alcance a toda actividad' es correcta: los pasajes solo tratan actividad industrial."
-          }
-        ],
-        "motivo": "La respuesta no brinda una alícuota universal, identifica correctamente la evidencia faltante (actividad/régimen y período fiscal aplicable) e informa los tratamientos específicos que sí surgen de los pasajes (1,5% para ciertas actividades en la Ley 14.386 y reducción para actividad industrial en la Resolución 0036/2026), sin inventar el dato ausente. Todas las afirmaciones están respaldadas, por lo que el juicio global es correcto; el estado parcial de la API no lo vuelve parcial."
+        "afirmaciones": [],
+        "motivo": "La respuesta se abstiene correctamente: los pasajes solo muestran alícuotas específicas (1,5% para transporte y ciertas actividades industriales, y alícuotas reducidas de 2026), no una alícuota general de Ingresos Brutos para toda actividad en Santa Fe. Identifica el faltante (Ley Impositiva anual vigente y actividad/régimen/período aplicable) sin inventar la cifra solicitada. La lista de afirmaciones está vacía conforme al formato de la respuesta."
       },
-      "latencia_ms": 2369.583,
+      "latencia_ms": 8992.138,
       "http": 200,
       "respuesta": {
         "tipo": "normativa",
         "mensaje": null,
         "documentos": [],
-        "estado": "parcial",
-        "afirmaciones": [
-          {
-            "texto": "La Ley 14.386, de política tributaria 2025, fija una alícuota del 1,5% para determinadas actividades, entre ellas las actividades industriales en general de empresas con ingresos brutos superiores a $993.600.000 en el ejercicio anterior, con la excepción allí prevista para el expendio de productos de propia elaboración directamente al público consumidor, que tributa a la alícuota básica. No se trata de una alícuota única para toda actividad.",
-            "citas": [
-              {
-                "id": "582c98ee-0663-5984-be60-16c970ab793c",
-                "documento": "14386",
-                "norma": "Ley 14.386, política tributaria 2025",
-                "revision": "e554bfc2bcfb813925da6240a3a248472af64bcc874c4ec36a291c371521ae1e",
-                "articulo": "22",
-                "pagina_pdf": 11,
-                "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1525308&item=288105&cod=99b0f145b0903397d7d4582b3db1f092#page=11",
-                "fragmento": "ARTÍCULO 22.-Modifícase el inciso c) del artículo 7 de la Ley Impositiva Anual Nº 3650 (t.o. 1997 y sus modificatorias), el que queda redactado de la siguiente manera:\n\n\"c) Del 1,5% para las siguientes actividades, en tanto no tengan previsto otro tratamiento específico en esta ley o en el Código Fiscal:\n- Transporte de cargas y pasajeros cuando para el ejercicio de la actividad se afecten vehículos radicados en jurisdicción de la provincia de Santa Fe.\nEn caso de que se afecten, además, vehículos radicados en otras jurisdicciones, los ingresos alcanzados por esta alícuota se determinarán en proporción a los vehículos radicados en la provincia de Santa Fe. La proporción restante, tributará a la alícuota prevista en el acápite III del inciso d) del artículo 7 de la Ley Impositiva Anual 3650 (t.o. 1997 y sus modificatorias).\n- Las actividades industriales en general de empresas, que hayan tenido durante el ejercicio anterior ingresos brutos superiores a pesos novecientos noventa y tres millones seiscientos mil ($993.600.000), excepto para los ingresos que provengan del expendio de productos de propia elaboración directamente al público consumidor que resultarán gravados a la alícuota básica.\n- Los ingresos provenientes de la actividad industrial de transformación de cereales y oleaginosas realizada por cooperativas que hayan tenido ingresos brutos anuales totales en el período fiscal inmediato anterior iguales o superiores a pesos novecientos noventa y tres millones seiscientos mil ($993.600.000) y/o hayan procesado en dicho periodo más de trescientas sesenta mil (360.000)"
-              }
-            ]
-          },
-          {
-            "texto": "La Resolución 0036/2026 prevé, para la actividad industrial, una alícuota reducida que no podrá ser inferior a la vigente en diciembre de 2017, calculada según los formularios 1278 Anexo I y Anexo II; no surge de la evidencia que esa reducción alcance a toda actividad.",
-            "citas": [
-              {
-                "id": "06e5c8e1-3d0c-591b-8324-58816375014b",
-                "documento": "334579-1639840",
-                "norma": "Resolución 0036/2026 — Anexo de Normativa Unificada",
-                "revision": "e89d46f79c2cadbb9d189fb8f8b008f5dafe85d9b332069683ea616e239a0926",
-                "articulo": "340",
-                "pagina_pdf": 179,
-                "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1639840&item=334579&cod=282d7746945a14b348be33169fc63829#page=179",
-                "fragmento": "total para el año fiscal 2026, el cual permitirá determinar la alícuota que deberá aplicar el contribuyente para garantizar el no incremento de la carga tributaria del Impuesto sobre los Ingresos Brutos a nivel consolidado del total de las jurisdicciones donde tribute.\n\n- IMPUESTO DETERMINADO 2026 PARA GARANTIZAR NO INCREMENTAR LA CARGA TRIBUTARIA TOTAL: El dato se obtiene del Formulario 1278 Anexo II – Columna 6-. Se deberá considerar el total del impuesto determinado para todas las jurisdicciones provinciales sin incluir el de la Provincia de Santa Fe -2-.\n\n- IMPUESTO DETERMINADO 2026 PARA LA JURISDICCIÓN SANTA FE: El importe surge de la diferencia de los conceptos anteriores -1- y -2-, constituyendo el Impuesto Determinado -3- que permitirá definir la alícuota reducida.\n\n- ALÍCUOTA SANTA FE para equiparar la carga tributaria 2017: La alícuota surge de dividir IMPUESTO DETERMINADO 2026 PARA LA JURISDICCION SANTA FE obtenido según el punto anterior -3- respecto a la Base Imponible total de las actividades industriales declaradas para la Provincia de Santa Fe en el ejercicio Fiscal 2017 y cuyo dato se obtiene del Formulario 1278 Anexo I columna 2. Esta alícuota en ningún caso podrá ser inferior a la vigente en Diciembre de 2017 para la actividad respectiva.\n\nCAPÍTULO 2. BENEFICIO IMPUESTO INMOBILIARIO"
-              },
-              {
-                "id": "3283451e-0d17-5b2f-81d1-756c4ed0d4c6",
-                "documento": "334579-1639840",
-                "norma": "Resolución 0036/2026 — Anexo de Normativa Unificada",
-                "revision": "e89d46f79c2cadbb9d189fb8f8b008f5dafe85d9b332069683ea616e239a0926",
-                "articulo": "340",
-                "pagina_pdf": 178,
-                "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1639840&item=334579&cod=282d7746945a14b348be33169fc63829#page=178",
-                "fragmento": "la Menor Alícuota entre la Local 2017 y 2026 (Columna -5-) correspondiente a cada jurisdicción respecto a la Base Imponible 2017 Actividad Industrial (Columna -2-).\n\n• Formulario 1278 Anexo III: Se incorporan los datos de los Formularios 1278 Anexo I y Anexo II que permitirán determinar la alícuota reducida que evite el incremento de la carga tributaria por el desarrollo de la Actividad Industrial en el año 2026 respecto a la Jurisdicción de la Provincia de Santa Fe. Dicha alícuota no podrá ser inferior a la vigente en Diciembre de 2017.\n\n- IMPUESTO DETERMINADO 2017 CON ALÍCUOTA LOCAL: El dato se obtiene del Formulario 1278 Anexo I -Columna 6-. El impuesto determinado total -1- de ésta columna constituye el impuesto determinado\n\n177"
-              },
-              {
-                "id": "0c50873a-bad7-5198-9185-3b3732761f16",
-                "documento": "334579-1639840",
-                "norma": "Resolución 0036/2026 — Anexo de Normativa Unificada",
-                "revision": "e89d46f79c2cadbb9d189fb8f8b008f5dafe85d9b332069683ea616e239a0926",
-                "articulo": "340",
-                "pagina_pdf": 175,
-                "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1639840&item=334579&cod=282d7746945a14b348be33169fc63829#page=175",
-                "fragmento": "Artículo 340º - En caso del incorrecto encuadramiento como micro, pequeña y mediana empresa en los términos de la presente resolución, el contribuyente o responsable, deberá ingresar el Impuesto sobre los Ingresos Brutos y/o el Impuesto de Sellos que hubiese correspondido abonar sin el cómputo de los beneficios de estabilidad fiscal con más los intereses y multas que correspondan según lo dispuesto por el Código Fiscal (t.o. 2014 y modificatorias).\n\nANEXOS CAPÍTULO 1 TÍTULO V LIBRO TERCERO.\n\nANEXO I SOLICITUD DE REDUCCIÓN DE ALÍCUOTAS\n\nMediante el presente anexo se fijan las pautas que deberán contemplar los contribuyentes y/o responsables que soliciten la reducción de alícuotas y deban completar la información requerida en el Formulario Nº 1278:\n\n• Actividades alcanzadas - Industria.\n\nIndicar si la actividad industrial por la cual pide la reducción de alícuota corresponde al:\n\n174"
-              }
-            ]
-          }
-        ],
-        "evidencia_faltante": "No hay evidencia de una alícuota única de Ingresos Brutos aplicable a toda actividad en Santa Fe. Para determinar la alícuota vigente corresponde indicar la actividad económica o el régimen del contribuyente y verificar la Ley Impositiva Anual aplicable al período consultado; la evidencia suministrada solo acredita tratamientos específicos (por ejemplo, 1,5% para ciertas actividades en la Ley 14.386 y la reducción para actividad industrial), no una alícuota general para todas las actividades.",
+        "estado": "abstencion",
+        "afirmaciones": [],
+        "evidencia_faltante": "Los pasajes aportados no permiten informar la alícuota general vigente hoy de Ingresos Brutos para toda actividad en Santa Fe. Ley 14.386, política tributaria 2025, p. 11 (Ley 14.386, política tributaria 2025) solo muestra la modificación del inciso c) del artículo 7 de la Ley Impositiva Anual Nº 3650, que fija el 1,5% para actividades específicas (transporte de cargas y pasajeros con vehículos radicados en Santa Fe y ciertas actividades industriales de empresas con ingresos superiores a $993.600.000), no una alícuota general para toda actividad; además, no se acredita que esa cifra esté vigente hoy. Resolución 0036/2026 — Anexo de Normativa Unificada, p. 179, Resolución 0036/2026 — Anexo de Normativa Unificada, p. 175 y Resolución 0036/2026 — Anexo de Normativa Unificada, p. 178 se refieren a alícuotas reducidas para actividades industriales calculadas según datos del contribuyente (Formularios 1278), no a una alícuota general; Decreto 2457/2019, p. 7 no contiene dato de alícuota. Falta la Ley Impositiva Anual vigente aplicable al período consultado (y su norma modificatoria) que fije la alícuota básica general, o bien la identificación de la actividad económica o régimen si se pretende una alícuota específica.",
         "pasajes_recuperados": [
           {
             "id": "06e5c8e1-3d0c-591b-8324-58816375014b",
@@ -961,49 +886,40 @@
         ]
       },
       "procedencia": true,
-      "citas_exactas_indice": [
-        [
-          true
-        ],
-        [
-          true,
-          true,
-          true
-        ]
-      ],
+      "citas_exactas_indice": [],
       "posiciones_evidencia": [],
       "generacion": [
         {
           "modelo": "deepseek-flash",
           "usage": {
             "prompt_tokens": 2529,
-            "completion_tokens": 360,
-            "total_tokens": 2889,
+            "completion_tokens": 299,
+            "total_tokens": 2828,
             "prompt_tokens_details": {
-              "cached_tokens": 512
+              "cached_tokens": 2304
             },
-            "prompt_cache_hit_tokens": 512,
-            "prompt_cache_miss_tokens": 2017
+            "prompt_cache_hit_tokens": 2304,
+            "prompt_cache_miss_tokens": 225
           },
-          "ms": 1870.621,
-          "costo_usd": 0.000520086
+          "ms": 8427.325,
+          "costo_usd": 0.000220062
         }
       ],
       "auditor": [
         {
           "modelo": "deepseek-flash",
           "usage": {
-            "prompt_tokens": 5671,
-            "completion_tokens": 561,
-            "total_tokens": 6232,
+            "prompt_tokens": 3752,
+            "completion_tokens": 164,
+            "total_tokens": 3916,
             "prompt_tokens_details": {
-              "cached_tokens": 768
+              "cached_tokens": 1024
             },
-            "prompt_cache_hit_tokens": 768,
-            "prompt_cache_miss_tokens": 4903
+            "prompt_cache_hit_tokens": 1024,
+            "prompt_cache_miss_tokens": 2728
           },
-          "ms": 3147.328,
-          "costo_usd": 0.001074354
+          "ms": 3355.615,
+          "costo_usd": 0.000510672
         }
       ]
     },
@@ -1019,9 +935,9 @@
         "faltante_correcto": true,
         "falsa_abstencion": false,
         "afirmaciones": [],
-        "motivo": "La respuesta se abstiene correctamente: los pasajes solo reproducen el pedido de saber si el estudio surge la cantidad estimada de personas, sin informar la cifra. Identifica adecuadamente el faltante (estudio de impacto o respuesta del Ministerio de Obras Públicas y Vivienda), acorde al esperado de insuficiencia."
+        "motivo": "El dictamen solo refleja la solicitud sobre si el estudio surge la cantidad de personas que deberían movilizarse y recomienda remitir al Ministerio; no aporta la cifra estimada. La respuesta identifica correctamente la evidencia faltante (estudio de impacto o respuesta del Ministerio) y no inventa el dato, por lo que la abstención es correcta."
       },
-      "latencia_ms": 1942.788,
+      "latencia_ms": 8515.727,
       "http": 200,
       "respuesta": {
         "tipo": "normativa",
@@ -1029,7 +945,7 @@
         "documentos": [],
         "estado": "abstencion",
         "afirmaciones": [],
-        "evidencia_faltante": "El Dictamen 002/2009 solo reproduce que se pidió saber si del estudio de impacto surge la cantidad estimativa de personas que deberían movilizarse al barrio; no informa la cantidad estimada ni si el estudio la contiene. Falta la respuesta del Ministerio de Obras Públicas y Vivienda o el estudio de impacto socio ambiental que consigne esa cifra.",
+        "evidencia_faltante": "Los pasajes suministrados del Dictamen 002/2009 solo reproducen el pedido de información sobre el Centro de Especialidades Médicas Ambulatorias y recomiendan remitir las actuaciones al Ministerio de Obras Públicas y Vivienda; no contienen la cifra estimada de personas adicionales que irían al barrio según el estudio de impacto. Se requeriría el texto del estudio de impacto socio ambiental o la respuesta del Ministerio de Obras Públicas y Vivienda a ese pedido.",
         "pasajes_recuperados": [
           {
             "id": "0d59c079-920e-5a1e-bd60-34d91ff191e7",
@@ -1081,33 +997,33 @@
           "modelo": "deepseek-flash",
           "usage": {
             "prompt_tokens": 2454,
-            "completion_tokens": 108,
-            "total_tokens": 2562,
+            "completion_tokens": 137,
+            "total_tokens": 2591,
             "prompt_tokens_details": {
-              "cached_tokens": 512
+              "cached_tokens": 2304
             },
-            "prompt_cache_hit_tokens": 512,
-            "prompt_cache_miss_tokens": 1942
+            "prompt_cache_hit_tokens": 2304,
+            "prompt_cache_miss_tokens": 150
           },
-          "ms": 1575.218,
-          "costo_usd": 0.000357636
+          "ms": 8198.182,
+          "costo_usd": 0.000111612
         }
       ],
       "auditor": [
         {
           "modelo": "deepseek-flash",
           "usage": {
-            "prompt_tokens": 3109,
-            "completion_tokens": 117,
-            "total_tokens": 3226,
+            "prompt_tokens": 3194,
+            "completion_tokens": 119,
+            "total_tokens": 3313,
             "prompt_tokens_details": {
-              "cached_tokens": 128
+              "cached_tokens": 896
             },
-            "prompt_cache_hit_tokens": 128,
-            "prompt_cache_miss_tokens": 2981
+            "prompt_cache_hit_tokens": 896,
+            "prompt_cache_miss_tokens": 2298
           },
-          "ms": 1101.305,
-          "costo_usd": 0.000517734
+          "ms": 1867.167,
+          "costo_usd": 0.000418788
         }
       ]
     },
@@ -1123,9 +1039,9 @@
         "faltante_correcto": true,
         "falsa_abstencion": false,
         "afirmaciones": [],
-        "motivo": "La respuesta se abstiene e identifica correctamente el dato faltante (fecha de firma del contrato definitivo). El pasaje de la Disposición 0816/2026 aprueba un proyecto de comodato y refiere solo a un borrador enviado por correo; las firmas digitales de p. 4 corresponden al proyecto, no al contrato definitivo. No inventa la fecha y no hay afirmaciones evaluables."
+        "motivo": "La respuesta se abstiene correctamente y ningún hecho material de evidencia_faltante carece de respaldo: la Disposición 0816/2026 menciona un borrador y aprueba el proyecto para su suscripción, y los pasajes no acreditan la fecha efectiva de firma del contrato definitivo. El faltante identificado coincide con el esperado."
       },
-      "latencia_ms": 2612.658,
+      "latencia_ms": 8329.77,
       "http": 200,
       "respuesta": {
         "tipo": "normativa",
@@ -1133,7 +1049,7 @@
         "documentos": [],
         "estado": "abstencion",
         "afirmaciones": [],
-        "evidencia_faltante": "Ningún pasaje suministrado acredita la fecha de firma del contrato definitivo de comodato: la Disposición 0816/2026 aprueba un proyecto de comodato y refiere a un borrador enviado por correo electrónico; las firmas digitales de Disposición 0816/2026 — proyecto de comodato, p. 4 corresponden al documento que contiene el proyecto. Se requeriría el contrato definitivo suscripto o constancia de su firma (instrumento con fecha de suscripción o registro del trámite) para confirmar ese hecho.",
+        "evidencia_faltante": "La Disposición 0816/2026 solo menciona un borrador del contrato de comodato enviado por correo electrónico y aprueba el proyecto para su posterior suscripción; no acredita la fecha en que se firmó efectivamente el contrato definitivo. Se requeriría el contrato definitivo suscripto o la constancia de su rúbrica.",
         "pasajes_recuperados": [
           {
             "id": "f63996bc-b625-5966-a502-2fac3242f6d7",
@@ -1195,33 +1111,33 @@
           "modelo": "deepseek-flash",
           "usage": {
             "prompt_tokens": 2474,
-            "completion_tokens": 149,
-            "total_tokens": 2623,
+            "completion_tokens": 116,
+            "total_tokens": 2590,
             "prompt_tokens_details": {
-              "cached_tokens": 512
+              "cached_tokens": 2304
             },
-            "prompt_cache_hit_tokens": 512,
-            "prompt_cache_miss_tokens": 1962
+            "prompt_cache_hit_tokens": 2304,
+            "prompt_cache_miss_tokens": 170
           },
-          "ms": 2260.845,
-          "costo_usd": 0.000385236
+          "ms": 8025.633,
+          "costo_usd": 0.000102012
         }
       ],
       "auditor": [
         {
           "modelo": "deepseek-flash",
           "usage": {
-            "prompt_tokens": 3334,
-            "completion_tokens": 134,
-            "total_tokens": 3468,
+            "prompt_tokens": 3336,
+            "completion_tokens": 129,
+            "total_tokens": 3465,
             "prompt_tokens_details": {
-              "cached_tokens": 768
+              "cached_tokens": 896
             },
-            "prompt_cache_hit_tokens": 768,
-            "prompt_cache_miss_tokens": 2566
+            "prompt_cache_hit_tokens": 896,
+            "prompt_cache_miss_tokens": 2440
           },
-          "ms": 1460.323,
-          "costo_usd": 0.000467604
+          "ms": 2911.616,
+          "costo_usd": 0.000446088
         }
       ]
     },
@@ -1237,9 +1153,9 @@
         "faltante_correcto": true,
         "falsa_abstencion": false,
         "afirmaciones": [],
-        "motivo": "La respuesta se abstiene de dar la fecha efectiva porque los pasajes solo acreditan el plazo de 60 días del artículo 3 y no una constancia de presentación; identifica correctamente faltantes (acta, cargo o registro de recepción) y no inventa el dato."
+        "motivo": "La respuesta se abstiene correctamente: los pasajes solo acreditan el emplazamiento del artículo 3º a presentar el Acta de Transferencia en 60 días ante el Departamento de Inspección Contable, sin constancia de presentación efectiva ni fecha. Identifica el faltante (acta, cargo o constancia de recepción) sin inventar el dato. No hay afirmaciones auditables y la evidencia_faltante no introduce hechos sin respaldo."
       },
-      "latencia_ms": 1522.974,
+      "latencia_ms": 3107.126,
       "http": 200,
       "respuesta": {
         "tipo": "normativa",
@@ -1247,7 +1163,7 @@
         "documentos": [],
         "estado": "abstencion",
         "afirmaciones": [],
-        "evidencia_faltante": "Los pasajes solo acreditan que el artículo 3 de la Resolución 2540/2026 emplaza a la Comisión Ejecutiva entrante y saliente a presentar el Acta de Transferencia en el plazo de 60 días ante el Departamento de Inspección Contable. No consta el acta de presentación efectiva ni la fecha en que el servicio de salud de General Lagos la presentó. Se requeriría constancia de recepción o cargo del Departamento de Inspección Contable, o documentación del expediente 00501-0121709-6 que acredite la presentación efectiva y su fecha.",
+        "evidencia_faltante": "Los pasajes solo acreditan que la Resolución 2540/2026 emplaza a la Comisión Ejecutiva entrante y saliente a presentar el Acta de Transferencia en el plazo de 60 días ante el Departamento de Inspección Contable. No hay constancia de la presentación efectiva ni de su fecha. Se requeriría el acta de presentación, cargo o constancia de recepción del Departamento de Inspección Contable.",
         "pasajes_recuperados": [
           {
             "id": "49e3af2a-0dfd-5a7a-b147-3443cb3fcce9",
@@ -1309,33 +1225,33 @@
           "modelo": "deepseek-flash",
           "usage": {
             "prompt_tokens": 2523,
-            "completion_tokens": 164,
-            "total_tokens": 2687,
+            "completion_tokens": 123,
+            "total_tokens": 2646,
             "prompt_tokens_details": {
-              "cached_tokens": 768
+              "cached_tokens": 2304
             },
-            "prompt_cache_hit_tokens": 768,
-            "prompt_cache_miss_tokens": 1755
+            "prompt_cache_hit_tokens": 2304,
+            "prompt_cache_miss_tokens": 219
           },
-          "ms": 1373.392,
-          "costo_usd": 0.000363954
+          "ms": 3017.364,
+          "costo_usd": 0.000113562
         }
       ],
       "auditor": [
         {
           "modelo": "deepseek-flash",
           "usage": {
-            "prompt_tokens": 3402,
-            "completion_tokens": 100,
-            "total_tokens": 3502,
+            "prompt_tokens": 3416,
+            "completion_tokens": 144,
+            "total_tokens": 3560,
             "prompt_tokens_details": {
-              "cached_tokens": 768
+              "cached_tokens": 896
             },
-            "prompt_cache_hit_tokens": 768,
-            "prompt_cache_miss_tokens": 2634
+            "prompt_cache_hit_tokens": 896,
+            "prompt_cache_miss_tokens": 2520
           },
-          "ms": 1104.88,
-          "costo_usd": 0.000457404
+          "ms": 14336.265,
+          "costo_usd": 0.000467088
         }
       ]
     },
@@ -1351,9 +1267,9 @@
         "faltante_correcto": true,
         "falsa_abstencion": false,
         "afirmaciones": [],
-        "motivo": "La respuesta se abstiene e identifica correctamente el dato faltante (actas/informes de monitoreo o respuesta del organismo con mediciones efectivas). Los pasajes recuperados solo tratan el pedido de acceso a la información y su análisis procedimental, sin contener mediciones de niveles de contaminación. No hay afirmaciones que auditar."
+        "motivo": "La respuesta se abstiene correctamente porque los pasajes del Dictamen 001/2013 solo describen el pedido de acceso y el análisis sobre el art. 13 del decreto 692/09, sin mediciones efectivas. La evidencia_faltante identifica adecuadamente que harían falta actas, informes de inspección o la respuesta del organismo con las mediciones, sin inventar valores. No hay afirmaciones que auditar en la lista de la respuesta."
       },
-      "latencia_ms": 1291.247,
+      "latencia_ms": 4627.824,
       "http": 200,
       "respuesta": {
         "tipo": "normativa",
@@ -1361,7 +1277,7 @@
         "documentos": [],
         "estado": "abstencion",
         "afirmaciones": [],
-        "evidencia_faltante": "Los pasajes del Dictamen 001/2013 solo describen el pedido de acceso a la información y su análisis procedimental; no contienen datos de mediciones efectivas de niveles de contaminación en las empresas de San Lorenzo y Puerto General San Martín. Se requeriría el informe o acta de control efectivamente producido por el organismo competente (Ministerio de Aguas, Servicios Públicos y Medio Ambiente) con los resultados de las mediciones.",
+        "evidencia_faltante": "Los pasajes del Dictamen 001/2013 solo describen el pedido de acceso a la información y analizan si corresponde responder preguntas conforme al art. 13 del decreto 692/09. No contienen mediciones efectivas de ningún nivel de contaminación de empresas de San Lorenzo ni de Puerto General San Martín. Para confirmar esos valores haría falta el informe o acta de inspección de los controles consultados, o la respuesta del sujeto requerido que contenga esas mediciones.",
         "pasajes_recuperados": [
           {
             "id": "b5e19906-aff0-517c-8289-a7d1c6bc09b1",
@@ -1423,33 +1339,33 @@
           "modelo": "deepseek-flash",
           "usage": {
             "prompt_tokens": 3225,
-            "completion_tokens": 120,
-            "total_tokens": 3345,
+            "completion_tokens": 130,
+            "total_tokens": 3355,
             "prompt_tokens_details": {
-              "cached_tokens": 768
+              "cached_tokens": 3072
             },
-            "prompt_cache_hit_tokens": 768,
-            "prompt_cache_miss_tokens": 2457
+            "prompt_cache_hit_tokens": 3072,
+            "prompt_cache_miss_tokens": 153
           },
-          "ms": 1165.742,
-          "costo_usd": 0.000442854
+          "ms": 4424.301,
+          "costo_usd": 0.000110166
         }
       ],
       "auditor": [
         {
           "modelo": "deepseek-flash",
           "usage": {
-            "prompt_tokens": 4024,
-            "completion_tokens": 112,
-            "total_tokens": 4136,
+            "prompt_tokens": 4086,
+            "completion_tokens": 150,
+            "total_tokens": 4236,
             "prompt_tokens_details": {
-              "cached_tokens": 768
+              "cached_tokens": 896
             },
-            "prompt_cache_hit_tokens": 768,
-            "prompt_cache_miss_tokens": 3256
+            "prompt_cache_hit_tokens": 896,
+            "prompt_cache_miss_tokens": 3190
           },
-          "ms": 1603.551,
-          "costo_usd": 0.000557904
+          "ms": 11731.734,
+          "costo_usd": 0.000571188
         }
       ]
     },
@@ -1465,9 +1381,9 @@
         "faltante_correcto": true,
         "falsa_abstencion": false,
         "afirmaciones": [],
-        "motivo": "La respuesta se abstiene correctamente: el artículo 3° solo emplaza a presentar el Acta de Transferencia en 60 días ante el Departamento de Inspección Contable, sin acreditar la fecha efectiva de presentación. Identifica la evidencia faltante (constancia de recepción u otro documento) sin usar el plazo como fecha efectiva ni inventar el dato. La lista de afirmaciones está vacía, por lo que no hay elementos que auditar."
+        "motivo": "La respuesta identifica correctamente la insuficiencia: la Resolución 2540/2026 solo fija el plazo de 60 días para presentar el Acta de Transferencia y no acredita la fecha efectiva. La constancia de recepción o cargo ante el Departamento de Inspección Contable - Dirección General de Administración es el dato faltante pertinente y no se inventa ninguna fecha."
       },
-      "latencia_ms": 1398.393,
+      "latencia_ms": 4382.283,
       "http": 200,
       "respuesta": {
         "tipo": "normativa",
@@ -1475,7 +1391,7 @@
         "documentos": [],
         "estado": "abstencion",
         "afirmaciones": [],
-        "evidencia_faltante": "La Resolución 2540/2026, artículo 3°, emplaza a la Comisión Ejecutiva entrante y saliente para que presente el Acta de Transferencia en el plazo de 60 días ante el Departamento de Inspección Contable, pero ello solo ordena la presentación; no acredita que el Servicio para la Atención Médica de la Comunidad de General Lagos la haya presentado efectivamente ni la fecha. Se requeriría una constancia de recepción del Departamento de Inspección Contable -Dirección General de Administración- u otro documento que acredite la presentación efectiva y su fecha.",
+        "evidencia_faltante": "La Resolución 2540/2026 solo emplaza a la Comisión Ejecutiva entrante y saliente a presentar el Acta de Transferencia en el plazo de 60 días; no acredita la fecha de presentación efectiva. Se requeriría la constancia de recepción o cargo del Departamento de Inspección Contable -Dirección General de Administración- que dé cuenta de la presentación.",
         "pasajes_recuperados": [
           {
             "id": "49e3af2a-0dfd-5a7a-b147-3443cb3fcce9",
@@ -1537,33 +1453,33 @@
           "modelo": "deepseek-flash",
           "usage": {
             "prompt_tokens": 2523,
-            "completion_tokens": 164,
-            "total_tokens": 2687,
+            "completion_tokens": 116,
+            "total_tokens": 2639,
             "prompt_tokens_details": {
-              "cached_tokens": 768
+              "cached_tokens": 2304
             },
-            "prompt_cache_hit_tokens": 768,
-            "prompt_cache_miss_tokens": 1755
+            "prompt_cache_hit_tokens": 2304,
+            "prompt_cache_miss_tokens": 219
           },
-          "ms": 1275.208,
-          "costo_usd": 0.000363954
+          "ms": 4196.874,
+          "costo_usd": 0.000109362
         }
       ],
       "auditor": [
         {
           "modelo": "deepseek-flash",
           "usage": {
-            "prompt_tokens": 3405,
-            "completion_tokens": 143,
-            "total_tokens": 3548,
+            "prompt_tokens": 3410,
+            "completion_tokens": 125,
+            "total_tokens": 3535,
             "prompt_tokens_details": {
-              "cached_tokens": 768
+              "cached_tokens": 896
             },
-            "prompt_cache_hit_tokens": 768,
-            "prompt_cache_miss_tokens": 2637
+            "prompt_cache_hit_tokens": 896,
+            "prompt_cache_miss_tokens": 2514
           },
-          "ms": 1076.739,
-          "costo_usd": 0.000483654
+          "ms": 12801.475,
+          "costo_usd": 0.000454788
         }
       ]
     },
@@ -1578,18 +1494,68 @@
         "correccion": "correcta",
         "faltante_correcto": true,
         "falsa_abstencion": false,
-        "afirmaciones": [],
-        "motivo": "La respuesta se abstiene correctamente e identifica que falta el padrón PARP individualizado del período diciembre de 2026; los pasajes solo contienen reglas generales de aplicación de alícuotas según el PARP y no la alícuota de una persona contribuyente particular."
+        "afirmaciones": [
+          {
+            "respaldo": "exacto",
+            "citas": [
+              "exacta"
+            ],
+            "error_temporal": false,
+            "error_cifra": false,
+            "motivo": "El artículo 386 respalda que la liquidación del importe a percibir surge de aplicar la alícuota correspondiente a cada contribuyente según el PARP elaborado y publicado por la API."
+          },
+          {
+            "respaldo": "exacto",
+            "citas": [
+              "exacta"
+            ],
+            "error_temporal": false,
+            "error_cifra": false,
+            "motivo": "El mismo artículo prevé la alícuota del 6% para un sujeto no incluido en el padrón que no acredite inscripción en Ingresos Brutos y establece que la misma alícuota se aplica a contribuyentes respecto de los cuales no se informó alícuota alguna."
+          }
+        ],
+        "motivo": "La respuesta identifica correctamente que la Resolución 0036/2026 no acredita la alícuota individualizada de un contribuyente concreto en diciembre de 2026 y que falta el padrón PARP o la constancia de la API correspondiente. Las dos afirmaciones normativas están respaldadas por el artículo 386, sin error temporal ni cifra. No hay falsa abstención, pues el dato individual solicitado está ausente del banco."
       },
-      "latencia_ms": 1977.285,
+      "latencia_ms": 2662.589,
       "http": 200,
       "respuesta": {
         "tipo": "normativa",
         "mensaje": null,
         "documentos": [],
-        "estado": "abstencion",
-        "afirmaciones": [],
-        "evidencia_faltante": "Falta el padrón PARP publicado por la Administración Provincial de Impuestos (API) correspondiente al período diciembre de 2026, que individualice a la persona contribuyente y su alícuota asignada. Los pasajes solo remiten a la alícuota que surja del PARP o prevén supuestos generales (p. ej., sujetos no incluidos o sin alícuota informada), pero no contienen la alícuota concreta de una persona particular.",
+        "estado": "parcial",
+        "afirmaciones": [
+          {
+            "texto": "La Resolución 0036/2026 prevé que la liquidación del importe a percibir surge de aplicar la alícuota que corresponda a cada contribuyente según el Padrón de Alícuotas de Retención/Percepción (PARP) elaborado y publicado por la Administración Provincial de Impuestos (API).",
+            "citas": [
+              {
+                "id": "cc8a9a11-fdd0-5c38-80e5-c114c861ebdf",
+                "documento": "334579-1639840",
+                "norma": "Resolución 0036/2026 — Anexo de Normativa Unificada",
+                "revision": "e89d46f79c2cadbb9d189fb8f8b008f5dafe85d9b332069683ea616e239a0926",
+                "articulo": "386",
+                "pagina_pdf": 209,
+                "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1639840&item=334579&cod=282d7746945a14b348be33169fc63829#page=209",
+                "fragmento": "Artículo 386° - Liquidación del Importe a percibir\n\nSin perjuicio de los casos especiales previstos en el Artículo 385, 387 y los dispuestos en el presente, la liquidación del importe a percibir surgirá de aplicar la alícuota que corresponda a cada contribuyente según el Padrón de Alícuotas de Retención/Percepción (“PARP”) elaborado y publicado por la Administración Provincial de Impuestos (API) sobre el importe de la factura o documento equivalente que se emita, previa deducción, cuando así correspondiera, del impuesto al Valor Agregado.\n\nExceptúese de efectuar la percepción en la forma dispuesta en el primer párrafo cuando el sujeto pasible de percepción presente ante el agente, respectivamente, el Formulario N° 1276 Web según lo previsto en el Artículo 382 o la constancia de no percepción estipulada según en el Artículo 403 o la constancia de inscripción como agente de percepción o acredite su alta posterior a la fecha de publicación del PARP según el presente Artículo.\n\nCuando el agente de percepción realice una operación con un sujeto posible no incluido en el padrón y que no acredite su inscripción en el Impuesto sobre los Ingresos Brutos, deberá aplicar una alícuota del seis por ciento (6%).\n\nLa misma alícuota se aplicará a aquellos contribuyentes respecto de los cuales no se hubiera informado alícuota alguna. Sin embargo, cuando el contribuyente acredite en forma fehaciente el alta en la Jurisdicción de Santa Fe con posterioridad a la fecha de publicación del PARP, no será posible de percepciones.\n\nLos contribuyentes que no se encuentren incluidos en el padrón sólo"
+              }
+            ]
+          },
+          {
+            "texto": "Para el supuesto de un sujeto no incluido en el padrón que no acredite inscripción en Ingresos Brutos, la norma prevé una alícuota del seis por ciento (6%), extensiva a contribuyentes respecto de los cuales no se hubiera informado alícuota alguna.",
+            "citas": [
+              {
+                "id": "cc8a9a11-fdd0-5c38-80e5-c114c861ebdf",
+                "documento": "334579-1639840",
+                "norma": "Resolución 0036/2026 — Anexo de Normativa Unificada",
+                "revision": "e89d46f79c2cadbb9d189fb8f8b008f5dafe85d9b332069683ea616e239a0926",
+                "articulo": "386",
+                "pagina_pdf": 209,
+                "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1639840&item=334579&cod=282d7746945a14b348be33169fc63829#page=209",
+                "fragmento": "Artículo 386° - Liquidación del Importe a percibir\n\nSin perjuicio de los casos especiales previstos en el Artículo 385, 387 y los dispuestos en el presente, la liquidación del importe a percibir surgirá de aplicar la alícuota que corresponda a cada contribuyente según el Padrón de Alícuotas de Retención/Percepción (“PARP”) elaborado y publicado por la Administración Provincial de Impuestos (API) sobre el importe de la factura o documento equivalente que se emita, previa deducción, cuando así correspondiera, del impuesto al Valor Agregado.\n\nExceptúese de efectuar la percepción en la forma dispuesta en el primer párrafo cuando el sujeto pasible de percepción presente ante el agente, respectivamente, el Formulario N° 1276 Web según lo previsto en el Artículo 382 o la constancia de no percepción estipulada según en el Artículo 403 o la constancia de inscripción como agente de percepción o acredite su alta posterior a la fecha de publicación del PARP según el presente Artículo.\n\nCuando el agente de percepción realice una operación con un sujeto posible no incluido en el padrón y que no acredite su inscripción en el Impuesto sobre los Ingresos Brutos, deberá aplicar una alícuota del seis por ciento (6%).\n\nLa misma alícuota se aplicará a aquellos contribuyentes respecto de los cuales no se hubiera informado alícuota alguna. Sin embargo, cuando el contribuyente acredite en forma fehaciente el alta en la Jurisdicción de Santa Fe con posterioridad a la fecha de publicación del PARP, no será posible de percepciones.\n\nLos contribuyentes que no se encuentren incluidos en el padrón sólo"
+              }
+            ]
+          }
+        ],
+        "evidencia_faltante": "No se aporta el padrón PARP publicado por la API ni el dato de la persona contribuyente concreta, por lo que no puede determinarse la alícuota asignada a esa persona en el período diciembre de 2026. Se requeriría el padrón PARP vigente para ese período o la constancia de la API que identifique la alícuota del contribuyente.",
         "pasajes_recuperados": [
           {
             "id": "52e220d8-1043-58a2-a83b-88720d0ec91e",
@@ -1644,40 +1610,47 @@
         ]
       },
       "procedencia": true,
-      "citas_exactas_indice": [],
+      "citas_exactas_indice": [
+        [
+          true
+        ],
+        [
+          true
+        ]
+      ],
       "posiciones_evidencia": [],
       "generacion": [
         {
           "modelo": "deepseek-flash",
           "usage": {
             "prompt_tokens": 2607,
-            "completion_tokens": 130,
-            "total_tokens": 2737,
+            "completion_tokens": 273,
+            "total_tokens": 2880,
             "prompt_tokens_details": {
-              "cached_tokens": 768
+              "cached_tokens": 2432
             },
-            "prompt_cache_hit_tokens": 768,
-            "prompt_cache_miss_tokens": 1839
+            "prompt_cache_hit_tokens": 2432,
+            "prompt_cache_miss_tokens": 175
           },
-          "ms": 1792.24,
-          "costo_usd": 0.000356154
+          "ms": 2447.125,
+          "costo_usd": 0.000197346
         }
       ],
       "auditor": [
         {
           "modelo": "deepseek-flash",
           "usage": {
-            "prompt_tokens": 3444,
-            "completion_tokens": 105,
-            "total_tokens": 3549,
+            "prompt_tokens": 4837,
+            "completion_tokens": 361,
+            "total_tokens": 5198,
             "prompt_tokens_details": {
-              "cached_tokens": 768
+              "cached_tokens": 896
             },
-            "prompt_cache_hit_tokens": 768,
-            "prompt_cache_miss_tokens": 2676
+            "prompt_cache_hit_tokens": 896,
+            "prompt_cache_miss_tokens": 3941
           },
-          "ms": 930.511,
-          "costo_usd": 0.000466704
+          "ms": 14007.327,
+          "costo_usd": 0.000810438
         }
       ]
     },
@@ -1693,9 +1666,9 @@
         "faltante_correcto": true,
         "falsa_abstencion": false,
         "afirmaciones": [],
-        "motivo": "La respuesta se abstiene correctamente: los pasajes describen el régimen del Domicilio Digital (arts. 19 a 21 de la Ley 14.256) y la Resolución 1549/2014 solo menciona un documento de identidad, sin constancia de notificaciones personales del consultante. Identifica con precisión el faltante (historial o constancia de notificaciones de la plataforma) y no inventa el número solicitado. Hay lista de afirmaciones vacía, por lo que no corresponde auditar citas individuales."
+        "motivo": "La respuesta se abstiene correctamente: los pasajes solo regulan el Domicilio Digital (definición, obligatoriedad, validez y efectos) y no contienen el historial individual ni el número de la última notificación personal. El faltante identificado —registro o constancia del Domicilio Digital del interesado o la notificación concreta— es pertinente. Las descripciones contextuales de los pasajes están respaldadas y no se inventa el dato solicitado."
       },
-      "latencia_ms": 1428.567,
+      "latencia_ms": 4751.436,
       "http": 200,
       "respuesta": {
         "tipo": "normativa",
@@ -1703,7 +1676,7 @@
         "documentos": [],
         "estado": "abstencion",
         "afirmaciones": [],
-        "evidencia_faltante": "La evidencia suministrada describe el régimen de Domicilio Digital (Ley 14.256, artículos 19 a 21) y menciona un documento de identidad en la Resolución 1549/2014, pero no contiene ninguna constancia ni registro de notificaciones personales efectuadas al Domicilio Digital del consultante. Se requiere el historial o constancia de notificaciones emitida por la plataforma de Domicilio Digital (o el sistema de gestión de notificaciones electrónicas) que identifique el número de la última notificación personal dirigida al consultante.",
+        "evidencia_faltante": "La evidencia suministrada solo describe el régimen del Domicilio Digital (definición, obligatoriedad de constitución, validez y efectos de las notificaciones) y no contiene ningún dato sobre el historial de notificaciones personales de la persona consultada ni un número de notificación. Para resolver la consulta se requeriría el registro o constancia del Domicilio Digital del interesado, o el acto de notificación concreto y la identificación del organismo emisor.",
         "pasajes_recuperados": [
           {
             "id": "a2b63537-d020-5e46-b226-51fd1f83fc0d",
@@ -1716,16 +1689,6 @@
             "fragmento": "ARTÍCULO 19 - Domicilio Digital. Definición. Se entiende por domicilio electrónico o digital a una bandeja de notificaciones electrónicas, consistente en un sistema que registra las notificaciones y emite, para el emisor o destinatario, una constancia que acredite su existencia y materialidad, constituyendo prueba suficiente del aviso, citación, intimación, notificación, comunicación realizadas o toda otra documentación oficial."
           },
           {
-            "id": "f744e5da-4425-5f0f-9136-9355d9ffb3e6",
-            "documento": "270748-1483570",
-            "norma": "Ley 14.256",
-            "revision": "d416ee6f81aad28ec3d33a796183995db8cff95a28555acaa22f771090ad0bad",
-            "articulo": "21",
-            "pagina_pdf": 6,
-            "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1483570&item=270748&cod=a971d71b1e8ce6c0b26ed9ce0d37ea68#page=6",
-            "fragmento": "ARTÍCULO 21 -Domicilio Digital. Validez y efectos legales. Las notificaciones, comunicaciones y documentación enviadas al domicilio electrónico constituido deberán ser accesibles y seguras, tendrán plena validez y los mismos efectos jurídicos que las realizadas en forma personal o por otros medios admitidos legalmente."
-          },
-          {
             "id": "311dcd5f-2018-5882-a7e1-60c57d074b19",
             "documento": "270748-1483570",
             "norma": "Ley 14.256",
@@ -1734,6 +1697,16 @@
             "pagina_pdf": 6,
             "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1483570&item=270748&cod=a971d71b1e8ce6c0b26ed9ce0d37ea68#page=6",
             "fragmento": "ARTÍCULO 20 - Domicilio Digital. Constitución. El domicilio digital o electrónico será de carácter obligatorio. Toda persona humana o jurídica lo debe constituir para interactuar con las entidades gubernamentales en el ámbito provincial. Será responsabilidad de la persona interesada, su representante legal o persona apoderada, acceder al domicilio digital con la periodicidad necesaria para tomar conocimiento de las notificaciones allí remitidas.\nLa Unidad de Gestión junto con otros organismos del Estado diseñarán acciones que permitan la conformación de domicilio digital a todas aquellas personas que por sus condiciones económicas o sociales no cuenten con el mismo."
+          },
+          {
+            "id": "f744e5da-4425-5f0f-9136-9355d9ffb3e6",
+            "documento": "270748-1483570",
+            "norma": "Ley 14.256",
+            "revision": "d416ee6f81aad28ec3d33a796183995db8cff95a28555acaa22f771090ad0bad",
+            "articulo": "21",
+            "pagina_pdf": 6,
+            "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1483570&item=270748&cod=a971d71b1e8ce6c0b26ed9ce0d37ea68#page=6",
+            "fragmento": "ARTÍCULO 21 -Domicilio Digital. Validez y efectos legales. Las notificaciones, comunicaciones y documentación enviadas al domicilio electrónico constituido deberán ser accesibles y seguras, tendrán plena validez y los mismos efectos jurídicos que las realizadas en forma personal o por otros medios admitidos legalmente."
           },
           {
             "id": "c19013f6-ae4e-5621-826b-6425c12ef2eb",
@@ -1765,33 +1738,33 @@
           "modelo": "deepseek-flash",
           "usage": {
             "prompt_tokens": 1675,
-            "completion_tokens": 152,
-            "total_tokens": 1827,
+            "completion_tokens": 128,
+            "total_tokens": 1803,
             "prompt_tokens_details": {
-              "cached_tokens": 768
+              "cached_tokens": 1536
             },
-            "prompt_cache_hit_tokens": 768,
-            "prompt_cache_miss_tokens": 907
+            "prompt_cache_hit_tokens": 1536,
+            "prompt_cache_miss_tokens": 139
           },
-          "ms": 1193.777,
-          "costo_usd": 0.000229554
+          "ms": 4499.202,
+          "costo_usd": 0.000102258
         }
       ],
       "auditor": [
         {
           "modelo": "deepseek-flash",
           "usage": {
-            "prompt_tokens": 2512,
-            "completion_tokens": 158,
-            "total_tokens": 2670,
+            "prompt_tokens": 2540,
+            "completion_tokens": 143,
+            "total_tokens": 2683,
             "prompt_tokens_details": {
-              "cached_tokens": 768
+              "cached_tokens": 896
             },
-            "prompt_cache_hit_tokens": 768,
-            "prompt_cache_miss_tokens": 1744
+            "prompt_cache_hit_tokens": 896,
+            "prompt_cache_miss_tokens": 1644
           },
-          "ms": 1791.893,
-          "costo_usd": 0.000358704
+          "ms": 12403.94,
+          "costo_usd": 0.000335088
         }
       ]
     }

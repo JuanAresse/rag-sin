@@ -85,8 +85,9 @@ def test_unspecified_gross_income_rate_asks_for_activity_or_regime(question):
         [("La fuente recuperada trata sobre exenciones.", ["P1"])],
         missing,
     )
-    assert result["estado"] == "parcial"
-    assert result["evidencia_faltante"].startswith(missing)
+    assert result["estado"] == "abstencion"
+    assert not result["afirmaciones"]
+    assert "Ley Impositiva Anual" in result["evidencia_faltante"]
     assert "indicá la actividad económica o el régimen" in result["evidencia_faltante"].lower()
 
 

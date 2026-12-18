@@ -79,12 +79,16 @@ def relevant_evidence(claim: str, citations: list[Evidence]) -> list[Evidence]:
     ]
 
 
-def clarify_tax_scope(question: str, reason: str) -> str:
+def unspecified_tax_scope(question: str) -> bool:
     normalized = normalized_question(question)
     if not IIBB.search(normalized) or not RATE.search(normalized):
-        return reason
+        return False
     words = IIBB.sub("", normalized).split()
-    if any(word not in TAX_CONTEXT and not word.isdigit() for word in words):
+    return all(word in TAX_CONTEXT or word.isdigit() for word in words)
+
+
+def clarify_tax_scope(question: str, reason: str) -> str:
+    if not unspecified_tax_scope(question):
         return reason
     normalized_reason = normalized_question(reason)
     additions = []

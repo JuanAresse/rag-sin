@@ -15,7 +15,7 @@ from langgraph.graph import END, START, StateGraph
 from pydantic import BaseModel, Field, ValidationError, field_validator
 from qdrant_client import QdrantClient
 
-from .answer_support import clarify_tax_scope, relevant_evidence
+from .answer_support import clarify_tax_scope, relevant_evidence, unspecified_tax_scope
 from .dense import DenseIndex, DenseUnavailable
 from .index import ALIAS, Index, IndexEmpty, IndexUnavailable, main_reference, norm_references, published_collection
 from .providers import ProviderError, Providers
@@ -235,6 +235,10 @@ def build_graph(index: Index, answer):
             return redirect(state)
         if state.get("index_missing"):
             raise IndexEmpty("Todavía no hay un índice judicial publicado")
+        if response.estado == "parcial" and unspecified_tax_scope(state["pregunta"]):
+            # An applicable rate cannot be individualized from examples of other
+            # activities. The question asks for the rate, not those examples.
+            response = _abstain("Falta individualizar el supuesto tributario consultado.")
         missing = response.evidencia_faltante
         if response.estado in {"parcial", "abstencion"} and missing:
             missing = _public_missing_evidence(clarify_tax_scope(state["pregunta"], missing), cited)
