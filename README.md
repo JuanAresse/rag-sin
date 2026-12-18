@@ -17,9 +17,9 @@ The offline pipeline preserves document revision, article, physical page and sou
 
 ## Run locally
 
-Requirements: Docker Compose v2, network access for image and embedding model downloads, and a DeepSeek API key for generated answers.
+Requirements: Docker Desktop or Docker Engine with Compose v2, network access for the initial image and embedding model downloads and a DeepSeek API key for generated answers. The application runs locally and uses DeepSeek over HTTPS for generation.
 
-Set the key in your shell or a local, ignored `.env` file, then run:
+From a fresh checkout of this repository, copy `.env.example` to `.env` (`Copy-Item .env.example .env` on PowerShell or `cp .env.example .env` on a Unix shell). Set `DEEPSEEK_API_KEY` in that ignored file, then run:
 
 ```sh
 docker compose up --build -d
@@ -28,7 +28,7 @@ docker compose logs -f index
 
 Open [http://localhost:8080](http://localhost:8080). The first launch reconstructs the verified index from the versioned corpus snapshot and downloads the embedding model. Subsequent launches reuse persistent Qdrant storage and the model cache. The inventory endpoint works without a provider key.
 
-The public-facing gateway limits query rates and concurrency. Qdrant and FastAPI are on the internal Compose network. By default the gateway binds to localhost. For public deployment, configure a hosting platform with HTTPS and set `SIN_BIND=0.0.0.0` when the platform's network configuration requires it. Configure `DEEPSEEK_API_KEY` as a platform secret. Deployment details and verification steps are in [operations](docs/operacion-sin.md).
+The local gateway limits query rates and concurrency and binds to `127.0.0.1`. Qdrant and FastAPI are on the internal Compose network. To choose a different local port, set `SIN_PORT` in `.env`. Stop the stack with `docker compose stop`; persistent data are reused on the next launch. Deployment details and verification steps are in [operations](docs/operacion-sin.md).
 
 ## Measured development results
 
@@ -59,7 +59,15 @@ Final API p50 / p95 were 1.27 s / 1.85 s in the original configuration. Recorded
 
 The updated retrieval configuration reached **80/80 regressions and 34/40 answerable questions with complete top-five evidence** on a new independently frozen bank. The original, now exposed bank retained 31/40 literal anchors (33/40 with the prior equivalents). The new evaluation identified the correct missing evidence in 19/20 cases and obtained 18/20 strict abstentions with fully supported context. The new API p50/p95 were 1.30 s / 1.80 s, with USD 0.11815 recorded generation and audit cost. See the [second evaluation](docs/evaluacion-final-v2-sin.md) and [development comparisons](docs/recuperacion-complementaria-v2-sin.md) for the remaining limitations.
 
-The instance is prepared for local use at [http://localhost:8080](http://localhost:8080). Public hosting is pending.
+### Final portfolio configuration
+
+| Acceptance metric | Final result | Target |
+| --- | ---: | ---: |
+| Historical regression retrieval | **80/80** | 80/80 |
+| Complete top-five evidence on the fixed v2 answerable benchmark | **34/40** | 34/40 |
+| Strict abstentions on the new independent v3 bank | **20/20** | 19/20 |
+
+The final generation configuration was evaluated with 140 cases (80 historical regressions, 40 previously exposed answerable questions from v2 and 20 new independent insufficiency cases from v3). All 140 were audited. The [final v3 evaluation](docs/evaluacion-final-v3-sin.md) records metrics, failures, service interruptions and recovery. The deployment target for the portfolio is a reproducible local instance at [http://localhost:8080](http://localhost:8080).
 
 ## Reproduce and explore
 

@@ -42,12 +42,13 @@ services:
     image: nginx:1.28-alpine
     restart: unless-stopped
     ports:
-      - "${SIN_BIND:-127.0.0.1}:${SIN_PORT:-8080}:8080"
+      - "127.0.0.1:${SIN_PORT:-8080}:8080"
     volumes:
       - ./deploy/nginx.conf:/etc/nginx/conf.d/default.conf:ro
     depends_on:
       api:
         condition: service_healthy
+        restart: true
 volumes:
   qdrant-data:
   model-cache:

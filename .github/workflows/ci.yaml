@@ -16,9 +16,12 @@ jobs:
       - run: python -m pytest -q
       - run: node --check rag_sin/web/app.js
       - run: docker compose config --quiet
-      - name: Start production Compose stack
+      - name: Verify local-only port bindings
+        run: |
+          docker compose config --format json | python -c "import json,sys; s=json.load(sys.stdin)['services']; assert s['web']['ports'][0]['host_ip'] == '127.0.0.1'; assert not s['api'].get('ports') and not s['qdrant'].get('ports')"
+      - name: Start local Compose stack
         run: docker compose up --build -d
-      - name: Verify public routes and indexed inventory
+      - name: Verify local routes and indexed inventory
         run: |
           curl --retry 15 --retry-connrefused --retry-delay 2 --fail http://localhost:8080/salud
           curl --fail http://localhost:8080/

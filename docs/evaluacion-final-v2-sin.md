@@ -47,4 +47,4 @@ En v2-50 y v2-51 la fuente normativa primaria sustenta la proposición pedida. S
 
 Con el commit congelado y el índice publicado, ejecutar `scripts/evaluar_respuestas_sin.py --final --version-banco 2` para la evaluación reservada y `python -m scripts.comparar_recuperacion_banco_publicado_sin --output RUTA` para la comparación de recuperación del banco inicial. Los resultados reservados se custodian en el repositorio privado. No se usaron para seleccionar cambios o medir repetidamente la configuración.
 
-El despliegue público queda expresamente pendiente. Se alcanzó el objetivo de recuperación en el banco independiente; la cifra original de 33/40 con equivalencias y el control de contexto de las abstenciones siguen siendo hallazgos abiertos.
+Al concluir la evaluación v2 se alcanzó el objetivo de recuperación en el banco independiente; la cifra original de 33/40 con equivalencias y el control de contexto de las abstenciones quedaron documentados como limitaciones. La [evaluación final v3](evaluacion-final-v3-sin.md) registra la evaluación posterior de abstención y la entrega local reproducible definida para el portafolio.

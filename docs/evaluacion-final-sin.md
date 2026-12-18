@@ -54,4 +54,4 @@ El auditor automático presenta discrepancias en algunos juicios de falsa absten
 
 La salida completa [por caso, categoría y habilidad](datos/evaluacion-final-sin.json) registra preguntas, respuesta, citas y posiciones, configuración, modelos, latencia, consumo y errores. El protocolo se describe en [banco reservado](evaluacion-reservada/README.md) y los comandos en [operación](operacion-sin.md). Custodiar los casos reservados y las salidas que los revelan si el repositorio pasa de privado a público.
 
-El ticket #10 queda activo por el umbral de recuperación no alcanzado y el despliegue público pendiente. El usuario decidió conservar la instancia local hasta disponer de alojamiento.
+Al concluir esta primera evaluación, el ticket #10 quedó activo por el umbral de recuperación no alcanzado y el alcance de despliegue vigente en ese momento. La [evaluación final v3](evaluacion-final-v3-sin.md) y la posterior decisión de entrega local actualizan el estado de cierre.

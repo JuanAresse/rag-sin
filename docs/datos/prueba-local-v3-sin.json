@@ -1,0 +1,257 @@
+{
+  "commit": "c7e21c816ca7eac57f769d1cd2af934a54041cee",
+  "base_url": "http://127.0.0.1:8080",
+  "recorridos": [
+    {
+      "pregunta": "¿Qué número tenía el circuito con sede en Gobernador Crespo en el texto ordenado hasta la Ley 14.418 y a qué lo convirtió la Ley 14.500?",
+      "respuesta": {
+        "tipo": "normativa",
+        "mensaje": null,
+        "documentos": [],
+        "estado": "completa",
+        "afirmaciones": [
+          {
+            "texto": "En el texto ordenado hasta la Ley 14.418, el circuito con sede en la localidad de Gobernador Crespo era el Circuito N° 38.",
+            "citas": [
+              {
+                "id": "eb5a7cf6-06c6-5cf4-8375-522b59b68a6f",
+                "documento": "10160-to-14418",
+                "norma": "Ley 10.160, texto ordenado actualizado hasta la Ley 14.418",
+                "revision": "8aab6f2252ae409bf8172016e423c8da58a5da6a2ef53c36b1876883c5f39154",
+                "articulo": "4",
+                "pagina_pdf": 6,
+                "url": "https://www.justiciasantafe.gov.ar/wp-content/uploads/2026/05/Texto-Actualizado-Ley-N%C2%B0-10160-1.pdf#page=6",
+                "fragmento": "de El Algarrobal, Flor de Oro, Fortín Arenales y Siete Provincias); 3) La Sarita (incluye las localidades de La Vanguardia; San Manuel y Víctor Manuel II); 4) Las Garzas (incluye la localidad de Paso Villanueva); 5) Moussy (incluye las localidades de Paraje La Sirena y Santa Ana); 6) Avellaneda (incluye las localidades de El Carmen de Avellaneda y El Timbó).\n\n37. Circuito N° 37: Con sede en la ciudad de Frontera, comprende las comunas de: 1) Bauer y Sigel; 2) Josefin[a]; 3) Santa Clara de Saguier, que se extiende a la comuna de Colonia Cello; 4) Zenón Pereyra; 5) Esmeralda; 6) Frontera.\n\n38. Circuito N° 38: Con sede en la localidad de Gobernador Crespo, que se extiende a las comunas de 1) La Penca y Caraguatá, 2) San Martín Norte (incluye la localidad de Colonia Dolores) y Silva (incluye la localidad de Estación Abipones); 3) La Camila; 4) La Criolla (incluye las localidades de Estación Cañadita y La Blanca); 5) Pedro Gómez Cello y Vera y Pintado (ex Fives Lille); 6) Gobernador Crespo.\n\n( Artículo 4 modificado por el Artículo 5 la Ley N° 14262 )"
+              }
+            ]
+          },
+          {
+            "texto": "La Ley 14.500 transformó el Juzgado de Primera Instancia de Circuito Nº 38 en un Juzgado de Primera Instancia de Distrito en lo Civil, Comercial y Laboral, con asiento en la localidad de Gobernador Crespo, departamento San Justo.",
+            "citas": [
+              {
+                "id": "2917a12d-6c7e-5992-868b-23a7b3298f77",
+                "documento": "14500",
+                "norma": "Ley 14.500",
+                "revision": "c00f43d611acfb74dcf25006758b2801ef6e3f6c0a62302698f0640dbe6f7374",
+                "articulo": "1",
+                "pagina_pdf": 1,
+                "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1760535&item=380121&cod=c4ddfd687aa36ec15591e6c557a4aecf#page=1",
+                "fragmento": "ARTÍCULO 1. Transfórmese el Juzgado de Primera Instancia de Circuito Nº 38 en un Juzgado de Primera Instancia de Distrito en lo Civil, Comercial y Laboral, con asiento en la localidad de Gobernador Crespo, departamento San Justo."
+              }
+            ]
+          },
+          {
+            "texto": "La Ley 14.500 incorporó un inciso 25) al artículo 5 de la Ley 10160, creando el Distrito Nº 25 con sede en la localidad de Gobernador Crespo, que comprende el Circuito Judicial Nº 38.",
+            "citas": [
+              {
+                "id": "4dec70a4-cb02-5273-8ea4-d48794ffcd62",
+                "documento": "14500",
+                "norma": "Ley 14.500",
+                "revision": "c00f43d611acfb74dcf25006758b2801ef6e3f6c0a62302698f0640dbe6f7374",
+                "articulo": "7",
+                "pagina_pdf": 2,
+                "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1760535&item=380121&cod=c4ddfd687aa36ec15591e6c557a4aecf#page=2",
+                "fragmento": "ARTÍCULO 7. Incorpórase el inciso 25) al artículo 5 de la Ley 10160 - Orgánica del Poder Judicial y sus modificatorias, el que queda redactado de la siguiente manera:\n\n\"25) Distrito Nº 25: con sede en la localidad de Gobernador Crespo, comprende el Circuito Judicial Nº 38;\""
+              }
+            ]
+          }
+        ],
+        "evidencia_faltante": null,
+        "pasajes_recuperados": [
+          {
+            "id": "eb5a7cf6-06c6-5cf4-8375-522b59b68a6f",
+            "documento": "10160-to-14418",
+            "norma": "Ley 10.160, texto ordenado actualizado hasta la Ley 14.418",
+            "revision": "8aab6f2252ae409bf8172016e423c8da58a5da6a2ef53c36b1876883c5f39154",
+            "articulo": "4",
+            "pagina_pdf": 6,
+            "url": "https://www.justiciasantafe.gov.ar/wp-content/uploads/2026/05/Texto-Actualizado-Ley-N%C2%B0-10160-1.pdf#page=6",
+            "fragmento": "de El Algarrobal, Flor de Oro, Fortín Arenales y Siete Provincias); 3) La Sarita (incluye las localidades de La Vanguardia; San Manuel y Víctor Manuel II); 4) Las Garzas (incluye la localidad de Paso Villanueva); 5) Moussy (incluye las localidades de Paraje La Sirena y Santa Ana); 6) Avellaneda (incluye las localidades de El Carmen de Avellaneda y El Timbó).\n\n37. Circuito N° 37: Con sede en la ciudad de Frontera, comprende las comunas de: 1) Bauer y Sigel; 2) Josefin[a]; 3) Santa Clara de Saguier, que se extiende a la comuna de Colonia Cello; 4) Zenón Pereyra; 5) Esmeralda; 6) Frontera.\n\n38. Circuito N° 38: Con sede en la localidad de Gobernador Crespo, que se extiende a las comunas de 1) La Penca y Caraguatá, 2) San Martín Norte (incluye la localidad de Colonia Dolores) y Silva (incluye la localidad de Estación Abipones); 3) La Camila; 4) La Criolla (incluye las localidades de Estación Cañadita y La Blanca); 5) Pedro Gómez Cello y Vera y Pintado (ex Fives Lille); 6) Gobernador Crespo.\n\n( Artículo 4 modificado por el Artículo 5 la Ley N° 14262 )"
+          },
+          {
+            "id": "4dec70a4-cb02-5273-8ea4-d48794ffcd62",
+            "documento": "14500",
+            "norma": "Ley 14.500",
+            "revision": "c00f43d611acfb74dcf25006758b2801ef6e3f6c0a62302698f0640dbe6f7374",
+            "articulo": "7",
+            "pagina_pdf": 2,
+            "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1760535&item=380121&cod=c4ddfd687aa36ec15591e6c557a4aecf#page=2",
+            "fragmento": "ARTÍCULO 7. Incorpórase el inciso 25) al artículo 5 de la Ley 10160 - Orgánica del Poder Judicial y sus modificatorias, el que queda redactado de la siguiente manera:\n\n\"25) Distrito Nº 25: con sede en la localidad de Gobernador Crespo, comprende el Circuito Judicial Nº 38;\""
+          },
+          {
+            "id": "c7fb66a3-4d2c-5252-a242-06a64ce88496",
+            "documento": "10160-to-14418",
+            "norma": "Ley 10.160, texto ordenado actualizado hasta la Ley 14.418",
+            "revision": "8aab6f2252ae409bf8172016e423c8da58a5da6a2ef53c36b1876883c5f39154",
+            "articulo": "5",
+            "pagina_pdf": 7,
+            "url": "https://www.justiciasantafe.gov.ar/wp-content/uploads/2026/05/Texto-Actualizado-Ley-N%C2%B0-10160-1.pdf#page=7",
+            "fragmento": "ARTÍCULO 5°.- Los Distritos Judiciales son veinticuatro y sus números y sedes son los siguientes:\n1) Distrito N° 1; con sede en la ciudad de Santa Fe, comprende los Circuitos Judiciales N° 1, 22, 24 y 28;\n2) Distrito N° 2: con sede en la ciudad de Rosario, comprende los Circuitos Judiciales N° 2, 15 y 33;\n3) Distrito N° 3: con sede en la ciudad de Venado Tuerto, comprende el Circuito Judicial N° 3;\n4) Distrito N° 4: con sede en la ciudad de Reconquista, comprende los Circuitos Judiciales N° 4 y 36;\n5) Distrito N° 5: con sede en la ciudad de Rafaela, comprende los Circuitos Judiciales N° 5 y 29;\n6) Distrito N° 6: con sede en la ciudad de Cañada de Gómez, comprende el Circuito Judicial N° 6;\n7) Distrito N° 7: con sede en la ciudad de Casilda, comprende el Circuito, Judicial N° 7;\n8) Distrito N° 8: con sede en la ciudad de Melincué, comprende el Circuito Judicial N° 8;\n9) Distrito N° 9: con sede en la ciudad de Rufino, comprende el Circuito Judicial N° 9;\n10) Distrito N° 10: con sede en la ciudad de San Cristóbal, comprende los Circuitos Judiciales N° 10 y 16;\n11) Distrito N° 11: con sede en las ciudades de San Jorge y El Trébol, comprende los Circuitos Judiciales N° 11, 18 y 30;\n12) Distrito N° 12: con sede en la ciudad de San Lorenzo, comprende el Circuito Judicial N° 12;\n13) Distrito N° 13: con sede en la ciudad de Vera, comprende el Circuito Judicial N° 13;\n14) Distrito N° 14: con sede en la ciudad de Villa Constitución, comprende el Circuito Judicial N° 14;\n15) Distrito N° 15: con sede en la ciudad de Tostado, comprende el Circuito Judicial N° 32;\n16) Distrito N° 16: con"
+          },
+          {
+            "id": "92bf85f2-d3c6-547f-8304-1877cec1277e",
+            "documento": "10160-to-14418",
+            "norma": "Ley 10.160, texto ordenado actualizado hasta la Ley 14.418",
+            "revision": "8aab6f2252ae409bf8172016e423c8da58a5da6a2ef53c36b1876883c5f39154",
+            "articulo": "4",
+            "pagina_pdf": 2,
+            "url": "https://www.justiciasantafe.gov.ar/wp-content/uploads/2026/05/Texto-Actualizado-Ley-N%C2%B0-10160-1.pdf#page=2",
+            "fragmento": "ARTÍCULO 4°.- Los Circuitos Judiciales son treinta y siete y sus números y sedes son los siguientes:\n\n1. Circuito N° 1: Con sede en la ciudad de Santa Fe, comprende las Comunas de: 1) Campo Andino; 2) La Capital; 3) Monte Vera (incluye la localidad de Estación Angel Gallardo); 4) Recreo, que se extiende a la Comuna de Candioti; 5) San José del Rincón (incluye la localidad de Colastiné).\n\n2. Circuito N° 2: Con sede en la ciudad de Rosario, comprende las Comunas de: 1) Funes; 2) Granadero Baigorria (ex Paganini), que se extiende a la comuna Ibarlucea; 3) Pérez; 4) Roldán (ex Bernstadt); 5) Rosario; 6) Soldini; 7) Zavalla.\n\n3. Circuito N° 3: Con sede en la ciudad de Venado Tuerto, comprende las Comunas de: 1) Carmen, que se extiende a la comuna de Chapuy; 2) La Chispa; 3) Maggiolo; 4) María Teresa; 5) Murphy; 6) San Eduardo; 7) Santa Isabel (incluye la localidad de Runciman); 8) Teodelina (incluye las localidades de Estación Teodelina y San Marcelo); 9) Venado Tuerto, que se extiende a la comuna de San Francisco de Santa Fe; 10) Villa Cañás."
+          },
+          {
+            "id": "2917a12d-6c7e-5992-868b-23a7b3298f77",
+            "documento": "14500",
+            "norma": "Ley 14.500",
+            "revision": "c00f43d611acfb74dcf25006758b2801ef6e3f6c0a62302698f0640dbe6f7374",
+            "articulo": "1",
+            "pagina_pdf": 1,
+            "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1760535&item=380121&cod=c4ddfd687aa36ec15591e6c557a4aecf#page=1",
+            "fragmento": "ARTÍCULO 1. Transfórmese el Juzgado de Primera Instancia de Circuito Nº 38 en un Juzgado de Primera Instancia de Distrito en lo Civil, Comercial y Laboral, con asiento en la localidad de Gobernador Crespo, departamento San Justo."
+          }
+        ]
+      }
+    },
+    {
+      "pregunta": "Según la Ley 12.396, ¿cuánto asignó el cuadro de gastos de capital a la Administración Central?",
+      "respuesta": {
+        "tipo": "normativa",
+        "mensaje": null,
+        "documentos": [],
+        "estado": "completa",
+        "afirmaciones": [
+          {
+            "texto": "El cuadro de valores cotejados asigna a la Administración Central, en la columna de gastos de capital, la suma de $ 378.055.109.",
+            "citas": [
+              {
+                "id": "225c2ea2-6724-56b5-a699-3506a3ae6c51",
+                "documento": "12396",
+                "norma": "Ley 12.396, presupuesto provincial 2005",
+                "revision": "2a76067fa95ec2853c888208a8afd17f5d4b29e571872ec2aae2b705d426d36d",
+                "articulo": null,
+                "pagina_pdf": 1,
+                "url": "https://www.santafe.gov.ar/normativa/getFile.php?cod=028ddd5be0839c8cd841e3498f726ca7&id=223907&item=108865#page=1",
+                "fragmento": "Valores cotejados en el PDF original Fila  |  Columna  |  Importe  |  \n Administración Central  |  Gastos corrientes  |  3.236.376.459  |  \n Administración Central  |  Gastos de capital  |  378.055.109  |  \n Administración Central  |  Total  |  3.614.431.568  |  \n Organismos Descentralizados  |  Gastos corrientes  |  126.269.056  |  \n Organismos Descentralizados  |  Gastos de capital  |  333.495.884  |  \n Organismos Descentralizados  |  Total  |  459.764.940  |  \n Instituciones de Seguridad Social  |  Gastos corrientes  |  842.003.552  |  \n Instituciones de Seguridad Social  |  Gastos de capital  |  601.500  |  \n Instituciones de Seguridad Social  |  Total  |  842.605.052  |  \n TOTALES  |  Gastos corrientes  |  4.204.649.067  |  \n TOTALES  |  Gastos de capital  |  712.152.493  |  \n TOTALES  |  Total  |  4.916.801.560"
+              }
+            ]
+          }
+        ],
+        "evidencia_faltante": null,
+        "pasajes_recuperados": [
+          {
+            "id": "225c2ea2-6724-56b5-a699-3506a3ae6c51",
+            "documento": "12396",
+            "norma": "Ley 12.396, presupuesto provincial 2005",
+            "revision": "2a76067fa95ec2853c888208a8afd17f5d4b29e571872ec2aae2b705d426d36d",
+            "articulo": null,
+            "pagina_pdf": 1,
+            "url": "https://www.santafe.gov.ar/normativa/getFile.php?cod=028ddd5be0839c8cd841e3498f726ca7&id=223907&item=108865#page=1",
+            "fragmento": "Valores cotejados en el PDF original Fila  |  Columna  |  Importe  |  \n Administración Central  |  Gastos corrientes  |  3.236.376.459  |  \n Administración Central  |  Gastos de capital  |  378.055.109  |  \n Administración Central  |  Total  |  3.614.431.568  |  \n Organismos Descentralizados  |  Gastos corrientes  |  126.269.056  |  \n Organismos Descentralizados  |  Gastos de capital  |  333.495.884  |  \n Organismos Descentralizados  |  Total  |  459.764.940  |  \n Instituciones de Seguridad Social  |  Gastos corrientes  |  842.003.552  |  \n Instituciones de Seguridad Social  |  Gastos de capital  |  601.500  |  \n Instituciones de Seguridad Social  |  Total  |  842.605.052  |  \n TOTALES  |  Gastos corrientes  |  4.204.649.067  |  \n TOTALES  |  Gastos de capital  |  712.152.493  |  \n TOTALES  |  Total  |  4.916.801.560"
+          },
+          {
+            "id": "9fe8ecfd-242d-58fb-883d-bff24393e851",
+            "documento": "12396",
+            "norma": "Ley 12.396, presupuesto provincial 2005",
+            "revision": "2a76067fa95ec2853c888208a8afd17f5d4b29e571872ec2aae2b705d426d36d",
+            "articulo": "1",
+            "pagina_pdf": 1,
+            "url": "https://www.santafe.gov.ar/normativa/getFile.php?cod=028ddd5be0839c8cd841e3498f726ca7&id=223907&item=108865#page=1",
+            "fragmento": "ARTICULO 1.- Fíjase en la suma de PESOS CUATRO MIL NOVECIENTOS DIECISEIS MILLONES OCHOCIENTOS UN MIL QUINIENTOS SESENTA ($ 4.916.801.560), los gastos corrientes y de capital del Presupuesto de la Administración Provincial (Administración Central, Organismos Descentralizados e Instituciones de Seguridad Social) para el ejercicio 2005, conforme se detalla a continuación, y analíticamente en las planillas Nros. 1 y 2 anexas al presente artículo."
+          },
+          {
+            "id": "225ffc1c-d1b2-5f4b-9e6d-180199ae64ba",
+            "documento": "12396",
+            "norma": "Ley 12.396, presupuesto provincial 2005",
+            "revision": "2a76067fa95ec2853c888208a8afd17f5d4b29e571872ec2aae2b705d426d36d",
+            "articulo": null,
+            "pagina_pdf": 1,
+            "url": "https://www.santafe.gov.ar/normativa/getFile.php?cod=028ddd5be0839c8cd841e3498f726ca7&id=223907&item=108865#page=1",
+            "fragmento": "CONCEPTO  |  GASTOS CORRIENTES  |  GASTOS DE CAPITAL  |  TOTAL  |  \n  |   |   |   |  \n Administración Central  |  [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |  \n Organismos Descentralizados  |  [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |  \n Instituciones de Seguridad Social  |  [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |  \n TOTALES  |  [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]"
+          },
+          {
+            "id": "829ac270-c91c-58c8-9654-cfc976dc8ddf",
+            "documento": "12396",
+            "norma": "Ley 12.396, presupuesto provincial 2005",
+            "revision": "2a76067fa95ec2853c888208a8afd17f5d4b29e571872ec2aae2b705d426d36d",
+            "articulo": "14",
+            "pagina_pdf": 8,
+            "url": "https://www.santafe.gov.ar/normativa/getFile.php?cod=028ddd5be0839c8cd841e3498f726ca7&id=223907&item=108865#page=8",
+            "fragmento": "CAPITULO II\nPRESUPUESTO DE LA ADMINISTRACION CENTRAL"
+          },
+          {
+            "id": "f40c2403-6cfc-5c49-8084-b5e7d5a19649",
+            "documento": "12396",
+            "norma": "Ley 12.396, presupuesto provincial 2005",
+            "revision": "2a76067fa95ec2853c888208a8afd17f5d4b29e571872ec2aae2b705d426d36d",
+            "articulo": null,
+            "pagina_pdf": 2,
+            "url": "https://www.santafe.gov.ar/normativa/getFile.php?cod=028ddd5be0839c8cd841e3498f726ca7&id=223907&item=108865#page=2",
+            "fragmento": "CONCEPTO  |  RECURSOS CORRIENTES  |  RECURSOS DE CAPITAL  |  TOTAL  |  \n  |   |   |   |  \n Administración Central  |  [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |  \n Organismos Descentralizados  |  [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |  \n Instituciones de Seguridad Social  |  [cifra pendiente de cotejo]  |   |  [cifra pendiente de cotejo]  |  \n TOTALES  |  [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]"
+          }
+        ]
+      }
+    },
+    {
+      "pregunta": "¿Cuánto gastó efectivamente la Administración Central de Santa Fe en 2025 según la ejecución de cierre?",
+      "respuesta": {
+        "tipo": "normativa",
+        "mensaje": null,
+        "documentos": [],
+        "estado": "abstencion",
+        "afirmaciones": [],
+        "evidencia_faltante": "No hay evidencia de la ejecución de cierre 2025 de la Administración Central de Santa Fe: los pasajes solo fijan criterios de cálculo (Ley 12.510, art. 80) y autorizan restitución o endeudamiento, sin informar el gasto efectivamente devengado. Se requiere el estado de ejecución presupuestaria de cierre 2025 (o el informe de la Cuenta General del ejercicio 2025) con el gasto devengado de la Administración Central.",
+        "pasajes_recuperados": [
+          {
+            "id": "17abba62-ae79-5289-9a85-c8ed64989f70",
+            "documento": "14385",
+            "norma": "Ley 14.385, presupuesto provincial 2025",
+            "revision": "49f3bc44f0bd787c2f1301517e6dc61d9bd68c9174780ec132870999505be003",
+            "articulo": "35",
+            "pagina_pdf": 16,
+            "url": "https://www.santafe.gov.ar/normativa/getFile.php?cod=53a7956d286203332bb3d9609add8f88&id=1525152&item=288059#page=16",
+            "fragmento": "ARTÍCULO 35.- Dispónese la restitución al Fondo de Estabilización Fiscal y de Inversión Pública de la Provincia de Santa Fe, constituido por Decreto N° 414/05 de la suma de PESOS MIL QUINIENTOS MILLONES ($ 1.500.000.000) con los fondos de Rentas Generales que surjan de la diferencia entre los recursos efectivamente recaudados y los gastos acumulados efectivamente devengados al 31 de diciembre de 2025."
+          },
+          {
+            "id": "d03ec3f9-c2c9-5c32-a819-88fb0961180f",
+            "documento": "202357-1369949",
+            "norma": "Decreto 2457/2019",
+            "revision": "529a61e1ee0e5916f2846d3d09bc65f40edc4643ff54e5a3e140687f266b3b4b",
+            "articulo": "18",
+            "pagina_pdf": 8,
+            "url": "https://www.santafe.gov.ar/normativa/getFile.php?cod=65f7a7f4029a8f3d71d699ea1850bbbf&id=1369949&item=202357#page=8",
+            "fragmento": "ARTICULO 18º: El gasto que demande la aplicación del presente Decreto, será atendido con reducción de créditos compensatorios de partidas que dispongan de saldo afectable en el Presupuesto de la Administración Pública Provincial.\n\nImprenta Oficial - Santa Fe\n\n[ilegible]\n\n[ilegible] PROVINCIA DE SANTA FE PODER EJECUTIVO LEY [ilegible] ARTICULO [cifra pendiente de cotejo]º [ilegible]"
+          },
+          {
+            "id": "86a52403-f1db-5b9a-b2e1-8c006d881694",
+            "documento": "110050-229608",
+            "norma": "Ley 12.510",
+            "revision": "a9796c17a6a469853d2b3965aaabcade3b839941c28d975e58249e0704ad8b99",
+            "articulo": "80",
+            "pagina_pdf": 23,
+            "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=229608&item=110050&cod=0a6dceeabc26e6e3fdbb0027765cfa85#page=23",
+            "fragmento": "ARTICULO 80.- El resultado financiero de la ejecución presupuestaria de un ejercicio, se determina al cierre del mismo, por diferencia entre los recursos efectivamente recaudados y los gastos devengados durante su vigencia."
+          },
+          {
+            "id": "8db96f6f-600c-5c2f-af51-802391ab8293",
+            "documento": "110050-225007",
+            "norma": "Ley 12.510, administración, eficiencia y control del Estado (texto original)",
+            "revision": "f62ff58f4ceb42d87bab70abcb044180a5b6654ee62ae00bc13013c5a70d731d",
+            "articulo": "80",
+            "pagina_pdf": 31,
+            "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=225007&item=110050&cod=dee37fc0c95c15dae951a3a5d0da92b2#page=31",
+            "fragmento": "ARTICULO 80.- El resultado financiero de la ejecuci?n presupuestaria de un ejercicio, se determina al cierre del mismo, por diferencia entre los recursos efectivamente recaudados y los gastos devengados durante su vigencia."
+          },
+          {
+            "id": "7b553c77-8734-56a0-8867-5e0c15bd8587",
+            "documento": "14385",
+            "norma": "Ley 14.385, presupuesto provincial 2025",
+            "revision": "49f3bc44f0bd787c2f1301517e6dc61d9bd68c9174780ec132870999505be003",
+            "articulo": "42",
+            "pagina_pdf": 17,
+            "url": "https://www.santafe.gov.ar/normativa/getFile.php?cod=53a7956d286203332bb3d9609add8f88&id=1525152&item=288059#page=17",
+            "fragmento": "ARTÍCULO 42.- Autorízase al Poder Ejecutivo a suscribir durante el ejercicio 2025 préstamos u otros instrumentos de deuda pública por un monto de hasta el veinticinco por ciento (25%) del total de la ejecución"
+          }
+        ]
+      }
+    }
+  ]
+}

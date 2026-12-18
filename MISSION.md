@@ -2,7 +2,7 @@
 
 ## Por qué
 
-Construir un asistente de consulta sobre el Sistema de Información de Normativa de Santa Fe para el portafolio de AI Engineer. El proyecto parte de un piloto judicial y reúne un corpus acotado de normas y adjuntos oficiales que permita demostrar ingesta, recuperación compleja, citas, abstención y evaluación reproducible. La selección de nuevos documentos depende de la capacidad que aporten a la demostración. [Especificación del piloto](docs/especificacion-piloto-rag-judicial-sin.md)
+Construir un asistente de consulta sobre el Sistema de Información de Normativa de Santa Fe para el portafolio de AI Engineer. El proyecto parte de un piloto judicial y reúne un corpus acotado de normas y adjuntos oficiales que permita demostrar ingesta, recuperación compleja, citas, abstención y evaluación reproducible. La selección de nuevos documentos depende de la capacidad que aporten a la demostración. El proyecto final se despliega localmente mediante Docker Compose. [Especificación del piloto](docs/especificacion-piloto-rag-judicial-sin.md)
 
 ## Cómo se demuestra el aprendizaje
 
