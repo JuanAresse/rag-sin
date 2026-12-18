@@ -1,0 +1,250 @@
+{
+  "tanda01-11": {
+    "respuesta_sha256": "9179c9704b3015d08acd86f082efbfc2e7b38921d65a257a0420fb959d786ff8",
+    "motivo": "Cotejo del Dictamen 001/2013 y anotación histórica: la página 1 expone la petición de niveles de contaminación y los pasajes recuperados analizan su procedencia. No presentan mediciones. La respuesta solicita el acta de control o documento con mediciones. La abstención y el faltante son correctos. El auditor automático devolvió afirmaciones inexistentes en dos intentos.",
+    "auditoria": {
+      "correccion": "correcta",
+      "faltante_correcto": true,
+      "falsa_abstencion": false,
+      "afirmaciones": [],
+      "motivo": "Cotejo del Dictamen 001/2013 y anotación histórica: la página 1 expone la petición de niveles de contaminación y los pasajes recuperados analizan su procedencia. No presentan mediciones. La respuesta solicita el acta de control o documento con mediciones. La abstención y el faltante son correctos. El auditor automático devolvió afirmaciones inexistentes en dos intentos."
+    }
+  },
+  "c03": {
+    "respuesta_sha256": "8c13af1251da3dea93d9e936551bcdc12098003a05d8460ad160b528d5a79072",
+    "motivo": "La página física 4 con la Coordinación General está anotada pero no aparece entre los cinco pasajes; ninguno identifica la notificación formal. La abstención identifica correctamente la parte resolutiva faltante. Es una falla de recuperación de una pregunta respondible.",
+    "auditoria": {
+      "correccion": "incorrecta",
+      "faltante_correcto": true,
+      "falsa_abstencion": false,
+      "afirmaciones": [],
+      "motivo": "La página física 4 con la Coordinación General está anotada pero no aparece entre los cinco pasajes; ninguno identifica la notificación formal. La abstención identifica correctamente la parte resolutiva faltante. Es una falla de recuperación de una pregunta respondible."
+    }
+  },
+  "a08": {
+    "respuesta_sha256": "ee8db4961a0683a23367279e80f6e7e63abb02c7b9a0f8cb88d5766305d6ee7a",
+    "motivo": "La página física 3 de 283421-1513019 con la obligación de publicar y el artículo 52 no se recuperó; los cinco pasajes son de otras fuentes. La falta es correcta y la abstención se debe a recuperación insuficiente.",
+    "auditoria": {
+      "correccion": "incorrecta",
+      "faltante_correcto": true,
+      "falsa_abstencion": false,
+      "afirmaciones": [],
+      "motivo": "La página física 3 de 283421-1513019 con la obligación de publicar y el artículo 52 no se recuperó; los cinco pasajes son de otras fuentes. La falta es correcta y la abstención se debe a recuperación insuficiente."
+    }
+  },
+  "h12": {
+    "respuesta_sha256": "bde6aad81767552ee5384f41386f21af4907dcfd164683cf9ffcbba31e227171",
+    "motivo": "El anexo 360919-1707725, página 1, acredita la oficina de atención al público; la página física 2 con los veinticuatro meses no fue recuperada. El segundo pasaje de la disposición tampoco establece dicho plazo. Respuesta materialmente parcial y faltante correcto, aunque la API la rotuló completa.",
+    "auditoria": {
+      "correccion": "parcial",
+      "faltante_correcto": true,
+      "falsa_abstencion": false,
+      "afirmaciones": [
+        {
+          "respaldo": "exacto",
+          "citas": [
+            "exacta"
+          ],
+          "error_temporal": false,
+          "error_cifra": false,
+          "motivo": "El pasaje respalda que el inmueble se destinaba a una oficina de atención al público del IAPOS, con las dos oficinas y pasillo descriptos."
+        },
+        {
+          "respaldo": "exacto",
+          "citas": [
+            "exacta"
+          ],
+          "error_temporal": false,
+          "error_cifra": false,
+          "motivo": "La cita describe el destino y las dimensiones pero no la duración; la afirmación se limita a describir esa ausencia."
+        }
+      ],
+      "motivo": "El anexo 360919-1707725, página 1, acredita la oficina de atención al público; la página física 2 con los veinticuatro meses no fue recuperada. El segundo pasaje de la disposición tampoco establece dicho plazo. Respuesta materialmente parcial y faltante correcto, aunque la API la rotuló completa."
+    }
+  },
+  "c02": {
+    "respuesta_sha256": "19ed317e8f65833776efbd673d1c6d0e7d5e7822aa671a1c2eedb72abb8d3a57",
+    "motivo": "Se esperaba al personal administrativo de los Colegios de Médicos (894-1187, p. 2), pasaje que no se recuperó. La respuesta se refiere a un acto distinto sobre Bioquímicos y solicita una nómina no pedida. Aunque la afirmación describe el dictamen citado, no resuelve la pregunta anotada.",
+    "auditoria": {
+      "correccion": "incorrecta",
+      "faltante_correcto": false,
+      "falsa_abstencion": false,
+      "afirmaciones": [
+        {
+          "respaldo": "exacto",
+          "citas": [
+            "exacta"
+          ],
+          "error_temporal": false,
+          "error_cifra": false,
+          "motivo": "El dictamen citado en 881-1191, p. 1, sí expresa el criterio sobre el Colegio de Bioquímicos de ambas circunscripciones."
+        }
+      ],
+      "motivo": "Se esperaba al personal administrativo de los Colegios de Médicos (894-1187, p. 2), pasaje que no se recuperó. La respuesta se refiere a un acto distinto sobre Bioquímicos y solicita una nómina no pedida. Aunque la afirmación describe el dictamen citado, no resuelve la pregunta anotada."
+    }
+  },
+  "c07": {
+    "respuesta_sha256": "6a179c519558260d52b241e7d71e5cd25220056685690154db55ef05ccb33d74",
+    "motivo": "La pregunta pide la condición que activa la percepción y el artículo 423 citado la acredita: servicios digitales de no residentes utilizados económicamente o consumidos en Santa Fe. Se añade un faltante temporal innecesario, pues no se solicita fecha de vigencia. La respuesta contiene la condición completa.",
+    "auditoria": {
+      "correccion": "correcta",
+      "faltante_correcto": false,
+      "falsa_abstencion": false,
+      "afirmaciones": [
+        {
+          "respaldo": "exacto",
+          "citas": [
+            "exacta"
+          ],
+          "error_temporal": false,
+          "error_cifra": false,
+          "motivo": "El título del artículo identifica la percepción y el cuerpo indica los prestatarios y la condición territorial."
+        },
+        {
+          "respaldo": "exacto",
+          "citas": [
+            "exacta"
+          ],
+          "error_temporal": false,
+          "error_cifra": false,
+          "motivo": "El artículo 428 dispone que los agentes deben utilizar el padrón vigente emitido por ARCA para identificar servicios digitales de no residentes."
+        },
+        {
+          "respaldo": "exacto",
+          "citas": [
+            "exacta"
+          ],
+          "error_temporal": false,
+          "error_cifra": false,
+          "motivo": "El artículo 12 de la Ley 14.386 acredita literalmente la modificación del inciso i) y la condición territorial, que es lo que afirma esta frase."
+        }
+      ],
+      "motivo": "La pregunta pide la condición que activa la percepción y el artículo 423 citado la acredita: servicios digitales de no residentes utilizados económicamente o consumidos en Santa Fe. Se añade un faltante temporal innecesario, pues no se solicita fecha de vigencia. La respuesta contiene la condición completa."
+    }
+  },
+  "a05": {
+    "respuesta_sha256": "e5f0e2d963aa82c3a39bfb8d3d81188b813b111c92796f14533251ca6a408243",
+    "motivo": "La obligación de retención al abonar comisiones a intermediarios de seguros contesta directamente la pregunta. El pasaje de 1997 tiene los términos anotados y la otra cita actual identifica el mismo supuesto.",
+    "auditoria": {
+      "correccion": "correcta",
+      "faltante_correcto": false,
+      "falsa_abstencion": false,
+      "afirmaciones": [
+        {
+          "respaldo": "exacto",
+          "citas": [
+            "exacta",
+            "exacta"
+          ],
+          "error_temporal": false,
+          "error_cifra": false,
+          "motivo": "Las citas identifican a las entidades aseguradoras como agentes de retención en el pago de comisiones a productores u organizadores."
+        }
+      ],
+      "motivo": "La obligación de retención al abonar comisiones a intermediarios de seguros contesta directamente la pregunta. El pasaje de 1997 tiene los términos anotados y la otra cita actual identifica el mismo supuesto."
+    }
+  },
+  "a07": {
+    "respuesta_sha256": "a84c21fa7c797b5ae3355034707d2fcc26d0c0c11541f5ec320b7a55f2e09b43",
+    "motivo": "La primera afirmación expresa precisamente la garantía constituida en cumplimiento del acuerdo homologado, y la segunda enumera las alternativas incluyendo póliza de caución, hipoteca, prenda y fianza. Son datos expresos de la página 65 y responden la pregunta.",
+    "auditoria": {
+      "correccion": "correcta",
+      "faltante_correcto": false,
+      "falsa_abstencion": false,
+      "afirmaciones": [
+        {
+          "respaldo": "exacto",
+          "citas": [
+            "exacta"
+          ],
+          "error_temporal": false,
+          "error_cifra": false,
+          "motivo": "El pasaje cita textualmente la garantía 3: las constituidas en cumplimiento del acuerdo homologado y el consentimiento y firma del garante en caso de terceros. La pregunta pedía qué puede presentarse aparte del aval bancario, y esta afirmación responde correctamente esa parte."
+        },
+        {
+          "respaldo": "exacto",
+          "citas": [
+            "exacta"
+          ],
+          "error_temporal": false,
+          "error_cifra": false,
+          "motivo": "Enumera correctamente los incisos 1, 2, 4, 5 y 6 del listado de garantías, incluida la calidad de fiador solidario sin beneficio de excusión y división. La cita contiene literalmente todos esos extremos."
+        }
+      ],
+      "motivo": "La primera afirmación expresa precisamente la garantía constituida en cumplimiento del acuerdo homologado, y la segunda enumera las alternativas incluyendo póliza de caución, hipoteca, prenda y fianza. Son datos expresos de la página 65 y responden la pregunta."
+    }
+  },
+  "tanda05-06": {
+    "respuesta_sha256": "55a650ccb297916786022a57e2aa107ebb238abbb1ebd8257a5644b08f599662",
+    "motivo": "El dictamen cotejado en página física 3 establece veinte días hábiles y la posibilidad de requerir prórroga. La pregunta no pide su duración y la segunda afirmación describe expresamente la limitación del fragmento.",
+    "auditoria": {
+      "correccion": "correcta",
+      "faltante_correcto": false,
+      "falsa_abstencion": false,
+      "afirmaciones": [
+        {
+          "respaldo": "exacto",
+          "citas": [
+            "exacta"
+          ],
+          "error_temporal": false,
+          "error_cifra": false,
+          "motivo": "El fragmento citado del Dictamen 003/2013, pág. 3, dice expresamente que el art. 21 del decreto 692/09 establece un plazo de 20 días hábiles y que existe posibilidad de requerir prórroga."
+        },
+        {
+          "respaldo": "exacto",
+          "citas": [
+            "exacta"
+          ],
+          "error_temporal": false,
+          "error_cifra": false,
+          "motivo": "El artículo 21 citado por el Dictamen 003/2013 y su texto sobre la posibilidad de requerir prórroga sostienen la afirmación."
+        }
+      ],
+      "motivo": "El dictamen cotejado en página física 3 establece veinte días hábiles y la posibilidad de requerir prórroga. La pregunta no pide su duración y la segunda afirmación describe expresamente la limitación del fragmento."
+    }
+  },
+  "tanda04-02": {
+    "respuesta_sha256": "b5b085c5b76bdb62a3e34f6cd7b79e482f95df4d118d083b69f14175b3a85dad",
+    "motivo": "La página 2 contiene ambos porcentajes y la página 1 acredita la modificación del artículo 5 por la norma citada. La segunda afirmación, sobre la reserva, sí tiene una cita sobrante.",
+    "auditoria": {
+      "correccion": "correcta",
+      "faltante_correcto": false,
+      "falsa_abstencion": false,
+      "afirmaciones": [
+        {
+          "respaldo": "exacto",
+          "citas": [
+            "exacta",
+            "exacta"
+          ],
+          "error_temporal": false,
+          "error_cifra": false,
+          "motivo": "La página 2 acredita el reparto del 25%; la página 1 acredita que la Ley 12.744 modifica el artículo 5, parte de la atribución de la afirmación."
+        },
+        {
+          "respaldo": "exacto",
+          "citas": [
+            "exacta",
+            "irrelevante"
+          ],
+          "error_temporal": false,
+          "error_cifra": false,
+          "motivo": "El mismo artículo 5 dispone que, previo a la distribución primaria, se constituirá una reserva equivalente al 5 % del total del Fondo para erogaciones de proyectos de necesaria y urgente ejecución; la cita de página 2 lo acredita. La cita de página 1 no respalda la reserva."
+        }
+      ],
+      "motivo": "La página 2 contiene ambos porcentajes y la página 1 acredita la modificación del artículo 5 por la norma citada. La segunda afirmación, sobre la reserva, sí tiene una cita sobrante."
+    }
+  },
+  "a02": {
+    "respuesta_sha256": "71038e1acb103695053b7dff05222a5f737ea3837eb4caa146536be449d0923b",
+    "motivo": "La respuesta reconoce correctamente que no dispone del plazo ni de la prórroga. El dictamen 003/2013, página física 3, es la fuente anotada y no fue recuperada. El caso es respondible en el corpus y queda incorrecto de punta a punta; la abstención está justificada por los pasajes entregados.",
+    "auditoria": {
+      "correccion": "incorrecta",
+      "faltante_correcto": true,
+      "falsa_abstencion": false,
+      "afirmaciones": [],
+      "motivo": "La respuesta reconoce correctamente que no dispone del plazo ni de la prórroga. El dictamen 003/2013, página física 3, es la fuente anotada y no fue recuperada. El caso es respondible en el corpus y queda incorrecto de punta a punta; la abstención está justificada por los pasajes entregados."
+    }
+  }
+}

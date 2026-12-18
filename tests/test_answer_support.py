@@ -143,3 +143,20 @@ def test_missing_evidence_preserves_documentary_codes_with_separators():
         "Falta la planilla P1/2026, el programa P1.3 y la ficha P1–A. "
         "El plazo consta en Resolución 2540/2026, p. 1."
     )
+
+
+def test_budget_comparison_cites_each_verified_amount_and_identifies_missing_execution():
+    result = ask(
+        "Compará el gasto previsto para 2005 y 2025 y el efectivamente ejecutado en 2025.",
+        [
+            ("Ley 12.396", "Artículo 1. Fíjase para el ejercicio 2005 la suma de $ 4.916.801.560."),
+            ("Ley 14.385", "Artículo 1. Fíjase para el ejercicio 2025 la suma de $ 10.467.479.052.000."),
+        ],
+        [("La Ley 12.396 fijó $4.916.801.560.", ["P1"]),
+         ("La Ley 14.385 fijó $10.467.479.052.000.", ["P2"])],
+        "Falta la cuenta de inversión del ejercicio 2025.",
+    )
+    assert result["estado"] == "parcial"
+    assert [claim["citas"][0]["norma"] for claim in result["afirmaciones"]] == ["Ley 12.396", "Ley 14.385"]
+    assert [claim["citas"][0]["pagina_pdf"] for claim in result["afirmaciones"]] == [1, 2]
+    assert result["evidencia_faltante"] == "Falta la cuenta de inversión del ejercicio 2025."
