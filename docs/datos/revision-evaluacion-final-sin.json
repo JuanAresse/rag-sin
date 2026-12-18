@@ -1,0 +1,41 @@
+{
+  "commit_evaluado": "8721fc9b461e1ea7f02a0a8b801d07e85ce8dd66",
+  "resultado_bruto_sha256": "5c77157bcda42deed13ce20aa8fcffa7046a4d711085b9f2201336dbd56a5d0a",
+  "banco_final_sha256": "2ab6372719362bfda51287439793c003c7776a24bdb6b6d794131be39b0872fb",
+  "equivalencias": [
+    {
+      "id": "final-25",
+      "posiciones": [
+        3,
+        1
+      ],
+      "motivo": "La página física 1 de 879-1189 identifica la Caja y la solicitud de incorporación de su personal. El artículo 2 de la página 2 ordena proceder a su afiliación. Las dos referencias juntas respaldan el contenido mínimo de la pregunta; la respuesta generada sigue siendo parcial."
+    },
+    {
+      "id": "final-29",
+      "posiciones": [
+        2
+      ],
+      "motivo": "La página física 2 del documento 360886-1707718, artículo 3, aprueba el proyecto contractual del nuevo servicio con Estrada + Vida S.A.S. y permite identificar al adjudicatario solicitado. El acto formal de adjudicación del artículo 2 no está recuperado."
+    }
+  ],
+  "auditoria_manual": [
+    {
+      "id": "final-60",
+      "respuesta_sha256": "3bb5d4f6653125ec0259e78721c39a63053c6bd57b29bdc320877b4cc3264fab",
+      "auditoria": {
+        "correccion": "correcta",
+        "faltante_correcto": true,
+        "falsa_abstencion": false,
+        "afirmaciones": [],
+        "motivo": "La respuesta identifica la ausencia de contestación interadministrativa, constancia de entrega o expediente posterior. Los pasajes de las páginas 1, 2 y 3 sustentan el trámite colaborativo y no registran la entrega. No hay afirmaciones generadas separadas para auditar. El auditor automático falló dos veces al incluir una afirmación que la API no devolvió."
+      }
+    }
+  ],
+  "objetivos_ajustados": {
+    "regresiones_top5": 80,
+    "respondibles_top5": 33,
+    "abstenciones_correctas": 19
+  },
+  "alcance": "Equivalencias y adjudicación de una auditoría fallida sobre la misma salida guardada. Sin cambios del sistema ni del banco reservado."
+}

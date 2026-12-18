@@ -43,14 +43,28 @@ The published development evaluation used collection `sin_judicial_fc6504b8a67a5
 | API p50 / p95 | 1.37 s / 2.42 s |
 | Generation and audit variable cost | USD 0.129 |
 
-These are development results from [ticket #7](docs/evaluacion-respuestas-sin.md). The reserved final evaluation and public deployment are pending. Its protocol, target thresholds and frozen bank manifest are documented [here](docs/evaluacion-reservada/README.md).
+These are development results from [ticket #7](docs/evaluacion-respuestas-sin.md).
+
+## Final evaluation
+
+The frozen evaluation used 80 historical regressions and 60 reserved questions.
+
+| Acceptance metric | Result | Target |
+| --- | ---: | ---: |
+| Regression retrieval within five passages | 80/80 | 80/80 |
+| Reserved answerable retrieval, after evidence review | 33/40 | 34/40 |
+| Correct insufficient-evidence decisions, after audit review | 19/20 | 19/20 |
+
+Final API p50 / p95 were 1.27 s / 1.85 s. Recorded variable generation and audit cost was USD 0.10814. The final retrieval target was missed by one case. See the [final reproducible evaluation](docs/evaluacion-final-sin.md) for the raw scores, documented adjudications, individual failures and interruption affecting cost accounting.
+
+The instance is prepared for local use at [http://localhost:8080](http://localhost:8080). Public hosting is pending.
 
 ## Reproduce and explore
 
 - [Corpus closure and provenance](docs/cierre-corpus-sin.md)
 - [Retrieval experiments](docs/recuperacion-semantica-sin.md) and [multi-stage retrieval](docs/recuperacion-multietapa-sin.md)
 - [Answer evaluation and failure diagnoses](docs/evaluacion-respuestas-sin.md)
-- [Demo walkthrough](docs/demostracion-sin.md)
+- [Demo walkthrough](docs/demostracion-sin.md) and [recorded demonstration](docs/demo-sin.webm)
 - [API contract](rag_sin/api.py)
 
 Run the automated regression suite with `pip install '.[hybrid,test]'` and `python -m pytest -q`.

@@ -18,7 +18,7 @@ Los volúmenes conservan el índice Qdrant, el índice local de preparación y e
 
 Nginx expone solamente la interfaz, la salud y las consultas. Configura límites por dirección IP (5 consultas/minuto con ráfaga de 2), globales (30/minuto con ráfaga de 5), y cuatro consultas concurrentes. Superar el límite devuelve HTTP 429. Cuando se use un proxy externo, su configuración debe conservar la identificación de clientes y terminación TLS. El índice no publica puertos al host.
 
-GitHub Actions comprueba pruebas, sintaxis de JavaScript, configuración Compose, construcción de imagen y arranque HTTP. El flujo de entrega puede construir la revisión aprobada con `docker compose build` y desplegarla con `docker compose up -d` desde el commit evaluado; las credenciales se configuran en el entorno del servidor.
+GitHub Actions comprueba pruebas, sintaxis de JavaScript, configuración Compose, construcción de imagen, arranque HTTP e inventario real de 61 documentos a través del gateway. El flujo manual Release image publica una imagen etiquetada con el SHA del commit en GHCR. La revisión aprobada también se puede construir con `docker compose build` y desplegar con `docker compose up -d`; las credenciales se configuran en el entorno del servidor.
 
 ## Evaluación final
 

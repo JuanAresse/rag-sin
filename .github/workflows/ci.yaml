@@ -6,6 +6,7 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -15,10 +16,13 @@ jobs:
       - run: python -m pytest -q
       - run: node --check rag_sin/web/app.js
       - run: docker compose config --quiet
-      - run: docker build -t rag-sin-ci .
-      - run: |
-          docker run -d --name rag-sin-ci -p 127.0.0.1:8000:8000 -e SIN_HYBRID_SEARCH=0 rag-sin-ci
-          curl --retry 15 --retry-connrefused --retry-delay 2 --fail http://localhost:8000/salud
-          curl --fail http://localhost:8000/
+      - name: Start production Compose stack
+        run: docker compose up --build -d
+      - name: Verify public routes and indexed inventory
+        run: |
+          curl --retry 15 --retry-connrefused --retry-delay 2 --fail http://localhost:8080/salud
+          curl --fail http://localhost:8080/
+          curl --fail --json '{"pregunta":"Que documentos hay disponibles en el indice?"}' http://localhost:8080/consultas \
+            | python -c "import json,sys; r=json.load(sys.stdin); assert len(r['documentos']) == 61"
       - if: failure()
-        run: docker logs rag-sin-ci
+        run: docker compose logs --no-color
