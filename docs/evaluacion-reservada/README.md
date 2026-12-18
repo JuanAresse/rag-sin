@@ -29,3 +29,14 @@ No se ejecutaron consultas contra el buscador ni contra el generador al construi
 ## Revisión derivada del ticket #5
 
 La [publicación suplementaria](../recuperacion-semantica-sin.md) conserva la revisión documental usada para anotar este banco y agrega dos pasajes cotejados del mismo inventario bajo el alias `sin_portafolio_recuperacion` (revisión `fc6504b8a67a5cc9311bce2c`). Si se utiliza para la evaluación final, registrar esa revisión efectiva junto a la revisión base y las huellas congeladas. Las consultas y sus anotaciones se mantienen fijadas; no se emplearon para el ajuste de recuperación.
+
+## Segunda evaluación reservada (#10)
+
+El banco inicial ya se utilizó una vez y sus resultados son públicos dentro del repositorio privado. Para medir una nueva configuración se congeló el 18 de diciembre de 2026 [un segundo banco](banco-final-v2.json) con 40 respondibles y 20 insuficiencias (8 y 4 en cada categoría). Se mantiene el mismo corpus y el presupuesto de cinco pasajes. Las preguntas se redactaron a partir de páginas de la instantánea documental seleccionadas con una semilla fija, priorizando páginas ajenas a las anclas previas. DeepSeek Flash asistió en la formulación y la selección se cotejó contra la transcripción y los registros de celdas admitidas. Se incorporaron consultas comparativas, de texto jurídico, cifras cotejadas y ausencia de constancia de ejecución. No se ejecutó la recuperación durante su construcción.
+
+El [manifiesto v2](manifiesto-v2.json) fija las huellas del banco nuevo, el anterior y la instantánea. Verificar mediante:
+```powershell
+python -X utf8 scripts/verificar_banco_reservado_sin.py --version 2
+```
+
+La evaluación de la nueva configuración se ejecuta con `scripts/evaluar_respuestas_sin.py --final --version-banco 2`. El banco inicial se conserva como referencia histórica publicada; cualquier nueva medición allí será una comparación sobre un conjunto ya expuesto. Las mejoras se seleccionan únicamente con los 121 casos de desarrollo y las 80 regresiones.

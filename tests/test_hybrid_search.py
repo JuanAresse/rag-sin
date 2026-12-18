@@ -290,3 +290,27 @@ def test_multistage_busca_evidencia_temporal_en_la_norma_solicitada():
         assert all(row["document_id"] != "different" for row in hits)
         assert len(trace) <= 3
         assert len(hits) <= 3
+
+def test_multistage_prioritizes_conclusion_of_repeatedly_retrieved_dictamen():
+    question = "¿A quién debía comunicarse formalmente el dictamen sobre el expediente de previsión?"
+    passages = [
+        Passage("opinion", "Dictamen 17/2024", "a", None, page,
+                f"https://example.org/opinion#page={page}",
+                "Dictamen sobre el expediente de previsión. Comunicación formal del expediente.")
+        for page in range(1, 8)
+    ] + [
+        Passage("opinion", "Dictamen 17/2024", "a", None, 8,
+                "https://example.org/opinion#page=8",
+                "III- CONCLUSIONES\nNotifíquese a la Caja de Previsión."),
+        Passage("another", "Dictamen 16/2024", "b", None, 1,
+                "https://example.org/another#page=1",
+                "CONCLUSIONES\nNotifíquese al organismo municipal."),
+    ]
+    with closing(QdrantClient(":memory:")) as client:
+        index = Index(client)
+        index.publish(passages)
+        assert not any(row["page"] == 8 for row in index.search(question))
+        hits = index.search_multistage(question)
+        assert len(hits) <= 5
+        assert any(row["document_id"] == "opinion" and row["page"] == 8
+                   and row["url"].endswith("#page=8") for row in hits)

@@ -79,11 +79,12 @@ def historical_cases(registry):
     return history
 
 
-def main():
+def main(version=1):
     if not __debug__:
         raise RuntimeError("La verificación exige ejecutar Python sin optimizaciones (-O).")
-    manifest = read(RESERVED / "manifiesto.json")
-    bank_path = RESERVED / "banco-final.json"
+    suffix = "" if version == 1 else "-v2"
+    manifest = read(RESERVED / f"manifiesto{suffix}.json")
+    bank_path = RESERVED / f"banco-final{suffix}.json"
     registry_path = DATA / "registro-evaluacion-desarrollo-sin.json"
     snapshot_path = DATA / "corpus-cierre-sin.json.gz"
     for key, path in (
@@ -116,6 +117,10 @@ def main():
     development_questions = {normalize(row["pregunta"]) for row in history.values()}
     for path in DATA.glob("evaluacion-hibrida*.json"):
         development_questions.update(normalize(row["pregunta"]) for row in read(path)["casos"])
+    if version == 2:
+        previous_bank = RESERVED / "banco-final.json"
+        assert manifest["sha256_banco_previo"] == digest(previous_bank)
+        development_questions.update(normalize(row["pregunta"]) for row in read(previous_bank)["casos"])
 
     cases = bank["casos"]
     assert len(cases) == len({case["id"] for case in cases}) == 60
@@ -148,4 +153,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--version", type=int, choices=[1, 2], default=1)
+    main(parser.parse_args().version)

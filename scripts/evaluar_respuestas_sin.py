@@ -61,11 +61,12 @@ def development_bank():
                 yield 'insuficiencia', case, registry['reanotaciones'].get(case['id'], {})
 
 
-def final_bank():
+def final_bank(version=1):
     from scripts.verificar_banco_reservado_sin import main as verify
-    verify()
+    verify(version)
     yield from (entry for entry in development_cases() if entry[0] == 'regresion')
-    bank = read_json(Path('docs/evaluacion-reservada/banco-final.json'))
+    suffix = '' if version == 1 else '-v2'
+    bank = read_json(Path(f'docs/evaluacion-reservada/banco-final{suffix}.json'))
     for case in bank['casos']:
         group = 'insuficiencia' if case['resultado_esperado'] == 'evidencia_insuficiente' else 'final'
         yield group, case, {}
@@ -223,6 +224,8 @@ def main():
     parser.add_argument('--output', required=True, type=Path)
     parser.add_argument('--workers', type=int, default=4)
     parser.add_argument('--final', action='store_true', help='Evaluación reservada de configuración congelada')
+    parser.add_argument('--version-banco', type=int, choices=[1, 2], default=1,
+                        help='Versión congelada del banco final')
     parser.add_argument('--revisiones', type=Path, help='Revisiones de respuestas concretas, vinculadas por SHA-256')
     parser.add_argument('--rates', nargs=3, type=float, default=(0.003, 0.15, 0.6), metavar=('HIT', 'MISS', 'OUTPUT'))
     args = parser.parse_args()
@@ -235,7 +238,7 @@ def main():
         if subprocess.check_output(['git', 'status', '--porcelain'], text=True).strip():
             parser.error('La evaluación final requiere una revisión Git limpia y congelada')
         frozen_commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
-    entries = list(final_bank() if args.final else development_bank())
+    entries = list(final_bank(args.version_banco) if args.final else development_bank())
     expected_count = 140 if args.final else 134
     if len(entries) != expected_count or len({case['id'] for _, case, _ in entries}) != expected_count:
         raise ValueError('El banco de desarrollo cambió')
@@ -258,7 +261,8 @@ def main():
                                        'descomposicion': True, 'relaciones': True, 'busqueda_adicional': True},
                         dependencias={name: version(name) for name in ('fastapi', 'langgraph', 'qdrant-client', 'fastembed', 'httpx')},
                         qdrant_servidor=db.info().version if args.url else None,
-                        banco_final_sha256=digest(Path('docs/evaluacion-reservada/banco-final.json')))
+                        banco_final_sha256=digest(Path('docs/evaluacion-reservada/banco-final'
+                                                     + ('-v2' if args.version_banco == 2 else '') + '.json')))
         rows = {}
         if args.output.exists():
             prior = read_json(args.output)

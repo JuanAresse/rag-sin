@@ -85,13 +85,14 @@ CLAUSE_QUERY = re.compile(r"\b(?:cl[aá]usula|apartado|numeral)\s+(\d+(?:\.\d+)+
 CLAUSE_HEADING = re.compile(r"(?m)^[ \t]*(\d+(?:\.\d+)+)\.?[ \t]+(?=[^\W\d_])")
 DECISIVE_QUESTION = re.compile(
     r"\b(?:concluy\w*|conclusiones|dispuso|recomend\w*|"
+    r"notific\w*|comunic\w* formalmente|desestim\w*|rechaz\w*|invalid\w*|"
     r"(?:debe|debia|corresponde|tiene que) (?:comprobar|verificar|analizar))\b"
 )
 CONCLUSION = re.compile(r"(?im)^\s*(?:[IVXLCDM]+[\s.–—-]+)?CONCLUSI[ÓO]N(?:ES)?\b")
 # Normalized legal vocabulary for thematic queries. Add synonyms without removing user terms.
 THEMATIC_TERMS = (
     (r"\b(?:ocult\w*|tach\w*|reservad\w*|protegidos?)\b", "información parcial excepciones"),
-    (r"\b(?:interrogaci[oó]n|interrogantes?)\b", "preguntas solicitud información"),
+    (r"\b(?:interrogaci[oó]n|interrogantes?)\b", "preguntas petición solicitud información"),
     (r"\bdesestim\w*\b", "rechazo solicitud"),
     (r"\b(?:mail|email|e-mail)\b", "correo electrónico"),
     (r"\b(?:casas?|viviendas?)\b", "inmobiliario inmueble"),
@@ -102,17 +103,21 @@ THEMATIC_TERMS = (
     (r"\b(?:deriv\w*|reenvi\w*)\b", "remitir actuaciones"),
     (r"\b(?:descont\w*|deduc\w*)\b", "retención aportes"),
     (r"\bprestamo de uso\b", "comodato"),
+    (r"\boficina\w*\b.*\binstal\w*\b", "dependencia sede subdelegación funcionamiento"),
+    (r"\b(?:por cuanto tiempo|duracion)\b", "plazo termino duración"),
     (r"\b(?:retirad\w*|jubil\w*)\b", "jubilados pensionados"),
     (r"\b(?:traspas\w*)\b", "transferencia acta"),
     (r"\bcontaduria\b", "inspección contable"),
-    (r"\b(?:reproduccion|fotocopia)\b", "copia actuaciones expediente"),
+    (r"\b(?:reproduccion|fotocopia)\b", "copia actuaciones expediente acceso información pública"),
     (r"\b(?:fallos?|sentencias?)\b", "decisiones judiciales"),
+    (r"\bpublic\w*\b.*\b(?:fallos?|sentencias?|tribunales?)\b", "publicación decisiones judiciales transparencia activa"),
     (r"\b(?:intermediari\w*|corredor\w*)\b", "productor intermediación"),
     (r"\bseguros?\b", "aseguradoras productores seguros"),
     (r"\b(?:aval\w*|fianz\w*|caucion\w*)\b", "garantías aval bancario caución"),
     (r"\bobra social provincial\b", "instituto autárquico provincial obra social iapos afiliación"),
+    (r"\bincorpor\w*\b.*\bobligatori\w*\b", "afiliados obligatorios personal dependiente"),
     (r"\b(?:comunicar\w*|comunicacion\w*)\b", "notificar notificación"),
-    (r"\bpersonalidad propia\b", "personalidad jurídica"),
+    (r"\bpersonalidad propia\b", "personalidad jurídica colaboración interadministrativa"),
     (r"\bcanaliz\w*\b", "tramitar remitir"),
     (r"\bextend\w*\b.*\b(?:plazo|tiempo)\b", "prórroga plazo"),
     (r"\b(?:aceptad\w*|aceptacion)\b.*\b(?:silencio|sin manifest\w*)\b", "aceptación tácita"),
@@ -719,7 +724,8 @@ class Index:
         refs = norm_references(question)
         version, base = _version_scope(question)
         normal = _plain_text(question)
-        comparison = bool(re.search(r"\b(?:compar\w*|contrast\w*|entre|cambi\w*|convirti\w*|modific\w*|diferenc\w*)\b", normal))
+        comparison = bool(re.search(r"\b(?:compar\w*|contrast\w*|entre|cambi\w*|convirti\w*|modific\w*|"
+                                    r"diferenc\w*|ambos|ambas|comun|cada)\b", normal))
 
         def extra(stage, query, conditions, source=None):
             nonlocal remaining
@@ -739,13 +745,16 @@ class Index:
                               "pasaje_relacion": source, "candidatos": len(hits)})
             return hits
 
-        def include(hit):
+        def include(hit, source_scope=None):
             if hit["id"] in {row["id"] for row in selected}:
                 protected.add(hit["id"])
                 return
             if len(selected) >= limit:
-                replace = next((i for i in range(len(selected) - 1, 0, -1)
-                                if selected[i]["id"] not in protected), None)
+                replaceable = [i for i in range(len(selected) - 1, 0, -1)
+                               if selected[i]["id"] not in protected]
+                replace = next((i for i in replaceable if source_scope
+                                and not matches_reference(selected[i], *source_scope)),
+                               next(iter(replaceable), None))
                 if replace is None:
                     return
                 selected.pop(replace)
@@ -788,6 +797,18 @@ class Index:
                                  and (len(articles) != 1 or row.get("article") in articles)), None)
                 if existing:
                     protected.add(existing["id"])
+                    if not articles and not version and len(branches) <= 3:
+                        # An act may be represented by background text while the
+                        # operative fact remains outside the initial shortlist.
+                        scoped = extra("descomposicion", question, scope)
+                        terms = _rank_terms(_words(question))
+                        represented = [row for row in selected if matches_reference(row, reference, year)]
+                        best_coverage = max(len(terms & _rank_terms(_words(row["text"])))
+                                            for row in represented)
+                        candidate = next((row for row in scoped[:3]
+                                          if len(terms & _rank_terms(_words(row["text"]))) > best_coverage), None)
+                        if candidate:
+                            include(candidate, (reference, year))
                 elif hits := extra("descomposicion", question, scope):
                     include(hits[0])
                 allowed_years = {branch_year for ref, branch_year in branches if ref == reference}
@@ -801,6 +822,20 @@ class Index:
             # already represented terms does not require another search.
             clauses = re.split(r"\?\s*¿|[,;]?\s+y\s+(?=(?:c[oó]mo|qu[eé]|cu[aá]nto|por cu[aá]nto|d[oó]nde|cu[aá]ndo)\b)", question, flags=re.I)
             if len(clauses) > 1:
+                common_scope = []
+                sources = Counter((row.get("norma_referencia"), row.get("norma_anio"))
+                                  for row in selected if row.get("norma_referencia"))
+                if sources:
+                    (reference, year), count = sources.most_common(1)[0]
+                else:
+                    reference, year, count = None, None, 0
+                if count >= 2 and any(row.get("norma_referencia") == reference
+                                      and row.get("norma_anio") == year for row in selected[:2]):
+                    common_scope.append(models.FieldCondition(
+                        key="norma_referencia", match=models.MatchValue(value=reference)))
+                    if year is not None:
+                        common_scope.append(models.FieldCondition(
+                            key="norma_anio", match=models.MatchValue(value=year)))
                 for clause in clauses[:3]:
                     terms = _rank_terms(_words(_thematic_query(clause)))
                     if len(terms) < 3:
@@ -808,6 +843,12 @@ class Index:
                     def coverage(row):
                         return len(terms & _rank_terms(_words(row["text"])))
                     existing = max(selected, key=coverage, default=None)
+                    if common_scope:
+                        hits = extra("descomposicion", _thematic_query(clause), common_scope)
+                        candidate = next((row for row in hits if coverage(row) > 0), None)
+                        if candidate:
+                            include(candidate)
+                            continue
                     if existing and coverage(existing) >= max(2, len(terms) // 2):
                         protected.add(existing["id"])
                         continue
@@ -873,6 +914,23 @@ class Index:
                         candidate = next((row for row in hits if re.search(pattern, _plain_text(row["text"]))), None)
                         if candidate:
                             include(candidate)
+        if followup and not refs and DECISIVE_QUESTION.search(normal):
+            # A thematic query may identify an act by subject before locating its
+            # operative conclusion. Only follow a repeatedly retrieved source.
+            sources = Counter((row["document_id"], row["revision"]) for row in selected[:3]
+                              if (row.get("norma_referencia") or "").startswith("dictamen:"))
+            if sources:
+                (document, revision), count = sources.most_common(1)[0]
+                if count >= 2 and not any(row.get("conclusion") and row["document_id"] == document
+                                          for row in selected):
+                    scope = [
+                        models.FieldCondition(key="document_id", match=models.MatchValue(value=document)),
+                        models.FieldCondition(key="revision", match=models.MatchValue(value=revision)),
+                        models.FieldCondition(key="conclusion", match=models.MatchValue(value=True)),
+                    ]
+                    hits = extra("conclusion", _thematic_query(question), scope)
+                    if hits:
+                        include(hits[0])
         return selected[:limit]
 
     def _rank_thematic(self, question, candidates, ranked):
