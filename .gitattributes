@@ -1,0 +1,6 @@
+# These two locked provenance ledgers were hashed with CRLF bytes.
+docs/datos/cotejo-previo-cierre-sin.jsonl text eol=crlf
+docs/datos/paginas-tabulares-pdf-cierre.json text eol=crlf
+# Preserve the other frozen ledger and evaluation result byte identity.
+docs/datos/cotejo-cierre-adjuntos-sin.json text eol=lf
+docs/datos/evaluacion-final-sin.json text eol=lf
