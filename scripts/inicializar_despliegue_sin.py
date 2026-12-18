@@ -4,10 +4,10 @@ import os
 
 from qdrant_client import QdrantClient
 
-from rag_sin.dense import DenseIndex
+from rag_sin.dense import DenseIndex, LAYOUT
 from rag_sin.index import published_collection
 from scripts.cerrar_corpus_sin import publish as publish_base
-from scripts.publicar_cotejo_adicional_sin import ALIAS, DATABASE, copy_base, publish
+from scripts.publicar_cotejo_adicional_sin import ALIAS, DATABASE, copy_base, points, publish
 
 REVISION = "sin_judicial_fc6504b8a67a5cc9311bce2c"
 
@@ -18,8 +18,13 @@ def main():
                 and database.collection_exists(REVISION)
                 and database.count(REVISION, exact=True).count == 5022
                 and DenseIndex.is_prepared(database, REVISION)):
-            print(f"Revision available: {REVISION}")
-            return
+            passage_ids = {p.id for p in points(database, REVISION)
+                           if p.payload.get("tipo_registro") != "documento"}
+            dense_ids = {p.id for p in points(database, f"{REVISION}_{LAYOUT}_listo")}
+            if len(passage_ids) == 4961 and passage_ids == dense_ids:
+                print(f"Revision available: {REVISION}")
+                return
+            raise RuntimeError("Published revision and dense index differ")
         publish_base()
         with closing(QdrantClient(path=str(DATABASE))) as source:
             copy_base(source, database)

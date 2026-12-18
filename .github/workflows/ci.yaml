@@ -22,4 +22,3 @@ jobs:
           curl --fail http://localhost:8000/
       - if: failure()
         run: docker logs rag-sin-ci
-

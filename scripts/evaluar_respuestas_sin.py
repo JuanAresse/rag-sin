@@ -6,6 +6,7 @@ from contextlib import closing
 from copy import deepcopy
 from datetime import datetime, timezone
 from hashlib import sha256
+from importlib.metadata import version
 import json
 import os
 from pathlib import Path
@@ -253,12 +254,16 @@ def main():
             if physical != 'sin_judicial_fc6504b8a67a5cc9311bce2c':
                 parser.error('La revisión física no coincide con la configuración final')
             meta.update(commit=frozen_commit, presupuesto_pasajes=5,
+                        configuracion={'modelo': FLASH, 'embedding': MODEL, 'hibrida': True,
+                                       'descomposicion': True, 'relaciones': True, 'busqueda_adicional': True},
+                        dependencias={name: version(name) for name in ('fastapi', 'langgraph', 'qdrant-client', 'fastembed', 'httpx')},
+                        qdrant_servidor=db.info().version if args.url else None,
                         banco_final_sha256=digest(Path('docs/evaluacion-reservada/banco-final.json')))
         rows = {}
         if args.output.exists():
             prior = read_json(args.output)
             keys = ('coleccion', 'modelo', 'auditor', 'tarifas_usd_millon', 'bancos_sha256', 'workers')
-            for key in (*keys, 'commit', 'banco_final_sha256'):
+            for key in (*keys, 'commit', 'banco_final_sha256', 'configuracion', 'dependencias', 'qdrant_servidor'):
                 if prior.get(key) != meta.get(key):
                     raise ValueError(f'La corrida anterior difiere en {key}')
             meta = {key: prior[key] for key in meta}
@@ -278,19 +283,23 @@ def main():
                              'por_familia': {f: summarize(rs) for f, rs in families.items()}, 'casos': ordered}
             if args.final:
                 def supported(row):
-                    return row.get('procedencia') and all(all(c) for c in row.get('citas_exactas_indice', []))
+                    return (not row['error'] and row.get('procedencia') and 'citas_exactas_indice' in row
+                            and all(all(c) for c in row['citas_exactas_indice']))
+
+                def complete_evidence(row):
+                    return bool(row.get('procedencia') and row.get('posiciones_evidencia')
+                                and all(row['posiciones_evidencia']))
 
                 def judged(row):
                     audit = row.get('auditoria')
                     return (supported(row) and audit and audit['correccion'] == 'correcta'
                             and all(c['respaldo'] == 'exacto' and not c['error_cifra'] and not c['error_temporal']
+                                    and 'irrelevante' not in c['citas']
                                     for c in audit['afirmaciones']))
 
                 report['objetivos'] = {
-                    'regresiones_top5': sum(bool(supported(r) and r.get('posiciones_evidencia')
-                                                  and all(r['posiciones_evidencia'])) for r in groups['regresion']),
-                    'respondibles_top5': sum(bool(supported(r) and r.get('posiciones_evidencia')
-                                                   and all(r['posiciones_evidencia'])) for r in groups['final']),
+                    'regresiones_top5': sum(complete_evidence(r) for r in groups['regresion']),
+                    'respondibles_top5': sum(complete_evidence(r) for r in groups['final']),
                     'respondibles_correctos': sum(bool(judged(r) and r['respuesta']['estado'] == 'completa')
                                                    for r in groups['final']),
                     'abstenciones_correctas': sum(bool(judged(r) and r['auditoria']['faltante_correcto']
@@ -307,6 +316,7 @@ def main():
                 report['por_categoria'] = {k: summarize(v) for k, v in categories.items()}
                 report['por_habilidad'] = {k: summarize(v) for k, v in skills.items()}
             write_atomic(args.output, json.dumps(report, ensure_ascii=False, indent=2).encode())
+        save()
         with ThreadPoolExecutor(max_workers=args.workers) as pool:
             futures = [pool.submit(evaluate, index, db, physical, session, e, args.rates, catalog, rows.get(e[1]['id']))
                        for e in entries if e[1]['id'] not in rows or rows[e[1]['id']]['error']]

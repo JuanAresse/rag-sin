@@ -55,15 +55,19 @@ def development_cases():
             yield filename, case, {}
 
 
+def rank_cell(cell, document, page, hits):
+    expected = [canonical(cell[key]) for key in ("fila", "columna", "valor")]
+    return next((rank for rank, hit in enumerate(hits, 1)
+                 if (hit["document_id"], hit["page"]) == (document, page)
+                 and any([canonical(part) for part in line.strip().strip("|").split("|")] == expected
+                         for line in hit["text"].splitlines())), None)
+
+
 def rank_targets(targets, hits):
     positions = []
     for target in targets:
         if cell := target.get("celda"):
-            expected = [canonical(cell[key]) for key in ("fila", "columna", "valor")]
-            positions.append(next((rank for rank, hit in enumerate(hits, 1)
-                                   if (hit["document_id"], hit["page"]) == (target["documento"], target["pagina_pdf"])
-                                   and any([canonical(part) for part in line.strip().strip("|").split("|")] == expected
-                                           for line in hit["text"].splitlines())), None))
+            positions.append(rank_cell(cell, target["documento"], target["pagina_pdf"], hits))
             continue
         annotated = str(target.get("articulo", ""))
         article = re.match(r"\d+(?: (?:bis|ter|quater))?", annotated)
@@ -86,11 +90,7 @@ def rank_evidence(case, change, hits):
         targets = [target | {"terminos": [anchor]} for target in targets]
     if cell := change.get("celda"):
         # The closing corpus materializes verified cells as three-column rows.
-        expected = [canonical(cell[key]) for key in ("fila", "columna", "valor")]
-        return [next((rank for rank, hit in enumerate(hits, 1)
-                      if (hit["document_id"], hit["page"]) == (cell["documento"], cell["pagina_pdf"])
-                      and any([canonical(part) for part in line.strip().strip("|").split("|")] == expected
-                              for line in hit["text"].splitlines())), None)]
+        return [rank_cell(cell, cell["documento"], cell["pagina_pdf"], hits)]
     positions = rank_targets(targets, hits)
     if not all(positions):
         alternative = change.get("reemplazo_evidencia") or change.get("evidencia_alternativa")
