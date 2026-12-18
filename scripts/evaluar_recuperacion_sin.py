@@ -58,6 +58,13 @@ def development_cases():
 def rank_targets(targets, hits):
     positions = []
     for target in targets:
+        if cell := target.get("celda"):
+            expected = [canonical(cell[key]) for key in ("fila", "columna", "valor")]
+            positions.append(next((rank for rank, hit in enumerate(hits, 1)
+                                   if (hit["document_id"], hit["page"]) == (target["documento"], target["pagina_pdf"])
+                                   and any([canonical(part) for part in line.strip().strip("|").split("|")] == expected
+                                           for line in hit["text"].splitlines())), None))
+            continue
         annotated = str(target.get("articulo", ""))
         article = re.match(r"\d+(?: (?:bis|ter|quater))?", annotated)
         terms = target.get("terminos") or [target["ancla_de_control"]]

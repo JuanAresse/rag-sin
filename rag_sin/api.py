@@ -2,11 +2,14 @@ from __future__ import annotations
 
 from contextlib import asynccontextmanager
 from importlib.util import find_spec
+from pathlib import Path
 import os
 import re
 from typing import Literal, TypedDict
 
 from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 import httpx
 from langgraph.graph import END, START, StateGraph
 from pydantic import BaseModel, Field, ValidationError, field_validator
@@ -17,6 +20,7 @@ from .dense import DenseIndex, DenseUnavailable
 from .index import ALIAS, Index, IndexEmpty, IndexUnavailable, main_reference, norm_references, published_collection
 from .providers import ProviderError, Providers
 from .routing import LEGAL, PAGE_COUNT, SCANNED, UNSCANNED, clearly_outside, inventory_request, normalized_question
+from .telemetry import event, measure
 
 OUT_OF_SCOPE = "No puedo responder eso. Haceme una pregunta sobre la documentación."
 
@@ -200,8 +204,9 @@ def build_graph(index: Index, answer):
 
     def retrieve(state: Estado) -> Estado:
         try:
-            return {"evidence": (index.search_multistage(state["pregunta"])
-                                 if isinstance(index, Index) else index.search(state["pregunta"]))}
+            with measure("recuperar"):
+                return {"evidence": (index.search_multistage(state["pregunta"])
+                                     if isinstance(index, Index) else index.search(state["pregunta"]))}
         except IndexEmpty:
             if LEGAL.search(normalized_question(state["pregunta"])):
                 raise
@@ -222,7 +227,8 @@ def build_graph(index: Index, answer):
                 citation.model_dump(exclude={"revision", "url"}) | {"id": key}
                 for key, citation in cited.items()
             ]
-            response = _validated(answer(state["pregunta"], model_input), cited)
+            with measure("generar"):
+                response = _validated(answer(state["pregunta"], model_input), cited)
         else:
             response = _abstain("Falta una fuente del lote con evidencia pertinente a la consulta.")
         if response.estado == "fuera_de_alcance":
@@ -276,12 +282,19 @@ def create_app(index: Index | None = None, answer=None) -> FastAPI:
                 prepared = automatic and DenseIndex.is_prepared(client, published_collection(client, alias))
                 dense = DenseIndex.local(client, allow_sparse_fallback=automatic) if prepared or mode == "1" else None
                 index_adapter = Index(client, alias=alias, dense=dense)
+                event("arranque", revision=published_collection(client, alias), hibrida=dense is not None)
                 application.state.graph = build_graph(index_adapter, providers.answer)
                 yield
             finally:
                 client.close()
 
     api = FastAPI(title="RAG del SIN de Santa Fe", lifespan=lifespan)
+    web = Path(__file__).with_name("web")
+    api.mount("/web", StaticFiles(directory=web), name="web")
+
+    @api.get("/", include_in_schema=False)
+    def homepage() -> FileResponse:
+        return FileResponse(web / "index.html")
 
     @api.get("/salud")
     def health() -> dict:
@@ -290,7 +303,10 @@ def create_app(index: Index | None = None, answer=None) -> FastAPI:
     @api.post("/consultas", response_model=Resultado)
     def query(body: Consulta, request: Request) -> dict:
         try:
-            return request.app.state.graph.invoke({"pregunta": body.pregunta})["result"]
+            with measure("consulta"):
+                result = request.app.state.graph.invoke({"pregunta": body.pregunta})["result"]
+            event("resultado", estado=result["estado"], pasajes=len(result["pasajes_recuperados"]))
+            return result
         except (IndexUnavailable, DenseUnavailable) as exc:
             raise HTTPException(status_code=503, detail=str(exc)) from exc
         except ProviderError as exc:

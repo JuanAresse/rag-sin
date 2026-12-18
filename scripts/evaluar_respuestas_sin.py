@@ -11,6 +11,7 @@ import os
 from pathlib import Path
 from statistics import median, quantiles
 import sys
+import subprocess
 from time import perf_counter
 from typing import Literal
 
@@ -57,6 +58,16 @@ def development_bank():
         for case in bank.get('preguntas', bank.get('casos')):
             if case['id'] in source['insuficiencias']:
                 yield 'insuficiencia', case, registry['reanotaciones'].get(case['id'], {})
+
+
+def final_bank():
+    from scripts.verificar_banco_reservado_sin import main as verify
+    verify()
+    yield from (entry for entry in development_cases() if entry[0] == 'regresion')
+    bank = read_json(Path('docs/evaluacion-reservada/banco-final.json'))
+    for case in bank['casos']:
+        group = 'insuficiencia' if case['resultado_esperado'] == 'evidencia_insuficiente' else 'final'
+        yield group, case, {}
 
 
 class MeteredProvider(Providers):
@@ -117,6 +128,8 @@ def evaluate(index, database, physical, session, entry, rates, catalog, previous
     auditor = MeteredProvider(session)
     row = deepcopy(previous) if previous else {'id': case['id'], 'banco': group, 'familia': family(case), 'pregunta': case['pregunta'],
            'coleccion': physical, 'error': None, 'auditoria': None}
+    if 'categoria' in case:
+        row.update(categoria=case['categoria'], habilidades=case['habilidades'])
     if row['error']:
         row.setdefault('intentos_fallidos', []).append(row['error'])
     row['error'] = None
@@ -208,13 +221,22 @@ def main():
     parser.add_argument('--alias', default=ALIAS)
     parser.add_argument('--output', required=True, type=Path)
     parser.add_argument('--workers', type=int, default=4)
+    parser.add_argument('--final', action='store_true', help='Evaluación reservada de configuración congelada')
     parser.add_argument('--revisiones', type=Path, help='Revisiones de respuestas concretas, vinculadas por SHA-256')
     parser.add_argument('--rates', nargs=3, type=float, default=(0.003, 0.15, 0.6), metavar=('HIT', 'MISS', 'OUTPUT'))
     args = parser.parse_args()
     if not os.getenv('DEEPSEEK_API_KEY'):
         parser.error('Falta DEEPSEEK_API_KEY')
-    entries = list(development_bank())
-    if len(entries) != 134 or len({case['id'] for _, case, _ in entries}) != 134:
+    if args.final and args.revisiones:
+        parser.error('El banco final se ejecuta sin revisiones de desarrollo')
+    frozen_commit = None
+    if args.final:
+        if subprocess.check_output(['git', 'status', '--porcelain'], text=True).strip():
+            parser.error('La evaluación final requiere una revisión Git limpia y congelada')
+        frozen_commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+    entries = list(final_bank() if args.final else development_bank())
+    expected_count = 140 if args.final else 134
+    if len(entries) != expected_count or len({case['id'] for _, case, _ in entries}) != expected_count:
         raise ValueError('El banco de desarrollo cambió')
     with closing(QdrantClient(url=args.url, timeout=120) if args.url else QdrantClient(path=str(args.database))) as db, httpx.Client(timeout=120) as session:
         physical = published_collection(db, args.alias)
@@ -227,11 +249,17 @@ def main():
         meta = {'coleccion': physical, 'alias': args.alias, 'embedding': MODEL, 'modelo': FLASH,
                 'auditor': FLASH, 'inicio_utc': datetime.now(timezone.utc).isoformat(), 'workers': args.workers,
                 'tarifas_usd_millon': list(args.rates), 'bancos_sha256': {p.name: digest(p) for p in (DEVELOPMENT, ANNOTATIONS, *(DATA / f for f in BANKS))}}
+        if args.final:
+            if physical != 'sin_judicial_fc6504b8a67a5cc9311bce2c':
+                parser.error('La revisión física no coincide con la configuración final')
+            meta.update(commit=frozen_commit, presupuesto_pasajes=5,
+                        banco_final_sha256=digest(Path('docs/evaluacion-reservada/banco-final.json')))
         rows = {}
         if args.output.exists():
             prior = read_json(args.output)
-            for key in ('coleccion', 'modelo', 'auditor', 'tarifas_usd_millon', 'bancos_sha256', 'workers'):
-                if prior[key] != meta[key]:
+            keys = ('coleccion', 'modelo', 'auditor', 'tarifas_usd_millon', 'bancos_sha256', 'workers')
+            for key in (*keys, 'commit', 'banco_final_sha256'):
+                if prior.get(key) != meta.get(key):
                     raise ValueError(f'La corrida anterior difiere en {key}')
             meta = {key: prior[key] for key in meta}
             rows = {row['id']: row for row in prior['casos']}
@@ -248,6 +276,36 @@ def main():
                 families[row['familia']].append(row)
             report = meta | {'resumen': summarize(ordered), 'por_banco': {g: summarize(rs) for g, rs in groups.items()},
                              'por_familia': {f: summarize(rs) for f, rs in families.items()}, 'casos': ordered}
+            if args.final:
+                def supported(row):
+                    return row.get('procedencia') and all(all(c) for c in row.get('citas_exactas_indice', []))
+
+                def judged(row):
+                    audit = row.get('auditoria')
+                    return (supported(row) and audit and audit['correccion'] == 'correcta'
+                            and all(c['respaldo'] == 'exacto' and not c['error_cifra'] and not c['error_temporal']
+                                    for c in audit['afirmaciones']))
+
+                report['objetivos'] = {
+                    'regresiones_top5': sum(bool(supported(r) and r.get('posiciones_evidencia')
+                                                  and all(r['posiciones_evidencia'])) for r in groups['regresion']),
+                    'respondibles_top5': sum(bool(supported(r) and r.get('posiciones_evidencia')
+                                                   and all(r['posiciones_evidencia'])) for r in groups['final']),
+                    'respondibles_correctos': sum(bool(judged(r) and r['respuesta']['estado'] == 'completa')
+                                                   for r in groups['final']),
+                    'abstenciones_correctas': sum(bool(judged(r) and r['auditoria']['faltante_correcto']
+                                                       and r['respuesta']['estado'] in ('parcial', 'abstencion'))
+                                                   for r in groups['insuficiencia']),
+                }
+                categories = defaultdict(list)
+                skills = defaultdict(list)
+                for row in ordered:
+                    if 'categoria' in row:
+                        categories[row['categoria']].append(row)
+                        for skill in row['habilidades']:
+                            skills[skill].append(row)
+                report['por_categoria'] = {k: summarize(v) for k, v in categories.items()}
+                report['por_habilidad'] = {k: summarize(v) for k, v in skills.items()}
             write_atomic(args.output, json.dumps(report, ensure_ascii=False, indent=2).encode())
         with ThreadPoolExecutor(max_workers=args.workers) as pool:
             futures = [pool.submit(evaluate, index, db, physical, session, e, args.rates, catalog, rows.get(e[1]['id']))

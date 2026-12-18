@@ -1,0 +1,25 @@
+name: CI
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -c deploy/constraints.txt '.[hybrid,test]'
+      - run: python -m pytest -q
+      - run: node --check rag_sin/web/app.js
+      - run: docker compose config --quiet
+      - run: docker build -t rag-sin-ci .
+      - run: |
+          docker run -d --name rag-sin-ci -p 127.0.0.1:8000:8000 -e SIN_HYBRID_SEARCH=0 rag-sin-ci
+          curl --retry 15 --retry-connrefused --retry-delay 2 --fail http://localhost:8000/salud
+          curl --fail http://localhost:8000/
+      - if: failure()
+        run: docker logs rag-sin-ci
+

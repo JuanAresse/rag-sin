@@ -1,0 +1,56 @@
+# Santa Fe Regulatory RAG
+
+A Spanish-language research assistant for the public regulatory documents of Santa Fe, Argentina. It retrieves official passages and answers with citations to the original PDF pages. The corpus is a bounded version of the Sistema de Información de Normativa (SIN): 61 PDFs, 1,502 extracted pages and 4,961 passages in the delivery index. The assistant identifies missing evidence when a question cannot be fully resolved.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    Browser --> Nginx --> FastAPI
+    FastAPI --> LangGraph
+    LangGraph --> Qdrant
+    LangGraph --> DeepSeek
+    Snapshot[Verified corpus snapshot] --> Indexing[Separate indexing job] --> Qdrant
+```
+
+The offline pipeline preserves document revision, article, physical page and source URL. Table figures are admitted after PDF verification. Retrieval uses lexical and multilingual MiniLM dense candidates, structured filters, fusion, reranking and multi-stage evidence selection within a five-passage budget. DeepSeek Flash composes Spanish answers from the retrieved evidence. The API validates citation IDs and returns complete, partial or abstention states.
+
+## Run locally
+
+Requirements: Docker Compose v2, network access for image and embedding model downloads, and a DeepSeek API key for generated answers.
+
+Set the key in your shell or a local, ignored `.env` file, then run:
+
+```sh
+docker compose up --build -d
+docker compose logs -f index
+```
+
+Open [http://localhost:8080](http://localhost:8080). The first launch reconstructs the verified index from the versioned corpus snapshot and downloads the embedding model. Subsequent launches reuse persistent Qdrant storage and the model cache. The inventory endpoint works without a provider key.
+
+The public-facing gateway limits query rates and concurrency. Qdrant and FastAPI are on the internal Compose network. By default the gateway binds to localhost. For public deployment, configure a hosting platform with HTTPS and set `SIN_BIND=0.0.0.0` when the platform's network configuration requires it. Configure `DEEPSEEK_API_KEY` as a platform secret. Deployment details and verification steps are in [operations](docs/operacion-sin.md).
+
+## Measured development results
+
+The published development evaluation used collection `sin_judicial_fc6504b8a67a5cc9311bce2c`, real DeepSeek Flash generation and exact citation checks against Qdrant.
+
+| Metric | Development result |
+| --- | ---: |
+| Audited questions | 134 |
+| Correct / partial / incorrect | 127 / 2 / 5 |
+| Complete evidence among five passages | 114 |
+| Incorrect citation provenance | 0 |
+| API p50 / p95 | 1.37 s / 2.42 s |
+| Generation and audit variable cost | USD 0.129 |
+
+These are development results from [ticket #7](docs/evaluacion-respuestas-sin.md). The reserved final evaluation and public deployment are pending. Its protocol, target thresholds and frozen bank manifest are documented [here](docs/evaluacion-reservada/README.md).
+
+## Reproduce and explore
+
+- [Corpus closure and provenance](docs/cierre-corpus-sin.md)
+- [Retrieval experiments](docs/recuperacion-semantica-sin.md) and [multi-stage retrieval](docs/recuperacion-multietapa-sin.md)
+- [Answer evaluation and failure diagnoses](docs/evaluacion-respuestas-sin.md)
+- [Demo walkthrough](docs/demostracion-sin.md)
+- [API contract](rag_sin/api.py)
+
+Run the automated regression suite with `pip install '.[hybrid,test]'` and `python -m pytest -q`.

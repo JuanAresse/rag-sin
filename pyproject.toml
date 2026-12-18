@@ -24,5 +24,8 @@ build-backend = "setuptools.build_meta"
 [tool.setuptools]
 packages = ["rag_sin"]
 
+[tool.setuptools.package-data]
+rag_sin = ["web/*"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]

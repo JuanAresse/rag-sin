@@ -6,6 +6,8 @@ import os
 
 import httpx
 
+from .telemetry import event
+
 FLASH = "deepseek-flash"
 
 EXTRACT_PROMPT = (
@@ -62,7 +64,10 @@ class Providers:
                 raise TypeError
         except (KeyError, IndexError, TypeError, ValueError):
             raise ProviderError("DeepSeek devolvió un formato inesperado") from None
-        return data, response.get("usage") or {}
+        usage = response.get("usage") or {}
+        event("proveedor", modelo=FLASH, tokens_entrada=usage.get("prompt_tokens"),
+              tokens_salida=usage.get("completion_tokens"), tokens_total=usage.get("total_tokens"))
+        return data, usage
 
     def extract(self, image: bytes, limit: int) -> tuple[dict, dict]:
         encoded = base64.b64encode(image).decode("ascii")

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Normativa · Santa Fe</title>
+  <link rel="stylesheet" href="/web/style.css">
+  <script src="/web/app.js" defer></script>
+</head>
+<body>
+  <header><div class="wrap brand"><span class="mark" aria-hidden="true">SF</span><div><strong>Normativa de Santa Fe</strong><small>Asistente de consulta documental</small></div></div></header>
+  <main class="wrap">
+    <section class="intro">
+      <p class="eyebrow">Sistema de Información de Normativa</p>
+      <h1>Consultá las normas.<br>Encontrá sus fuentes.</h1>
+      <p>Buscá legislación santafesina y consultá los pasajes oficiales que respaldan cada respuesta.</p>
+    </section>
+    <section class="panel" aria-labelledby="question-label">
+      <form id="query">
+        <label id="question-label" for="question">¿Qué querés consultar?</label>
+        <textarea id="question" maxlength="2000" required rows="4" placeholder="Escribí una pregunta sobre normativa de Santa Fe…"></textarea>
+        <div class="actions"><small>Hasta 2.000 caracteres</small><button id="submit">Consultar <span aria-hidden="true">→</span></button></div>
+      </form>
+      <div class="examples"><span>Probá con</span>
+        <button type="button" data-question="¿Qué documentos hay disponibles en el índice?">Documentos disponibles</button>
+        <button type="button" data-question="¿Cuál era el presupuesto de gastos de capital de la Administración Central en la Ley 12.396?">Presupuesto de 2005</button>
+        <button type="button" data-question="¿Cuándo comenzó a funcionar el Circuito 38 según la Ley 14.500?">Puesta en funcionamiento</button>
+      </div>
+    </section>
+    <section id="response" aria-live="polite" aria-busy="false" hidden></section>
+    <footer>Las respuestas se limitan a la evidencia disponible en el índice del SIN. Consultá los originales para verificar el texto y su alcance.</footer>
+  </main>
+</body>
+</html>
