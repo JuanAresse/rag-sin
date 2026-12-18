@@ -25,6 +25,16 @@ Los 20 casos de insuficiencia consisten en 18 abstenciones puras y dos respuesta
 
 El criterio adicional de respuestas completas y respaldadas de los respondibles fue 36/40. De los 140 casos, 117 respuestas fueron completas, cuatro parciales y 19 abstenciones. Se registraron 215 afirmaciones de respaldo exacto y cinco parcial; 248 citas exactas, 22 parciales y dos irrelevantes. No hubo discrepancias de procedencia de pasajes ni de correspondencia de las citas con el registro físico. El auditor no marcó errores temporales ni de cifra. Se mantienen los fallos individuales de completitud y respaldo.
 
+| Familia normativa | Respondibles top 5 (v2 expuesto) | Insuficiencias correctas (v3) |
+| --- | ---: | ---: |
+| Ley | 7/8 | 4/4 |
+| Decreto | 7/8 | 4/4 |
+| Resolución | 8/8 | 4/4 |
+| Disposición | 8/8 | 4/4 |
+| Dictamen | 4/8 | 4/4 |
+
+El archivo de resultados completo contiene el desglose por familia y habilidad, además de categoría y banco.
+
 ## Costos, latencia y reanudación
 
 La corrida final terminó con los 140 casos auditados y cero errores pendientes. Se registraron 424 llamadas de proveedor, de las cuales 142 no incluyeron información de uso. Los tokens contabilizados fueron 363.271 de generación y 658.424 de auditoría, con USD 0,147073 de costo variable registrado. Se conservaron 144 intentos fallidos (17 HTTP 429 de proveedor, 15 HTTP 402 de proveedor, 110 HTTP 502 de la API durante las interrupciones y dos auditorías de esquema inválido). El costo registrado excluye los intentos sin información de uso.
@@ -50,7 +60,7 @@ Con el commit evaluado, el índice publicado y la clave configurada en el entorn
 
 ```powershell
 $env:HF_HUB_OFFLINE = '1'
-python -X utf8 scripts/evaluar_respuestas_sin.py --final --version-banco 3 --workers 8 --output .data/cierre-sin/evaluacion-final-v3.json
+python -X utf8 scripts/evaluar_respuestas_sin.py --final --version-banco 3 --url http://127.0.0.1:6335 --workers 8 --output .data/cierre-sin/evaluacion-final-v3.json
 ```
 
 Este comando sirve para reproducir la configuración y reanudar una corrida interrumpida con su mismo punto de control. Las mediciones posteriores sobre estos mismos casos son comparaciones expuestas. El proyecto de portafolio se entrega como aplicación local reproducible con Docker Compose, conforme al [procedimiento de operación](operacion-sin.md).

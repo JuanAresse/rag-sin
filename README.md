@@ -17,7 +17,7 @@ The offline pipeline preserves document revision, article, physical page and sou
 
 ## Run locally
 
-Requirements: Docker Desktop or Docker Engine with Compose v2, network access for the initial image and embedding model downloads and a DeepSeek API key for generated answers. The application runs locally and uses DeepSeek over HTTPS for generation.
+Requirements: Docker Desktop or Docker Engine with Compose v2.17 or newer, network access for the initial image and embedding model downloads and a DeepSeek API key for generated answers. The application runs locally and uses DeepSeek over HTTPS for generation.
 
 From a fresh checkout of this repository, copy `.env.example` to `.env` (`Copy-Item .env.example .env` on PowerShell or `cp .env.example .env` on a Unix shell). Set `DEEPSEEK_API_KEY` in that ignored file, then run:
 
@@ -65,7 +65,7 @@ The updated retrieval configuration reached **80/80 regressions and 34/40 answer
 | --- | ---: | ---: |
 | Historical regression retrieval | **80/80** | 80/80 |
 | Complete top-five evidence on the fixed v2 answerable benchmark | **34/40** | 34/40 |
-| Strict abstentions on the new independent v3 bank | **20/20** | 19/20 |
+| Correct insufficient-evidence decisions with fully supported context on v3 | **20/20** | 19/20 |
 
 The final generation configuration was evaluated with 140 cases (80 historical regressions, 40 previously exposed answerable questions from v2 and 20 new independent insufficiency cases from v3). All 140 were audited. The [final v3 evaluation](docs/evaluacion-final-v3-sin.md) records metrics, failures, service interruptions and recovery. The deployment target for the portfolio is a reproducible local instance at [http://localhost:8080](http://localhost:8080).
 
