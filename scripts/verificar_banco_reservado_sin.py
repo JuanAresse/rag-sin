@@ -82,7 +82,7 @@ def historical_cases(registry):
 def main(version=1):
     if not __debug__:
         raise RuntimeError("La verificación exige ejecutar Python sin optimizaciones (-O).")
-    suffix = "" if version == 1 else "-v2"
+    suffix = "" if version == 1 else f"-v{version}"
     manifest = read(RESERVED / f"manifiesto{suffix}.json")
     bank_path = RESERVED / f"banco-final{suffix}.json"
     registry_path = DATA / "registro-evaluacion-desarrollo-sin.json"
@@ -117,22 +117,30 @@ def main(version=1):
     development_questions = {normalize(row["pregunta"]) for row in history.values()}
     for path in DATA.glob("evaluacion-hibrida*.json"):
         development_questions.update(normalize(row["pregunta"]) for row in read(path)["casos"])
-    if version == 2:
-        previous_bank = RESERVED / "banco-final.json"
+    if version >= 2:
+        previous_bank = RESERVED / ("banco-final.json" if version == 2 else "banco-final-v2.json")
         assert manifest["sha256_banco_previo"] == digest(previous_bank)
         development_questions.update(normalize(row["pregunta"]) for row in read(previous_bank)["casos"])
+        if version == 3:
+            first_bank = RESERVED / "banco-final.json"
+            assert manifest["sha256_banco_v1"] == digest(first_bank)
+            development_questions.update(normalize(row["pregunta"]) for row in read(first_bank)["casos"])
         development_result = DATA / "evaluacion-recuperacion-v2-dev.json"
         if development_result.exists():
             development_questions.update(normalize(row["pregunta"]) for row in read(development_result)["casos"])
 
     cases = bank["casos"]
-    assert len(cases) == len({case["id"] for case in cases}) == 60
+    expected_respondibles = 0 if version == 3 else 40
+    total = expected_respondibles + 20
+    assert len(cases) == len({case["id"] for case in cases}) == total
     questions = {normalize(case["pregunta"]) for case in cases}
-    assert len(questions) == 60 and not questions & development_questions
+    assert len(questions) == total and not questions & development_questions
     expected = {
         (category, status): count
         for category in CATEGORIES
-        for status, count in (("respuesta_con_evidencia", 8), ("evidencia_insuficiente", 4))
+        for status, count in (("respuesta_con_evidencia", expected_respondibles // 5),
+                              ("evidencia_insuficiente", 4))
+        if count
     }
     assert Counter((case["categoria"], case["resultado_esperado"]) for case in cases) == expected
     for case in cases:
@@ -148,9 +156,9 @@ def main(version=1):
             assert references
         for reference in references:
             check_reference(reference, pages, documents)
-    assert (manifest["respondibles"], manifest["insuficiencias"]) == (40, 20)
+    assert (manifest["respondibles"], manifest["insuficiencias"]) == (expected_respondibles, 20)
     assert (manifest["regresiones"], manifest["insuficiencias_historicas"]) == (80, 13)
-    print("Banco final: 40 respondibles y 20 insuficiencias; cinco categorías.")
+    print(f"Banco final: {expected_respondibles} respondibles y 20 insuficiencias; cinco categorías.")
     print("Desarrollo: 80 regresiones y 13 insuficiencias históricas.")
     print("Huella SHA-256 y referencias documentales verificadas:", manifest["sha256_banco"])
 
@@ -158,5 +166,5 @@ def main(version=1):
 if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--version", type=int, choices=[1, 2], default=1)
+    parser.add_argument("--version", type=int, choices=[1, 2, 3], default=1)
     main(parser.parse_args().version)

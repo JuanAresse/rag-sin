@@ -40,3 +40,14 @@ python -X utf8 scripts/verificar_banco_reservado_sin.py --version 2
 ```
 
 La evaluación de la nueva configuración se ejecuta con `scripts/evaluar_respuestas_sin.py --final --version-banco 2`. El banco inicial se conserva como referencia histórica publicada; cualquier nueva medición allí será una comparación sobre un conjunto ya expuesto. Las mejoras se seleccionan únicamente con los 121 casos de desarrollo y las 80 regresiones.
+
+## Evaluación de abstención v3
+
+Tras la evaluación v2, que alcanzó 34/40 respondibles en top 5, se congelaron [20 nuevas insuficiencias](banco-final-v3.json), cuatro por categoría SIN, con preguntas sobre ejecución efectiva, identificación de actos y supuestos individuales o tributarios incompletos. Sus anclas contextuales se cotejaron contra la instantánea documental sin consultar el buscador y sin ejecutar generación. El [manifiesto v3](manifiesto-v3.json) fija el nuevo banco y las huellas de los dos anteriores.
+
+La recuperación permanece fijada en la configuración v2. El evaluador v3 incluye las 80 regresiones históricas, las 40 preguntas respondibles v2 como comparación ya expuesta y las 20 insuficiencias independientes. Se informan por separado la recuperación sobre ese conjunto fijo y las abstenciones nuevas. Una repetición de v2 es una comparación expuesta en ambos grupos.
+
+```powershell
+python -X utf8 scripts/verificar_banco_reservado_sin.py --version 3
+python -X utf8 scripts/evaluar_respuestas_sin.py --final --version-banco 3 --output .data/cierre-sin/evaluacion-final-v3.json
+```

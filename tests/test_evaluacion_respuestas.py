@@ -1,10 +1,23 @@
-from scripts.evaluar_respuestas_sin import audit_citations, cost_usd, development_bank
+from scripts.evaluar_respuestas_sin import audit_citations, cost_usd, development_bank, final_bank
 
 
 def test_development_bank_preserves_all_historical_cases():
     cases = list(development_bank())
     assert len(cases) == len({case['id'] for _, case, _ in cases}) == 134
     assert sum(group == 'insuficiencia' for group, _, _ in cases) == 13
+
+
+def test_final_v3_preserves_respondible_regressions_and_uses_new_insufficiencies():
+    previous = list(final_bank(2))
+    current = list(final_bank(3))
+    assert len(current) == len({case["id"] for _, case, _ in current}) == 140
+    assert [(group, case["id"]) for group, case, _ in current if group != "insuficiencia"] == [
+        (group, case["id"]) for group, case, _ in previous if group != "insuficiencia"
+    ]
+    previous_missing = {case["id"] for group, case, _ in previous if group == "insuficiencia"}
+    current_missing = {case["id"] for group, case, _ in current if group == "insuficiencia"}
+    assert len(current_missing) == 20
+    assert not previous_missing & current_missing
 
 
 def test_citation_must_match_retrieved_passage_and_physical_record():

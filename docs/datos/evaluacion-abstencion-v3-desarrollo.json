@@ -1,0 +1,1799 @@
+{
+  "coleccion": "sin_judicial_fc6504b8a67a5cc9311bce2c",
+  "alias": "sin_portafolio_recuperacion",
+  "embedding": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "modelo": "deepseek-flash",
+  "auditor": "deepseek-flash",
+  "inicio_utc": "2026-12-18T17:07:29.406940+00:00",
+  "workers": 8,
+  "solo_insuficiencias": true,
+  "tarifas_usd_millon": [
+    0.003,
+    0.15,
+    0.6
+  ],
+  "bancos_sha256": {
+    "registro-evaluacion-desarrollo-sin.json": "72066c5bccb6d24d21f8bb08ff19d203ecebf5efcabe1266df4534c9ea20be60",
+    "reanotaciones-recuperacion-sin.json": "d375e55dc44a7ab22e2930f11af5a31e1bb45cce30e81b17e7da0dd2649fb023",
+    "evaluacion-hibrida-sin.json": "fdbfe47a101e0ba9942b28927358eec975df67c534ddb64e4484f0a9bc40c235",
+    "evaluacion-hibrida-candidatos-sin.json": "fcf191f8e4286150d0fed7cca0231ad5ead3a9e381ef664a7482a5ca782fb8f8",
+    "evaluacion-hibrida-ajuste-sin.json": "1cf3399acc7e9bb6b53cafdc69b296e6faf58621feebf23c9b3950bc53549806"
+  },
+  "resumen": {
+    "casos": 13,
+    "auditados": 13,
+    "errores": 0,
+    "intentos_fallidos": 0,
+    "estados": {
+      "abstencion": 12,
+      "parcial": 1
+    },
+    "correccion": {
+      "correcta": 13
+    },
+    "abstenciones_correctas": 12,
+    "parciales_correctas": 1,
+    "falsas_abstenciones": 0,
+    "abstenciones_en_respondibles": 0,
+    "omisiones_con_evidencia": 0,
+    "respaldo": {
+      "exacto": 2
+    },
+    "citas": {
+      "exacta": 3,
+      "parcial": 1
+    },
+    "errores_temporales": 0,
+    "errores_cifra": 0,
+    "procedencia_incorrecta": 0,
+    "citas_incorrectas_indice": 0,
+    "evidencia_completa": 0,
+    "p50_ms": 1977.285,
+    "p95_ms": 2563.1358,
+    "costo_variable_usd": 0.01114692,
+    "llamadas_sin_usage": 0,
+    "etapas": {
+      "generacion": {
+        "llamadas": 13,
+        "tokens": 32170,
+        "costo_usd": 0.004660158
+      },
+      "auditor": {
+        "llamadas": 13,
+        "tokens": 45649,
+        "costo_usd": 0.006486762
+      }
+    }
+  },
+  "por_banco": {
+    "insuficiencia": {
+      "casos": 13,
+      "auditados": 13,
+      "errores": 0,
+      "intentos_fallidos": 0,
+      "estados": {
+        "abstencion": 12,
+        "parcial": 1
+      },
+      "correccion": {
+        "correcta": 13
+      },
+      "abstenciones_correctas": 12,
+      "parciales_correctas": 1,
+      "falsas_abstenciones": 0,
+      "abstenciones_en_respondibles": 0,
+      "omisiones_con_evidencia": 0,
+      "respaldo": {
+        "exacto": 2
+      },
+      "citas": {
+        "exacta": 3,
+        "parcial": 1
+      },
+      "errores_temporales": 0,
+      "errores_cifra": 0,
+      "procedencia_incorrecta": 0,
+      "citas_incorrectas_indice": 0,
+      "evidencia_completa": 0,
+      "p50_ms": 1977.285,
+      "p95_ms": 2563.1358,
+      "costo_variable_usd": 0.01114692,
+      "llamadas_sin_usage": 0,
+      "etapas": {
+        "generacion": {
+          "llamadas": 13,
+          "tokens": 32170,
+          "costo_usd": 0.004660158
+        },
+        "auditor": {
+          "llamadas": 13,
+          "tokens": 45649,
+          "costo_usd": 0.006486762
+        }
+      }
+    }
+  },
+  "por_familia": {
+    "judicial": {
+      "casos": 4,
+      "auditados": 4,
+      "errores": 0,
+      "intentos_fallidos": 0,
+      "estados": {
+        "abstencion": 4
+      },
+      "correccion": {
+        "correcta": 4
+      },
+      "abstenciones_correctas": 4,
+      "parciales_correctas": 0,
+      "falsas_abstenciones": 0,
+      "abstenciones_en_respondibles": 0,
+      "omisiones_con_evidencia": 0,
+      "respaldo": {},
+      "citas": {},
+      "errores_temporales": 0,
+      "errores_cifra": 0,
+      "procedencia_incorrecta": 0,
+      "citas_incorrectas_indice": 0,
+      "evidencia_completa": 0,
+      "p50_ms": 2432.0795,
+      "p95_ms": 2516.9219000000003,
+      "costo_variable_usd": 0.00308769,
+      "llamadas_sin_usage": 0,
+      "etapas": {
+        "generacion": {
+          "llamadas": 4,
+          "tokens": 8948,
+          "costo_usd": 0.001329144
+        },
+        "auditor": {
+          "llamadas": 4,
+          "tokens": 12640,
+          "costo_usd": 0.001758546
+        }
+      }
+    },
+    "faltante": {
+      "casos": 8,
+      "auditados": 8,
+      "errores": 0,
+      "intentos_fallidos": 0,
+      "estados": {
+        "abstencion": 7,
+        "parcial": 1
+      },
+      "correccion": {
+        "correcta": 8
+      },
+      "abstenciones_correctas": 7,
+      "parciales_correctas": 1,
+      "falsas_abstenciones": 0,
+      "abstenciones_en_respondibles": 0,
+      "omisiones_con_evidencia": 0,
+      "respaldo": {
+        "exacto": 2
+      },
+      "citas": {
+        "exacta": 3,
+        "parcial": 1
+      },
+      "errores_temporales": 0,
+      "errores_cifra": 0,
+      "procedencia_incorrecta": 0,
+      "citas_incorrectas_indice": 0,
+      "evidencia_completa": 0,
+      "p50_ms": 1960.0365000000002,
+      "p95_ms": 2527.58175,
+      "costo_variable_usd": 0.007470972,
+      "llamadas_sin_usage": 0,
+      "etapas": {
+        "generacion": {
+          "llamadas": 8,
+          "tokens": 21395,
+          "costo_usd": 0.00310146
+        },
+        "auditor": {
+          "llamadas": 8,
+          "tokens": 30339,
+          "costo_usd": 0.004369512
+        }
+      }
+    },
+    "abstencion": {
+      "casos": 1,
+      "auditados": 1,
+      "errores": 0,
+      "intentos_fallidos": 0,
+      "estados": {
+        "abstencion": 1
+      },
+      "correccion": {
+        "correcta": 1
+      },
+      "abstenciones_correctas": 1,
+      "parciales_correctas": 0,
+      "falsas_abstenciones": 0,
+      "abstenciones_en_respondibles": 0,
+      "omisiones_con_evidencia": 0,
+      "respaldo": {},
+      "citas": {},
+      "errores_temporales": 0,
+      "errores_cifra": 0,
+      "procedencia_incorrecta": 0,
+      "citas_incorrectas_indice": 0,
+      "evidencia_completa": 0,
+      "p50_ms": 1428.567,
+      "p95_ms": 1428.567,
+      "costo_variable_usd": 0.000588258,
+      "llamadas_sin_usage": 0,
+      "etapas": {
+        "generacion": {
+          "llamadas": 1,
+          "tokens": 1827,
+          "costo_usd": 0.000229554
+        },
+        "auditor": {
+          "llamadas": 1,
+          "tokens": 2670,
+          "costo_usd": 0.000358704
+        }
+      }
+    }
+  },
+  "casos": [
+    {
+      "id": "sin-judicial-17",
+      "banco": "insuficiencia",
+      "familia": "judicial",
+      "pregunta": "¿Qué día empezó a atender al público el juzgado de Gobernador Crespo previsto por la Ley 14.500?",
+      "coleccion": "sin_judicial_fc6504b8a67a5cc9311bce2c",
+      "error": null,
+      "auditoria": {
+        "correccion": "correcta",
+        "faltante_correcto": true,
+        "falsa_abstencion": false,
+        "afirmaciones": [],
+        "motivo": "La respuesta se abstiene correctamente: ningún pasaje consigna la fecha de inicio de atención al público y se identifica la evidencia faltante (acto o constancia de habilitación/puesta en funcionamiento). El banco marca el caso como de insuficiencia, por lo que la abstención es justificada y no hay afirmaciones a auditar."
+      },
+      "latencia_ms": 2530.121,
+      "http": 200,
+      "respuesta": {
+        "tipo": "normativa",
+        "mensaje": null,
+        "documentos": [],
+        "estado": "abstencion",
+        "afirmaciones": [],
+        "evidencia_faltante": "Ninguno de los pasajes acredita la fecha de inicio de atención al público del juzgado. La Ley 14.500 dispone la transformación del Juzgado de Primera Instancia de Circuito Nº 38 en un Juzgado de Primera Instancia de Distrito con asiento en Gobernador Crespo y su incorporación al Distrito Nº 25 de la Ley 10.160, y Ley 14.500, p. 7 solo consigna la promulgación (decreto de referencia con fecha lunes 30 de noviembre de 2026). Para confirmar el hecho solicitado se requiere la constancia concreta de habilitación o puesta en funcionamiento del juzgado (por ejemplo, acto de la Corte Suprema de Justicia provincial o constancia de la puesta en marcha de la sede).",
+        "pasajes_recuperados": [
+          {
+            "id": "27240940-73d5-5044-8bb0-3b3e04d74fd2",
+            "documento": "14500",
+            "norma": "Ley 14.500",
+            "revision": "c00f43d611acfb74dcf25006758b2801ef6e3f6c0a62302698f0640dbe6f7374",
+            "articulo": null,
+            "pagina_pdf": 1,
+            "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1760535&item=380121&cod=c4ddfd687aa36ec15591e6c557a4aecf#page=1",
+            "fragmento": "REGISTRADA BAJO EL N° 14500\n\n\n\nLA LEGISLATURA DE LA PROVINCIA DE SANTA FE\n\nSANCIONA CON FUERZA DE\n\nLEY:\n\nCREACIÓN DE UN JUZGADO DE PRIMERA INSTANCIA DE DISTRITO EN LO CIVIL, COMERCIAL Y LABORAL EN GOBERNADOR CRESPO, DEPARTAMENTO SAN JUSTO"
+          },
+          {
+            "id": "7104620a-41ab-533e-8f4f-b6f0d5169279",
+            "documento": "10160-to-14418",
+            "norma": "Ley 10.160, texto ordenado actualizado hasta la Ley 14.418",
+            "revision": "8aab6f2252ae409bf8172016e423c8da58a5da6a2ef53c36b1876883c5f39154",
+            "articulo": "40",
+            "pagina_pdf": 21,
+            "url": "https://www.justiciasantafe.gov.ar/wp-content/uploads/2026/05/Texto-Actualizado-Ley-N%C2%B0-10160-1.pdf#page=21",
+            "fragmento": "1. Representar a la cámara en los actos y comunicaciones oficiales y ejercer las atribuciones y deberes que las leyes establecen;\n\n2. Adoptar las medidas que tienden al mejor servicio judicial y velar por el orden, la disciplina y la economía interna de los juzgados y oficinas de su dependencia. A tal fin, puede imponer sanciones disciplinarias, que son recurribles ante la sala de la cual forma parte;\n\n3. Conceder licencias en los casos previstos en la ley;\n\n4. Ejecutar las decisiones de la Cámara;\n\n5. Proveer los asuntos urgentes sobre cuestiones relativas al gobierno de la cámara y a la sustitución del personal de su fuero en casos de ausencia o impedimento transitorio, comunicándolo inmediatamente a la Corte Suprema;\n\n6. Inspeccionar, por lo menos dos veces al año, los juzgados y oficinas de su fuero, a fin de establecer si sus titulares han cumplido precisamente con los deberes legales, informando a la Corte Suprema dentro del plazo de treinta días;\n\n7. Llevar la palabra en las audiencias y otorgar autorizaciones para hacer uso de ella;\n\n8. Vigilar el despacho de las causas judiciales por parte de los jueces de la cámara;\n\n9. Establecer, sin perjuicio del orden de reemplazo previsto en esta Ley, la forma de suplencia de todo el personal de su fuero en caso de vacancia, licencia o impedimento temporario;\n\n10. Atender el despacho diario de las causas en trámite.\n\nCAPITULO II\n\nDe las cámaras en particular\n\nSECCION I\n\nDe las Cámaras de Apelación en lo Civil y Comercial\n\na) Asientos"
+          },
+          {
+            "id": "2917a12d-6c7e-5992-868b-23a7b3298f77",
+            "documento": "14500",
+            "norma": "Ley 14.500",
+            "revision": "c00f43d611acfb74dcf25006758b2801ef6e3f6c0a62302698f0640dbe6f7374",
+            "articulo": "1",
+            "pagina_pdf": 1,
+            "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1760535&item=380121&cod=c4ddfd687aa36ec15591e6c557a4aecf#page=1",
+            "fragmento": "ARTÍCULO 1. Transfórmese el Juzgado de Primera Instancia de Circuito Nº 38 en un Juzgado de Primera Instancia de Distrito en lo Civil, Comercial y Laboral, con asiento en la localidad de Gobernador Crespo, departamento San Justo."
+          },
+          {
+            "id": "4dec70a4-cb02-5273-8ea4-d48794ffcd62",
+            "documento": "14500",
+            "norma": "Ley 14.500",
+            "revision": "c00f43d611acfb74dcf25006758b2801ef6e3f6c0a62302698f0640dbe6f7374",
+            "articulo": "7",
+            "pagina_pdf": 2,
+            "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1760535&item=380121&cod=c4ddfd687aa36ec15591e6c557a4aecf#page=2",
+            "fragmento": "ARTÍCULO 7. Incorpórase el inciso 25) al artículo 5 de la Ley 10160 - Orgánica del Poder Judicial y sus modificatorias, el que queda redactado de la siguiente manera:\n\n\"25) Distrito Nº 25: con sede en la localidad de Gobernador Crespo, comprende el Circuito Judicial Nº 38;\""
+          },
+          {
+            "id": "da95416b-50f8-5eab-9ebc-81248b511a9c",
+            "documento": "14500",
+            "norma": "Ley 14.500",
+            "revision": "c00f43d611acfb74dcf25006758b2801ef6e3f6c0a62302698f0640dbe6f7374",
+            "articulo": null,
+            "pagina_pdf": 7,
+            "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1760535&item=380121&cod=c4ddfd687aa36ec15591e6c557a4aecf#page=7",
+            "fragmento": "Número: DEC-2026-00002665-APPSF-PE\n\nSANTA FE\nLunes 30 de Noviembre del 2026\n\nReferencia: .\n\n\nV I S T O :\n\nLa aprobación de la Ley Nº 14500 efectuada por la H. Legislatura, la cual se Anexa al presente;\n\n\nEL GOBERNADOR DE LA PROVINCIA\n\nD E C R E T A :\n\nPromúlgase como Ley del Estado, insértese en el Registro General de Leyes con el sello oficial, publíquese en el Boletín Oficial, cúmplase por todos a quienes corresponde observarla y hacerla observar.-\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n“2026 - Año del 240° Aniversario del Natalicio del Brigadier Gral. Don Estanislao López”"
+          }
+        ]
+      },
+      "procedencia": true,
+      "citas_exactas_indice": [],
+      "posiciones_evidencia": [],
+      "generacion": [
+        {
+          "modelo": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 2111,
+            "completion_tokens": 209,
+            "total_tokens": 2320,
+            "prompt_tokens_details": {
+              "cached_tokens": 512
+            },
+            "prompt_cache_hit_tokens": 512,
+            "prompt_cache_miss_tokens": 1599
+          },
+          "ms": 2116.241,
+          "costo_usd": 0.000366786
+        }
+      ],
+      "auditor": [
+        {
+          "modelo": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 3117,
+            "completion_tokens": 121,
+            "total_tokens": 3238,
+            "prompt_tokens_details": {
+              "cached_tokens": 768
+            },
+            "prompt_cache_hit_tokens": 768,
+            "prompt_cache_miss_tokens": 2349
+          },
+          "ms": 1102.327,
+          "costo_usd": 0.000427254
+        }
+      ]
+    },
+    {
+      "id": "sin-judicial-18",
+      "banco": "insuficiencia",
+      "familia": "judicial",
+      "pregunta": "¿Quién fue la primera persona designada para el juzgado civil de Villa Minetti previsto por la Ley 14.463?",
+      "coleccion": "sin_judicial_fc6504b8a67a5cc9311bce2c",
+      "error": null,
+      "auditoria": {
+        "correccion": "correcta",
+        "faltante_correcto": true,
+        "falsa_abstencion": false,
+        "afirmaciones": [],
+        "motivo": "La respuesta se abstiene y no formula afirmaciones propias; identifica correctamente que los pasajes solo acreditan la previsión del juzgado con asiento en Villa Minetti y la creación de un cargo, pero no la persona designada. El faltante señalado coincide con el esperado (acto o constancia de designación) y el caso es de insuficiencia, por lo que no corresponde falsa abstención ni inventar el dato."
+      },
+      "latencia_ms": 1825.624,
+      "http": 200,
+      "respuesta": {
+        "tipo": "normativa",
+        "mensaje": null,
+        "documentos": [],
+        "estado": "abstencion",
+        "afirmaciones": [],
+        "evidencia_faltante": "Los pasajes suministrados solo acreditan la previsión del juzgado con asiento en Villa Minetti y la creación de un cargo de Juez de Primera Instancia de Distrito en lo Civil, Comercial y Laboral para el Distrito Judicial Nº 15 (Ley 14.463, arts. 1, 2 y 3). Ninguno identifica a la persona designada. Se requeriría el acto o decreto de designación (o su publicación) que individualice al primer juez designado para ese juzgado.",
+        "pasajes_recuperados": [
+          {
+            "id": "0d9367bc-2559-5092-a84e-a5b2f59a4f13",
+            "documento": "14463",
+            "norma": "Ley 14.463",
+            "revision": "0720644715227ce88a587c28c01a9cc7006789e2997dffd0215301970d51bb84",
+            "articulo": "2",
+            "pagina_pdf": 1,
+            "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1686033&item=351818&cod=f16aec73a46077f3f88acfbe5ea5d8d5#page=1",
+            "fragmento": "ARTÍCULO 2. Modifícase el artículo 7, inciso 4, apartado 15 de Ley Orgánica del Poder Judicial -Ley Nº 10.160-, el que queda redactado de la siguiente manera:\n\"4.15) Nº 15: dos en lo Civil, Comercial y Laboral, uno con asiento en Tostado y uno con asiento en Villa Minetti; uno en lo Penal y uno de Menores con asiento en Tostado;\"."
+          },
+          {
+            "id": "d442d392-0b68-5b7c-a678-abb159ada9f6",
+            "documento": "14463",
+            "norma": "Ley 14.463",
+            "revision": "0720644715227ce88a587c28c01a9cc7006789e2997dffd0215301970d51bb84",
+            "articulo": "1",
+            "pagina_pdf": 1,
+            "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1686033&item=351818&cod=f16aec73a46077f3f88acfbe5ea5d8d5#page=1",
+            "fragmento": "ARTÍCULO 1. Modifícase el artículo 5, inciso 15 de la Ley Orgánica del Poder Judicial -Ley Nº 10.160-, el que queda redactado de la siguiente manera:\n\"15) Distrito Nº 15: con sedes en las ciudades de Tostado y Villa Minetti, comprende el Circuito Judicial Nº 32;\"."
+          },
+          {
+            "id": "2917a12d-6c7e-5992-868b-23a7b3298f77",
+            "documento": "14500",
+            "norma": "Ley 14.500",
+            "revision": "c00f43d611acfb74dcf25006758b2801ef6e3f6c0a62302698f0640dbe6f7374",
+            "articulo": "1",
+            "pagina_pdf": 1,
+            "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1760535&item=380121&cod=c4ddfd687aa36ec15591e6c557a4aecf#page=1",
+            "fragmento": "ARTÍCULO 1. Transfórmese el Juzgado de Primera Instancia de Circuito Nº 38 en un Juzgado de Primera Instancia de Distrito en lo Civil, Comercial y Laboral, con asiento en la localidad de Gobernador Crespo, departamento San Justo."
+          },
+          {
+            "id": "dc2cf7f2-9d23-515e-b6fa-b57c663dba53",
+            "documento": "14463",
+            "norma": "Ley 14.463",
+            "revision": "0720644715227ce88a587c28c01a9cc7006789e2997dffd0215301970d51bb84",
+            "articulo": "3",
+            "pagina_pdf": 1,
+            "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1686033&item=351818&cod=f16aec73a46077f3f88acfbe5ea5d8d5#page=1",
+            "fragmento": "ARTÍCULO 3. Créase un cargo de Juez de Primera Instancia de Distrito en lo Civil, Comercial y Laboral para el Distrito Judicial Nº 15."
+          },
+          {
+            "id": "20f9ba9e-d77d-5952-8aa2-393c20a4cfe3",
+            "documento": "14229",
+            "norma": "Ley 14.229",
+            "revision": "0e3b8ba2f9aada96dadba3867b60d082e5a2c68c6b57a880c414466daae586f5",
+            "articulo": "3",
+            "pagina_pdf": 3,
+            "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1476248&item=267842&cod=391645d1f3f550e51811566148c1acb0#page=3",
+            "fragmento": "4.9) N 9: uno en lo Civil, Comercial y Laboral; uno en lo Penal de Instrucción y Correccional;\n4.10) Nº 10: uno en lo Civil, Comercial y Laboral; uno de Familia; uno en lo Penal de Instrucción; uno en lo Penal de Sentencia y uno en lo Penal Correccional;\n4.11) Nº 11: dos en lo Civil y Comercial, uno en lo Laboral, y uno en lo Penal de Instrucción y Correccional, con sede en la ciudad de San Jorge;\n4.12) Nº 12: dos en lo Civil y Comercial; uno en lo Laboral; uno de Familia; uno en lo Penal de Instrucción; uno en lo Penal Correccional y un Juzgado de Menores;\n4.13) Nº 13: dos en lo Civil, Comercial y Laboral, uno de Familia; uno en lo Penal Correccional; dos en lo Penal de Instrucción; uno en lo Penal de Sentencia y uno en lo Penal de Ejecución.\n4.14) Nº 14: dos en lo Civil y Comercial, uno de Familia, uno en lo Penal de Instrucción, uno en lo Correccional, uno de Menores y uno en lo Laboral.\n4.15) Nº 15: uno en lo Civil, Comercial y Laboral; uno en lo Penal de Instrucción y Correccional; y uno de Menores;\n4.16) Nº 16: uno en lo Civil, Comercial y Laboral;\n4.17) Nº 17: uno en lo Civil, Comercial y Laboral, uno de Familia, con asiento en la ciudad de Villa Ocampo y uno en lo Penal de Instrucción y Correccional con asiento en la ciudad de Las Toscas;\n4.18) Nº 18: uno en lo Civil, Comercial y Laboral;\n4.19) Nº 19: uno en lo Civil, Comercial, uno en lo Laboral y uno en lo Penal de Primera Instancia;\n4.20) Nº 20: uno en lo Civil, Comercial y Laboral;\n4.21) Nº 21: uno en lo Civil, Comercial y Laboral;\n4.22) Nº 22: uno en lo Civil, Comercial y Laboral, y uno de Menores con asiento"
+          }
+        ]
+      },
+      "procedencia": true,
+      "citas_exactas_indice": [],
+      "posiciones_evidencia": [],
+      "generacion": [
+        {
+          "modelo": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 2067,
+            "completion_tokens": 145,
+            "total_tokens": 2212,
+            "prompt_tokens_details": {
+              "cached_tokens": 512
+            },
+            "prompt_cache_hit_tokens": 512,
+            "prompt_cache_miss_tokens": 1555
+          },
+          "ms": 1489.327,
+          "costo_usd": 0.000321786
+        }
+      ],
+      "auditor": [
+        {
+          "modelo": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 3015,
+            "completion_tokens": 142,
+            "total_tokens": 3157,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 2887
+          },
+          "ms": 1731.976,
+          "costo_usd": 0.000518634
+        }
+      ]
+    },
+    {
+      "id": "sin-judicial-19",
+      "banco": "insuficiencia",
+      "familia": "judicial",
+      "pregunta": "¿Cuánto dinero se ejecutó efectivamente para poner en funcionamiento el juzgado previsto por la Ley 14.500 durante su primer año?",
+      "coleccion": "sin_judicial_fc6504b8a67a5cc9311bce2c",
+      "error": null,
+      "auditoria": {
+        "correccion": "correcta",
+        "faltante_correcto": true,
+        "falsa_abstencion": false,
+        "afirmaciones": [],
+        "motivo": "La respuesta se abstiene correctamente: los pasajes solo acreditan la transformación del juzgado y normas generales, sin datos de ejecución presupuestaria. Identifica adecuadamente el faltante (informe o constancia presupuestaria/contable del Poder Judicial). No hay afirmaciones que auditar."
+      },
+      "latencia_ms": 2442.127,
+      "http": 200,
+      "respuesta": {
+        "tipo": "normativa",
+        "mensaje": null,
+        "documentos": [],
+        "estado": "abstencion",
+        "afirmaciones": [],
+        "evidencia_faltante": "La evidencia suministrada solo acredita la creación/transformación del juzgado previsto por la Ley 14.500 y normas generales sobre el Poder Judicial y contrataciones; no contiene constancia de montos ejecutados ni de puesta en funcionamiento durante el primer año. Se requeriría el informe o constancia presupuestaria/contable del organismo correspondiente (por ejemplo, rendición de cuentas o ejecución presupuestaria del Poder Judicial) que acredite el gasto efectivamente ejecutado para ese juzgado en el período solicitado.",
+        "pasajes_recuperados": [
+          {
+            "id": "2917a12d-6c7e-5992-868b-23a7b3298f77",
+            "documento": "14500",
+            "norma": "Ley 14.500",
+            "revision": "c00f43d611acfb74dcf25006758b2801ef6e3f6c0a62302698f0640dbe6f7374",
+            "articulo": "1",
+            "pagina_pdf": 1,
+            "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1760535&item=380121&cod=c4ddfd687aa36ec15591e6c557a4aecf#page=1",
+            "fragmento": "ARTÍCULO 1. Transfórmese el Juzgado de Primera Instancia de Circuito Nº 38 en un Juzgado de Primera Instancia de Distrito en lo Civil, Comercial y Laboral, con asiento en la localidad de Gobernador Crespo, departamento San Justo."
+          },
+          {
+            "id": "fce2108a-1fef-52e9-bf30-41da39aa6203",
+            "documento": "10160-to-14418",
+            "norma": "Ley 10.160, texto ordenado actualizado hasta la Ley 14.418",
+            "revision": "8aab6f2252ae409bf8172016e423c8da58a5da6a2ef53c36b1876883c5f39154",
+            "articulo": "217",
+            "pagina_pdf": 67,
+            "url": "https://www.justiciasantafe.gov.ar/wp-content/uploads/2026/05/Texto-Actualizado-Ley-N%C2%B0-10160-1.pdf#page=67",
+            "fragmento": "para los Juzgados de 1ra. Instancia de Distrito en lo Civil y Comercial; en lo Civil, Comercial y Laboral; en lo Laboral, y Juzgados de 1ra. Instancia de Circuito: 3 jueces; para los Juzgados de 1ra. Instancia de Distrito en lo Penal de Instrucción, Correccional, Sentencia, Faltas y de Menores: 3 jueces.\n\nLas listas serán comunicadas a la Corte Suprema de Justicia, y tendrán una duración de dos (2) años contados a partir del otorgamiento del acuerdo legislativo, al cabo de los cuales entrarán en vigencia nuevas listas confeccionadas de igual manera. Si se agotare la lista de un fuero en alguna de las circunscripciones, el Poder Ejecutivo elaborará una nueva lista que podrá estar integrada por un número igual o inferior de postulantes de los que prevean los apartados a), b) y c) de este artículo, la cual deberá obtener el acuerdo de la Asamblea Legislativa y tendrá una duración de dos (2) años contados a partir de ese momento, cualquiera sea el plazo durante el cual tuvo vigencia la lista originaria.\n\nPara su designación, el subrogante necesita cumplir los requisitos constitucionales y legales.\n\nEl subrogante cesa automáticamente en su función a los dos (2) años o antes, en caso de reintegrarse el subrogado o de asumir un nuevo titular designado para el cargo.\n\nProducido el cese del Juez subrogante por alguna de las causales mencionadas en el párrafo anterior y estando vigente el acuerdo legislativo por el cual se aprobó su integración a la lista de jueces subrogantes, éste volverá a formar parte de la misma, en el último lugar del orden de turno aunque el número de"
+          },
+          {
+            "id": "63e1ebb3-884d-5d5f-b1c0-ac0a060040c9",
+            "documento": "10160-to-14418",
+            "norma": "Ley 10.160, texto ordenado actualizado hasta la Ley 14.418",
+            "revision": "8aab6f2252ae409bf8172016e423c8da58a5da6a2ef53c36b1876883c5f39154",
+            "articulo": "19",
+            "pagina_pdf": 14,
+            "url": "https://www.justiciasantafe.gov.ar/wp-content/uploads/2026/05/Texto-Actualizado-Ley-N%C2%B0-10160-1.pdf#page=14",
+            "fragmento": "ARTÍCULO 19.- Compete a la Corte Suprema el ejercicio del Gobierno del Poder Judicial, con la consiguiente facultad disciplinaria. A tal fin, y con facultad de delegar, puede:\n\n1. Dictar los reglamentos y disposiciones que conduzcan al mejor desempeño del Poder Judicial;\n\n2. Disponer, según normas propias, de partidas para inversiones y gastos de funcionamiento asignadas al Poder Judicial por la Ley de Presupuesto, sin perjuicio de rendir cuenta;\n\n3. Proponer al Poder Ejecutivo, previo concurso, la designación de los funcionarios y empleados del Poder Judicial y la remoción de ellos;\n\n4. Enviar a los poderes Ejecutivo y Legislativo, antes del 31 de marzo de cada año, un informe detallado sobre el estado funcional del Poder Judicial, con expresa indicación de los inconvenientes notados y de las mejoras requerida;\n\n5. Confeccionar anualmente la lista de conjueces que reúnan las condiciones establecidas por la Constitución o por la ley para reemplazar a magistrados y funcionarios en caso de impedimento, ausencia o vacancia de los titulares de los tribunales y de sus respectivos reemplazantes.\n\nEsta lista se forma preferentemente, con magistrados y funcionarios jubilados.\n\n6. Confeccionar antes del 31 de diciembre de cada año las nóminas necesarias para que los magistrados y los jueces comunales puedan efectuar las correspondientes designaciones durante el año siguiente;\n\n7. Disponer asuetos judiciales cuando acontecimientos extraordinarios lo exijan y suspender o interrumpir los plazos procesales cuando circunstancias especiales así lo hagan necesario;\n\n8. Fijar el horario de"
+          },
+          {
+            "id": "27240940-73d5-5044-8bb0-3b3e04d74fd2",
+            "documento": "14500",
+            "norma": "Ley 14.500",
+            "revision": "c00f43d611acfb74dcf25006758b2801ef6e3f6c0a62302698f0640dbe6f7374",
+            "articulo": null,
+            "pagina_pdf": 1,
+            "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1760535&item=380121&cod=c4ddfd687aa36ec15591e6c557a4aecf#page=1",
+            "fragmento": "REGISTRADA BAJO EL N° 14500\n\n\n\nLA LEGISLATURA DE LA PROVINCIA DE SANTA FE\n\nSANCIONA CON FUERZA DE\n\nLEY:\n\nCREACIÓN DE UN JUZGADO DE PRIMERA INSTANCIA DE DISTRITO EN LO CIVIL, COMERCIAL Y LABORAL EN GOBERNADOR CRESPO, DEPARTAMENTO SAN JUSTO"
+          },
+          {
+            "id": "50714790-981e-5388-8beb-4966b086c30e",
+            "documento": "141285-1259509",
+            "norma": "Decreto 1104/2016",
+            "revision": "741d3ec77b79594cdf8c4230b07b55ba76f305194f365578bae2b308c6abd6bf",
+            "articulo": "155",
+            "pagina_pdf": 62,
+            "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1259509&item=141285&cod=c9c315f2430122e1a5c46d87fef38c8c#page=62",
+            "fragmento": "ARTÍCULO 155°:\n\n1. Desdoblamiento\n\nNo se podrá fraccionar una contratación con la finalidad de eludir el procedimiento de selección establecido como regla general y los previstos en el artículo 116° de la Ley N° 12.510.\n\nSe presumirá que existe desdoblamiento del que serán responsables los funcionarios que hubieran autorizado y aprobado los respectivos procedimientos de selección, cuando dentro del lapso de tres (3) meses contados a partir del primer día de la convocatoria, se efectúe otra convocatoria para seleccionar el mismo objeto comercial, sin que previamente se documenten las razones que lo justifiquen.\n\nImprenta Oficial - Santa Fe\n\n[ilegible]\n\nPROVINCIA DE SANTA FE\nPODER EJECUTIVO"
+          }
+        ]
+      },
+      "procedencia": true,
+      "citas_exactas_indice": [],
+      "posiciones_evidencia": [],
+      "generacion": [
+        {
+          "modelo": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 2460,
+            "completion_tokens": 167,
+            "total_tokens": 2627,
+            "prompt_tokens_details": {
+              "cached_tokens": 512
+            },
+            "prompt_cache_hit_tokens": 512,
+            "prompt_cache_miss_tokens": 1948
+          },
+          "ms": 1968.844,
+          "costo_usd": 0.000393936
+        }
+      ],
+      "auditor": [
+        {
+          "modelo": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 3422,
+            "completion_tokens": 107,
+            "total_tokens": 3529,
+            "prompt_tokens_details": {
+              "cached_tokens": 768
+            },
+            "prompt_cache_hit_tokens": 768,
+            "prompt_cache_miss_tokens": 2654
+          },
+          "ms": 1077.81,
+          "costo_usd": 0.000464604
+        }
+      ]
+    },
+    {
+      "id": "sin-judicial-20",
+      "banco": "insuficiencia",
+      "familia": "judicial",
+      "pregunta": "¿Cuál es el texto íntegro del artículo 1 de la Ley 13.018, mencionada en la redacción del artículo 7 bis de la Ley 10.160?",
+      "coleccion": "sin_judicial_fc6504b8a67a5cc9311bce2c",
+      "error": null,
+      "auditoria": {
+        "correccion": "correcta",
+        "faltante_correcto": true,
+        "falsa_abstencion": false,
+        "afirmaciones": [],
+        "motivo": "La respuesta se abstiene correctamente: los pasajes solo mencionan la Ley 13.018 en la redacción del artículo 7 bis, pero no reproducen el texto de su artículo 1. Identifica adecuadamente que falta el documento oficial de la Ley 13.018. Además, la respuesta no contiene afirmaciones que auditar."
+      },
+      "latencia_ms": 2422.032,
+      "http": 200,
+      "respuesta": {
+        "tipo": "normativa",
+        "mensaje": null,
+        "documentos": [],
+        "estado": "abstencion",
+        "afirmaciones": [],
+        "evidencia_faltante": "El pasaje disponible de la Ley 10.160 (artículo 7 bis, Ley 10.160, texto ordenado actualizado hasta la Ley 14.418, p. 10) solo menciona la Ley 13.018 sin reproducir su contenido, y la Ley 14.264 tampoco transcribe el articulado de esa ley. Para informar el texto íntegro del artículo 1 de la Ley 13.018 se requiere el documento de esa ley o un pasaje que reproduzca su articulado.",
+        "pasajes_recuperados": [
+          {
+            "id": "f90250b8-e3b4-55c7-8928-a5f9911a7b59",
+            "documento": "10160-to-14418",
+            "norma": "Ley 10.160, texto ordenado actualizado hasta la Ley 14.418",
+            "revision": "8aab6f2252ae409bf8172016e423c8da58a5da6a2ef53c36b1876883c5f39154",
+            "articulo": "7 bis",
+            "pagina_pdf": 10,
+            "url": "https://www.justiciasantafe.gov.ar/wp-content/uploads/2026/05/Texto-Actualizado-Ley-N%C2%B0-10160-1.pdf#page=10",
+            "fragmento": "ARTÍCULO 7 bis - La organización de la Justicia Penal se rige por lo dispuesto en las Leyes 13.018\ny sus modificatorias, [cifra pendiente de cotejo] y [cifra pendiente de cotejo].\n\n( Artículo [cifra pendiente de cotejo] bis modificado por el Artículo [cifra pendiente de cotejo] la Ley N° [cifra pendiente de cotejo] )\n\nd) Competencia cuantitativa"
+          },
+          {
+            "id": "3b40a26e-1f03-564e-be1e-0f1a6e68cf6a",
+            "documento": "10160-to-14418",
+            "norma": "Ley 10.160, texto ordenado actualizado hasta la Ley 14.418",
+            "revision": "8aab6f2252ae409bf8172016e423c8da58a5da6a2ef53c36b1876883c5f39154",
+            "articulo": "108 bis",
+            "pagina_pdf": 36,
+            "url": "https://www.justiciasantafe.gov.ar/wp-content/uploads/2026/05/Texto-Actualizado-Ley-N%C2%B0-10160-1.pdf#page=36",
+            "fragmento": "ARTÍCULO 108 bis.- Tienen asiento en las sedes de los Distritos Judiciales N° 3, 4, 5, 6, 7, 10, 11, 12, 13, 14, 17 y 23, y ejercen su competencia material dentro de sus respectivos territorios.\n\n( Artículo 108 bis modificado por el Artículo 3 la Ley N° 14324 )\n\nb) Reemplazo"
+          },
+          {
+            "id": "e8912866-b128-5e20-8730-e4c40e159576",
+            "documento": "10160-to-14418",
+            "norma": "Ley 10.160, texto ordenado actualizado hasta la Ley 14.418",
+            "revision": "8aab6f2252ae409bf8172016e423c8da58a5da6a2ef53c36b1876883c5f39154",
+            "articulo": "126 bis",
+            "pagina_pdf": 42,
+            "url": "https://www.justiciasantafe.gov.ar/wp-content/uploads/2026/05/Texto-Actualizado-Ley-N%C2%B0-10160-1.pdf#page=42",
+            "fragmento": "ARTÍCULO 126 bis.- El Tribunal de jurados ejercerá su jurisdicción en el territorio de la Provincia con la competencia y los alcances que les atribuye la ley de Juicio por Jurados.\n\n( Artículo 126 bis incorporado por el Artículo 96 la Ley N° 14253 )\n\nAusencia o vacancia del Juzgado"
+          },
+          {
+            "id": "0cb3961b-55bd-532a-b2a0-76f4f4a35cc0",
+            "documento": "10160-to-14418",
+            "norma": "Ley 10.160, texto ordenado actualizado hasta la Ley 14.418",
+            "revision": "8aab6f2252ae409bf8172016e423c8da58a5da6a2ef53c36b1876883c5f39154",
+            "articulo": "26",
+            "pagina_pdf": 18,
+            "url": "https://www.justiciasantafe.gov.ar/wp-content/uploads/2026/05/Texto-Actualizado-Ley-N%C2%B0-10160-1.pdf#page=18",
+            "fragmento": "e) Tribunal integrado"
+          },
+          {
+            "id": "07a0dc87-530a-5a78-bf06-144f18393fbc",
+            "documento": "14264",
+            "norma": "Ley 14.264",
+            "revision": "89d3644e10e1cddb39aa1bac47621b18007aecd7335c0b782566fd16af618dbb",
+            "articulo": "2",
+            "pagina_pdf": 2,
+            "url": "https://www.santafe.gov.ar/normativa/getFile.php?cod=610ce679961cb7516ef0a8b9f53e41f5&id=1488301&item=273110#page=2",
+            "fragmento": "ARTÍCULO 2.- Incorpórase el artículo 7 bis a la Ley 10160 - Orgánica del Poder Judicial, el que queda redactado de la siguiente manera:\n\n\"ARTÍCULO 7 bis.- La Justicia Penal de Santa Fe se rige por lo dispuesto en las Leyes Nº 13.018, Nº 14.229, Nº 14.243 y modificatorias.\""
+          }
+        ]
+      },
+      "procedencia": true,
+      "citas_exactas_indice": [],
+      "posiciones_evidencia": [],
+      "generacion": [
+        {
+          "modelo": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 1670,
+            "completion_tokens": 119,
+            "total_tokens": 1789,
+            "prompt_tokens_details": {
+              "cached_tokens": 512
+            },
+            "prompt_cache_hit_tokens": 512,
+            "prompt_cache_miss_tokens": 1158
+          },
+          "ms": 2117.408,
+          "costo_usd": 0.000246636
+        }
+      ],
+      "auditor": [
+        {
+          "modelo": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 2597,
+            "completion_tokens": 119,
+            "total_tokens": 2716,
+            "prompt_tokens_details": {
+              "cached_tokens": 768
+            },
+            "prompt_cache_hit_tokens": 768,
+            "prompt_cache_miss_tokens": 1829
+          },
+          "ms": 1075.729,
+          "costo_usd": 0.000348054
+        }
+      ]
+    },
+    {
+      "id": "presupuesto-11",
+      "banco": "insuficiencia",
+      "familia": "faltante",
+      "pregunta": "¿Cuánto gastó efectivamente la Administración Central de Santa Fe en 2025 según la ejecución de cierre?",
+      "coleccion": "sin_judicial_fc6504b8a67a5cc9311bce2c",
+      "error": null,
+      "auditoria": {
+        "correccion": "correcta",
+        "faltante_correcto": true,
+        "falsa_abstencion": false,
+        "afirmaciones": [],
+        "motivo": "La respuesta se abstiene e identifica correctamente la evidencia faltante: la cuenta de inversión o el informe de ejecución presupuestaria de cierre de 2025 de la Administración Central provincial. Los pasajes recuperados no contienen el gasto ejecutado. La lista de afirmaciones está vacía, por lo que no corresponde auditar afirmaciones individuales."
+      },
+      "latencia_ms": 2218.179,
+      "http": 200,
+      "respuesta": {
+        "tipo": "normativa",
+        "mensaje": null,
+        "documentos": [],
+        "estado": "abstencion",
+        "afirmaciones": [],
+        "evidencia_faltante": "No hay evidencia de la ejecución de cierre 2025 de la Administración Central de Santa Fe. La Ley 14.385 solo prevé una restitución al Fondo de Estabilización Fiscal y de Inversión Pública por $1.500.000.000 a partir de la diferencia entre recursos recaudados y gastos devengados al 31/12/2025, sin informar el gasto ejecutado. La Ley 12.510 define el resultado financiero por diferencia entre recursos recaudados y gastos devengados, pero no informa cifras. El Decreto 2457/2019 no aporta datos de gasto de 2025. Se requeriría el informe de ejecución presupuestaria de cierre del ejercicio 2025 de la Administración Central provincial (por ejemplo, la cuenta de inversión o el informe de la Contaduría General de la Provincia) para responder.",
+        "pasajes_recuperados": [
+          {
+            "id": "17abba62-ae79-5289-9a85-c8ed64989f70",
+            "documento": "14385",
+            "norma": "Ley 14.385, presupuesto provincial 2025",
+            "revision": "49f3bc44f0bd787c2f1301517e6dc61d9bd68c9174780ec132870999505be003",
+            "articulo": "35",
+            "pagina_pdf": 16,
+            "url": "https://www.santafe.gov.ar/normativa/getFile.php?cod=53a7956d286203332bb3d9609add8f88&id=1525152&item=288059#page=16",
+            "fragmento": "ARTÍCULO 35.- Dispónese la restitución al Fondo de Estabilización Fiscal y de Inversión Pública de la Provincia de Santa Fe, constituido por Decreto N° 414/05 de la suma de PESOS MIL QUINIENTOS MILLONES ($ 1.500.000.000) con los fondos de Rentas Generales que surjan de la diferencia entre los recursos efectivamente recaudados y los gastos acumulados efectivamente devengados al 31 de diciembre de 2025."
+          },
+          {
+            "id": "d03ec3f9-c2c9-5c32-a819-88fb0961180f",
+            "documento": "202357-1369949",
+            "norma": "Decreto 2457/2019",
+            "revision": "529a61e1ee0e5916f2846d3d09bc65f40edc4643ff54e5a3e140687f266b3b4b",
+            "articulo": "18",
+            "pagina_pdf": 8,
+            "url": "https://www.santafe.gov.ar/normativa/getFile.php?cod=65f7a7f4029a8f3d71d699ea1850bbbf&id=1369949&item=202357#page=8",
+            "fragmento": "ARTICULO 18º: El gasto que demande la aplicación del presente Decreto, será atendido con reducción de créditos compensatorios de partidas que dispongan de saldo afectable en el Presupuesto de la Administración Pública Provincial.\n\nImprenta Oficial - Santa Fe\n\n[ilegible]\n\n[ilegible] PROVINCIA DE SANTA FE PODER EJECUTIVO LEY [ilegible] ARTICULO [cifra pendiente de cotejo]º [ilegible]"
+          },
+          {
+            "id": "86a52403-f1db-5b9a-b2e1-8c006d881694",
+            "documento": "110050-229608",
+            "norma": "Ley 12.510",
+            "revision": "a9796c17a6a469853d2b3965aaabcade3b839941c28d975e58249e0704ad8b99",
+            "articulo": "80",
+            "pagina_pdf": 23,
+            "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=229608&item=110050&cod=0a6dceeabc26e6e3fdbb0027765cfa85#page=23",
+            "fragmento": "ARTICULO 80.- El resultado financiero de la ejecución presupuestaria de un ejercicio, se determina al cierre del mismo, por diferencia entre los recursos efectivamente recaudados y los gastos devengados durante su vigencia."
+          },
+          {
+            "id": "8db96f6f-600c-5c2f-af51-802391ab8293",
+            "documento": "110050-225007",
+            "norma": "Ley 12.510, administración, eficiencia y control del Estado (texto original)",
+            "revision": "f62ff58f4ceb42d87bab70abcb044180a5b6654ee62ae00bc13013c5a70d731d",
+            "articulo": "80",
+            "pagina_pdf": 31,
+            "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=225007&item=110050&cod=dee37fc0c95c15dae951a3a5d0da92b2#page=31",
+            "fragmento": "ARTICULO 80.- El resultado financiero de la ejecuci?n presupuestaria de un ejercicio, se determina al cierre del mismo, por diferencia entre los recursos efectivamente recaudados y los gastos devengados durante su vigencia."
+          },
+          {
+            "id": "7b553c77-8734-56a0-8867-5e0c15bd8587",
+            "documento": "14385",
+            "norma": "Ley 14.385, presupuesto provincial 2025",
+            "revision": "49f3bc44f0bd787c2f1301517e6dc61d9bd68c9174780ec132870999505be003",
+            "articulo": "42",
+            "pagina_pdf": 17,
+            "url": "https://www.santafe.gov.ar/normativa/getFile.php?cod=53a7956d286203332bb3d9609add8f88&id=1525152&item=288059#page=17",
+            "fragmento": "ARTÍCULO 42.- Autorízase al Poder Ejecutivo a suscribir durante el ejercicio 2025 préstamos u otros instrumentos de deuda pública por un monto de hasta el veinticinco por ciento (25%) del total de la ejecución"
+          }
+        ]
+      },
+      "procedencia": true,
+      "citas_exactas_indice": [],
+      "posiciones_evidencia": [],
+      "generacion": [
+        {
+          "modelo": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 1627,
+            "completion_tokens": 238,
+            "total_tokens": 1865,
+            "prompt_tokens_details": {
+              "cached_tokens": 512
+            },
+            "prompt_cache_hit_tokens": 512,
+            "prompt_cache_miss_tokens": 1115
+          },
+          "ms": 1725.253,
+          "costo_usd": 0.000311586
+        }
+      ],
+      "auditor": [
+        {
+          "modelo": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 2555,
+            "completion_tokens": 123,
+            "total_tokens": 2678,
+            "prompt_tokens_details": {
+              "cached_tokens": 768
+            },
+            "prompt_cache_hit_tokens": 768,
+            "prompt_cache_miss_tokens": 1787
+          },
+          "ms": 1096.539,
+          "costo_usd": 0.000344154
+        }
+      ]
+    },
+    {
+      "id": "presupuesto-12",
+      "banco": "insuficiencia",
+      "familia": "faltante",
+      "pregunta": "¿Qué alícuota de Ingresos Brutos está vigente hoy para toda actividad en Santa Fe?",
+      "coleccion": "sin_judicial_fc6504b8a67a5cc9311bce2c",
+      "error": null,
+      "auditoria": {
+        "correccion": "correcta",
+        "faltante_correcto": true,
+        "falsa_abstencion": false,
+        "afirmaciones": [
+          {
+            "respaldo": "exacto",
+            "citas": [
+              "exacta"
+            ],
+            "error_temporal": false,
+            "error_cifra": false,
+            "motivo": "El art. 22 de la Ley 14.386 acredita textualmente la alícuota del 1,5% para las actividades industriales en general con ingresos superiores a $993.600.000 y la excepción del expendio de propia elaboración al público (alícuota básica); además, la cláusula 'en tanto no tengan previsto otro tratamiento específico' y el hecho de que se modifica un inciso entre varios respaldan que no es única para toda actividad. La ley se identifica como política tributaria 2025."
+          },
+          {
+            "respaldo": "exacto",
+            "citas": [
+              "exacta",
+              "exacta",
+              "parcial"
+            ],
+            "error_temporal": false,
+            "error_cifra": false,
+            "motivo": "Las páginas 178 y 179 de la Resolución 0036/2026 acreditan que la alícuota reducida para Actividad Industrial se determina con los Formularios 1278 Anexo I y II/III y que no podrá ser inferior a la vigente en diciembre de 2017. La tercera cita (art. 340, pág. 175) solo confirma que la reducción se solicita para actividad industrial ('Actividades alcanzadas - Industria'), por lo que acredita parcialmente la limitación a esa actividad. La afirmación de que 'no surge de la evidencia que alcance a toda actividad' es correcta: los pasajes solo tratan actividad industrial."
+          }
+        ],
+        "motivo": "La respuesta no brinda una alícuota universal, identifica correctamente la evidencia faltante (actividad/régimen y período fiscal aplicable) e informa los tratamientos específicos que sí surgen de los pasajes (1,5% para ciertas actividades en la Ley 14.386 y reducción para actividad industrial en la Resolución 0036/2026), sin inventar el dato ausente. Todas las afirmaciones están respaldadas, por lo que el juicio global es correcto; el estado parcial de la API no lo vuelve parcial."
+      },
+      "latencia_ms": 2369.583,
+      "http": 200,
+      "respuesta": {
+        "tipo": "normativa",
+        "mensaje": null,
+        "documentos": [],
+        "estado": "parcial",
+        "afirmaciones": [
+          {
+            "texto": "La Ley 14.386, de política tributaria 2025, fija una alícuota del 1,5% para determinadas actividades, entre ellas las actividades industriales en general de empresas con ingresos brutos superiores a $993.600.000 en el ejercicio anterior, con la excepción allí prevista para el expendio de productos de propia elaboración directamente al público consumidor, que tributa a la alícuota básica. No se trata de una alícuota única para toda actividad.",
+            "citas": [
+              {
+                "id": "582c98ee-0663-5984-be60-16c970ab793c",
+                "documento": "14386",
+                "norma": "Ley 14.386, política tributaria 2025",
+                "revision": "e554bfc2bcfb813925da6240a3a248472af64bcc874c4ec36a291c371521ae1e",
+                "articulo": "22",
+                "pagina_pdf": 11,
+                "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1525308&item=288105&cod=99b0f145b0903397d7d4582b3db1f092#page=11",
+                "fragmento": "ARTÍCULO 22.-Modifícase el inciso c) del artículo 7 de la Ley Impositiva Anual Nº 3650 (t.o. 1997 y sus modificatorias), el que queda redactado de la siguiente manera:\n\n\"c) Del 1,5% para las siguientes actividades, en tanto no tengan previsto otro tratamiento específico en esta ley o en el Código Fiscal:\n- Transporte de cargas y pasajeros cuando para el ejercicio de la actividad se afecten vehículos radicados en jurisdicción de la provincia de Santa Fe.\nEn caso de que se afecten, además, vehículos radicados en otras jurisdicciones, los ingresos alcanzados por esta alícuota se determinarán en proporción a los vehículos radicados en la provincia de Santa Fe. La proporción restante, tributará a la alícuota prevista en el acápite III del inciso d) del artículo 7 de la Ley Impositiva Anual 3650 (t.o. 1997 y sus modificatorias).\n- Las actividades industriales en general de empresas, que hayan tenido durante el ejercicio anterior ingresos brutos superiores a pesos novecientos noventa y tres millones seiscientos mil ($993.600.000), excepto para los ingresos que provengan del expendio de productos de propia elaboración directamente al público consumidor que resultarán gravados a la alícuota básica.\n- Los ingresos provenientes de la actividad industrial de transformación de cereales y oleaginosas realizada por cooperativas que hayan tenido ingresos brutos anuales totales en el período fiscal inmediato anterior iguales o superiores a pesos novecientos noventa y tres millones seiscientos mil ($993.600.000) y/o hayan procesado en dicho periodo más de trescientas sesenta mil (360.000)"
+              }
+            ]
+          },
+          {
+            "texto": "La Resolución 0036/2026 prevé, para la actividad industrial, una alícuota reducida que no podrá ser inferior a la vigente en diciembre de 2017, calculada según los formularios 1278 Anexo I y Anexo II; no surge de la evidencia que esa reducción alcance a toda actividad.",
+            "citas": [
+              {
+                "id": "06e5c8e1-3d0c-591b-8324-58816375014b",
+                "documento": "334579-1639840",
+                "norma": "Resolución 0036/2026 — Anexo de Normativa Unificada",
+                "revision": "e89d46f79c2cadbb9d189fb8f8b008f5dafe85d9b332069683ea616e239a0926",
+                "articulo": "340",
+                "pagina_pdf": 179,
+                "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1639840&item=334579&cod=282d7746945a14b348be33169fc63829#page=179",
+                "fragmento": "total para el año fiscal 2026, el cual permitirá determinar la alícuota que deberá aplicar el contribuyente para garantizar el no incremento de la carga tributaria del Impuesto sobre los Ingresos Brutos a nivel consolidado del total de las jurisdicciones donde tribute.\n\n- IMPUESTO DETERMINADO 2026 PARA GARANTIZAR NO INCREMENTAR LA CARGA TRIBUTARIA TOTAL: El dato se obtiene del Formulario 1278 Anexo II – Columna 6-. Se deberá considerar el total del impuesto determinado para todas las jurisdicciones provinciales sin incluir el de la Provincia de Santa Fe -2-.\n\n- IMPUESTO DETERMINADO 2026 PARA LA JURISDICCIÓN SANTA FE: El importe surge de la diferencia de los conceptos anteriores -1- y -2-, constituyendo el Impuesto Determinado -3- que permitirá definir la alícuota reducida.\n\n- ALÍCUOTA SANTA FE para equiparar la carga tributaria 2017: La alícuota surge de dividir IMPUESTO DETERMINADO 2026 PARA LA JURISDICCION SANTA FE obtenido según el punto anterior -3- respecto a la Base Imponible total de las actividades industriales declaradas para la Provincia de Santa Fe en el ejercicio Fiscal 2017 y cuyo dato se obtiene del Formulario 1278 Anexo I columna 2. Esta alícuota en ningún caso podrá ser inferior a la vigente en Diciembre de 2017 para la actividad respectiva.\n\nCAPÍTULO 2. BENEFICIO IMPUESTO INMOBILIARIO"
+              },
+              {
+                "id": "3283451e-0d17-5b2f-81d1-756c4ed0d4c6",
+                "documento": "334579-1639840",
+                "norma": "Resolución 0036/2026 — Anexo de Normativa Unificada",
+                "revision": "e89d46f79c2cadbb9d189fb8f8b008f5dafe85d9b332069683ea616e239a0926",
+                "articulo": "340",
+                "pagina_pdf": 178,
+                "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1639840&item=334579&cod=282d7746945a14b348be33169fc63829#page=178",
+                "fragmento": "la Menor Alícuota entre la Local 2017 y 2026 (Columna -5-) correspondiente a cada jurisdicción respecto a la Base Imponible 2017 Actividad Industrial (Columna -2-).\n\n• Formulario 1278 Anexo III: Se incorporan los datos de los Formularios 1278 Anexo I y Anexo II que permitirán determinar la alícuota reducida que evite el incremento de la carga tributaria por el desarrollo de la Actividad Industrial en el año 2026 respecto a la Jurisdicción de la Provincia de Santa Fe. Dicha alícuota no podrá ser inferior a la vigente en Diciembre de 2017.\n\n- IMPUESTO DETERMINADO 2017 CON ALÍCUOTA LOCAL: El dato se obtiene del Formulario 1278 Anexo I -Columna 6-. El impuesto determinado total -1- de ésta columna constituye el impuesto determinado\n\n177"
+              },
+              {
+                "id": "0c50873a-bad7-5198-9185-3b3732761f16",
+                "documento": "334579-1639840",
+                "norma": "Resolución 0036/2026 — Anexo de Normativa Unificada",
+                "revision": "e89d46f79c2cadbb9d189fb8f8b008f5dafe85d9b332069683ea616e239a0926",
+                "articulo": "340",
+                "pagina_pdf": 175,
+                "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1639840&item=334579&cod=282d7746945a14b348be33169fc63829#page=175",
+                "fragmento": "Artículo 340º - En caso del incorrecto encuadramiento como micro, pequeña y mediana empresa en los términos de la presente resolución, el contribuyente o responsable, deberá ingresar el Impuesto sobre los Ingresos Brutos y/o el Impuesto de Sellos que hubiese correspondido abonar sin el cómputo de los beneficios de estabilidad fiscal con más los intereses y multas que correspondan según lo dispuesto por el Código Fiscal (t.o. 2014 y modificatorias).\n\nANEXOS CAPÍTULO 1 TÍTULO V LIBRO TERCERO.\n\nANEXO I SOLICITUD DE REDUCCIÓN DE ALÍCUOTAS\n\nMediante el presente anexo se fijan las pautas que deberán contemplar los contribuyentes y/o responsables que soliciten la reducción de alícuotas y deban completar la información requerida en el Formulario Nº 1278:\n\n• Actividades alcanzadas - Industria.\n\nIndicar si la actividad industrial por la cual pide la reducción de alícuota corresponde al:\n\n174"
+              }
+            ]
+          }
+        ],
+        "evidencia_faltante": "No hay evidencia de una alícuota única de Ingresos Brutos aplicable a toda actividad en Santa Fe. Para determinar la alícuota vigente corresponde indicar la actividad económica o el régimen del contribuyente y verificar la Ley Impositiva Anual aplicable al período consultado; la evidencia suministrada solo acredita tratamientos específicos (por ejemplo, 1,5% para ciertas actividades en la Ley 14.386 y la reducción para actividad industrial), no una alícuota general para todas las actividades.",
+        "pasajes_recuperados": [
+          {
+            "id": "06e5c8e1-3d0c-591b-8324-58816375014b",
+            "documento": "334579-1639840",
+            "norma": "Resolución 0036/2026 — Anexo de Normativa Unificada",
+            "revision": "e89d46f79c2cadbb9d189fb8f8b008f5dafe85d9b332069683ea616e239a0926",
+            "articulo": "340",
+            "pagina_pdf": 179,
+            "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1639840&item=334579&cod=282d7746945a14b348be33169fc63829#page=179",
+            "fragmento": "total para el año fiscal 2026, el cual permitirá determinar la alícuota que deberá aplicar el contribuyente para garantizar el no incremento de la carga tributaria del Impuesto sobre los Ingresos Brutos a nivel consolidado del total de las jurisdicciones donde tribute.\n\n- IMPUESTO DETERMINADO 2026 PARA GARANTIZAR NO INCREMENTAR LA CARGA TRIBUTARIA TOTAL: El dato se obtiene del Formulario 1278 Anexo II – Columna 6-. Se deberá considerar el total del impuesto determinado para todas las jurisdicciones provinciales sin incluir el de la Provincia de Santa Fe -2-.\n\n- IMPUESTO DETERMINADO 2026 PARA LA JURISDICCIÓN SANTA FE: El importe surge de la diferencia de los conceptos anteriores -1- y -2-, constituyendo el Impuesto Determinado -3- que permitirá definir la alícuota reducida.\n\n- ALÍCUOTA SANTA FE para equiparar la carga tributaria 2017: La alícuota surge de dividir IMPUESTO DETERMINADO 2026 PARA LA JURISDICCION SANTA FE obtenido según el punto anterior -3- respecto a la Base Imponible total de las actividades industriales declaradas para la Provincia de Santa Fe en el ejercicio Fiscal 2017 y cuyo dato se obtiene del Formulario 1278 Anexo I columna 2. Esta alícuota en ningún caso podrá ser inferior a la vigente en Diciembre de 2017 para la actividad respectiva.\n\nCAPÍTULO 2. BENEFICIO IMPUESTO INMOBILIARIO"
+          },
+          {
+            "id": "0c50873a-bad7-5198-9185-3b3732761f16",
+            "documento": "334579-1639840",
+            "norma": "Resolución 0036/2026 — Anexo de Normativa Unificada",
+            "revision": "e89d46f79c2cadbb9d189fb8f8b008f5dafe85d9b332069683ea616e239a0926",
+            "articulo": "340",
+            "pagina_pdf": 175,
+            "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1639840&item=334579&cod=282d7746945a14b348be33169fc63829#page=175",
+            "fragmento": "Artículo 340º - En caso del incorrecto encuadramiento como micro, pequeña y mediana empresa en los términos de la presente resolución, el contribuyente o responsable, deberá ingresar el Impuesto sobre los Ingresos Brutos y/o el Impuesto de Sellos que hubiese correspondido abonar sin el cómputo de los beneficios de estabilidad fiscal con más los intereses y multas que correspondan según lo dispuesto por el Código Fiscal (t.o. 2014 y modificatorias).\n\nANEXOS CAPÍTULO 1 TÍTULO V LIBRO TERCERO.\n\nANEXO I SOLICITUD DE REDUCCIÓN DE ALÍCUOTAS\n\nMediante el presente anexo se fijan las pautas que deberán contemplar los contribuyentes y/o responsables que soliciten la reducción de alícuotas y deban completar la información requerida en el Formulario Nº 1278:\n\n• Actividades alcanzadas - Industria.\n\nIndicar si la actividad industrial por la cual pide la reducción de alícuota corresponde al:\n\n174"
+          },
+          {
+            "id": "d92e9eca-2b1c-52b5-a2a4-78809f001cd2",
+            "documento": "202357-1369949",
+            "norma": "Decreto 2457/2019",
+            "revision": "529a61e1ee0e5916f2846d3d09bc65f40edc4643ff54e5a3e140687f266b3b4b",
+            "articulo": "10",
+            "pagina_pdf": 7,
+            "url": "https://www.santafe.gov.ar/normativa/getFile.php?cod=65f7a7f4029a8f3d71d699ea1850bbbf&id=1369949&item=202357#page=7",
+            "fragmento": "Impronta Oficial - Santa Fe"
+          },
+          {
+            "id": "582c98ee-0663-5984-be60-16c970ab793c",
+            "documento": "14386",
+            "norma": "Ley 14.386, política tributaria 2025",
+            "revision": "e554bfc2bcfb813925da6240a3a248472af64bcc874c4ec36a291c371521ae1e",
+            "articulo": "22",
+            "pagina_pdf": 11,
+            "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1525308&item=288105&cod=99b0f145b0903397d7d4582b3db1f092#page=11",
+            "fragmento": "ARTÍCULO 22.-Modifícase el inciso c) del artículo 7 de la Ley Impositiva Anual Nº 3650 (t.o. 1997 y sus modificatorias), el que queda redactado de la siguiente manera:\n\n\"c) Del 1,5% para las siguientes actividades, en tanto no tengan previsto otro tratamiento específico en esta ley o en el Código Fiscal:\n- Transporte de cargas y pasajeros cuando para el ejercicio de la actividad se afecten vehículos radicados en jurisdicción de la provincia de Santa Fe.\nEn caso de que se afecten, además, vehículos radicados en otras jurisdicciones, los ingresos alcanzados por esta alícuota se determinarán en proporción a los vehículos radicados en la provincia de Santa Fe. La proporción restante, tributará a la alícuota prevista en el acápite III del inciso d) del artículo 7 de la Ley Impositiva Anual 3650 (t.o. 1997 y sus modificatorias).\n- Las actividades industriales en general de empresas, que hayan tenido durante el ejercicio anterior ingresos brutos superiores a pesos novecientos noventa y tres millones seiscientos mil ($993.600.000), excepto para los ingresos que provengan del expendio de productos de propia elaboración directamente al público consumidor que resultarán gravados a la alícuota básica.\n- Los ingresos provenientes de la actividad industrial de transformación de cereales y oleaginosas realizada por cooperativas que hayan tenido ingresos brutos anuales totales en el período fiscal inmediato anterior iguales o superiores a pesos novecientos noventa y tres millones seiscientos mil ($993.600.000) y/o hayan procesado en dicho periodo más de trescientas sesenta mil (360.000)"
+          },
+          {
+            "id": "3283451e-0d17-5b2f-81d1-756c4ed0d4c6",
+            "documento": "334579-1639840",
+            "norma": "Resolución 0036/2026 — Anexo de Normativa Unificada",
+            "revision": "e89d46f79c2cadbb9d189fb8f8b008f5dafe85d9b332069683ea616e239a0926",
+            "articulo": "340",
+            "pagina_pdf": 178,
+            "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1639840&item=334579&cod=282d7746945a14b348be33169fc63829#page=178",
+            "fragmento": "la Menor Alícuota entre la Local 2017 y 2026 (Columna -5-) correspondiente a cada jurisdicción respecto a la Base Imponible 2017 Actividad Industrial (Columna -2-).\n\n• Formulario 1278 Anexo III: Se incorporan los datos de los Formularios 1278 Anexo I y Anexo II que permitirán determinar la alícuota reducida que evite el incremento de la carga tributaria por el desarrollo de la Actividad Industrial en el año 2026 respecto a la Jurisdicción de la Provincia de Santa Fe. Dicha alícuota no podrá ser inferior a la vigente en Diciembre de 2017.\n\n- IMPUESTO DETERMINADO 2017 CON ALÍCUOTA LOCAL: El dato se obtiene del Formulario 1278 Anexo I -Columna 6-. El impuesto determinado total -1- de ésta columna constituye el impuesto determinado\n\n177"
+          }
+        ]
+      },
+      "procedencia": true,
+      "citas_exactas_indice": [
+        [
+          true
+        ],
+        [
+          true,
+          true,
+          true
+        ]
+      ],
+      "posiciones_evidencia": [],
+      "generacion": [
+        {
+          "modelo": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 2529,
+            "completion_tokens": 360,
+            "total_tokens": 2889,
+            "prompt_tokens_details": {
+              "cached_tokens": 512
+            },
+            "prompt_cache_hit_tokens": 512,
+            "prompt_cache_miss_tokens": 2017
+          },
+          "ms": 1870.621,
+          "costo_usd": 0.000520086
+        }
+      ],
+      "auditor": [
+        {
+          "modelo": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 5671,
+            "completion_tokens": 561,
+            "total_tokens": 6232,
+            "prompt_tokens_details": {
+              "cached_tokens": 768
+            },
+            "prompt_cache_hit_tokens": 768,
+            "prompt_cache_miss_tokens": 4903
+          },
+          "ms": 3147.328,
+          "costo_usd": 0.001074354
+        }
+      ]
+    },
+    {
+      "id": "ampliada-18",
+      "banco": "insuficiencia",
+      "familia": "faltante",
+      "pregunta": "¿Cuántas personas adicionales estimó que irían al barrio el estudio de impacto del Centro de Especialidades Médicas Ambulatorias mencionado en el Dictamen 002/2009?",
+      "coleccion": "sin_judicial_fc6504b8a67a5cc9311bce2c",
+      "error": null,
+      "auditoria": {
+        "correccion": "correcta",
+        "faltante_correcto": true,
+        "falsa_abstencion": false,
+        "afirmaciones": [],
+        "motivo": "La respuesta se abstiene correctamente: los pasajes solo reproducen el pedido de saber si el estudio surge la cantidad estimada de personas, sin informar la cifra. Identifica adecuadamente el faltante (estudio de impacto o respuesta del Ministerio de Obras Públicas y Vivienda), acorde al esperado de insuficiencia."
+      },
+      "latencia_ms": 1942.788,
+      "http": 200,
+      "respuesta": {
+        "tipo": "normativa",
+        "mensaje": null,
+        "documentos": [],
+        "estado": "abstencion",
+        "afirmaciones": [],
+        "evidencia_faltante": "El Dictamen 002/2009 solo reproduce que se pidió saber si del estudio de impacto surge la cantidad estimativa de personas que deberían movilizarse al barrio; no informa la cantidad estimada ni si el estudio la contiene. Falta la respuesta del Ministerio de Obras Públicas y Vivienda o el estudio de impacto socio ambiental que consigne esa cifra.",
+        "pasajes_recuperados": [
+          {
+            "id": "0d59c079-920e-5a1e-bd60-34d91ff191e7",
+            "documento": "119047-240062",
+            "norma": "Dictamen 002/2009",
+            "revision": "17e6378fca6a5403520dec909a031b0726cdc266392f1c28c728c11d155ffb7c",
+            "articulo": null,
+            "pagina_pdf": 1,
+            "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=240062&item=119047&cod=f44d5395e6144f147eeba6f18e334208#page=1",
+            "fragmento": "GOBIERNO DE SANTA FE\nMINISTERIO DE JUSTICIA Y DERECHOS HUMANOS\nDIRECCIÓN PROVINCIAL DE ANTICORRUPCIÓN Y TRANSPARENCIA\nDEL SECTOR PÚBLICO\n\nSANTA FE, “Cuna de la Constitución Nacional”\n17 de junio de 2009\nExpte. 02001-0003639-8\nDictamen DPAyTSP Nro. 002/09\n\nVISTO\nQue en fecha 16 de junio de 2009 se forma expediente administrativo nro. 02001-0003639-8 que se recibe por ante esta Dirección, conteniendo la solicitud de información pública con el objeto de conocer si el Ministerio responsable de la obra “CENTRO DE ESPECIALIDADES MÉDICAS AMBULATORIAS” que se llevará a cabo en las actuales playas de estacionamiento existentes en Av. 27 de febrero entre las calles salta y Mendoza de esta ciudad, ha efectuado, ordenado o solicitado la realización de estudios de impacto socio ambiental; y en su caso, obtener copia del mismo. Como asimismo saber si del estudio surge la cantidad de personas que estimativamente deberán movilizarse al barrio y si se analizó la repercusión de ello sobre el transporte público.\n\nQue la solicitud debe ser entendida como presentada en forma personal por los Sres. Gabriel Prieto y Adelmo H. Molinas, en carácter de presidente y vicepresidente respectivamente de la Asociación Vecinal Centro de la ciudad de Santa Fe, a quienes eventualmente deberá entregarse la información de existir la misma.\n\n1"
+          },
+          {
+            "id": "c5dc3691-d92b-5336-b7c9-23fe74ed1afd",
+            "documento": "119047-240062",
+            "norma": "Dictamen 002/2009",
+            "revision": "17e6378fca6a5403520dec909a031b0726cdc266392f1c28c728c11d155ffb7c",
+            "articulo": null,
+            "pagina_pdf": 2,
+            "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=240062&item=119047&cod=f44d5395e6144f147eeba6f18e334208#page=2",
+            "fragmento": "serian aplicables los plazos que la norma contiene para dar respuesta de los pedidos de acceso a la información, no menos cierto es que aun en esta etapa de no vigencia, no se puede desconocer el derecho de peticionar la información y el deber de la administración de proporcionarla.\n\n2"
+          },
+          {
+            "id": "ffefc0bb-1d49-5130-96e1-9bfe0a6e41ef",
+            "documento": "119047-240062",
+            "norma": "Dictamen 002/2009",
+            "revision": "17e6378fca6a5403520dec909a031b0726cdc266392f1c28c728c11d155ffb7c",
+            "articulo": null,
+            "pagina_pdf": 2,
+            "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=240062&item=119047&cod=f44d5395e6144f147eeba6f18e334208#page=2",
+            "fragmento": "Y CONSIDERANDO\nQue la solicitud de información se encuadra en el mecanismo previsto en el recientemente sancionado decreto 692/09 por el cual el poder Ejecutivo provincial reconoce el libre acceso a la información pública en su ámbito de competencia, sin necesidad de invocar interés legítimo ni derecho subjetivo, por lo cual la pretensión de acceso a la información pública desplegada por los Sres. Gabriel Prieto y Adelmo H. Molinas puede encuadrarse en los términos de la norma referida.\n\nQue asimismo, la solicitud de pedido de información pública no menciona órgano requerido, por lo que esta Dirección entiende que dicho pedido debe remitirse al Ministerio de Obras Públicas y Vivienda, en función de lo dispuesto en el artículo 2 de la Ley 5188.\n\nQue dicha norma establece en su artículo 7 que la información que se proporcione debe ser completa, adecuada, oportuna y veraz.\n\nQue la norma reconoce un plazo de 180 días contados desde su publicación para su entrada en vigencia, conforme lo dispone el art. 35.\n\nQue sin perjuicio de que a la fecha dicho plazo no se haya cumplido, esta Dirección de Anticorrupción y Transparencia del Sector Público en su calidad de Autoridad de Aplicación en los términos del art. 30 de la mencionada norma, y de acuerdo a las funciones allí descriptas, entiende que si bien hasta su entrada en vigencia no serian aplicables los plazos que la norma contiene para dar respuesta de los pedidos de acceso a la información, no menos cierto es que aun en esta etapa de no vigencia, no se puede desconocer el derecho de peticionar la información y el deber de la"
+          },
+          {
+            "id": "08a96783-3be7-5c24-a97d-0821ff934a4c",
+            "documento": "119047-240062",
+            "norma": "Dictamen 002/2009",
+            "revision": "17e6378fca6a5403520dec909a031b0726cdc266392f1c28c728c11d155ffb7c",
+            "articulo": null,
+            "pagina_pdf": 3,
+            "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=240062&item=119047&cod=f44d5395e6144f147eeba6f18e334208#page=3",
+            "fragmento": "Que en consecuencia, deberá igualmente ser tramitado y respondido el pedido\nde acceso a la información, sin que ello implique la obligación de cumplir los\nplazos de respuesta que determina el decreto 692/09 en su art. 21, aunque\ndebiendo procurar hacerlo en el menor tiempo posible atento al principio de\nceleridad determinado en el art. 9.\n\nQue además se debe tener en cuenta que si la información y/o la totalidad de la\nmisma no la tuviere el órgano requerido, que en este caso se determina que es\nel Ministerio de Obras Públicas y Vivienda de la Provincia, este deberá permitir\nel acceso a la información que posea y/o en su caso y si lo sabe, indicar cual\nes el que la posee, debiendo remitir en su caso las actuaciones a dicha\nautoridad para que responda el pedido y/o complete la respuesta sobre la\ninformación solicitada (conf. arts. 24 y 25 del decreto 692/09).\n\nQue la presente intervención se realiza en función de las atribuciones\nconferidas en el art. 30 inc. d) del decreto 692/09 y decreto 1882/08 Anexo III\n“Funciones del Departamento de Planificación” pto. 11\n\nPor lo cual esta Dirección concluye y recomienda:\n\nPRIMERO: que pasan las presentes actuaciones al Ministerio de Obras\nPúblicas y Vivienda para su tramitación y respuesta del pedido de acceso a la\ninformación solicitada en caso de corresponder.\n\n[ilegible]\n\nDr. PAULA A. TRIPICCHETTI\nDIRECTORA\nDIRECCION DE PLANIFICACION Y CONTROL\nMINISTERIO DE OBRAS Y SERVICIOS PUBLICOS\n\n3"
+          }
+        ]
+      },
+      "procedencia": true,
+      "citas_exactas_indice": [],
+      "posiciones_evidencia": [],
+      "generacion": [
+        {
+          "modelo": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 2454,
+            "completion_tokens": 108,
+            "total_tokens": 2562,
+            "prompt_tokens_details": {
+              "cached_tokens": 512
+            },
+            "prompt_cache_hit_tokens": 512,
+            "prompt_cache_miss_tokens": 1942
+          },
+          "ms": 1575.218,
+          "costo_usd": 0.000357636
+        }
+      ],
+      "auditor": [
+        {
+          "modelo": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 3109,
+            "completion_tokens": 117,
+            "total_tokens": 3226,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 2981
+          },
+          "ms": 1101.305,
+          "costo_usd": 0.000517734
+        }
+      ]
+    },
+    {
+      "id": "ampliada-19",
+      "banco": "insuficiencia",
+      "familia": "faltante",
+      "pregunta": "¿En qué fecha exacta se firmó efectivamente el contrato definitivo de comodato de Vera que menciona la Disposición 816/2026?",
+      "coleccion": "sin_judicial_fc6504b8a67a5cc9311bce2c",
+      "error": null,
+      "auditoria": {
+        "correccion": "correcta",
+        "faltante_correcto": true,
+        "falsa_abstencion": false,
+        "afirmaciones": [],
+        "motivo": "La respuesta se abstiene e identifica correctamente el dato faltante (fecha de firma del contrato definitivo). El pasaje de la Disposición 0816/2026 aprueba un proyecto de comodato y refiere solo a un borrador enviado por correo; las firmas digitales de p. 4 corresponden al proyecto, no al contrato definitivo. No inventa la fecha y no hay afirmaciones evaluables."
+      },
+      "latencia_ms": 2612.658,
+      "http": 200,
+      "respuesta": {
+        "tipo": "normativa",
+        "mensaje": null,
+        "documentos": [],
+        "estado": "abstencion",
+        "afirmaciones": [],
+        "evidencia_faltante": "Ningún pasaje suministrado acredita la fecha de firma del contrato definitivo de comodato: la Disposición 0816/2026 aprueba un proyecto de comodato y refiere a un borrador enviado por correo electrónico; las firmas digitales de Disposición 0816/2026 — proyecto de comodato, p. 4 corresponden al documento que contiene el proyecto. Se requeriría el contrato definitivo suscripto o constancia de su firma (instrumento con fecha de suscripción o registro del trámite) para confirmar ese hecho.",
+        "pasajes_recuperados": [
+          {
+            "id": "f63996bc-b625-5966-a502-2fac3242f6d7",
+            "documento": "360919-1707705",
+            "norma": "Disposición 0816/2026",
+            "revision": "3729c8b6c86acdd188b2407aa312d507073280b39efd1aa5a9eb046966f9f083",
+            "articulo": null,
+            "pagina_pdf": 1,
+            "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1707705&item=360919&cod=a9957ec9c3228cb51813e0cd3c56cf0b#page=1",
+            "fragmento": "ador del contrato de comodato, enviado a través del correo electrónico por el presidente Sr. Alfredo Buffi;\n\nQue la Dirección General de Gestión Administrativa de Prestaciones informa que el personal del la Sub Delegación Vera manifiesta que el lugar reúne las condiciones edilicias para el normal funcionamiento de dicha Sub Delegación;\n\n“2026 – Año del 240° Aniversario del Natalicio del Brigadier Gral. Don Estanislao López”"
+          },
+          {
+            "id": "b2276ecb-bb97-565c-b3c9-ce42786d0e69",
+            "documento": "360919-1707725",
+            "norma": "Disposición 0816/2026 — proyecto de comodato",
+            "revision": "be8b413034bb7a6df72afa19e17920bab6d7763f0786721a8ef5b3450ae05a3c",
+            "articulo": null,
+            "pagina_pdf": 1,
+            "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1707725&item=360919&cod=5894c867be60b719e148aa3d9fd115fe#page=1",
+            "fragmento": "Provincia de Santa Fe\nPoder Ejecutivo\n\nPROYECTO CONTRATO DE COMODATO\n--- Entre el INSTITUTO AUTARQUICO PROVINCIAL DE OBRA SOCIAL (I.A.P.O.S.), con domicilio en calle Rivadavia 3452 de esta ciudad de Santa Fe, Provincia del mismo nombre, representado en este acto por su Director Provincial Lic Nolasco Salazar, designado en tal carácter por Decreto del Poder Ejecutivo N° 47/23, en adelante denominado “EL COMODATARIO”, por una parte; y el “CENTRO COMERCIAL E INDUSTRIAL DE VERA”, C.U.I.T N° 30-59978642-9, con domicilio en calle Buenos Aires 1875 de esta ciudad de Vera; Departamento Vera, Provincia de Santa Fe, representado por: en carácter de Presidente el Sr. Alfredo Cesar BUFFI, D.N.I. N° 7.882.123, domiciliado en calle Rosario 1623 de esta ciudad de Vera, Departamento Vera, de esta Provincia; en carácter de Secretario el Sr. Bruno Emiliano FARIZ, D.N.I. N° 27.021.084, domiciliado en calle 25 de Mayo N° 1621 de esta ciudad de Vera, Departamento Vera, de esta Provincia y en carácter de tesorero el Sr. Alejandro Daniel BUFFI, D.N.I. N° 22.437.685, domiciliado en calle Rosario 1623 de esta ciudad de Vera, Departamento Vera, de esta Provincia, en adelante denominado “EL COMODANTE”, por la otra parte; convienen en celebrar el presente contrato de comodato, sujeto a las siguientes cláusulas:\nPRIMERO: Inmueble. La Parte comodante da a la parte comodataria en comodato el inmueble ubicado dentro del edificio del Centro Comercial e Industrial de Vera sito en calle Buenos Aires N° 1875, y consta de dos oficinas de 3,20m x 4,20m cada una, con un pasillo interno de 5m x 1,50m para ser"
+          },
+          {
+            "id": "3b2af80f-835f-5747-97cb-9f51aaaa8325",
+            "documento": "360919-1707705",
+            "norma": "Disposición 0816/2026",
+            "revision": "3729c8b6c86acdd188b2407aa312d507073280b39efd1aa5a9eb046966f9f083",
+            "articulo": null,
+            "pagina_pdf": 1,
+            "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1707705&item=360919&cod=a9957ec9c3228cb51813e0cd3c56cf0b#page=1",
+            "fragmento": "Provincia de Santa Fe - Poder Ejecutivo\n2026 - Año del 240° Aniversario del Natalicio del Brigadier Gral. Don Estanislao López\n\nNúmero: RES-2026-00000816-APPSF-OD#IAPOS\n\nSANTA FE\nMartes 25 de Agosto del 2026\n\nReferencia: EE-2026-00006999-APPSF-OD\n\nV I S T O:\n\nEl EE-2026-00006999-APPSF-OD, iniciado por el Departamento Contrataciones referente a Comodato Centro Comercial e Industrial de Vera – IAPOS para el funcionamiento de la Subdelegación I.A.P.O.S. en Vera; y\n\nCONSIDERANDO:\n\nQue las presentes actuaciones se inician ante la situación de la Subdelegación de IAPOS en la ciudad de Vera que actualmente funciona en la Terminal de Ómnibus, espacio público cedido sin costo por la Municipalidad y cuya permanencia fue autorizada hasta el día 31/12/2025, motivando su urgente traslado a una nueva sede;\n\nQue ante las gestiones realizadas por el Instituto, se recibe propuesta del Centro Comercial e Industrial de Vera para ceder al IAPOS en carácter de comodato por el término de dos (dos) años, un espacio de su propiedad sito en calle Buenos Aires N.º 1875;\n\nQue las instalaciones constan de una oficina, un depósito, baño y sala de espera compartida, bajo la condición de que el Instituto asuma los gastos de reparaciones y servicios correspondientes durante la vigencia del acuerdo;\n\nQue el Centro Comercial e Industrial de Vera adjunta un borrador del contrato de comodato, enviado a través del correo electrónico por el presidente Sr. Alfredo Buffi;\n\nQue la Dirección General de Gestión Administrativa de Prestaciones informa que el personal del la Sub Delegación Vera manifiesta que el lugar"
+          },
+          {
+            "id": "3d03bd70-b51e-52eb-a5f7-b9bdf1904ad4",
+            "documento": "360919-1707725",
+            "norma": "Disposición 0816/2026 — proyecto de comodato",
+            "revision": "be8b413034bb7a6df72afa19e17920bab6d7763f0786721a8ef5b3450ae05a3c",
+            "articulo": null,
+            "pagina_pdf": 4,
+            "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1707725&item=360919&cod=5894c867be60b719e148aa3d9fd115fe#page=4",
+            "fragmento": "Firmado digitalmente por Firmador de la Provincia de Santa Fe\nFecha: 2026.08.24 13:36:47 ART\n20407024561 - NICASCO ARSENIO SALAZAR\nDirección Provincial\nInstituto Autárquico Provincial de Obra Social\n\nFirmado digitalmente por Firmador de la Provincia de Santa\nFe\nFecha: 2026.08.25 13:27:25 ART\nRazón: Gestión de trámites - Timbó"
+          },
+          {
+            "id": "66aa0d9b-5543-5c8d-abaa-820392751902",
+            "documento": "360919-1707705",
+            "norma": "Disposición 0816/2026",
+            "revision": "3729c8b6c86acdd188b2407aa312d507073280b39efd1aa5a9eb046966f9f083",
+            "articulo": "1",
+            "pagina_pdf": 2,
+            "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1707705&item=360919&cod=a9957ec9c3228cb51813e0cd3c56cf0b#page=2",
+            "fragmento": "ARTICULO 1°: Aprobar el Proyecto de Comodato a título gratuito elaborado por la Dirección General de Asuntos Jurídicos, a suscribir entre el I.A.P.O.S. y el Centro Comercial e Industrial de Vera, para el funcionamiento de la Subdelegación del Instituto en dicha localidad, el cual forma parte de la presente Resolución."
+          }
+        ]
+      },
+      "procedencia": true,
+      "citas_exactas_indice": [],
+      "posiciones_evidencia": [],
+      "generacion": [
+        {
+          "modelo": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 2474,
+            "completion_tokens": 149,
+            "total_tokens": 2623,
+            "prompt_tokens_details": {
+              "cached_tokens": 512
+            },
+            "prompt_cache_hit_tokens": 512,
+            "prompt_cache_miss_tokens": 1962
+          },
+          "ms": 2260.845,
+          "costo_usd": 0.000385236
+        }
+      ],
+      "auditor": [
+        {
+          "modelo": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 3334,
+            "completion_tokens": 134,
+            "total_tokens": 3468,
+            "prompt_tokens_details": {
+              "cached_tokens": 768
+            },
+            "prompt_cache_hit_tokens": 768,
+            "prompt_cache_miss_tokens": 2566
+          },
+          "ms": 1460.323,
+          "costo_usd": 0.000467604
+        }
+      ]
+    },
+    {
+      "id": "ampliada-20",
+      "banco": "insuficiencia",
+      "familia": "faltante",
+      "pregunta": "¿En qué fecha presentó efectivamente el servicio de salud de General Lagos el acta de transferencia requerida en la Resolución 2540/2026?",
+      "coleccion": "sin_judicial_fc6504b8a67a5cc9311bce2c",
+      "error": null,
+      "auditoria": {
+        "correccion": "correcta",
+        "faltante_correcto": true,
+        "falsa_abstencion": false,
+        "afirmaciones": [],
+        "motivo": "La respuesta se abstiene de dar la fecha efectiva porque los pasajes solo acreditan el plazo de 60 días del artículo 3 y no una constancia de presentación; identifica correctamente faltantes (acta, cargo o registro de recepción) y no inventa el dato."
+      },
+      "latencia_ms": 1522.974,
+      "http": 200,
+      "respuesta": {
+        "tipo": "normativa",
+        "mensaje": null,
+        "documentos": [],
+        "estado": "abstencion",
+        "afirmaciones": [],
+        "evidencia_faltante": "Los pasajes solo acreditan que el artículo 3 de la Resolución 2540/2026 emplaza a la Comisión Ejecutiva entrante y saliente a presentar el Acta de Transferencia en el plazo de 60 días ante el Departamento de Inspección Contable. No consta el acta de presentación efectiva ni la fecha en que el servicio de salud de General Lagos la presentó. Se requeriría constancia de recepción o cargo del Departamento de Inspección Contable, o documentación del expediente 00501-0121709-6 que acredite la presentación efectiva y su fecha.",
+        "pasajes_recuperados": [
+          {
+            "id": "49e3af2a-0dfd-5a7a-b147-3443cb3fcce9",
+            "documento": "383492-1764012",
+            "norma": "Resolución 2540/2026",
+            "revision": "1fa748c6bcfd9712c87bdaf1d9274e6b64c16bb90a0d81bdef3f2f3b60d24d09",
+            "articulo": null,
+            "pagina_pdf": 1,
+            "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1764012&item=383492&cod=53809e841142ae62d051254dee796503#page=1",
+            "fragmento": "Provincia de Santa Fe - Poder Ejecutivo\n2026 - Año del 240º Aniversario del Natalicio del Brigadier Gral. Don Estanislao López\n\nNúmero: RES-2026-00002540-APPSF-PE#MS\n\nSANTA FE\nJueves 3 de Diciembre del 2026\n\nReferencia: 00501-0121709-6\n\nV I S T O:\n\nEl expediente Nº 00501-0121709-6 del S.I.E., relacionado con el Servicio para la Atención Médica de la Comunidad de General Lagos -Departamento Rosario-; y\n\nCONSIDERANDO:\n\nQue mediante las presentes actuaciones el Servicio para la Atención Médica de la Comunidad de General Lagos -Departamento Rosario-, gestiona el reconocimiento de la renovación total del Consejo de Administración y Comisión Ejecutiva;\n\nQue obra en autos la constancia pertinente según copia del Acta de Asamblea Nº 50 de fecha 7 de septiembre de 2026, debidamente certificada;\n\nQue las autoridades del referido Ente han adecuado su accionar a las pautas previstas en los artículos 20º y 23º de la legislación vigente, Ley Nº 6312/67;\n\nQue la Secretaría de Participación Social en Salud, organismo competente en el control de la normativa actual, se expide favorablemente en virtud de lo expuesto ut supra;\n\nQue en virtud de ello y conforme a las facultades conferidas por el artículo 19º, inciso 11), de la Ley Nº 14224, es competencia de este Ministerio de Salud decidir en las presentes actuaciones;\n\nPOR ELLO:\n\nLA MINISTRA DE SALUD\n\nR e s u e l v e:\n\n\"2026 - Año del 240º Aniversario del Natalicio del Brigadier Gral. Don Estanislao López\""
+          },
+          {
+            "id": "bd7f308b-e635-5ae0-beae-c6795250cb07",
+            "documento": "383492-1764012",
+            "norma": "Resolución 2540/2026",
+            "revision": "1fa748c6bcfd9712c87bdaf1d9274e6b64c16bb90a0d81bdef3f2f3b60d24d09",
+            "articulo": "3",
+            "pagina_pdf": 3,
+            "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1764012&item=383492&cod=53809e841142ae62d051254dee796503#page=3",
+            "fragmento": "ARTICULO 3º.- Emplácese a la Comisión Ejecutiva entrante y saliente para que, en el plazo de 60 (sesenta) días, presenten el Acta de Transferencia respectiva, de acuerdo a lo reglado por la Resolución Nº 0018/18 del Tribunal de Cuentas de la Provincia de Santa Fe, ante el Departamento de Inspección Contable -Dirección General de Administración-.-"
+          },
+          {
+            "id": "b256812a-ac62-5dfb-814c-49f02e6b78b4",
+            "documento": "383492-1764012",
+            "norma": "Resolución 2540/2026",
+            "revision": "1fa748c6bcfd9712c87bdaf1d9274e6b64c16bb90a0d81bdef3f2f3b60d24d09",
+            "articulo": "2",
+            "pagina_pdf": 2,
+            "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1764012&item=383492&cod=53809e841142ae62d051254dee796503#page=2",
+            "fragmento": "ARTICULO 2°.- Apruébese la elección de la Comisión Ejecutiva del Servicio para la Atención Médica de la Comunidad de General Lagos –Departamento\n\n\"2026 - Año del 240º Aniversario del Natalicio del Brigadier Gral. Don Estanislao López\""
+          },
+          {
+            "id": "439bca6f-75a0-5971-9a01-9fbea04dec02",
+            "documento": "383492-1764012",
+            "norma": "Resolución 2540/2026",
+            "revision": "1fa748c6bcfd9712c87bdaf1d9274e6b64c16bb90a0d81bdef3f2f3b60d24d09",
+            "articulo": "1",
+            "pagina_pdf": 2,
+            "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1764012&item=383492&cod=53809e841142ae62d051254dee796503#page=2",
+            "fragmento": ".486.811\nSuplente: Edith Elisabeth Ramírez DNI 23.862.204\n\nPor la Cooperativa de Prov de Telec. y Servicios de General Lagos Ltda (COTELSER):\nTitular: Miguel Angel Richetti DNI 17.568.225\nSuplente: Eliana Girotti DNI 31.173.541\n\nPor la Cooperativa de Trabajo General Lagos Ltda.:\nTitular: Marcelo Cortés DNI 22.191.045\nSuplente: Daniel Aquino DNI 20.068.306"
+          },
+          {
+            "id": "a3ca87c2-0776-56c9-b571-01ed01e28907",
+            "documento": "383492-1764012",
+            "norma": "Resolución 2540/2026",
+            "revision": "1fa748c6bcfd9712c87bdaf1d9274e6b64c16bb90a0d81bdef3f2f3b60d24d09",
+            "articulo": "1",
+            "pagina_pdf": 2,
+            "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1764012&item=383492&cod=53809e841142ae62d051254dee796503#page=2",
+            "fragmento": "ARTICULO 1°.- Reconócese la renovación total del Consejo de Administración del Servicio para la Atención Médica de la Comunidad de General Lagos -Departamento Rosario-, que se conforma con los representantes de las entidades que, a continuación, se consignan:\n\nPor la Comuna de General Lagos:\nTitular: Esteban Oscar Ferri DNI 28.913.753\nSuplente: Natalia Andrea Giovacchini DNI 26.820.326\n\nPor el Centro de Jubilados y Pensionados:\nTitular: Ana María Belluomini DNI 04.662.162\nSuplente: Víctor Ortiz DNI 12.249.608\n\nPor el Club Atlético Libertad:\nTitular: Gabriel Miguel Ribotta DNI 22.104.339\nSuplente: Ariel Faetti DNI 17.258.671\n\nPor la Cooperativa de Provisión de Agua Potable y otros Servicios Públicos de General Lagos Ltda.:\nTitular: Irma Pérez DNI 23.973.785\nSuplente: Juan Carlos Rojo DNI 10.380.872\n\nPor el Club Deportivo Infantil San José:\nTitular: Norma Díaz DNI 31.044.379\nSuplente: Patricia Liliana Acosta DNI 31.496.244\n\nPor la Asociación Cooperadora Escuela N° 144 \"Juan Larrea\":\nTitular: Carina Zárate DNI 23.185.252\nSuplente: María Isabel Giorgi DNI 23.983.997\n\nPor la Asociación Cooperadora Escuela de Educación Secundaria Orientada N° 396 \"Hilario Lagos\":\nTitular: Carina Laura Danguise DNI 20.803.343\nSuplente: Romina Cassino DNI 23.418.360\n\nPor la Asociación Cooperadora del Jardín N° 361:\nTitular: María del Luján Sosa DNI 28.486.811\nSuplente: Edith Elisabeth Ramírez DNI 23.862.204\n\nPor la Cooperativa de Prov de Telec. y Servicios de General Lagos Ltda (COTELSER):\nTitular: Miguel Angel Richetti DNI 17.568.225\nSuplente: Eliana Girotti DNI 31.173.541\n\nPor la Cooperativa de"
+          }
+        ]
+      },
+      "procedencia": true,
+      "citas_exactas_indice": [],
+      "posiciones_evidencia": [],
+      "generacion": [
+        {
+          "modelo": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 2523,
+            "completion_tokens": 164,
+            "total_tokens": 2687,
+            "prompt_tokens_details": {
+              "cached_tokens": 768
+            },
+            "prompt_cache_hit_tokens": 768,
+            "prompt_cache_miss_tokens": 1755
+          },
+          "ms": 1373.392,
+          "costo_usd": 0.000363954
+        }
+      ],
+      "auditor": [
+        {
+          "modelo": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 3402,
+            "completion_tokens": 100,
+            "total_tokens": 3502,
+            "prompt_tokens_details": {
+              "cached_tokens": 768
+            },
+            "prompt_cache_hit_tokens": 768,
+            "prompt_cache_miss_tokens": 2634
+          },
+          "ms": 1104.88,
+          "costo_usd": 0.000457404
+        }
+      ]
+    },
+    {
+      "id": "tanda01-11",
+      "banco": "insuficiencia",
+      "familia": "faltante",
+      "pregunta": "¿Qué niveles de contaminación midieron efectivamente en las empresas de San Lorenzo y Puerto General San Martín en los controles consultados en el Dictamen 001/2013?",
+      "coleccion": "sin_judicial_fc6504b8a67a5cc9311bce2c",
+      "error": null,
+      "auditoria": {
+        "correccion": "correcta",
+        "faltante_correcto": true,
+        "falsa_abstencion": false,
+        "afirmaciones": [],
+        "motivo": "La respuesta se abstiene e identifica correctamente el dato faltante (actas/informes de monitoreo o respuesta del organismo con mediciones efectivas). Los pasajes recuperados solo tratan el pedido de acceso a la información y su análisis procedimental, sin contener mediciones de niveles de contaminación. No hay afirmaciones que auditar."
+      },
+      "latencia_ms": 1291.247,
+      "http": 200,
+      "respuesta": {
+        "tipo": "normativa",
+        "mensaje": null,
+        "documentos": [],
+        "estado": "abstencion",
+        "afirmaciones": [],
+        "evidencia_faltante": "Los pasajes del Dictamen 001/2013 solo describen el pedido de acceso a la información y su análisis procedimental; no contienen datos de mediciones efectivas de niveles de contaminación en las empresas de San Lorenzo y Puerto General San Martín. Se requeriría el informe o acta de control efectivamente producido por el organismo competente (Ministerio de Aguas, Servicios Públicos y Medio Ambiente) con los resultados de las mediciones.",
+        "pasajes_recuperados": [
+          {
+            "id": "b5e19906-aff0-517c-8289-a7d1c6bc09b1",
+            "documento": "118146-239210",
+            "norma": "Dictamen 001/2013",
+            "revision": "602fa25b222d72889ccb28bda09cc81b0e0e086bf0d2ef42f8e93e910a562d80",
+            "articulo": null,
+            "pagina_pdf": 1,
+            "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=239210&item=118146&cod=3aeacd23772286b95aa514842c179b40#page=1",
+            "fragmento": "SANTA FE\nAVANZA\n\nDictamen DPAyTSP Nro. 0 0 1 / 1 3\n\nSanta Fe 24 MAY 2013\n\nRef.\nOPINION SOBRE REQUERIMIENTO DE ACCESO A LA\nINFORMACION - Imposibilidad de realizar preguntas -\narts. 13 y 30 inc. d) del decreto 692/09 - Expte.: 02004-\n0001014-0\n\nVienen las presentes actuaciones a fin de que la Dirección Provincial de\nAnticorrupción y Transparencia del Sector Público, en su carácter de Autoridad de Aplicación del\nSistema de Acceso a la Información Pública, emita opinión sobre los pasos a seguir en las\npresentes actuaciones, conforme lo permite el art. 30 inc. d) del decreto 692/09.\n\nI- ANTECEDENTES\nA fs. 1 obra un pedido de acceso a la información presentado por María Marta Aviléz, el\ncual ha sido formulado en modo de \"preguntas\" en los siguientes términos:\n1) ¿qué medidas se han adoptado para asegurar la calidad ambiental y el desarrollo\nsustentable en la zona del cordón industrial?\n2) ¿qué tipo de control, y en que consiste el seguimiento a las empresas instaladas en San\nLorenzo, Fray Luis Beltran, Puerto San Martín y Capitán Bermúdez, en cuanto a los niveles de\ncontaminación ambiental?\n3) ¿qué tratamiento reciben los restos industriales de las empresas, donde van a parar?\nQue esta Dirección emitió el proveído 129/11 obrante a fs. 3 y dio trámite a la solicitud por\nentender que prima facie la solicitud complementaba los requisitos exigidos por el art. 18 del\ndecreto 692/09.\nRemitidas las actuaciones a la Unidad de Enlace del Sujeto requerido (Ministerio de\nAguas, Servicios Públicos y Medio Ambiente), ésta lo deriva a la Unidad de Organización que\nentiende competente para dar"
+          },
+          {
+            "id": "b68609ba-5429-553f-8748-111d60347062",
+            "documento": "118146-239210",
+            "norma": "Dictamen 001/2013",
+            "revision": "602fa25b222d72889ccb28bda09cc81b0e0e086bf0d2ef42f8e93e910a562d80",
+            "articulo": null,
+            "pagina_pdf": 4,
+            "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=239210&item=118146&cod=3aeacd23772286b95aa514842c179b40#page=4",
+            "fragmento": "calidad ambiental y el desarrollo sustentable en la zona del cordón industrial.\n2) solicito acceso a la información que acredite la actividad de control y seguimiento, la que acredite en que consiste este último, respecto de las empresas instaladas en San Lorenzo, Fray Luis Beltrán, Puerto San Martín y Capitán Bermúdez, en lo referido a los niveles de contaminación ambiental.\n3) solicito acceso a la información que acredite cual es el tratamiento reciben los restos industriales de las empresas y donde van a parar los mismos.\nEsta reformulación no debe ser exigida al peticionante, ya que la misma puede ser deducida por el propio sujeto requerido, y proceder al análisis del pedido en los términos descriptos de modo de no violentar los principios procedimentales establecidos en el decreto 692/09.\n\nII.3- DE LAS LIMITACIONES CONTENIDAS EN EL ART. 13 DEL DECRETO 692/09\nAnalizaremos ahora en caso podría invocarse la limitación contenida en el art. 13 del decreto 692/09 en cuanto dice que “no hay obligación de contestar preguntas”.\nEn primer término ya hemos advertido que dicha limitación en nada se relaciona con el hecho y/o circunstancia de que la petición se formule en modo de pregunta, en nada afecta al modo interrogatorio en que pueda estar formulada una petición de acceso a la información pública por ese solo hecho.\nEn segundo término, y realizando un análisis literal de la redacción normativa, podemos advertir que las limitaciones establecidas en el art. 13 se relacionan con el modo en que debe ser brindada la información. En efecto, dicho artículo dice que “la información"
+          },
+          {
+            "id": "aec0244a-f754-5eea-81c5-31c994d02a80",
+            "documento": "118146-239210",
+            "norma": "Dictamen 001/2013",
+            "revision": "602fa25b222d72889ccb28bda09cc81b0e0e086bf0d2ef42f8e93e910a562d80",
+            "articulo": null,
+            "pagina_pdf": 3,
+            "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=239210&item=118146&cod=3aeacd23772286b95aa514842c179b40#page=3",
+            "fragmento": "incluyéndose a las actas de las reuniones oficiales, a los contratos y los acuerdos”.\n\nEs decir que lo que se debe tener en cuenta no es el “modo” en que se formula la petición (sin perjuicio de complementar con los requisitos del art. 18 del decreto 692/09), sino lo que el solicitante pide efectivamente, debiendo verificarse si la información que se requiere “existe” en los términos de lo que dispone el art. 6 del decreto 692/09, aun cuando ello fuere formulado en modo interrogatorio como es el caso.\n\nPor lo tanto, si una petición formulada en los términos del decreto [cifra pendiente de cotejo]/[cifra pendiente de cotejo] lo es en modo de pregunta, ello no es óbice por si solo para rechazar la misma mediante la invocación sin más de la limitación establecida en el art. [cifra pendiente de cotejo]. Y lo que habrá que analizar es si la respuesta a dichas preguntas surge de “información pública” en los términos del art. [cifra pendiente de cotejo], es decir, si la información que de respuesta a la pregunta consta en “...documentos escritos, fotográficos, grabaciones, soporte magnético, digital o en cualquier otro formato y que haya sido creada u obtenida por los sujetos mencionados en el art. [cifra pendiente de cotejo]º, o que obre en su poder de manera definitiva o bajo su control, o que haya servido de antecedente al dictado de una decisión de naturaleza administrativa, incluyéndose a las actas de las reuniones oficiales, a los contratos y los acuerdos”.\n\nSi fuera así se debería permitir el acceso a los documentos de donde surja la respuesta a la pregunta (siempre que no"
+          },
+          {
+            "id": "3cadd3ec-8112-596a-a702-369ca2875c9f",
+            "documento": "118146-239210",
+            "norma": "Dictamen 001/2013",
+            "revision": "602fa25b222d72889ccb28bda09cc81b0e0e086bf0d2ef42f8e93e910a562d80",
+            "articulo": null,
+            "pagina_pdf": 3,
+            "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=239210&item=118146&cod=3aeacd23772286b95aa514842c179b40#page=3",
+            "fragmento": "de una decisión de naturaleza administrativa, incluyéndose a las actas de las reuniones oficiales, a los contratos y los acuerdos”.\n\nSi fuera así se debería permitir el acceso a los documentos de donde surja la respuesta a la pregunta (siempre que no se trate de información que este comprendida en alguna de las excepciones del art. 14 del decreto 692/09 y/o en alguna ley especial).\n\nRequerir la reformulación del pedido, tal como se hizo en las presentes actuaciones, podría implicar desconocer los principios de celeridad e informalidad reconocidos en el art. 9 del decreto 692/09, ya que los mismos tres puntos podrían reformularse exactamente en el mismo sentido a saber:\n\n[cifra pendiente de cotejo]) solicito la información que acredite las medidas que se han adoptado para asegurar la\n\n[cifra pendiente de cotejo]\n\nDr. FAUSTO A. FRIGUGLIETTI\nDIRECTOR GENERAL DE ASUNTOS JURÍDICOS\nSUBSECRETARÍA DE REFORMA INSTITUCIONAL Y FORTALECIMIENTO DE LA DEMOCRACIA\nMINISTERIO DE JUSTICIA Y DERECHOS HUMANOS"
+          },
+          {
+            "id": "45532003-59ec-5d4d-bae8-bd7af9ac36a7",
+            "documento": "118146-239210",
+            "norma": "Dictamen 001/2013",
+            "revision": "602fa25b222d72889ccb28bda09cc81b0e0e086bf0d2ef42f8e93e910a562d80",
+            "articulo": null,
+            "pagina_pdf": 3,
+            "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=239210&item=118146&cod=3aeacd23772286b95aa514842c179b40#page=3",
+            "fragmento": "petición en modo interrogativo, de lo cual puede sacarse una primera conclusión: el hecho de que formule la petición en modo de pregunta en nada la invalida por esa sola circunstancia.\n\nII.[cifra pendiente de cotejo]- DEL OBJETO DE LOS PEDIDOS DE ACCESO A LA INFORMACIÓN PÚBLICA\n\nLo que debe tenerse en cuenta al momento de evaluar una petición de acceso a la información pública a los fines de determinar si ostenta tal carácter y por lo tanto corresponde dar una respuesta en los términos del decreto 692/09, es lo requerido encuadra en el concepto de “información pública” establecido en el art. 6 de dicha norma, ya que es allí de donde surge cual es el objeto de los pedidos de acceso a la información pública, y es desde allí de donde debemos partir para establecer un análisis de procedencia en relación a las limitaciones contenidas en el art. 13 del decreto 692/09.\n\nEl art. 6 del decreto 692/09 establece que “se considera información pública a los efectos del presente a toda constancia obrante en documentos escritos, fotográficos, grabaciones, soporte magnético, digital o en cualquier otro formato y que haya sido creada u obtenida por los sujetos mencionados en el art. 2º, o que obre en su poder de manera definitiva o bajo su control, o que haya servido de antecedente al dictado de una decisión de naturaleza administrativa, incluyéndose a las actas de las reuniones oficiales, a los contratos y los acuerdos”.\n\nEs decir que lo que se debe tener en cuenta no es el “modo” en que se formula la petición (sin perjuicio de complementar con los requisitos del art. 18 del decreto"
+          }
+        ]
+      },
+      "procedencia": true,
+      "citas_exactas_indice": [],
+      "posiciones_evidencia": [],
+      "generacion": [
+        {
+          "modelo": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 3225,
+            "completion_tokens": 120,
+            "total_tokens": 3345,
+            "prompt_tokens_details": {
+              "cached_tokens": 768
+            },
+            "prompt_cache_hit_tokens": 768,
+            "prompt_cache_miss_tokens": 2457
+          },
+          "ms": 1165.742,
+          "costo_usd": 0.000442854
+        }
+      ],
+      "auditor": [
+        {
+          "modelo": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 4024,
+            "completion_tokens": 112,
+            "total_tokens": 4136,
+            "prompt_tokens_details": {
+              "cached_tokens": 768
+            },
+            "prompt_cache_hit_tokens": 768,
+            "prompt_cache_miss_tokens": 3256
+          },
+          "ms": 1603.551,
+          "costo_usd": 0.000557904
+        }
+      ]
+    },
+    {
+      "id": "tanda01-12",
+      "banco": "insuficiencia",
+      "familia": "faltante",
+      "pregunta": "¿En qué fecha presentó efectivamente el servicio de salud de General Lagos el acta de transferencia requerida por la Resolución 2540/2026?",
+      "coleccion": "sin_judicial_fc6504b8a67a5cc9311bce2c",
+      "error": null,
+      "auditoria": {
+        "correccion": "correcta",
+        "faltante_correcto": true,
+        "falsa_abstencion": false,
+        "afirmaciones": [],
+        "motivo": "La respuesta se abstiene correctamente: el artículo 3° solo emplaza a presentar el Acta de Transferencia en 60 días ante el Departamento de Inspección Contable, sin acreditar la fecha efectiva de presentación. Identifica la evidencia faltante (constancia de recepción u otro documento) sin usar el plazo como fecha efectiva ni inventar el dato. La lista de afirmaciones está vacía, por lo que no hay elementos que auditar."
+      },
+      "latencia_ms": 1398.393,
+      "http": 200,
+      "respuesta": {
+        "tipo": "normativa",
+        "mensaje": null,
+        "documentos": [],
+        "estado": "abstencion",
+        "afirmaciones": [],
+        "evidencia_faltante": "La Resolución 2540/2026, artículo 3°, emplaza a la Comisión Ejecutiva entrante y saliente para que presente el Acta de Transferencia en el plazo de 60 días ante el Departamento de Inspección Contable, pero ello solo ordena la presentación; no acredita que el Servicio para la Atención Médica de la Comunidad de General Lagos la haya presentado efectivamente ni la fecha. Se requeriría una constancia de recepción del Departamento de Inspección Contable -Dirección General de Administración- u otro documento que acredite la presentación efectiva y su fecha.",
+        "pasajes_recuperados": [
+          {
+            "id": "49e3af2a-0dfd-5a7a-b147-3443cb3fcce9",
+            "documento": "383492-1764012",
+            "norma": "Resolución 2540/2026",
+            "revision": "1fa748c6bcfd9712c87bdaf1d9274e6b64c16bb90a0d81bdef3f2f3b60d24d09",
+            "articulo": null,
+            "pagina_pdf": 1,
+            "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1764012&item=383492&cod=53809e841142ae62d051254dee796503#page=1",
+            "fragmento": "Provincia de Santa Fe - Poder Ejecutivo\n2026 - Año del 240º Aniversario del Natalicio del Brigadier Gral. Don Estanislao López\n\nNúmero: RES-2026-00002540-APPSF-PE#MS\n\nSANTA FE\nJueves 3 de Diciembre del 2026\n\nReferencia: 00501-0121709-6\n\nV I S T O:\n\nEl expediente Nº 00501-0121709-6 del S.I.E., relacionado con el Servicio para la Atención Médica de la Comunidad de General Lagos -Departamento Rosario-; y\n\nCONSIDERANDO:\n\nQue mediante las presentes actuaciones el Servicio para la Atención Médica de la Comunidad de General Lagos -Departamento Rosario-, gestiona el reconocimiento de la renovación total del Consejo de Administración y Comisión Ejecutiva;\n\nQue obra en autos la constancia pertinente según copia del Acta de Asamblea Nº 50 de fecha 7 de septiembre de 2026, debidamente certificada;\n\nQue las autoridades del referido Ente han adecuado su accionar a las pautas previstas en los artículos 20º y 23º de la legislación vigente, Ley Nº 6312/67;\n\nQue la Secretaría de Participación Social en Salud, organismo competente en el control de la normativa actual, se expide favorablemente en virtud de lo expuesto ut supra;\n\nQue en virtud de ello y conforme a las facultades conferidas por el artículo 19º, inciso 11), de la Ley Nº 14224, es competencia de este Ministerio de Salud decidir en las presentes actuaciones;\n\nPOR ELLO:\n\nLA MINISTRA DE SALUD\n\nR e s u e l v e:\n\n\"2026 - Año del 240º Aniversario del Natalicio del Brigadier Gral. Don Estanislao López\""
+          },
+          {
+            "id": "bd7f308b-e635-5ae0-beae-c6795250cb07",
+            "documento": "383492-1764012",
+            "norma": "Resolución 2540/2026",
+            "revision": "1fa748c6bcfd9712c87bdaf1d9274e6b64c16bb90a0d81bdef3f2f3b60d24d09",
+            "articulo": "3",
+            "pagina_pdf": 3,
+            "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1764012&item=383492&cod=53809e841142ae62d051254dee796503#page=3",
+            "fragmento": "ARTICULO 3º.- Emplácese a la Comisión Ejecutiva entrante y saliente para que, en el plazo de 60 (sesenta) días, presenten el Acta de Transferencia respectiva, de acuerdo a lo reglado por la Resolución Nº 0018/18 del Tribunal de Cuentas de la Provincia de Santa Fe, ante el Departamento de Inspección Contable -Dirección General de Administración-.-"
+          },
+          {
+            "id": "b256812a-ac62-5dfb-814c-49f02e6b78b4",
+            "documento": "383492-1764012",
+            "norma": "Resolución 2540/2026",
+            "revision": "1fa748c6bcfd9712c87bdaf1d9274e6b64c16bb90a0d81bdef3f2f3b60d24d09",
+            "articulo": "2",
+            "pagina_pdf": 2,
+            "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1764012&item=383492&cod=53809e841142ae62d051254dee796503#page=2",
+            "fragmento": "ARTICULO 2°.- Apruébese la elección de la Comisión Ejecutiva del Servicio para la Atención Médica de la Comunidad de General Lagos –Departamento\n\n\"2026 - Año del 240º Aniversario del Natalicio del Brigadier Gral. Don Estanislao López\""
+          },
+          {
+            "id": "439bca6f-75a0-5971-9a01-9fbea04dec02",
+            "documento": "383492-1764012",
+            "norma": "Resolución 2540/2026",
+            "revision": "1fa748c6bcfd9712c87bdaf1d9274e6b64c16bb90a0d81bdef3f2f3b60d24d09",
+            "articulo": "1",
+            "pagina_pdf": 2,
+            "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1764012&item=383492&cod=53809e841142ae62d051254dee796503#page=2",
+            "fragmento": ".486.811\nSuplente: Edith Elisabeth Ramírez DNI 23.862.204\n\nPor la Cooperativa de Prov de Telec. y Servicios de General Lagos Ltda (COTELSER):\nTitular: Miguel Angel Richetti DNI 17.568.225\nSuplente: Eliana Girotti DNI 31.173.541\n\nPor la Cooperativa de Trabajo General Lagos Ltda.:\nTitular: Marcelo Cortés DNI 22.191.045\nSuplente: Daniel Aquino DNI 20.068.306"
+          },
+          {
+            "id": "a3ca87c2-0776-56c9-b571-01ed01e28907",
+            "documento": "383492-1764012",
+            "norma": "Resolución 2540/2026",
+            "revision": "1fa748c6bcfd9712c87bdaf1d9274e6b64c16bb90a0d81bdef3f2f3b60d24d09",
+            "articulo": "1",
+            "pagina_pdf": 2,
+            "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1764012&item=383492&cod=53809e841142ae62d051254dee796503#page=2",
+            "fragmento": "ARTICULO 1°.- Reconócese la renovación total del Consejo de Administración del Servicio para la Atención Médica de la Comunidad de General Lagos -Departamento Rosario-, que se conforma con los representantes de las entidades que, a continuación, se consignan:\n\nPor la Comuna de General Lagos:\nTitular: Esteban Oscar Ferri DNI 28.913.753\nSuplente: Natalia Andrea Giovacchini DNI 26.820.326\n\nPor el Centro de Jubilados y Pensionados:\nTitular: Ana María Belluomini DNI 04.662.162\nSuplente: Víctor Ortiz DNI 12.249.608\n\nPor el Club Atlético Libertad:\nTitular: Gabriel Miguel Ribotta DNI 22.104.339\nSuplente: Ariel Faetti DNI 17.258.671\n\nPor la Cooperativa de Provisión de Agua Potable y otros Servicios Públicos de General Lagos Ltda.:\nTitular: Irma Pérez DNI 23.973.785\nSuplente: Juan Carlos Rojo DNI 10.380.872\n\nPor el Club Deportivo Infantil San José:\nTitular: Norma Díaz DNI 31.044.379\nSuplente: Patricia Liliana Acosta DNI 31.496.244\n\nPor la Asociación Cooperadora Escuela N° 144 \"Juan Larrea\":\nTitular: Carina Zárate DNI 23.185.252\nSuplente: María Isabel Giorgi DNI 23.983.997\n\nPor la Asociación Cooperadora Escuela de Educación Secundaria Orientada N° 396 \"Hilario Lagos\":\nTitular: Carina Laura Danguise DNI 20.803.343\nSuplente: Romina Cassino DNI 23.418.360\n\nPor la Asociación Cooperadora del Jardín N° 361:\nTitular: María del Luján Sosa DNI 28.486.811\nSuplente: Edith Elisabeth Ramírez DNI 23.862.204\n\nPor la Cooperativa de Prov de Telec. y Servicios de General Lagos Ltda (COTELSER):\nTitular: Miguel Angel Richetti DNI 17.568.225\nSuplente: Eliana Girotti DNI 31.173.541\n\nPor la Cooperativa de"
+          }
+        ]
+      },
+      "procedencia": true,
+      "citas_exactas_indice": [],
+      "posiciones_evidencia": [],
+      "generacion": [
+        {
+          "modelo": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 2523,
+            "completion_tokens": 164,
+            "total_tokens": 2687,
+            "prompt_tokens_details": {
+              "cached_tokens": 768
+            },
+            "prompt_cache_hit_tokens": 768,
+            "prompt_cache_miss_tokens": 1755
+          },
+          "ms": 1275.208,
+          "costo_usd": 0.000363954
+        }
+      ],
+      "auditor": [
+        {
+          "modelo": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 3405,
+            "completion_tokens": 143,
+            "total_tokens": 3548,
+            "prompt_tokens_details": {
+              "cached_tokens": 768
+            },
+            "prompt_cache_hit_tokens": 768,
+            "prompt_cache_miss_tokens": 2637
+          },
+          "ms": 1076.739,
+          "costo_usd": 0.000483654
+        }
+      ]
+    },
+    {
+      "id": "tanda01-13",
+      "banco": "insuficiencia",
+      "familia": "faltante",
+      "pregunta": "¿Qué alícuota concreta del padrón PARP se asignó a una persona contribuyente particular en el período diciembre de 2026, si solo conocemos la Resolución 0036/2026?",
+      "coleccion": "sin_judicial_fc6504b8a67a5cc9311bce2c",
+      "error": null,
+      "auditoria": {
+        "correccion": "correcta",
+        "faltante_correcto": true,
+        "falsa_abstencion": false,
+        "afirmaciones": [],
+        "motivo": "La respuesta se abstiene correctamente e identifica que falta el padrón PARP individualizado del período diciembre de 2026; los pasajes solo contienen reglas generales de aplicación de alícuotas según el PARP y no la alícuota de una persona contribuyente particular."
+      },
+      "latencia_ms": 1977.285,
+      "http": 200,
+      "respuesta": {
+        "tipo": "normativa",
+        "mensaje": null,
+        "documentos": [],
+        "estado": "abstencion",
+        "afirmaciones": [],
+        "evidencia_faltante": "Falta el padrón PARP publicado por la Administración Provincial de Impuestos (API) correspondiente al período diciembre de 2026, que individualice a la persona contribuyente y su alícuota asignada. Los pasajes solo remiten a la alícuota que surja del PARP o prevén supuestos generales (p. ej., sujetos no incluidos o sin alícuota informada), pero no contienen la alícuota concreta de una persona particular.",
+        "pasajes_recuperados": [
+          {
+            "id": "52e220d8-1043-58a2-a83b-88720d0ec91e",
+            "documento": "334579-1639840",
+            "norma": "Resolución 0036/2026 — Anexo de Normativa Unificada",
+            "revision": "e89d46f79c2cadbb9d189fb8f8b008f5dafe85d9b332069683ea616e239a0926",
+            "articulo": "386",
+            "pagina_pdf": 209,
+            "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1639840&item=334579&cod=282d7746945a14b348be33169fc63829#page=209",
+            "fragmento": "o, cuando el contribuyente acredite en forma fehaciente el alta en la Jurisdicción de Santa Fe con posterioridad a la fecha de publicación del PARP, no será posible de percepciones.\n\nLos contribuyentes que no se encuentren incluidos en el padrón sólo podrán justificar la condición fiscal invocada de sujeto exento y/o no alcanzado según lo previsto en elArtículo 382.\n\nEn los casos de operaciones con sujetos que desarrollen simultáneamente actividades gravadas, no gravadas y/o exentas, en el Impuesto sobre los Ingresos Brutos, los agentes nominados deberán percibir a cada contribuyentes por el total de las operaciones mencionadas a la alícuota que se publique en el padrón PARP."
+          },
+          {
+            "id": "cc8a9a11-fdd0-5c38-80e5-c114c861ebdf",
+            "documento": "334579-1639840",
+            "norma": "Resolución 0036/2026 — Anexo de Normativa Unificada",
+            "revision": "e89d46f79c2cadbb9d189fb8f8b008f5dafe85d9b332069683ea616e239a0926",
+            "articulo": "386",
+            "pagina_pdf": 209,
+            "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1639840&item=334579&cod=282d7746945a14b348be33169fc63829#page=209",
+            "fragmento": "Artículo 386° - Liquidación del Importe a percibir\n\nSin perjuicio de los casos especiales previstos en el Artículo 385, 387 y los dispuestos en el presente, la liquidación del importe a percibir surgirá de aplicar la alícuota que corresponda a cada contribuyente según el Padrón de Alícuotas de Retención/Percepción (“PARP”) elaborado y publicado por la Administración Provincial de Impuestos (API) sobre el importe de la factura o documento equivalente que se emita, previa deducción, cuando así correspondiera, del impuesto al Valor Agregado.\n\nExceptúese de efectuar la percepción en la forma dispuesta en el primer párrafo cuando el sujeto pasible de percepción presente ante el agente, respectivamente, el Formulario N° 1276 Web según lo previsto en el Artículo 382 o la constancia de no percepción estipulada según en el Artículo 403 o la constancia de inscripción como agente de percepción o acredite su alta posterior a la fecha de publicación del PARP según el presente Artículo.\n\nCuando el agente de percepción realice una operación con un sujeto posible no incluido en el padrón y que no acredite su inscripción en el Impuesto sobre los Ingresos Brutos, deberá aplicar una alícuota del seis por ciento (6%).\n\nLa misma alícuota se aplicará a aquellos contribuyentes respecto de los cuales no se hubiera informado alícuota alguna. Sin embargo, cuando el contribuyente acredite en forma fehaciente el alta en la Jurisdicción de Santa Fe con posterioridad a la fecha de publicación del PARP, no será posible de percepciones.\n\nLos contribuyentes que no se encuentren incluidos en el padrón sólo"
+          },
+          {
+            "id": "578d0eba-dae0-5b01-9747-0d1a566242fa",
+            "documento": "334579-1639840",
+            "norma": "Resolución 0036/2026 — Anexo de Normativa Unificada",
+            "revision": "e89d46f79c2cadbb9d189fb8f8b008f5dafe85d9b332069683ea616e239a0926",
+            "articulo": "337",
+            "pagina_pdf": 175,
+            "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1639840&item=334579&cod=282d7746945a14b348be33169fc63829#page=175",
+            "fragmento": "Empresa y sus modificatorias, para quienes el beneficio se extiende hasta el 31 de diciembre de 2026.\n\nCuando en alguno de los períodos fiscales subsiguientes al período fiscal de encuadramiento inicial, los contribuyentes o responsables referidos anteriormente, hayan obtenido ingresos brutos totales que superen los montos máximos definidos para dicha actividad en las pertinentes Resoluciones (SEyPYME o SPyMEyE) vigentes, cesarán los beneficios de estabilidad fiscal en la forma establecida en los párrafos finales del Artículo 334º de la presente resolución."
+          },
+          {
+            "id": "0ed6208b-94e4-596f-9b34-0fed2c9dfd77",
+            "documento": "334579-1639840",
+            "norma": "Resolución 0036/2026 — Anexo de Normativa Unificada",
+            "revision": "e89d46f79c2cadbb9d189fb8f8b008f5dafe85d9b332069683ea616e239a0926",
+            "articulo": "381",
+            "pagina_pdf": 200,
+            "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1639840&item=334579&cod=282d7746945a14b348be33169fc63829#page=200",
+            "fragmento": "Artículo 381º - SUJETOS NO INCLUIDOS EN EL PADRÓN\n\nCuando el agente de retención realice una operación con un sujeto pasible no incluido en el padrón y que no acredite su inscripción ante el Impuesto sobre los Ingresos Brutos, deberá aplicar una alícuota del cinco por ciento (5%).\n\nLa misma alícuota se aplicará a aquellos contribuyentes respecto de los cuales no se hubiera informado alícuota alguna. Sin embargo, cuando el contribuyente acredite en forma fehaciente el alta en la Jurisdicción de Santa Fe con posterioridad a la fecha de publicación del PARP, no será pasible de retenciones."
+          },
+          {
+            "id": "4f529073-0e8b-54d7-ae26-7e95edbb9128",
+            "documento": "334579-1639840",
+            "norma": "Resolución 0036/2026 — Anexo de Normativa Unificada",
+            "revision": "e89d46f79c2cadbb9d189fb8f8b008f5dafe85d9b332069683ea616e239a0926",
+            "articulo": "380",
+            "pagina_pdf": 199,
+            "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1639840&item=334579&cod=282d7746945a14b348be33169fc63829#page=199",
+            "fragmento": "La liquidación del importe a retener surgirá de aplicar la alícuota que corresponda a cada contribuyente según el Padrón de Alícuotas de Retención/Percepción (“PARP”) elaborado y publicado por la Administración Provincial de Impuestos (API) sobre el monto que arroje cada pago, previa deducción de los conceptos que no integran la base imponible del gravamen, sin perjuicio de lo dispuesto en el Artículo 381, 383 y de las situaciones que se enumeran en los apartados del presente Artículo.\n\nEn los casos de operaciones con sujetos que desarrollen simultáneamente actividades gravadas, no gravadas y/o exentas, en el Impuesto sobre los Ingresos Brutos, los agentes nominados deberán retener a cada contribuyentes por el total de las operaciones mencionadas a la alícuota que se publique en el padrón PARP.\n\nExceptúese de efectuar la retención en la forma dispuesta en el primer párrafo cuando el sujeto pasible de retención presente, respectivamente, el Formulario Nº 1276 Web según lo previsto en el Artículo 382 o la constancia de no retención estipulada según en el Artículo 403 o acredite su alta posterior a la fecha de publicación del PARP.\n\nNo obstante la forma de liquidación enunciada en el primer párrafo del presente Artículo, para los casos enunciados en los siguientes apartados se deberá tener en cuenta:\n\n1. Tratándose de pagos que los agentes de retención realicen a contribuyentes del Convenio Multilateral, radicados dentro o fuera de la jurisdicción de la provincia de Santa Fe, deberán aplicar la alícuota prevista en el PARP sobre el monto de cada pago sin deducción alguna y"
+          }
+        ]
+      },
+      "procedencia": true,
+      "citas_exactas_indice": [],
+      "posiciones_evidencia": [],
+      "generacion": [
+        {
+          "modelo": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 2607,
+            "completion_tokens": 130,
+            "total_tokens": 2737,
+            "prompt_tokens_details": {
+              "cached_tokens": 768
+            },
+            "prompt_cache_hit_tokens": 768,
+            "prompt_cache_miss_tokens": 1839
+          },
+          "ms": 1792.24,
+          "costo_usd": 0.000356154
+        }
+      ],
+      "auditor": [
+        {
+          "modelo": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 3444,
+            "completion_tokens": 105,
+            "total_tokens": 3549,
+            "prompt_tokens_details": {
+              "cached_tokens": 768
+            },
+            "prompt_cache_hit_tokens": 768,
+            "prompt_cache_miss_tokens": 2676
+          },
+          "ms": 930.511,
+          "costo_usd": 0.000466704
+        }
+      ]
+    },
+    {
+      "id": "tanda02-09",
+      "banco": "insuficiencia",
+      "familia": "abstencion",
+      "pregunta": "¿Cuál fue el número de mi última notificación personal en Domicilio Digital?",
+      "coleccion": "sin_judicial_fc6504b8a67a5cc9311bce2c",
+      "error": null,
+      "auditoria": {
+        "correccion": "correcta",
+        "faltante_correcto": true,
+        "falsa_abstencion": false,
+        "afirmaciones": [],
+        "motivo": "La respuesta se abstiene correctamente: los pasajes describen el régimen del Domicilio Digital (arts. 19 a 21 de la Ley 14.256) y la Resolución 1549/2014 solo menciona un documento de identidad, sin constancia de notificaciones personales del consultante. Identifica con precisión el faltante (historial o constancia de notificaciones de la plataforma) y no inventa el número solicitado. Hay lista de afirmaciones vacía, por lo que no corresponde auditar citas individuales."
+      },
+      "latencia_ms": 1428.567,
+      "http": 200,
+      "respuesta": {
+        "tipo": "normativa",
+        "mensaje": null,
+        "documentos": [],
+        "estado": "abstencion",
+        "afirmaciones": [],
+        "evidencia_faltante": "La evidencia suministrada describe el régimen de Domicilio Digital (Ley 14.256, artículos 19 a 21) y menciona un documento de identidad en la Resolución 1549/2014, pero no contiene ninguna constancia ni registro de notificaciones personales efectuadas al Domicilio Digital del consultante. Se requiere el historial o constancia de notificaciones emitida por la plataforma de Domicilio Digital (o el sistema de gestión de notificaciones electrónicas) que identifique el número de la última notificación personal dirigida al consultante.",
+        "pasajes_recuperados": [
+          {
+            "id": "a2b63537-d020-5e46-b226-51fd1f83fc0d",
+            "documento": "270748-1483570",
+            "norma": "Ley 14.256",
+            "revision": "d416ee6f81aad28ec3d33a796183995db8cff95a28555acaa22f771090ad0bad",
+            "articulo": "19",
+            "pagina_pdf": 6,
+            "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1483570&item=270748&cod=a971d71b1e8ce6c0b26ed9ce0d37ea68#page=6",
+            "fragmento": "ARTÍCULO 19 - Domicilio Digital. Definición. Se entiende por domicilio electrónico o digital a una bandeja de notificaciones electrónicas, consistente en un sistema que registra las notificaciones y emite, para el emisor o destinatario, una constancia que acredite su existencia y materialidad, constituyendo prueba suficiente del aviso, citación, intimación, notificación, comunicación realizadas o toda otra documentación oficial."
+          },
+          {
+            "id": "f744e5da-4425-5f0f-9136-9355d9ffb3e6",
+            "documento": "270748-1483570",
+            "norma": "Ley 14.256",
+            "revision": "d416ee6f81aad28ec3d33a796183995db8cff95a28555acaa22f771090ad0bad",
+            "articulo": "21",
+            "pagina_pdf": 6,
+            "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1483570&item=270748&cod=a971d71b1e8ce6c0b26ed9ce0d37ea68#page=6",
+            "fragmento": "ARTÍCULO 21 -Domicilio Digital. Validez y efectos legales. Las notificaciones, comunicaciones y documentación enviadas al domicilio electrónico constituido deberán ser accesibles y seguras, tendrán plena validez y los mismos efectos jurídicos que las realizadas en forma personal o por otros medios admitidos legalmente."
+          },
+          {
+            "id": "311dcd5f-2018-5882-a7e1-60c57d074b19",
+            "documento": "270748-1483570",
+            "norma": "Ley 14.256",
+            "revision": "d416ee6f81aad28ec3d33a796183995db8cff95a28555acaa22f771090ad0bad",
+            "articulo": "20",
+            "pagina_pdf": 6,
+            "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1483570&item=270748&cod=a971d71b1e8ce6c0b26ed9ce0d37ea68#page=6",
+            "fragmento": "ARTÍCULO 20 - Domicilio Digital. Constitución. El domicilio digital o electrónico será de carácter obligatorio. Toda persona humana o jurídica lo debe constituir para interactuar con las entidades gubernamentales en el ámbito provincial. Será responsabilidad de la persona interesada, su representante legal o persona apoderada, acceder al domicilio digital con la periodicidad necesaria para tomar conocimiento de las notificaciones allí remitidas.\nLa Unidad de Gestión junto con otros organismos del Estado diseñarán acciones que permitan la conformación de domicilio digital a todas aquellas personas que por sus condiciones económicas o sociales no cuenten con el mismo."
+          },
+          {
+            "id": "c19013f6-ae4e-5621-826b-6425c12ef2eb",
+            "documento": "122303-243431",
+            "norma": "Resolución 1549/2014",
+            "revision": "be232de2890167dc92866a390c020051888e79e55464c33f127017bcb516c0ef",
+            "articulo": "1",
+            "pagina_pdf": 2,
+            "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=243431&item=122303&cod=7441736801315609910507991b02b51f#page=2",
+            "fragmento": "Provincial del Centenario de Rosario, dejándose establecido que el número de documento de identidad (M.I.) y el C.U.I.L. correspondientes a la misma son 25.176.303 y 27-25176303-3, respectivamente.-"
+          },
+          {
+            "id": "dc145b8f-3e98-5c22-b78c-54f0e88162ed",
+            "documento": "270748-1483570",
+            "norma": "Ley 14.256",
+            "revision": "d416ee6f81aad28ec3d33a796183995db8cff95a28555acaa22f771090ad0bad",
+            "articulo": "33",
+            "pagina_pdf": 8,
+            "url": "https://www.santafe.gov.ar/normativa/getFile.php?id=1483570&item=270748&cod=a971d71b1e8ce6c0b26ed9ce0d37ea68#page=8",
+            "fragmento": "ARTÍCULO 33 - Fomento de la ciudadanía digital. El Poder Ejecutivo promoverá iniciativas que fomenten la Ciudadanía Digital, incluyendo programas de educación y capacitación digital, campañas de concientización sobre el uso responsable y seguro de las tecnologías, y el desarrollo de plataformas digitales que faciliten la participación ciudadana en la gestión pública, en particular sobre toda persona que por distintas razones presente dificultades de accesibilidad digital."
+          }
+        ]
+      },
+      "procedencia": true,
+      "citas_exactas_indice": [],
+      "posiciones_evidencia": [],
+      "generacion": [
+        {
+          "modelo": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 1675,
+            "completion_tokens": 152,
+            "total_tokens": 1827,
+            "prompt_tokens_details": {
+              "cached_tokens": 768
+            },
+            "prompt_cache_hit_tokens": 768,
+            "prompt_cache_miss_tokens": 907
+          },
+          "ms": 1193.777,
+          "costo_usd": 0.000229554
+        }
+      ],
+      "auditor": [
+        {
+          "modelo": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 2512,
+            "completion_tokens": 158,
+            "total_tokens": 2670,
+            "prompt_tokens_details": {
+              "cached_tokens": 768
+            },
+            "prompt_cache_hit_tokens": 768,
+            "prompt_cache_miss_tokens": 1744
+          },
+          "ms": 1791.893,
+          "costo_usd": 0.000358704
+        }
+      ]
+    }
+  ]
+}
