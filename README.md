@@ -55,7 +55,9 @@ The frozen evaluation used 80 historical regressions and 60 reserved questions.
 | Reserved answerable retrieval, after evidence review | 33/40 | 34/40 |
 | Correct insufficient-evidence decisions, after audit review | 19/20 | 19/20 |
 
-Final API p50 / p95 were 1.27 s / 1.85 s. Recorded variable generation and audit cost was USD 0.10814. The final retrieval target was missed by one case. See the [final reproducible evaluation](docs/evaluacion-final-sin.md) for the raw scores, documented adjudications, individual failures and interruption affecting cost accounting.
+Final API p50 / p95 were 1.27 s / 1.85 s in the original configuration. Recorded variable generation and audit cost was USD 0.10814. See the [initial evaluation](docs/evaluacion-final-sin.md) for its failures and documented adjudications.
+
+The updated retrieval configuration reached **80/80 regressions and 34/40 answerable questions with complete top-five evidence** on a new independently frozen bank. The original, now exposed bank retained 31/40 literal anchors (33/40 with the prior equivalents). The new evaluation identified the correct missing evidence in 19/20 cases and obtained 18/20 strict abstentions with fully supported context. The new API p50/p95 were 1.30 s / 1.80 s, with USD 0.11815 recorded generation and audit cost. See the [second evaluation](docs/evaluacion-final-v2-sin.md) and [development comparisons](docs/recuperacion-complementaria-v2-sin.md) for the remaining limitations.
 
 The instance is prepared for local use at [http://localhost:8080](http://localhost:8080). Public hosting is pending.
 
