@@ -1,0 +1,122 @@
+# RAG de normativa de Santa Fe
+
+[English](README.md) · **Español**
+
+[![CI](https://github.com/JuanAresse/rag-sin/actions/workflows/ci.yaml/badge.svg?branch=main)](https://github.com/JuanAresse/rag-sin/actions/workflows/ci.yaml) [![Licencia: MIT](https://img.shields.io/badge/Licencia-MIT-blue.svg)](LICENSE)
+
+Un asistente de investigación en español sobre normativa pública oficial de Santa Fe (SIN). Recupera pasajes verificables, redacta respuestas con citas a las páginas físicas de los PDF originales y se abstiene o devuelve respuestas parciales cuando la evidencia disponible no alcanza.
+
+El corpus es un recorte acotado y versionado de la entrega: **61 PDF, 1.502 páginas procesadas y 4.961 pasajes indexados**. La recuperación es híbrida y multietapa con un presupuesto de cinco pasajes; las respuestas las genera DeepSeek Flash y se validan antes de llegar a la API.
+
+## Demostración
+
+[![Recorrido grabado del RAG de normativa de Santa Fe](docs/demo-poster.png)](docs/demo-sin.webm)
+
+[Mirá el recorrido grabado de 2 minutos](docs/demo-sin.webm): seis casos reales en la aplicación local, más pausados y con leyendas en pantalla:
+
+1. **Inventario del corpus:** 61 PDF verificados con enlace al original oficial y páginas procesadas.
+2. **Comparación entre normas y versiones:** el texto ordenado de la Ley 10.160 y la transformación dispuesta por la Ley 14.500, con el pasaje citado expandido.
+3. **Cifra cotejada en tabla:** gastos de capital de la Administración Central de la Ley 12.396, con el pasaje cotejado y la página física.
+4. **Respuesta parcial:** afirmaciones respaldadas más la evidencia faltante explícita.
+5. **Abstención:** sin constancia de ejecución presupuestaria de cierre; una autorización legal no se presenta como un hecho probado.
+6. **Fuera de alcance:** una consulta ajena al corpus se redirige sin inventar una respuesta.
+
+- [Guion de la demostración](docs/demostracion-sin.md) y [evidencia de la prueba local](docs/datos/prueba-local-v3-sin.json).
+- Objetivo de entrega: una instancia local reproducible en `http://localhost:8080` mediante Docker Compose. El proyecto no expone un endpoint público sin autenticación.
+
+## Arquitectura
+
+```mermaid
+flowchart LR
+    Browser --> Nginx --> FastAPI
+    FastAPI --> Pipeline[Pipeline explícito de consultas]
+    Pipeline --> Qdrant
+    Pipeline --> DeepSeek
+    Snapshot[Instantánea verificada del corpus] --> Indexing[Tarea de indexación separada] --> Qdrant
+```
+
+- **Ingesta y procedencia:** la instantánea versionada del corpus conserva ficha, SHA-256 del adjunto, página física, URL oficial y cifras de tablas cotejadas. Las cifras de tablas sin verificar quedan fuera del índice. DeepSeek Flash extrae texto y tablas; Tesseract se reserva para el cotejo.
+- **Recuperación:** vectores léxicos y de trigramas se fusionan con embeddings densos locales MiniLM multilingüe (FastEmbed), filtros estructurados, reranking y búsquedas complementarias multietapa. Cada pasaje conserva norma, revisión, artículo inferido, página física y URL oficial.
+- **Contrato de respuestas y citas:** el modelo debe devolver JSON estructurado con identificadores de evidencia por afirmación. FastAPI valida que cada ID citado haya sido recuperado y reemplaza la cita por el registro físico de Qdrant; una salida inválida se convierte en abstención. Las respuestas parciales y las abstenciones nombran la evidencia faltante.
+- **Entrega:** Docker Compose ejecuta Qdrant, una tarea de inicialización, FastAPI y nginx. Solo nginx publica un puerto, enlazado a loopback, con límites de tasa y concurrencia. La imagen de ejecución corre como usuario no root y las imágenes base están fijadas por digest.
+
+## Resultados medidos
+
+La evaluación final v3 auditó **140 casos**: 80 regresiones históricas, las mismas 40 preguntas respondibles del banco v2 (ya expuesto) y 20 casos nuevos de evidencia insuficiente congelados antes de ajustar la configuración final de generación.
+
+| Métrica | Resultado final | Meta | Contexto |
+| --- | ---: | ---: | --- |
+| Recuperación de regresiones históricas, evidencia completa top 5 | **80/80** | 80/80 | Revisión física congelada `sin_judicial_fc6504b8a67a5cc9311bce2c` |
+| Recuperación de respondibles, evidencia completa top 5 | **34/40** | 34/40 | Banco v2, ajustado y luego expuesto; **no es un holdout ciego final** |
+| Decisiones de insuficiencia con contexto íntegramente respaldado | **20/20** | 19/20 | Banco v3 nuevo e independiente; 18 abstenciones puras + 2 respuestas parciales respaldadas |
+| Juicios del auditor sobre 140 casos | **137 correctos / 2 parciales / 1 incorrecto** | — | El auditor es DeepSeek Flash, la misma familia de modelo que genera |
+| Respuestas respondibles juzgadas completas y respaldadas | **36/40** | — | Control estricto de completitud de respuesta |
+| Errores de procedencia de citas y de correspondencia con el índice | **0** | 0 | Validación determinista contra los pasajes recuperados y los registros de Qdrant |
+
+Etiquetas de afirmaciones y citas según el auditor en la corrida v3: 215 afirmaciones con respaldo exacto y 5 parciales; 248 citas exactas, 22 parciales y 2 irrelevantes; no se marcaron errores temporales ni de cifra. Los fallos individuales de completitud y respaldo quedan documentados en el [informe v3](docs/evaluacion-final-v3-sin.md).
+
+### Latencia y costo
+
+| Corrida | Condiciones | API p50 / p95 | Costo variable registrado |
+| --- | --- | ---: | ---: |
+| Evaluación v2 normal | Configuración v2 congelada; sin errores HTTP del proveedor; tres auditorías inválidas reintentadas | 1,299 s / 1,801 s | USD 0,118147 |
+| Evaluación final v3 | Carga mixta y reanudación tras límites del proveedor; 424 llamadas, 144 intentos fallidos, 142 llamadas sin información de uso | 5,634 s / 11,934 s | USD 0,147073 (piso inferior, no completo) |
+
+La latencia v3 se midió en condiciones degradadas del proveedor y no es comparable con la corrida normal v2. El costo v3 es un piso inferior porque excluye llamadas que no devolvieron información de uso. El consumo de tokens de generación y auditoría se registra por separado en los informes.
+
+## Inicio rápido
+
+Requisitos: Docker Desktop o Docker Engine con Compose v2.17+, acceso a red para la primera descarga de imagen/modelo y una clave de API de DeepSeek para respuestas generadas.
+
+```sh
+cp .env.example .env
+# copiar .env.example a .env y configurar DEEPSEEK_API_KEY en ese archivo local ignorado
+docker compose up --build -d
+docker compose logs -f index
+```
+
+Abrir [http://localhost:8080](http://localhost:8080). El primer arranque reconstruye el índice verificado desde la instantánea versionada y descarga el modelo de embeddings; los arranques posteriores reutilizan el almacenamiento persistente de Qdrant y la caché del modelo. El endpoint de inventario funciona sin clave de proveedor.
+
+Ejecutar la suite de regresión y los controles de calidad:
+
+```sh
+pip install -c deploy/constraints.txt '.[hybrid,test,quality]'
+ruff check .
+mypy
+python -m pytest -q --cov=rag_sin --cov-fail-under=80
+```
+
+La suite tiene 94 pruebas; el CI exige un piso de 80 % de cobertura, sintaxis de JavaScript, configuración de Compose y una prueba real de humo del stack local a través del gateway con el inventario de 61 documentos.
+
+### Reproducir la evaluación final
+
+Con un checkout limpio, Docker y un `.env` local con `DEEPSEEK_API_KEY`:
+
+```sh
+python -X utf8 scripts/evaluar_final_compose_sin.py
+```
+
+Esto ejecuta la evaluación v3 congelada mediante el perfil `eval` de Compose y escribe `.data/cierre-sin/evaluacion-final-v3.json`. Hace llamadas reales al proveedor, por lo que consume saldo de DeepSeek. El evaluador verifica primero offline las huellas de los bancos abiertos y registra el commit limpio, el modelo, la revisión y las versiones de dependencias. Ver [operación](docs/en/operations.md) para el detalle.
+
+## Limitaciones y notas honestas
+
+- **No hay un holdout ciego final de preguntas respondibles.** El primer banco ciego de respondibles (v1) obtuvo 31/40 con anclas literales y 33/40 con dos equivalencias documentadas, por debajo de la meta de 34/40. El banco v2 alcanzó 34/40 después de ajustar y luego se expuso; v3 agrega 20 casos nuevos e independientes de insuficiencia pero reutiliza los respondibles expuestos de v2. Está documentado en el [resumen inglés de evaluación](docs/en/evaluation.md) y en el [informe v3](docs/evaluacion-final-v3-sin.md).
+- **Auditoría semántica con el mismo modelo.** DeepSeek Flash genera y audita la completitud y el respaldo. La procedencia de las citas y la igualdad cita-Qdrant se comprueban de forma determinista e independiente del modelo; no hay adjudicación humana independiente en la corrida final v3.
+- **Corrida final degradada.** Fallos e interrupciones del proveedor produjeron 144 intentos fallidos y 142 llamadas sin información de uso. El costo v3 registrado es un piso inferior y su latencia no es la latencia normal de operación.
+- **Banco abierto.** Los bancos v1, v2 y v3 se publican en [docs/evaluacion-bancos](docs/evaluacion-bancos/README.md) para reproducibilidad y regresión. No son datos ocultos de evaluación; futuras mejoras necesitan casos nuevos no vistos.
+- **Reglas específicas del dominio.** Los patrones de consulta y el vocabulario legal/presupuestario de `rag_sin/domain_rules.py` son reglas explícitas y revisables para este corpus acotado, no parámetros aprendidos. Los identificadores de artículo inferidos son una ayuda de localización; las respuestas se apoyan en el texto del pasaje, el título y la página física. Generalizar fuera de este corpus requiere nueva medición.
+- **Entrega local primero.** El primer arranque prepara el índice localmente y requiere Docker, acceso a red y una clave de proveedor para respuestas generadas.
+
+## Documentación
+
+- [Índice de documentación](docs/README.md)
+- [Resumen en inglés: operación](docs/en/operations.md) y [evaluación](docs/en/evaluation.md)
+- [Guía de operación (español)](docs/operacion-sin.md)
+- [Diseño del RAG del SIN](docs/diseno-rag-sin.md)
+- [Registros de decisiones](docs/adr/): indexación modular, FastAPI/Qdrant, DeepSeek Flash, embeddings locales FastEmbed/MiniLM, pipeline explícito de consultas, estado por solicitud sin PostgreSQL, historial de revisiones de fichas y recuperación híbrida con anclas físicas.
+- [Bancos de evaluación abiertos](docs/evaluacion-bancos/README.md) e [informe final v3](docs/evaluacion-final-v3-sin.md)
+- [Contrato de la API](rag_sin/api.py) e [interfaz web](rag_sin/web/)
+
+## Licencia
+
+Licencia MIT. Ver [LICENSE](LICENSE).

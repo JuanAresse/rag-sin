@@ -5,6 +5,7 @@ Esta guía ordena la documentación vigente del proyecto. El [README principal](
 ## Primeros pasos
 
 - [README principal](../README.md): problema, arquitectura, inicio rápido y tabla final de resultados.
+- [README en español](../README.es.md).
 - [Operación local](operacion-sin.md): Docker Compose, red, límites, CI y reproducción de la evaluación.
 - [English summary: operations](en/operations.md) y [English summary: evaluation](en/evaluation.md).
 - [Demostración](demostracion-sin.md) y [video local](demo-sin.webm).

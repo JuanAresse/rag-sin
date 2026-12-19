@@ -1,5 +1,7 @@
 # Santa Fe Regulatory RAG
 
+[English](README.md) · [Español](README.es.md)
+
 [![CI](https://github.com/JuanAresse/rag-sin/actions/workflows/ci.yaml/badge.svg?branch=main)](https://github.com/JuanAresse/rag-sin/actions/workflows/ci.yaml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 A Spanish-language research assistant over official Santa Fe public regulations (SIN). It retrieves verifiable passages, composes answers with citations to the original PDF pages, and abstains or returns partial answers when the available evidence is insufficient.
@@ -8,7 +10,17 @@ The corpus is a bounded, versioned delivery slice: **61 PDFs, 1,502 processed pa
 
 ## Demo
 
-- [Recorded walkthrough](docs/demo-sin.webm): three real queries in the local application — two supported answers with three and one citations, and one abstention explaining the missing evidence.
+[![Recorded walkthrough of the Santa Fe Regulatory RAG](docs/demo-poster.png)](docs/demo-sin.webm)
+
+[Watch the 2-minute recorded walkthrough](docs/demo-sin.webm) — six real cases in the local application, slower and annotated with on-screen captions:
+
+1. **Corpus inventory:** 61 verified PDFs with links to the official originals and processed pages.
+2. **Comparison across norms and versions:** the consolidated text of Ley 10.160 and the transformation introduced by Ley 14.500, with the cited passage expanded.
+3. **Verified table figure:** Ley 12.396 capital expenditure for the Central Administration, with the verified table passage and physical page.
+4. **Partial answer:** supported claims plus the explicitly missing evidence.
+5. **Abstention:** no closing-budget execution record; a legal authorization is not treated as a proven fact.
+6. **Out of scope:** an unrelated question is redirected without inventing an answer.
+
 - [Walkthrough script](docs/demostracion-sin.md) and [local verification evidence](docs/datos/prueba-local-v3-sin.json).
 - Delivery target: a reproducible local instance at `http://localhost:8080` via Docker Compose. The project does not expose an unauthenticated public endpoint.
 
