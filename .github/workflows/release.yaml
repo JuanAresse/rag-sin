@@ -12,13 +12,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install -c deploy/constraints.txt '.[hybrid,test]'
-      - run: python -m pytest -q
+      - run: pip install -c deploy/constraints.txt '.[hybrid,test,quality]'
+      - run: ruff check .
+      - run: mypy
+      - run: python -m pytest -q --cov=rag_sin --cov-fail-under=80
       - name: Build and publish revision
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           image="ghcr.io/${GITHUB_REPOSITORY,,}:$GITHUB_SHA"
-          docker build -t "$image" .
+          docker build --provenance=false -t "$image" .
           printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
           docker push "$image"
