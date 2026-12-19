@@ -1,16 +1,15 @@
-"""Comprueba la integridad documental del banco reservado sin ejecutar consultas."""
+"""Comprueba la integridad documental de los bancos de evaluación sin ejecutar consultas."""
 
-from collections import Counter
-from hashlib import sha256
 import gzip
 import json
-from pathlib import Path
 import unicodedata
-
+from collections import Counter
+from hashlib import sha256
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "docs" / "datos"
-RESERVED = ROOT / "docs" / "evaluacion-reservada"
+BANKS = ROOT / "docs" / "evaluacion-bancos"
 CATEGORIES = ("ley", "decreto", "resolución", "disposición", "dictamen")
 
 
@@ -83,8 +82,8 @@ def main(version=1):
     if not __debug__:
         raise RuntimeError("La verificación exige ejecutar Python sin optimizaciones (-O).")
     suffix = "" if version == 1 else f"-v{version}"
-    manifest = read(RESERVED / f"manifiesto{suffix}.json")
-    bank_path = RESERVED / f"banco-final{suffix}.json"
+    manifest = read(BANKS / f"manifiesto{suffix}.json")
+    bank_path = BANKS / f"banco-final{suffix}.json"
     registry_path = DATA / "registro-evaluacion-desarrollo-sin.json"
     snapshot_path = DATA / "corpus-cierre-sin.json.gz"
     for key, path in (
@@ -118,11 +117,11 @@ def main(version=1):
     for path in DATA.glob("evaluacion-hibrida*.json"):
         development_questions.update(normalize(row["pregunta"]) for row in read(path)["casos"])
     if version >= 2:
-        previous_bank = RESERVED / ("banco-final.json" if version == 2 else "banco-final-v2.json")
+        previous_bank = BANKS / ("banco-final.json" if version == 2 else "banco-final-v2.json")
         assert manifest["sha256_banco_previo"] == digest(previous_bank)
         development_questions.update(normalize(row["pregunta"]) for row in read(previous_bank)["casos"])
         if version == 3:
-            first_bank = RESERVED / "banco-final.json"
+            first_bank = BANKS / "banco-final.json"
             assert manifest["sha256_banco_v1"] == digest(first_bank)
             development_questions.update(normalize(row["pregunta"]) for row in read(first_bank)["casos"])
         development_result = DATA / "evaluacion-recuperacion-v2-dev.json"
@@ -158,7 +157,7 @@ def main(version=1):
             check_reference(reference, pages, documents)
     assert (manifest["respondibles"], manifest["insuficiencias"]) == (expected_respondibles, 20)
     assert (manifest["regresiones"], manifest["insuficiencias_historicas"]) == (80, 13)
-    print(f"Banco final: {expected_respondibles} respondibles y 20 insuficiencias; cinco categorías.")
+    print(f"Banco abierto: {expected_respondibles} respondibles y 20 insuficiencias; cinco categorías.")
     print("Desarrollo: 80 regresiones y 13 insuficiencias históricas.")
     print("Huella SHA-256 y referencias documentales verificadas:", manifest["sha256_banco"])
 

@@ -1,13 +1,19 @@
 """Materialize the documented, verified corpus revision on the deployment server."""
-from contextlib import closing
 import os
+from contextlib import closing
 
 from qdrant_client import QdrantClient
 
-from rag_sin.dense import DenseIndex, LAYOUT
+from rag_sin.dense import LAYOUT, DenseIndex
 from rag_sin.index import published_collection
 from scripts.cerrar_corpus_sin import publish as publish_base
-from scripts.publicar_cotejo_adicional_sin import ALIAS, DATABASE, copy_base, points, publish
+from scripts.publicar_cotejo_adicional_sin import (
+    ALIAS,
+    DATABASE,
+    copy_base,
+    points,
+    publish,
+)
 
 REVISION = "sin_judicial_fc6504b8a67a5cc9311bce2c"
 

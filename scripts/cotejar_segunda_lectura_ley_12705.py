@@ -1,10 +1,10 @@
 """Reconcile pending cells with a fresh reading of the original PDF pages."""
 
+import json
+import sys
 from collections import Counter, defaultdict
 from hashlib import sha256
-import json
 from pathlib import Path
-import sys
 
 sys.path.insert(0, str(Path.cwd()))
 from rag_sin.corpus import cache_path, manifest, read_json, write_atomic

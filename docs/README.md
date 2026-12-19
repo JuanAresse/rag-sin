@@ -1,0 +1,53 @@
+# Documentación del RAG del SIN
+
+Esta guía ordena la documentación vigente del proyecto. El [README principal](../README.md) presenta el resumen para portafolio y los resultados medidos. Los informes de investigación y experimentos históricos se conservan para auditoría; las decisiones vigentes están en los ADR y en el diseño del RAG.
+
+## Primeros pasos
+
+- [README principal](../README.md): problema, arquitectura, inicio rápido y tabla final de resultados.
+- [Operación local](operacion-sin.md): Docker Compose, red, límites, CI y reproducción de la evaluación.
+- [English summary: operations](en/operations.md) y [English summary: evaluation](en/evaluation.md).
+- [Demostración](demostracion-sin.md) y [video local](demo-sin.webm).
+- [Glosario del dominio](../GLOSSARY.md).
+
+## Arquitectura y decisiones
+
+- [Diseño del RAG del SIN](diseno-rag-sin.md): ingesta, procedencia, segmentación, recuperación y consulta.
+- [ADR 0001: aplicación modular e indexación separada](adr/0001-aplicacion-modular-e-indexacion-separada.md)
+- [ADR 0002: FastAPI y Qdrant](adr/0002-fastapi-y-qdrant.md)
+- [ADR 0003: generación con DeepSeek Flash](adr/0003-generacion-con-deepseek.md)
+- [ADR 0004: embeddings locales con FastEmbed y MiniLM](adr/0004-embeddings-locales-fastembed.md)
+- [ADR 0005: orquestación explícita de consultas](adr/0005-orquestacion-explicita-de-consultas.md)
+- [ADR 0006: estado acotado por solicitud, sin PostgreSQL](adr/0006-estado-acotado-por-solicitud.md)
+- [ADR 0007: historial de fichas del SIN](adr/0007-historial-de-fichas-del-sin.md)
+- [ADR 0008: recuperación híbrida con anclas físicas y reglas declarativas](adr/0008-recuperacion-hibrida-y-anclas-fisicas.md)
+- [Especificación del piloto judicial](especificacion-piloto-rag-judicial-sin.md)
+
+## Evaluación y evidencia
+
+- [Evaluación final v3](evaluacion-final-v3-sin.md): configuración congelada, resultados, costos y límites.
+- [Evaluación final v1](evaluacion-final-sin.md) y [evaluación v2](evaluacion-final-v2-sin.md): historial de métricas y fallos.
+- [Bancos de evaluación abiertos](evaluacion-bancos/README.md): distribución, protocolo, manifiestos y comandos de verificación.
+- [Evaluación de respuestas, citas y abstenciones](evaluacion-respuestas-sin.md).
+- [Recuperación semántica](recuperacion-semantica-sin.md), [multietapa](recuperacion-multietapa-sin.md) y [comparación complementaria v2](recuperacion-complementaria-v2-sin.md).
+- [Abstención v3](abstencion-v3-sin.md).
+
+## Corpus, ingesta y procedencia
+
+- [Cierre del corpus](cierre-corpus-sin.md), [alcance del portafolio](alcance-portafolio-sin.md), [plan de cobertura](plan-cobertura-sin.md), [inventario](inventario-sin.md) y [censo](censo-sin.md).
+- [Ingesta tanda 01](ingesta-sin-tanda-01.md), [02](ingesta-sin-tanda-02.md), [03](ingesta-sin-tanda-03.md), [04](ingesta-sin-tanda-04.md) y [05](ingesta-sin-tanda-05.md).
+- [Muestra documental](muestra-documental-sin.md), [validación presupuesto](validacion-presupuesto-sin.md), [validación ampliada](validacion-ampliada-sin.md) y [validación conjunta](validacion-conjunta-sin.md).
+- [Presupuesto de validación](validacion-presupuesto-sin.md), [benchmark de extracción](benchmark-extraccion-sin.md) y [prueba local de extracción](prueba-local-extraccion-sin.md).
+
+## Investigación y experimentos
+
+Estos documentos registran comparaciones y decisiones de diseño; cuando mencionan proveedores o configuraciones que no están en el stack vigente, prevalecen los ADR y el [diseño del RAG](diseno-rag-sin.md).
+
+- [Investigación de OCR](investigacion-ocr-sin.md), [visión](investigacion-vision-sin.md) y [extracción estructurada](investigacion-extraccion-estructurada-sin.md).
+- [Pruebas de extracción con Muse Ember](prueba-muse-ember-sin.md), [GPT-6 Luna](prueba-gpt-6-luna-sin.md) y [datos de optimización de tablas](datos/prueba-optimizacion-deepseek-tablas-sin-2026-12-10.json).
+
+## Evidencia de evaluación y datos
+
+- [Salidas por caso de la evaluación final v3](datos/evaluacion-final-v3-sin.json) y [prueba local v3](datos/prueba-local-v3-sin.json).
+- [Instantánea documental comprimida](datos/corpus-cierre-sin.json.gz) y registros de cotejo.
+- [Manifiestos de bancos](evaluacion-bancos/) y [resultados v1/v2](datos/evaluacion-final-v2-sin.json).

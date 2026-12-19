@@ -1,25 +1,40 @@
 from __future__ import annotations
 
+import os
+import re
 from contextlib import asynccontextmanager
 from importlib.util import find_spec
 from pathlib import Path
-import os
-import re
-from typing import Literal, TypedDict
+from typing import Literal, TypedDict, cast
 
+import httpx
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
-import httpx
-from langgraph.graph import END, START, StateGraph
 from pydantic import BaseModel, Field, ValidationError, field_validator
 from qdrant_client import QdrantClient
 
 from .answer_support import clarify_tax_scope, relevant_evidence, unspecified_tax_scope
 from .dense import DenseIndex, DenseUnavailable
-from .index import ALIAS, Index, IndexEmpty, IndexUnavailable, main_reference, norm_references, published_collection
+from .index import (
+    ALIAS,
+    Index,
+    IndexEmpty,
+    IndexUnavailable,
+    main_reference,
+    norm_references,
+    published_collection,
+)
 from .providers import ProviderError, Providers
-from .routing import LEGAL, PAGE_COUNT, SCANNED, UNSCANNED, clearly_outside, inventory_request, normalized_question
+from .routing import (
+    LEGAL,
+    PAGE_COUNT,
+    SCANNED,
+    UNSCANNED,
+    clearly_outside,
+    inventory_request,
+    normalized_question,
+)
 from .telemetry import event, measure
 
 OUT_OF_SCOPE = "No puedo responder eso. Haceme una pregunta sobre la documentación."
@@ -124,8 +139,9 @@ def _validated(data: dict, supported: dict[str, Cita]) -> RespuestaModelo:
             for claim in response.afirmaciones
         ):
             raise ValueError
-        if response.estado == "parcial" and not response.afirmaciones and (response.evidencia_faltante or "").strip():
-            return _abstain(response.evidencia_faltante.strip())
+        missing = (response.evidencia_faltante or "").strip()
+        if response.estado == "parcial" and not response.afirmaciones and missing:
+            return _abstain(missing)
         if response.estado == "fuera_de_alcance" and not response.afirmaciones:
             return response
         if response.estado == "fuera_de_alcance" or (response.estado == "abstencion") != (not response.afirmaciones):
@@ -137,7 +153,7 @@ def _validated(data: dict, supported: dict[str, Cita]) -> RespuestaModelo:
         return _abstain("Falta evidencia verificable que respalde una respuesta a esta consulta.")
 
 
-def build_graph(index: Index, answer):
+def build_query_pipeline(index: Index, answer):
     def redirect(_state: Estado) -> Estado:
         return {"result": Resultado(
             tipo="fuera_de_alcance", mensaje=OUT_OF_SCOPE, estado="abstencion", afirmaciones=[],
@@ -243,7 +259,8 @@ def build_graph(index: Index, answer):
         if response.estado in {"parcial", "abstencion"} and missing:
             missing = _public_missing_evidence(clarify_tax_scope(state["pregunta"], missing), cited)
         result = Resultado(
-            estado=response.estado, evidencia_faltante=missing,
+            estado=cast(Literal["completa", "parcial", "abstencion"], response.estado),
+            evidencia_faltante=missing,
             pasajes_recuperados=list(cited.values()),
             afirmaciones=[
                 Afirmacion(texto=claim.texto, citas=relevant_evidence(
@@ -254,26 +271,23 @@ def build_graph(index: Index, answer):
         )
         return {"result": result.model_dump()}
 
-    graph = StateGraph(Estado)
-    graph.add_node("recuperar", retrieve)
-    graph.add_node("responder", compose)
-    graph.add_node("redirigir", redirect)
-    graph.add_node("inventario", inventory)
-    graph.add_conditional_edges(START, route, {
-        "recuperar": "recuperar", "redirigir": "redirigir", "inventario": "inventario",
-    })
-    graph.add_edge("redirigir", END)
-    graph.add_edge("inventario", END)
-    graph.add_edge("recuperar", "responder")
-    graph.add_edge("responder", END)
-    return graph.compile()
+    class QueryPipeline:
+        def invoke(self, state: Estado) -> Estado:
+            target = route(state)
+            if target == "inventario":
+                return inventory(state)
+            if target == "redirigir":
+                return redirect(state)
+            return compose(state | retrieve(state))
+
+    return QueryPipeline()
 
 
 def create_app(index: Index | None = None, answer=None) -> FastAPI:
     @asynccontextmanager
     async def lifespan(application: FastAPI):
         if index is not None and answer is not None:
-            application.state.graph = build_graph(index, answer)
+            application.state.query = build_query_pipeline(index, answer)
             yield
             return
         with httpx.Client(timeout=120) as session:
@@ -287,7 +301,7 @@ def create_app(index: Index | None = None, answer=None) -> FastAPI:
                 dense = DenseIndex.local(client, allow_sparse_fallback=automatic) if prepared or mode == "1" else None
                 index_adapter = Index(client, alias=alias, dense=dense)
                 event("arranque", revision=published_collection(client, alias), hibrida=dense is not None)
-                application.state.graph = build_graph(index_adapter, providers.answer)
+                application.state.query = build_query_pipeline(index_adapter, providers.answer)
                 yield
             finally:
                 client.close()
@@ -308,7 +322,7 @@ def create_app(index: Index | None = None, answer=None) -> FastAPI:
     def query(body: Consulta, request: Request) -> dict:
         try:
             with measure("consulta"):
-                result = request.app.state.graph.invoke({"pregunta": body.pregunta})["result"]
+                result = request.app.state.query.invoke({"pregunta": body.pregunta})["result"]
             event("resultado", estado=result["estado"], pasajes=len(result["pasajes_recuperados"]))
             return result
         except (IndexUnavailable, DenseUnavailable) as exc:

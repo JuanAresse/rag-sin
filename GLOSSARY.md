@@ -1,6 +1,6 @@
 # RAG de normativa de Santa Fe
 
-El asistente permite consultar la normativa publicada en el Sistema de Información de Normativa (SIN) y rastrear la evidencia que sustenta la respuesta. El [glosario de Django](docs/glosario-django.md) conserva las definiciones del corpus anterior.
+El asistente permite consultar la normativa publicada en el Sistema de Información de Normativa (SIN) y rastrear la evidencia que sustenta la respuesta.
 
 ## Lenguaje
 

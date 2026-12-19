@@ -1,12 +1,12 @@
 """Score the two saved DeepSeek extractions against the published scans."""
 
 import argparse
-from collections import Counter
-from hashlib import sha256
 import json
-from pathlib import Path
 import re
 import unicodedata
+from collections import Counter
+from hashlib import sha256
+from pathlib import Path
 from xml.etree import ElementTree
 
 from auditar_celdas_ley_12705 import digits, read

@@ -1,22 +1,21 @@
+import json
+import sys
 from collections import defaultdict
 from contextlib import closing
-import json
 from pathlib import Path
 from statistics import quantiles
-import sys
 from time import perf_counter
 
 from qdrant_client import QdrantClient
 
 sys.path.insert(0, str(Path.cwd()))
 from rag_sin.corpus import read_json, write_atomic
-from rag_sin.dense import DenseIndex, MODEL
+from rag_sin.dense import MODEL, DenseIndex
 from rag_sin.index import Index
 from scripts.evaluar_lote_ampliado_sin import score_anchors
 from scripts.evaluar_tanda_05_sin import canonical, cases, legacy_anchors
 from scripts.publicar_cierre_adjuntos_sin import OUTPUT
 from scripts.publicar_tanda_05_sin import DATABASE
-
 
 RESERVED = Path("docs/datos/evaluacion-hibrida-sin.json")
 CONTRAST = Path("docs/datos/evaluacion-hibrida-ajuste-sin.json")

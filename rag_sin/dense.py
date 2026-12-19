@@ -1,10 +1,8 @@
-from collections import Counter
+import re
 from collections.abc import Callable, Iterable
 from functools import partial
-import re
 
 from qdrant_client import QdrantClient, models
-
 
 MODEL = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 RERANK_MODEL = "BAAI/bge-reranker-v2-m3-int8"
@@ -76,13 +74,14 @@ class DenseIndex:
             existing = self.client.retrieve(collection, [point.id for point in points],
                                             with_payload=False, with_vectors=False) if points else []
             completed = {point.id for point in existing}
-            missing = [point for point in points if point.id not in completed]
+            missing = [(point, point.payload) for point in points
+                       if point.id not in completed and point.payload is not None]
             if missing:
-                vectors = self.embed(_embedding_text(point.payload) for point in missing)
+                vectors = self.embed(_embedding_text(payload) for _, payload in missing)
                 batch = [models.PointStruct(
                     id=point.id, vector=list(map(float, vector)),
-                    payload={key: point.payload[key] for key in FILTER_FIELDS if key in point.payload},
-                ) for point, vector in zip(missing, vectors, strict=True)]
+                    payload={key: payload[key] for key in FILTER_FIELDS if key in payload},
+                ) for (point, payload), vector in zip(missing, vectors, strict=True)]
                 self.client.upsert(collection, batch, wait=True)
             if offset is None:
                 break
@@ -105,15 +104,16 @@ class DenseIndex:
             raise DenseUnavailable("La revisión publicada requiere preparar su colección densa")
         hits = self.client.query_points(ready, query=vector, query_filter=filters, limit=limit,
                                         with_payload=False).points
-        scores = Counter()
+        scores: dict[str, float] = {}
         for ranking in (sparse, hits):
             for rank, point in enumerate(ranking, 1):
-                scores[point.id] += 1 / (RRF_K + rank)
-        ranked = [point_id for point_id, _ in scores.most_common()]
-        points = {point.id: point for point in sparse}
+                point_id = str(point.id)
+                scores[point_id] = scores.get(point_id, 0.0) + 1 / (RRF_K + rank)
+        ranked = [point_id for point_id, _ in sorted(scores.items(), key=lambda item: item[1], reverse=True)]
+        points = {str(point.id): point for point in sparse}
         missing = [point_id for point_id in ranked if point_id not in points]
         if missing:
-            points.update({point.id: point for point in self.client.retrieve(source, missing, with_payload=True)})
+            points.update({str(point.id): point for point in self.client.retrieve(source, missing, with_payload=True)})
         if not all(point_id in points for point_id in ranked):
             raise DenseUnavailable("La colección densa contiene pasajes ajenos a la revisión publicada")
         return [points[point_id] for point_id in ranked]

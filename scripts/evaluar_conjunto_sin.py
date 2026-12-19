@@ -1,13 +1,13 @@
 import argparse
-from collections import Counter
-from contextlib import closing
-from concurrent.futures import ThreadPoolExecutor
 import json
 import os
-from pathlib import Path
 import re
-from statistics import quantiles
 import sys
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing
+from pathlib import Path
+from statistics import quantiles
 from time import perf_counter
 
 import httpx

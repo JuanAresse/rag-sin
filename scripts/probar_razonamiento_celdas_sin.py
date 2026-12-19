@@ -1,14 +1,14 @@
 """Compara ambos modos de DeepSeek con importes ya cotejados visualmente."""
 
 import base64
+import json
+import re
+import sys
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
 from io import BytesIO
-import json
 from pathlib import Path
-import re
-import sys
 from time import perf_counter
 
 import httpx
@@ -19,7 +19,6 @@ from rag_sin.corpus import manifest, read_json, render_page, write_atomic
 from rag_sin.providers import FLASH, ProviderError, Providers
 from scripts.cotejo_local_cierre_sin import number
 from scripts.publicar_cierre_adjuntos_sin import MANIFEST, OUTPUT
-
 
 PROMPT = (
     "En la imagen de una página de un PDF oficial, leé las celdas que se piden por su fila y columna. "

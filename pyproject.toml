@@ -5,7 +5,6 @@ requires-python = ">=3.11"
 dependencies = [
     "fastapi>=0.115,<1",
     "httpx>=0.28,<1",
-    "langgraph>=1,<2",
     "pypdf>=5,<7",
     "pillow>=11,<14",
     "pdfplumber>=0.11,<0.12",
@@ -16,6 +15,7 @@ dependencies = [
 [project.optional-dependencies]
 hybrid = ["fastembed>=0.10,<0.11"]
 test = ["pytest>=8,<10"]
+quality = ["mypy>=2.5,<3", "pytest-cov>=7.1,<8", "ruff>=0.17,<1"]
 
 [build-system]
 requires = ["setuptools>=68"]
@@ -25,7 +25,31 @@ build-backend = "setuptools.build_meta"
 packages = ["rag_sin"]
 
 [tool.setuptools.package-data]
-rag_sin = ["web/*"]
+rag_sin = ["web/*", "prompts/*.txt"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = [".venv", ".data", "tmp", ".pytest_cache"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.11"
+files = ["rag_sin"]
+ignore_missing_imports = true
+warn_unused_configs = true
+
+[tool.coverage.run]
+source = ["rag_sin"]
+
+[tool.coverage.report]
+fail_under = 80
+show_missing = true
+skip_covered = true
+exclude_lines = ["pragma: no cover", "if __name__ == .__main__.:"]

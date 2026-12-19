@@ -1,20 +1,20 @@
 """Publish a revision derived from the frozen corpus and additional PDF reviews."""
 
 import argparse
-from contextlib import closing
-from dataclasses import fields
 import gzip
-from hashlib import sha256
 import json
-from pathlib import Path
 import re
 import sys
+from contextlib import closing
+from dataclasses import fields
+from hashlib import sha256
+from pathlib import Path
 
 from qdrant_client import QdrantClient, models
 
 sys.path.insert(0, str(Path.cwd()))
 from rag_sin.corpus import IndexedDocument, Passage, read_json, write_atomic
-from rag_sin.dense import DenseIndex, LAYOUT, MODEL
+from rag_sin.dense import LAYOUT, MODEL, DenseIndex
 from rag_sin.index import Index, published_collection
 from scripts.corregir_planillas_ley_12705 import load_table
 

@@ -1,11 +1,11 @@
 """Apply corrections confirmed by inspecting the original PDF rows."""
 
+import json
+import sys
 from collections import defaultdict
 from hashlib import sha256
 from html import escape
-import json
 from pathlib import Path
-import sys
 
 sys.path.insert(0, str(Path.cwd()))
 from rag_sin.corpus import cache_path, manifest, read_json, write_atomic

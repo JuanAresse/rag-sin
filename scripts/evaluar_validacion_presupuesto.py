@@ -6,7 +6,7 @@ import sys
 from collections import Counter
 from contextlib import closing
 from pathlib import Path
-from statistics import quantiles, median
+from statistics import median, quantiles
 from time import perf_counter
 
 import httpx

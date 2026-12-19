@@ -18,13 +18,25 @@ Los volúmenes conservan el índice Qdrant, el índice local de preparación y e
 
 Nginx expone solamente la interfaz, la salud y las consultas en la dirección de loopback `127.0.0.1`. Configura límites por dirección IP (5 consultas/minuto con ráfaga de 2), globales (30/minuto con ráfaga de 5), y cuatro consultas concurrentes. Superar el límite devuelve HTTP 429. FastAPI y Qdrant permanecen en la red interna de Compose. El puerto local se puede cambiar con `SIN_PORT`.
 
-GitHub Actions comprueba pruebas, sintaxis de JavaScript, configuración Compose, construcción de imagen, arranque HTTP local e inventario real de 61 documentos a través del gateway. El flujo manual Release image permite distribuir una imagen etiquetada con el SHA del commit en GHCR. El despliegue local se construye con `docker compose build` y se inicia con `docker compose up -d`; las credenciales permanecen en el entorno local.
+GitHub Actions comprueba cobertura y calidad (`ruff`, `mypy`, suite con piso de 80 % de cobertura), sintaxis de JavaScript, configuración Compose (incluido el perfil de evaluación), construcción de imagen, arranque HTTP local e inventario real de 61 documentos a través del gateway. El flujo manual Release image distribuye una imagen etiquetada con el SHA del commit en GHCR. La imagen de ejecución corre como usuario no root, fija las imágenes base por digest y no incluye pruebas ni bancos de evaluación. El despliegue local se construye con `docker compose build` y se inicia con `docker compose up -d`; las credenciales permanecen en el entorno local.
 
 ## Evaluación final
 
-La configuración de entrega usa la revisión física `sin_judicial_fc6504b8a67a5cc9311bce2c`, MiniLM multilingüe, DeepSeek Flash sin razonamiento, recuperación multietapa y un máximo de cinco pasajes. El evaluador comprueba el banco y registra el commit limpio, sus huellas, el modelo, la revisión y resultados por categoría y habilidad.
+La configuración de entrega usa la revisión física `sin_judicial_fc6504b8a67a5cc9311bce2c`, MiniLM multilingüe, DeepSeek Flash sin razonamiento, recuperación multietapa y un máximo de cinco pasajes. El evaluador comprueba los bancos abiertos y registra el commit limpio, sus huellas, el modelo, la revisión y resultados por categoría y habilidad. Los límites de la evidencia están en el [informe final v3](evaluacion-final-v3-sin.md) y en el [resumen en inglés](en/evaluation.md).
 
-El evaluador se ejecuta desde un checkout de desarrollo independiente del arranque de la aplicación. El índice interno de Compose no se expone al host. Para reproducir la medición, preparar el índice local siguiendo [cierre del corpus](cierre-corpus-sin.md#reproducción-de-la-revisión) y [reproducción de recuperación](recuperacion-semantica-sin.md#reproducción). Esos pasos permiten reconstruir la revisión sin nuevas extracciones y replicar el servidor Qdrant de evaluación en `127.0.0.1:6335`. Usar una copia de trabajo dedicada para conservar los informes de publicación generados y dejar limpio el commit del código evaluado.
+### Un comando con el perfil Compose
+
+Con Docker, Python y un `.env` local con `DEEPSEEK_API_KEY`:
+
+```powershell
+python -X utf8 scripts/evaluar_final_compose_sin.py
+```
+
+El lanzador exige un árbol Git limpio, construye la imagen, inicia Qdrant y la tarea de inicialización del índice si hace falta, ejecuta el evaluador v3 dentro del perfil `eval` contra la red interna de Compose y deja la salida en `.data/cierre-sin/evaluacion-final-v3.json`. Los bancos y el repositorio se montan en solo lectura de datos para que la corrida use la copia exacta del checkout. La evaluación genera respuestas y auditorías reales contra DeepSeek, por lo que consume saldo del proveedor. El servicio `eval` no se inicia con `docker compose up` normal.
+
+### Reproducción manual heredada
+
+El evaluador también puede ejecutarse desde un checkout de desarrollo independiente del arranque de la aplicación. El índice interno de Compose no se expone al host. Para reproducir la medición, preparar el índice local siguiendo [cierre del corpus](cierre-corpus-sin.md#reproducción-de-la-revisión) y [reproducción de recuperación](recuperacion-semantica-sin.md#reproducción). Esos pasos permiten reconstruir la revisión sin nuevas extracciones y replicar el servidor Qdrant de evaluación en `127.0.0.1:6335`. Usar una copia de trabajo dedicada para conservar los informes de publicación generados y dejar limpio el commit del código evaluado.
 
 Con las dependencias Python instaladas, el servidor local de evaluación publicado y la clave del proveedor exportada a la variable de entorno `DEEPSEEK_API_KEY` (el archivo `.env` de Compose solo se carga automáticamente en Compose):
 
@@ -33,6 +45,6 @@ $env:HF_HUB_OFFLINE = '1'
 python -X utf8 scripts/evaluar_respuestas_sin.py --final --version-banco 3 --url http://127.0.0.1:6335 --workers 8 --output .data/cierre-sin/evaluacion-final-v3.json
 ```
 
-Ejecutar una sola evaluación por configuración congelada. Si se interrumpe, reanudar usando el mismo archivo, commit y parámetros. Registrar las métricas y publicar los fallos sin usar los casos reservados para ajustar el sistema. Los criterios del ticket #10 son 80/80 regresiones con evidencia completa, 34/40 respondibles finales con evidencia completa entre cinco pasajes y 19/20 insuficiencias correctamente identificadas. El informe también registra la corrección de las respuestas y las citas.
+Ejecutar una sola evaluación por configuración congelada. Si se interrumpe, reanudar usando el mismo archivo, commit y parámetros. Registrar las métricas y publicar los fallos sin usar los casos abiertos para ajustar el sistema como si fueran un holdout ciego. Los criterios del ticket #10 son 80/80 regresiones con evidencia completa, 34/40 respondibles finales con evidencia completa entre cinco pasajes y 19/20 insuficiencias correctamente identificadas. El informe también registra la corrección de las respuestas y las citas.
 
 Verificar que la configuración de generación y recuperación, revisión física del índice y presupuesto coincidan con el [informe final](evaluacion-final-v3-sin.md). El objetivo de entrega es el entorno local reproducible de portafolio.

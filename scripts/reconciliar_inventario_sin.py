@@ -1,17 +1,15 @@
 """Reúne fichas y adjuntos públicos del SIN con checkpoints por página y ficha."""
 
 import argparse
+import json
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
-import json
 from math import ceil
 from pathlib import Path
 from urllib.parse import parse_qs, urljoin, urlsplit
 
 from bs4 import BeautifulSoup
-
 from censo_sin import COUNT, ROOT, TYPES, fetch
-
 
 OUTPUT = Path(".data/reconciliacion-sin")
 CENSUS = Path("docs/datos/censo-sin-2026-12-09.json")

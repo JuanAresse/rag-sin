@@ -1,11 +1,11 @@
 """Compare cached OCR words with cells transcribed from the official scans."""
 
 import csv
+import json
+import re
 from hashlib import sha256
 from io import StringIO
-import json
 from pathlib import Path
-import re
 
 
 def read(path):

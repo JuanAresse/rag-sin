@@ -1,31 +1,47 @@
 """Prepara y publica el corpus de entrega con cifras respaldadas por cotejo."""
 
 import argparse
+import gzip
+import json
+import re
+import sys
 from collections import Counter, defaultdict
 from contextlib import closing
 from dataclasses import replace
-import gzip
 from hashlib import sha256
 from html import escape
-import json
 from pathlib import Path
-import re
-import sys
 from urllib.parse import parse_qs, urldefrag, urlparse
 
 from qdrant_client import QdrantClient, models
 
 sys.path.insert(0, str(Path.cwd()))
-from rag_sin.corpus import Document, IndexedDocument, cache_path, cached_deepseek_page, manifest, passages, read_json, table_heading, write_atomic
-from rag_sin.dense import DenseIndex, LAYOUT as DENSE_LAYOUT, MODEL
+from rag_sin.corpus import (
+    Document,
+    IndexedDocument,
+    cache_path,
+    cached_deepseek_page,
+    manifest,
+    passages,
+    read_json,
+    table_heading,
+    write_atomic,
+)
+from rag_sin.dense import LAYOUT as DENSE_LAYOUT
+from rag_sin.dense import MODEL, DenseIndex
 from rag_sin.index import Index, published_collection
 from scripts.corregir_planillas_ley_12705 import load_table, render_table
 from scripts.evaluar_lote_ampliado_sin import BUILD_INPUTS
-from scripts.preparar_cierre_adjuntos_sin import COTEJO_CIERRE, MARKER, NUMBER, NORMATIVE_HEADING_REFERENCE
+from scripts.preparar_cierre_adjuntos_sin import (
+    COTEJO_CIERRE,
+    MARKER,
+    NORMATIVE_HEADING_REFERENCE,
+    NUMBER,
+)
 from scripts.publicar_cierre_adjuntos_sin import CACHE, CANDIDATE_REPORT, MANIFEST
-from scripts.publicar_tanda_04_sin import OUTPUT as TANDA_04, documents_for_tanda, page_batches
+from scripts.publicar_tanda_04_sin import OUTPUT as TANDA_04
+from scripts.publicar_tanda_04_sin import documents_for_tanda, page_batches
 from scripts.publicar_tanda_05_sin import MANIFEST as TANDA_05
-
 
 DATA = Path("docs/datos")
 OUTPUT = Path(".data/cierre-sin")

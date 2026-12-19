@@ -48,10 +48,10 @@ Se registraron 171 afirmaciones exactas, 7 parciales; 197 citas exactas, 19 parc
 | ampliada-07 | Regresión con ancla recuperada y falsa abstención por lectura de un inciso. |
 | ampliada-09 | Regresión con plazo correcto y omisión del destinatario del trámite. |
 
-El auditor automático presenta discrepancias en algunos juicios de falsa abstención, especialmente cuando confunde la presencia del dato en la anotación esperada con su presencia en los pasajes realmente recuperados. Los resultados de recuperación provienen de la comparación reproducible de anclas y de las dos equivalencias registradas. No se cambió la configuración a partir de los resultados del banco reservado.
+El auditor automático presenta discrepancias en algunos juicios de falsa abstención, especialmente cuando confunde la presencia del dato en la anotación esperada con su presencia en los pasajes realmente recuperados. Los resultados de recuperación provienen de la comparación reproducible de anclas y de las dos equivalencias registradas. No se cambió la configuración a partir de los resultados del banco v1.
 
 ## Reproducción y conservación
 
-La salida completa [por caso, categoría y habilidad](datos/evaluacion-final-sin.json) registra preguntas, respuesta, citas y posiciones, configuración, modelos, latencia, consumo y errores. El protocolo se describe en [banco reservado](evaluacion-reservada/README.md) y los comandos en [operación](operacion-sin.md). Custodiar los casos reservados y las salidas que los revelan si el repositorio pasa de privado a público.
+La salida completa [por caso, categoría y habilidad](datos/evaluacion-final-sin.json) registra preguntas, respuesta, citas y posiciones, configuración, modelos, latencia, consumo y errores. El protocolo se describe en [bancos de evaluación abiertos](evaluacion-bancos/README.md) y los comandos en [operación](operacion-sin.md). El banco v1 y sus resultados se publican como benchmark abierto para regresión y comparación expuesta.
 
 Al concluir esta primera evaluación, el ticket #10 quedó activo por el umbral de recuperación no alcanzado y el alcance de despliegue vigente en ese momento. La [evaluación final v3](evaluacion-final-v3-sin.md) y la posterior decisión de entrega local actualizan el estado de cierre.

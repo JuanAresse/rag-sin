@@ -1,7 +1,7 @@
 from contextlib import closing
 
-from fastapi.testclient import TestClient
 import pytest
+from fastapi.testclient import TestClient
 from qdrant_client import QdrantClient
 
 from rag_sin import api

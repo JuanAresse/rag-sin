@@ -1,6 +1,6 @@
 # Evaluación de respuestas, citas y abstenciones del SIN
 
-El [ticket #7](https://github.com/JuanAresse/rag-sin/issues/7) evalúa el flujo completo desde `POST /consultas` sobre la colección física `sin_judicial_fc6504b8a67a5cc9311bce2c`, con la recuperación multietapa del [ticket #6](recuperacion-multietapa-sin.md). Se usaron las 80 regresiones, 41 consultas temáticas de desarrollo y 13 históricos de evidencia insuficiente. El banco final reservado se mantiene para su evaluación posterior.
+El [ticket #7](https://github.com/JuanAresse/rag-sin/issues/7) evalúa el flujo completo desde `POST /consultas` sobre la colección física `sin_judicial_fc6504b8a67a5cc9311bce2c`, con la recuperación multietapa del [ticket #6](recuperacion-multietapa-sin.md). Se usaron las 80 regresiones, 41 consultas temáticas de desarrollo y 13 históricos de evidencia insuficiente. Los bancos finales se publican como benchmark abierto en [evaluacion-bancos](evaluacion-bancos/README.md).
 
 ## Método
 

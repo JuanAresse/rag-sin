@@ -5,7 +5,6 @@ from pathlib import Path
 
 from rag_sin.corpus import Document, cache_path, passages, write_atomic
 
-
 DATA = Path(__file__).parents[1] / "docs" / "datos"
 
 

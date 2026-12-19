@@ -1,11 +1,11 @@
+import json
 from dataclasses import replace
 from hashlib import sha256
-import json
 from pathlib import Path
 
-from fastapi.testclient import TestClient
 import httpx
 import pytest
+from fastapi.testclient import TestClient
 from pypdf import PdfWriter
 from qdrant_client import QdrantClient
 
@@ -393,6 +393,7 @@ def test_inventory_filters_scan_status_and_named_norm(qdrant):
 
 def test_scan_detection_combines_tiles_and_marks_mixed_pages_unknown():
     from types import SimpleNamespace
+
     from rag_sin.corpus import _page_kind
 
     tiles = [

@@ -12,7 +12,7 @@ flowchart LR
     C --> S[Pasajes con artículo y página]
     S --> E[Vectores léxicos calculados localmente]
     E --> Q[Qdrant e índice activo]
-    U[Consulta en FastAPI] --> L{LangGraph decide la ruta}
+    U[Consulta en FastAPI] --> L{Pipeline explícito decide la ruta}
     L --> Q
     L --> I[Inventario del índice]
     L --> F[Mensaje de fuera de alcance]

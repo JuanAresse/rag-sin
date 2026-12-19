@@ -1,6 +1,11 @@
 from scripts import evaluar_respuestas_sin as evaluator
-from scripts.evaluar_respuestas_sin import audit_citations, cost_usd, development_bank, final_bank
-from scripts import verificar_banco_reservado_sin as verifier
+from scripts import verificar_bancos_evaluacion_sin as verifier
+from scripts.evaluar_respuestas_sin import (
+    audit_citations,
+    cost_usd,
+    development_bank,
+    final_bank,
+)
 
 
 def test_development_bank_preserves_all_historical_cases():

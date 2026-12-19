@@ -1,17 +1,17 @@
 from __future__ import annotations
 
 import argparse
+import json
+import os
+import re
+import sys
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
 from dataclasses import replace
 from hashlib import sha256
-import json
-import os
 from pathlib import Path
-import re
 from statistics import quantiles
-import sys
 from threading import Lock
 from time import perf_counter
 

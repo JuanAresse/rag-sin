@@ -1,15 +1,22 @@
-from contextlib import closing
 import json
-from pathlib import Path
 import sys
+from contextlib import closing
+from pathlib import Path
 
 from qdrant_client import QdrantClient
 
 sys.path.insert(0, str(Path.cwd()))
-from rag_sin.corpus import IndexedDocument, document_catalog, manifest, passages, read_json, write_atomic
+from rag_sin.corpus import (
+    IndexedDocument,
+    document_catalog,
+    manifest,
+    passages,
+    read_json,
+    write_atomic,
+)
 from rag_sin.index import Index
-from scripts.publicar_tanda_04_sin import CACHE, OUTPUT as TANDA_04, documents_for_tanda, page_batches
-
+from scripts.publicar_tanda_04_sin import CACHE, documents_for_tanda, page_batches
+from scripts.publicar_tanda_04_sin import OUTPUT as TANDA_04
 
 OUTPUT = Path(".data/sin-tanda-05")
 MANIFEST = Path("docs/datos/lote-sin-tanda-05.json")

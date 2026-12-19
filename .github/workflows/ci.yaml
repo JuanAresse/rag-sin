@@ -12,10 +12,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install -c deploy/constraints.txt '.[hybrid,test]'
-      - run: python -m pytest -q
+      - run: pip install -c deploy/constraints.txt '.[hybrid,test,quality]'
+      - run: ruff check .
+      - run: mypy
+      - run: python -m pytest -q --cov=rag_sin --cov-report=term-missing --cov-fail-under=80
       - run: node --check rag_sin/web/app.js
       - run: docker compose config --quiet
+      - run: docker compose --profile eval config --quiet
       - name: Verify local-only port bindings
         run: |
           docker compose config --format json | python -c "import json,sys; s=json.load(sys.stdin)['services']; ports=s['web']['ports']; assert len(ports) == 1 and ports[0]['host_ip'] == '127.0.0.1'; assert not any(service.get('ports') for name,service in s.items() if name != 'web')"

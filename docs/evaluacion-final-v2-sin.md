@@ -4,7 +4,7 @@
 
 La evaluación se congeló en el commit `1bf7e7b54796743e5e21f913288f05d9f6dc7f39`. Se mantuvo la colección física `sin_judicial_fc6504b8a67a5cc9311bce2c` con los 61 documentos y 4.961 pasajes. Se usó MiniLM multilingüe, Qdrant Server 1.16.3, Qdrant Client 1.20.0, DeepSeek Flash sin razonamiento y un presupuesto de cinco pasajes y cuatro búsquedas lógicas.
 
-El [banco v2](evaluacion-reservada/README.md) contiene 40 respondibles y 20 insuficiencias nuevas, de las cinco categorías SIN. Se congeló antes de comparar modificaciones de recuperación sobre las 80 regresiones y 41 casos temáticos de desarrollo. Su huella es `234944d625c242967c2994eccf93a5a0740c05b7ef2f3544f1b0462894ac0a74`. El banco anterior se conserva como referencia expuesta.
+El [banco v2](evaluacion-bancos/README.md) contiene 40 respondibles y 20 insuficiencias nuevas, de las cinco categorías SIN. Se congeló antes de comparar modificaciones de recuperación sobre las 80 regresiones y 41 casos temáticos de desarrollo. Su huella es `234944d625c242967c2994eccf93a5a0740c05b7ef2f3544f1b0462894ac0a74`. El banco anterior se conserva como referencia expuesta. Ambos bancos quedan publicados como benchmark abierto, por lo que las mediciones posteriores sobre v2 son comparaciones expuestas y no un holdout ciego.
 
 ## Resultado
 
@@ -45,6 +45,6 @@ En v2-50 y v2-51 la fuente normativa primaria sustenta la proposición pedida. S
 - [Evaluación independiente por caso, categoría y habilidad](datos/evaluacion-final-v2-sin.json).
 - [Comparación del banco inicial expuesto](datos/comparacion-banco-publicado-v2-sin.json).
 
-Con el commit congelado y el índice publicado, ejecutar `scripts/evaluar_respuestas_sin.py --final --version-banco 2` para la evaluación reservada y `python -m scripts.comparar_recuperacion_banco_publicado_sin --output RUTA` para la comparación de recuperación del banco inicial. Los resultados reservados se custodian en el repositorio privado. No se usaron para seleccionar cambios o medir repetidamente la configuración.
+Con el commit congelado y el índice publicado, ejecutar `scripts/evaluar_respuestas_sin.py --final --version-banco 2` para la evaluación del banco v2 y `python -m scripts.comparar_recuperacion_banco_publicado_sin --output RUTA` para la comparación de recuperación del banco inicial. Los bancos y resultados se publican como benchmark abierto en [evaluación abierta](evaluacion-bancos/README.md) y `docs/datos/`. No se usaron para seleccionar cambios o medir repetidamente la configuración durante el desarrollo de v2; cualquier repetición posterior es una comparación expuesta.
 
 Al concluir la evaluación v2 se alcanzó el objetivo de recuperación en el banco independiente; la cifra original de 33/40 con equivalencias y el control de contexto de las abstenciones quedaron documentados como limitaciones. La [evaluación final v3](evaluacion-final-v3-sin.md) registra la evaluación posterior de abstención y la entrega local reproducible definida para el portafolio.

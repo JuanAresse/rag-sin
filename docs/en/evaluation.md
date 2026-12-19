@@ -1,0 +1,42 @@
+# Evaluation summary (English)
+
+This is an English summary of the final evaluation. The Spanish documents [evaluación final v3](../evaluacion-final-v3-sin.md), [v2](../evaluacion-final-v2-sin.md), [v1](../evaluacion-final-sin.md) and [open evaluation banks](../evaluacion-bancos/README.md) contain the full protocol, per-case outputs, failures and adjudications.
+
+## What was evaluated
+
+The final configuration uses the physical Qdrant revision `sin_judicial_fc6504b8a67a5cc9311bce2c` (61 PDFs, 1,502 processed pages, 4,961 passages), multilingual MiniLM embeddings run locally with FastEmbed, lexical/dense fusion, structured filters, reranking and multi-stage retrieval with a five-passage budget and up to four logical searches. DeepSeek Flash without reasoning generates answers and also audits their completeness and claim/citation support. Citation provenance and equality with the physical Qdrant record are checked deterministically by the evaluator.
+
+The final v3 run audited 140 cases: 80 historical regression questions, the same 40 answerable questions from the v2 bank (already exposed), and 20 new insufficiency cases frozen before tuning the final generation configuration.
+
+## Final results
+
+| Acceptance metric | Result | Notes |
+| --- | ---: | --- |
+| Historical regression retrieval with complete top-5 evidence | **80/80** | Target 80/80 |
+| Answerable questions with complete top-5 evidence | **34/40** | Target 34/40; measured on the v2 bank, tuned before that bank was exposed |
+| Insufficiency decisions resolved correctly with fully supported context on the new v3 bank | **20/20** | Target 19/20; 18 pure abstentions + 2 partial answers with supported context |
+| Auditor judgments across the 140 cases | **137 correct / 2 partial / 1 incorrect** | Auditor is DeepSeek Flash, the same model family that generates |
+| Answerable responses judged complete and supported | **36/40** | Strict answer-completeness metric |
+| Claim support (auditor) | 215 exact / 5 partial | Separate from deterministic citation checks |
+| Citations (auditor) | 248 exact / 22 partial / 2 irrelevant | 0 provenance or index-record mismatches; citation validation against Qdrant is deterministic |
+| Temporal or figure errors flagged by the auditor | 0 | Individual completeness/support failures remain in the report |
+
+The report also documents individual failures, including a regression answer that omitted an incise about freight, answerable cases where the original/consolidated version or a second source page was missing, and two dictamen cases answered from a primary source but missing the annotated dictamen anchors.
+
+## Cost and latency: two different runs
+
+| Run | Conditions | API p50 / p95 | Registered variable cost |
+| --- | --- | ---: | ---: |
+| v2 normal evaluation | Frozen v2 configuration; no provider HTTP errors; three invalid audits retried | 1.299 s / 1.801 s | USD 0.118147 (generation + audit) |
+| v3 final evaluation | Mixed load and resume after provider rate limits and balance exhaustion; 424 provider calls, 144 failed attempts, 142 calls without usage data | 5.634 s / 11.934 s | USD 0.147073 (lower bound, not a complete cost) |
+
+The v3 latency is not directly comparable to the v2 run and is not presented as normal operating latency. The v3 registered cost excludes calls that returned no usage information. Generation and audit are tracked separately. The complete v2 normal-run figures are in the [v2 report](../evaluacion-final-v2-sin.md) and the v3 run details, including 17 HTTP 429, 15 HTTP 402, 110 HTTP 502 responses and two invalid audit schemas, are in the [v3 report](../evaluacion-final-v3-sin.md).
+
+## Explicit limitations
+
+- **The v3 answerable result is not a blind holdout.** The 40 answerable questions come from the v2 bank, which was adjusted and then exposed. The first blind answerable bank (v1, frozen before retrieval tuning) scored 31/40 with literal anchors and 33/40 after two documented documentary equivalences, below the 34/40 target. v3 adds 20 genuinely new independent insufficiency cases, but there is **no final blind holdout of answerable questions**. The v2/v3 answerable figures are exposed comparisons.
+- **The auditor is the same model.** DeepSeek Flash both generates and audits; there is no independent human adjudication or second-model agreement study in the final v3 run. Deterministic provenance and citation ID/page checks are independent of the model, while the semantic support judgment is not.
+- **The v3 run was degraded.** Provider failures and interruptions produced 144 failed attempts and 142 calls without usage data. The registered cost is a lower bound and the latency is not comparable with a clean run. A clean run was not fabricated or claimed after the final benchmark was already exposed.
+- **The benchmark is now open.** The v1, v2 and v3 banks are published in [docs/evaluacion-bancos](../evaluacion-bancos/README.md) for reproducibility and regression. They are no longer hidden holdout data; future improvements require new unseen cases.
+- **Retrieval rules are domain-specific.** The explicit vocabulary and query patterns in `rag_sin/domain_rules.py` target this bounded corpus of Santa Fe legal and budget documents. The inferred article identifier is a location aid, not an authoritative parser output; the final answer relies on passage text, title and physical page.
+- **Reproducing the evaluation costs provider calls.** The frozen command verifies the benchmarks offline first, but generated answers and audits call DeepSeek and require an API key and balance.

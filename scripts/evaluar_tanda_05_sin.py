@@ -1,11 +1,11 @@
 import argparse
+import json
+import re
+import sys
 from collections import Counter
 from contextlib import closing
-import json
 from pathlib import Path
-import re
 from statistics import quantiles
-import sys
 from time import perf_counter
 
 from qdrant_client import QdrantClient

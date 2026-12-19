@@ -1,23 +1,30 @@
 """Compare development retrieval methods on the same published SIN revision."""
 
 import argparse
+import json
+import re
+import sys
 from collections import defaultdict
 from contextlib import closing
 from hashlib import sha256
 from importlib.metadata import version
-import json
-import re
 from pathlib import Path
 from statistics import quantiles
-import sys
 from time import perf_counter
 
 from qdrant_client import QdrantClient
 
 sys.path.insert(0, str(Path.cwd()))
 from rag_sin.corpus import read_json, write_atomic
-from rag_sin.dense import DenseIndex, LAYOUT, MODEL, RERANK_MODEL, local_semantic_ranker
-from rag_sin.index import Index, published_collection, search_vectors, CANDIDATE_LIMIT, SEMANTIC_RERANK_LIMIT, sparse_candidates
+from rag_sin.dense import LAYOUT, MODEL, RERANK_MODEL, DenseIndex, local_semantic_ranker
+from rag_sin.index import (
+    CANDIDATE_LIMIT,
+    SEMANTIC_RERANK_LIMIT,
+    Index,
+    published_collection,
+    search_vectors,
+    sparse_candidates,
+)
 from scripts.evaluar_tanda_05_sin import canonical
 
 DATA = Path("docs/datos")

@@ -1,14 +1,14 @@
 from __future__ import annotations
 
+import json
+import re
+import subprocess
 from collections import Counter
 from dataclasses import asdict, dataclass
 from hashlib import sha256
 from html.parser import HTMLParser
-import json
 from io import BytesIO
 from pathlib import Path
-import re
-import subprocess
 from tempfile import TemporaryDirectory
 from time import perf_counter
 from urllib.parse import urldefrag
@@ -199,7 +199,8 @@ def _has_content(data: dict) -> bool:
 
 def _verified_blank(image: bytes) -> bool:
     with Image.open(BytesIO(image)) as source:
-        return source.convert("L").getextrema()[0] >= 250
+        extrema = source.convert("L").getextrema()
+        return isinstance(extrema[0], (int, float)) and extrema[0] >= 250
 
 
 def cached_deepseek_page(

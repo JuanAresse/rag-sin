@@ -3,9 +3,12 @@
 .data
 tmp
 .pytest_cache
+.mypy_cache
+.ruff_cache
+.coverage
 __pycache__
 .env
-docs/evaluacion-reservada
+docs/evaluacion-bancos
 docs/datos/evaluacion-final-sin.json
 docs/datos/revision-evaluacion-final-sin.json
 docs/datos/evaluacion-final-v2-sin.json

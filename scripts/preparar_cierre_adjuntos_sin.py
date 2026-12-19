@@ -1,19 +1,31 @@
 """Prepara copias de DeepSeek para publicar las tablas con su estado de cotejo."""
 
 import argparse
+import json
+import re
+import sys
 from collections import Counter
 from hashlib import sha256
 from html import escape
-import json
 from pathlib import Path
-import re
-import sys
 
 sys.path.insert(0, str(Path.cwd()))
-from rag_sin.corpus import cached_deepseek_page, cache_path, manifest, read_json, table_heading, write_atomic
+from rag_sin.corpus import (
+    cache_path,
+    cached_deepseek_page,
+    manifest,
+    read_json,
+    table_heading,
+    write_atomic,
+)
 from scripts.corregir_planillas_ley_12705 import load_table, render_table
-from scripts.publicar_cierre_adjuntos_sin import CACHE, MANIFEST, OUTPUT, REVIEWED_CACHE, UNCHECKED_CACHE
-
+from scripts.publicar_cierre_adjuntos_sin import (
+    CACHE,
+    MANIFEST,
+    OUTPUT,
+    REVIEWED_CACHE,
+    UNCHECKED_CACHE,
+)
 
 NUMBER = re.compile(r"\d[ \d.,]*\d|\d")
 MARKER = "[cifra pendiente de cotejo]"

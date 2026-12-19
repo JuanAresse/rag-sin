@@ -1,13 +1,20 @@
-FROM python:3.11-slim
+FROM python:3.11-slim@sha256:d53230baf257e695b3d3096b8bfe47bb24ebde171eb74b9d3c5164cf017849cf
+
+ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 PIP_NO_CACHE_DIR=1
 WORKDIR /app
-ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
-COPY pyproject.toml ./
-COPY rag_sin ./rag_sin
-COPY deploy/constraints.txt ./constraints.txt
-RUN pip install --no-cache-dir -c constraints.txt '.[hybrid,test]'
-COPY scripts ./scripts
-COPY docs/datos ./docs/datos
-COPY tests ./tests
-RUN mkdir -p .data/fastembed
+
+RUN groupadd --gid 10001 app \
+    && useradd --uid 10001 --gid app --no-create-home --shell /usr/sbin/nologin app
+
+COPY --chown=app:app pyproject.toml ./
+COPY --chown=app:app rag_sin ./rag_sin
+COPY --chown=app:app deploy/constraints.txt ./constraints.txt
+RUN pip install --no-cache-dir -c constraints.txt '.[hybrid]'
+
+COPY --chown=app:app scripts ./scripts
+COPY --chown=app:app docs/datos ./docs/datos
+RUN mkdir -p .data/fastembed .data/cierre-sin && chown -R app:app .data
+
+USER app
 EXPOSE 8000
 CMD ["uvicorn", "rag_sin.api:app", "--host", "0.0.0.0", "--port", "8000"]

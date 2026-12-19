@@ -1,14 +1,14 @@
 """Cross-check DeepSeek table cells against independent OCR coordinates."""
 
+import json
+import re
+import sys
+import unicodedata
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from hashlib import sha256
 from html.parser import HTMLParser
-import json
 from pathlib import Path
-import re
-import sys
-import unicodedata
 
 sys.path.insert(0, str(Path.cwd()))
 from rag_sin.corpus import Document, cache_path, read_json, write_atomic

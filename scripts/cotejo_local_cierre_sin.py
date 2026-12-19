@@ -1,14 +1,14 @@
 """Compara celdas de DeepSeek con Tesseract y prepara una revisión por excepción."""
 
 import argparse
-from collections import Counter
 import csv
-from hashlib import sha256
 import json
-from pathlib import Path
 import re
 import subprocess
 import sys
+from collections import Counter
+from hashlib import sha256
+from pathlib import Path
 
 from PIL import Image
 

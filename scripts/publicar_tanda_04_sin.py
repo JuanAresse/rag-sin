@@ -1,22 +1,27 @@
 import argparse
-from contextlib import closing
-from dataclasses import replace
 import json
 import os
-from pathlib import Path
 import sys
+from contextlib import closing
+from dataclasses import replace
+from pathlib import Path
 
 import httpx
 from qdrant_client import QdrantClient
 
 sys.path.insert(0, str(Path.cwd()))
 from rag_sin.corpus import (
-    IndexedDocument, cached_deepseek_page, ingest, manifest, passages, read_json, write_atomic,
+    IndexedDocument,
+    cached_deepseek_page,
+    ingest,
+    manifest,
+    passages,
+    read_json,
+    write_atomic,
 )
 from rag_sin.index import Index
 from rag_sin.providers import Providers
 from scripts.evaluar_lote_ampliado_sin import BUILD_INPUTS
-
 
 BASE = Path(".data/sin-tanda-04")
 OUTPUT = BASE / "deepseek"

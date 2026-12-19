@@ -14,7 +14,6 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from bs4 import BeautifulSoup
 
-
 ROOT = "https://www.santafe.gov.ar/normativa/"
 TYPES = {"1": "Leyes", "2": "Decretos", "4": "Disposiciones", "5": "Resoluciones", "6": "Dictámenes"}
 COUNT = re.compile(r"La consulta ha arrojado\s+([\d.]+)\s+resultados?\b", re.IGNORECASE)

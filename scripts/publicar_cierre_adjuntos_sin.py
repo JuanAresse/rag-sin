@@ -1,22 +1,31 @@
 """Completa los adjuntos de las fichas ya seleccionadas para el portafolio."""
 
 import argparse
+import json
+import sys
 from collections import defaultdict
 from contextlib import closing
 from dataclasses import replace
 from hashlib import sha256
-import json
 from pathlib import Path
-import sys
 
 from qdrant_client import QdrantClient
 
 sys.path.insert(0, str(Path.cwd()))
-from rag_sin.corpus import IndexedDocument, cache_path, document_catalog, manifest, passages, read_json, write_atomic
+from rag_sin.corpus import (
+    IndexedDocument,
+    cache_path,
+    document_catalog,
+    manifest,
+    passages,
+    read_json,
+    write_atomic,
+)
 from rag_sin.index import Index
 from scripts.publicar_tanda_04_sin import CACHE, documents_for_tanda, page_batches
-from scripts.publicar_tanda_05_sin import DATABASE, MANIFEST as TANDA_05_MANIFEST, OUTPUT as TANDA_05
-
+from scripts.publicar_tanda_05_sin import DATABASE
+from scripts.publicar_tanda_05_sin import MANIFEST as TANDA_05_MANIFEST
+from scripts.publicar_tanda_05_sin import OUTPUT as TANDA_05
 
 MANIFEST = Path("docs/datos/lote-completar-adjuntos-sin.json")
 OUTPUT = Path(".data/sin-completar-adjuntos")

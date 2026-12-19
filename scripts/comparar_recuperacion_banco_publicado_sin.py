@@ -1,19 +1,26 @@
 """Repeat retrieval on the published v1 benchmark as an exposed comparison."""
 import argparse
-from contextlib import closing
 import json
-from pathlib import Path
 import subprocess
+from contextlib import closing
+from pathlib import Path
 from statistics import quantiles
 from time import perf_counter
 
 from qdrant_client import QdrantClient
 
 from rag_sin.corpus import read_json, write_atomic
-from rag_sin.dense import DenseIndex, MODEL
+from rag_sin.dense import MODEL, DenseIndex
 from rag_sin.index import Index, published_collection
-from scripts.evaluar_recuperacion_sin import ALIAS, DATABASE, digest, rank_evidence, verify_provenance
-from scripts.verificar_banco_reservado_sin import RESERVED, main as verify
+from scripts.evaluar_recuperacion_sin import (
+    ALIAS,
+    DATABASE,
+    digest,
+    rank_evidence,
+    verify_provenance,
+)
+from scripts.verificar_bancos_evaluacion_sin import BANKS
+from scripts.verificar_bancos_evaluacion_sin import main as verify
 
 
 def main():
@@ -26,7 +33,7 @@ def main():
         parser.error("La comparación exige una revisión Git limpia")
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     verify(1)
-    bank = RESERVED / "banco-final.json"
+    bank = BANKS / "banco-final.json"
     cases = [c for c in read_json(bank)["casos"] if c["resultado_esperado"] == "respuesta_con_evidencia"]
     connection = QdrantClient(url=args.url, timeout=120) if args.url else QdrantClient(path=str(args.database))
     with closing(connection) as client:

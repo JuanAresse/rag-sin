@@ -1,18 +1,18 @@
 """Audit development answers through POST /consultas on a fixed index revision."""
 import argparse
+import json
+import os
+import subprocess
+import sys
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from contextlib import closing
 from copy import deepcopy
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from hashlib import sha256
 from importlib.metadata import version
-import json
-import os
 from pathlib import Path
 from statistics import median, quantiles
-import sys
-import subprocess
 from time import perf_counter
 from typing import Literal
 
@@ -22,13 +22,22 @@ from pydantic import BaseModel
 from qdrant_client import QdrantClient
 
 sys.path.insert(0, str(Path.cwd()))
-from rag_sin.api import create_app, Cita
+from rag_sin.api import Cita, create_app
 from rag_sin.corpus import read_json, write_atomic
-from rag_sin.dense import DenseIndex, MODEL
+from rag_sin.dense import MODEL, DenseIndex
 from rag_sin.index import Index, published_collection
 from rag_sin.providers import FLASH, Providers
 from scripts.evaluar_recuperacion_sin import (
-    ALIAS, BANKS, DATA, DATABASE, DEVELOPMENT, ANNOTATIONS, development_cases, digest, family, rank_evidence,
+    ALIAS,
+    ANNOTATIONS,
+    BANKS,
+    DATA,
+    DATABASE,
+    DEVELOPMENT,
+    development_cases,
+    digest,
+    family,
+    rank_evidence,
 )
 
 
@@ -62,17 +71,17 @@ def development_bank():
 
 
 def final_bank(version=3):
-    from scripts.verificar_banco_reservado_sin import main as verify
+    from scripts.verificar_bancos_evaluacion_sin import main as verify
     verify(version)
     yield from (entry for entry in development_cases() if entry[0] == 'regresion')
     if version == 3:
         verify(2)
-        previous = read_json(Path('docs/evaluacion-reservada/banco-final-v2.json'))
+        previous = read_json(Path('docs/evaluacion-bancos/banco-final-v2.json'))
         for case in previous['casos']:
             if case['resultado_esperado'] == 'respuesta_con_evidencia':
                 yield 'final', case, {}
     suffix = '' if version == 1 else f'-v{version}'
-    bank = read_json(Path(f'docs/evaluacion-reservada/banco-final{suffix}.json'))
+    bank = read_json(Path(f'docs/evaluacion-bancos/banco-final{suffix}.json'))
     for case in bank['casos']:
         group = 'insuficiencia' if case['resultado_esperado'] == 'evidencia_insuficiente' else 'final'
         yield group, case, {}
@@ -148,7 +157,7 @@ def judge(provider, case, change, group, result):
                               {'role': 'user', 'content': json.dumps(payload, ensure_ascii=False)}], 3500)
     audit = Audit.model_validate(raw)
     if len(audit.afirmaciones) != len(result['afirmaciones']) or any(
-        len(a.citas) != len(c['citas']) for a, c in zip(audit.afirmaciones, result['afirmaciones'])
+        len(a.citas) != len(c['citas']) for a, c in zip(audit.afirmaciones, result['afirmaciones'], strict=False)
     ):
         raise ValueError('El auditor omitió afirmaciones o citas')
     return audit.model_dump()
@@ -237,7 +246,7 @@ def apply_review(row, review):
         raise ValueError(f"La revisión no corresponde a la respuesta de {row['id']}")
     audit = Audit.model_validate(review['auditoria']).model_dump()
     if len(audit['afirmaciones']) != len(row['respuesta']['afirmaciones']) or any(
-        len(a['citas']) != len(c['citas']) for a, c in zip(audit['afirmaciones'], row['respuesta']['afirmaciones'])
+        len(a['citas']) != len(c['citas']) for a, c in zip(audit['afirmaciones'], row['respuesta']['afirmaciones'], strict=False)
     ):
         raise ValueError(f"Revisión incompleta: {row['id']}")
     row.setdefault('auditoria_modelo', row['auditoria'])
@@ -284,9 +293,14 @@ def main():
         parser.error('El banco independiente v3 exige evaluar también regresiones y respondibles')
     frozen_commit = None
     if args.final:
-        if subprocess.check_output(['git', 'status', '--porcelain'], text=True).strip():
-            parser.error('La evaluación final requiere una revisión Git limpia y congelada')
-        frozen_commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+        try:
+            if subprocess.check_output(['git', 'status', '--porcelain'], text=True).strip():
+                parser.error('La evaluación final requiere una revisión Git limpia y congelada')
+            frozen_commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+        except FileNotFoundError:
+            frozen_commit = os.getenv('SIN_EVAL_COMMIT', '').strip()
+            if not frozen_commit:
+                parser.error('Sin git disponible, definir SIN_EVAL_COMMIT con el commit congelado')
     entries = list(final_bank(args.version_banco) if args.final else development_bank())
     if args.solo_insuficiencias:
         entries = [entry for entry in entries if entry[0] == 'insuficiencia']
@@ -302,7 +316,7 @@ def main():
         catalog = {item['documento']: item for item in index.documents()}
         index.search_multistage('Normativa de Santa Fe')
         meta = {'coleccion': physical, 'alias': args.alias, 'embedding': MODEL, 'modelo': FLASH,
-                'auditor': FLASH, 'inicio_utc': datetime.now(timezone.utc).isoformat(), 'workers': args.workers,
+                'auditor': FLASH, 'inicio_utc': datetime.now(UTC).isoformat(), 'workers': args.workers,
                 'solo_insuficiencias': args.solo_insuficiencias,
                 'tarifas_usd_millon': list(args.rates), 'bancos_sha256': {p.name: digest(p) for p in (DEVELOPMENT, ANNOTATIONS, *(DATA / f for f in BANKS))}}
         if args.final:
@@ -314,11 +328,11 @@ def main():
                         respondibles_expuestos=True,
                         configuracion={'modelo': FLASH, 'embedding': MODEL, 'hibrida': True,
                                        'descomposicion': True, 'relaciones': True, 'busqueda_adicional': True},
-                        dependencias={name: version(name) for name in ('fastapi', 'langgraph', 'qdrant-client', 'fastembed', 'httpx')},
+                        dependencias={name: version(name) for name in ('fastapi', 'qdrant-client', 'fastembed', 'httpx')},
                         qdrant_servidor=db.info().version if args.url else None,
-                        banco_final_sha256=digest(Path(f'docs/evaluacion-reservada/banco-final{suffix}.json')))
+                        banco_final_sha256=digest(Path(f'docs/evaluacion-bancos/banco-final{suffix}.json')))
             if args.version_banco == 3:
-                meta['banco_respondibles_sha256'] = digest(Path('docs/evaluacion-reservada/banco-final-v2.json'))
+                meta['banco_respondibles_sha256'] = digest(Path('docs/evaluacion-bancos/banco-final-v2.json'))
         rows = {}
         if args.output.exists():
             prior = read_json(args.output)

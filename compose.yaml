@@ -1,6 +1,6 @@
 services:
   qdrant:
-    image: qdrant/qdrant:v1.16.3
+    image: qdrant/qdrant:v1.16.3@sha256:0425e3e03e7fd9b3dc95c4214546afe19de2eb2e28ca621441a56663ac6e1f46
     restart: unless-stopped
     volumes:
       - qdrant-data:/qdrant/storage
@@ -39,7 +39,7 @@ services:
       timeout: 5s
       retries: 20
   web:
-    image: nginx:1.28-alpine
+    image: nginx:1.28-alpine@sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236
     restart: unless-stopped
     ports:
       - "127.0.0.1:${SIN_PORT:-8080}:8080"
@@ -49,6 +49,38 @@ services:
       api:
         condition: service_healthy
         restart: true
+  eval:
+    build: .
+    profiles: ["eval"]
+    working_dir: /repo
+    user: "${SIN_EVAL_UID:-0}:${SIN_EVAL_GID:-0}"
+    environment:
+      SIN_QDRANT_URL: http://qdrant:6333
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      SIN_EVAL_COMMIT: ${SIN_EVAL_COMMIT:-}
+    volumes:
+      - .:/repo
+      - model-cache:/repo/.data/fastembed
+      - ./.data/cierre-sin:/eval-out
+    depends_on:
+      qdrant:
+        condition: service_healthy
+      index:
+        condition: service_completed_successfully
+    command:
+      - python
+      - -X
+      - utf8
+      - scripts/evaluar_respuestas_sin.py
+      - --final
+      - --version-banco
+      - "3"
+      - --url
+      - http://qdrant:6333
+      - --workers
+      - "8"
+      - --output
+      - /eval-out/evaluacion-final-v3.json
 volumes:
   qdrant-data:
   model-cache:

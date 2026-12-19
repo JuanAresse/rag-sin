@@ -31,6 +31,6 @@ Las tarifas por token sirven para calcular el costo con el uso reportado por cad
 
 - La extracción convierte el PDF o la imagen en texto y estructuras citables.
 - El procesamiento normaliza los datos, reconstruye continuaciones, valida evidencia y crea fragmentos de búsqueda.
-- La vectorización densa genera un embedding para cada fragmento y cada consulta. Qdrant usa esos vectores para recuperar similitud semántica. La ruta léxica y los filtros complementan esa búsqueda con términos exactos, fechas e identificadores. El modelo visual y el modelo de embeddings pueden ser distintos. El ADR actual fija `text-embedding-3-small` para la referencia densa. [ADR de embeddings](adr/0004-embeddings-openai-como-referencia.md)
+- La vectorización densa genera un embedding para cada fragmento y cada consulta. Qdrant usa esos vectores para recuperar similitud semántica. La ruta léxica y los filtros complementan esa búsqueda con términos exactos, fechas e identificadores. El modelo visual y el modelo de embeddings pueden ser distintos. La entrega vigente usa MiniLM multilingüe con FastEmbed en forma local; la referencia inicial a OpenAI quedó reemplazada. [ADR de embeddings](adr/0004-embeddings-locales-fastembed.md)
 
 Esta investigación selecciona candidatos y define la comparación. Sus tiempos y tasas de error en el SIN quedan por medir.
