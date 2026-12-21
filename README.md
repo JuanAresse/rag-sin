@@ -107,7 +107,7 @@ mypy
 python -m pytest -q --cov=rag_sin --cov-fail-under=80
 ```
 
-The suite has 250 tests; CI enforces an 80% coverage floor, JavaScript syntax, Compose configuration and a real local stack smoke test through the gateway with the 61-document inventory.
+The suite has 266 tests; CI enforces an 80% coverage floor, JavaScript syntax, Compose configuration and a real local stack smoke test through the gateway with the 61-document inventory.
 
 ### MCP server for agents
 
@@ -121,6 +121,20 @@ docker build -f deploy/mcp.Dockerfile -t rag-sin-mcp:local .
 ```
 
 See the [MCP server guide](docs/mcp.md) for tools, client configuration JSON, environment variables, examples and limits, and [ADR 0009](docs/adr/0009-servidor-mcp-rag-sin.md). Publishing the package on PyPI/GHCR remains a pending handoff.
+
+### Observability (OTel GenAI)
+
+Tracing is opt-in with the `[otel]` extra and is a no-op without an OTLP endpoint or `SIN_OTEL_ENABLED=1`. Each query can emit an `invoke_agent rag-sin` root, `gen_ai.retrieval` with lexical/dense/fusion/rerank child spans, a `chat <model>` inference span, `rag_sin.validation`, and the judge inference span. By default traces contain no question, passages or answer; content capture is explicit opt-in (`SIN_OTEL_CAPTURE_CONTENT=1`).
+
+![Sanitized example trace tree](docs/traza-ejemplo-v4-sin.png)
+
+```sh
+python -X utf8 scripts/traza_ejemplo_sin.py
+docker compose --profile observability up -d otel-collector jaeger
+python -X utf8 scripts/traza_ejemplo_sin.py --otlp-endpoint http://127.0.0.1:4318
+```
+
+See the [observability guide](docs/observabilidad.md), the [sanitized example trace](docs/datos/traza-ejemplo-v4-sin.json) and [ADR 0010](docs/adr/0010-juez-independiente-y-otel-genai.md).
 
 ### Reproduce the final evaluation
 

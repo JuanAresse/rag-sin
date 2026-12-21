@@ -45,13 +45,27 @@ The evaluator audits with `rag_sin.juez.Juez`, decoupled from the generator and 
 - **Failure policy and retries**: an invalid judge schema or misaligned claim/citation lists is recorded as a case error (`ErrorJuez`, with `intentos` and `errores`). Holdout and the frozen final evaluation (`--final`) do not retry (0 retries by default; holdout allows a single attempt); dev/regression allows 1 retry by default and up to 2 with `--reintentos-juez N` (`MAX_REINTENTOS_JUEZ = 2`). Every attempt stays in `auditor[]` and is counted in `juez_intentos`; the summary aggregates `juez_intentos`, `juez_reintentos` and `juez_fallos`. `BudgetExceeded` is never retried and marks the run incomplete.
 - **Deterministic checks kept separate**: passage provenance (`procedencia`) and exact citation-to-physical-record matching (`citas_exactas_indice`) are unchanged and reported apart from the semantic judgment.
 
+## Observability (OpenTelemetry GenAI)
+
+Query tracing is opt-in through the `[otel]` extra (`opentelemetry-sdk` 1.46.1 and `opentelemetry-exporter-otlp` 1.46.1 pinned in `deploy/constraints.txt`). Without an OTLP endpoint or `SIN_OTEL_ENABLED=1` the instrumentation is a no-op and the SDK is not imported. When enabled it emits a root `invoke_agent rag-sin` span with `gen_ai.retrieval` (`gen_ai.operation.name=retrieval`, `gen_ai.retrieval.top_k=5`) and local child spans for lexical, dense, RRF fusion and rerank; a `chat <model>` inference span with model, tokens, finish reasons and `error.type`; a `rag_sin.validation` span for citation checks; and the judge inference span during audits. Traces follow OpenTelemetry GenAI semantic conventions v0.1.0 (release 2026-11-21, commit `d0e74ba`, dependent on semantic-conventions v1.45.0; schema URL `https://opentelemetry.io/schemas/semconv-genai-dev/0.1.0-dev`).
+
+By default no attribute contains the question, passages, answer, missing evidence or keys: only IDs, counts, hashed filters, durations, models, tokens and states. Content capture is explicit opt-in (`SIN_OTEL_CAPTURE_CONTENT=1`). The OTLP exporter uses HTTP/protobuf by default (gRPC optional) with a batch processor, so an unavailable collector never blocks a request.
+
+```sh
+python -X utf8 scripts/traza_ejemplo_sin.py
+docker compose --profile observability up -d otel-collector jaeger
+python -X utf8 scripts/traza_ejemplo_sin.py --otlp-endpoint http://127.0.0.1:4318
+```
+
+The reproducible sanitized example (fake provider, synthetic index, no network) is in [docs/datos/traza-ejemplo-v4-sin.json](../datos/traza-ejemplo-v4-sin.json) and [docs/traza-ejemplo-v4-sin.png](../traza-ejemplo-v4-sin.png). See the [observability guide](../observabilidad.md) (Spanish) and [ADR 0010](../adr/0010-juez-independiente-y-otel-genai.md) for the attribute mapping, environment variables and standard gaps (fusion, rerank, citation validation, abstention, claim support, structured retrieval filters and judge rubric).
+
 ## Security and delivery
 
 - Only nginx publishes a port, bound to `127.0.0.1`; FastAPI and Qdrant stay on the internal Compose network.
 - nginx enforces rate limits (5 requests/minute per IP with burst 2, 30/minute global with burst 5) and four concurrent queries. Excess requests receive HTTP 429.
 - The API key stays server-side in the local environment. The runtime image runs as a non-root user, pins base images by digest and does not include tests or evaluation banks.
 - `docker compose logs -f api` emits JSON events for startup, retrieval, generation and queries, including durations, revision, error class and token usage when the provider reports it. Questions and secrets are not logged.
-- CI installs pinned dependencies (including the `[mcp]` extra), runs `ruff`, `mypy`, the 250-test suite with an 80% coverage floor, JavaScript syntax checks, Compose validation and a real local stack smoke test through the gateway with the 61-document inventory. It also validates the optional `eval` Compose profile and builds the non-root MCP image.
+- CI installs pinned dependencies (including the `[mcp]` and `[otel]` extras), runs `ruff`, `mypy`, the 266-test suite with an 80% coverage floor, JavaScript syntax checks, Compose validation (including the `eval` and `observability` profiles) and a real local stack smoke test through the gateway with the 61-document inventory. It also validates the optional `eval` Compose profile and builds the non-root MCP image.
 - The manual *Release image* workflow builds and publishes the image tagged with the commit SHA to GHCR.
 
 ## Reproducing the evaluation

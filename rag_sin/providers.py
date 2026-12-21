@@ -17,6 +17,7 @@ import httpx
 from pydantic import BaseModel, Field, ValidationError
 
 from .contracts import Audit
+from .observabilidad import anotar_span, nombre_proveedor_genai, trazar
 from .telemetry import event
 
 FLASH = "deepseek-flash"
@@ -397,78 +398,93 @@ class ModelProvider:
 
     def _execute(self, etapa: str, messages: list[dict], limit: int) -> dict[str, Any]:
         model = self.generation_model if etapa in {"generacion", "extraccion"} else self.judge_model
-        self.budget.check()
-        started = perf_counter()
-        completion: _Completion | None = None
-        data: dict[str, Any] | None = None
-        error: str | None = None
-        try:
-            completion = self._request(etapa, model, messages, limit)
-            data = completion.data
-            if etapa == "auditoria":
-                try:
-                    data = Audit.model_validate(data).model_dump()
-                except (ValidationError, TypeError):
-                    raise _InvalidResponse(
-                        f"{self.label} devolvió una auditoría con formato inesperado", completion,
-                    ) from None
-        except _InvalidResponse as exc:
-            completion = exc.completion
-            error = str(exc)
-        except ProviderError as exc:
-            error = str(exc)
-        latency_ms = round((perf_counter() - started) * 1000, 3)
-        usage = completion.usage if completion else None
-        usage_opencode = completion.usage_opencode if completion else None
-        input_tokens, output_tokens, total_tokens = _token_counts(usage)
-        returned_model = completion.model if completion else None
-        cost_usd, cost_origen, rate_source, rate_date = self._cost(
-            usage, usage_opencode, returned_model, model,
-        )
-        record = CallRecord(
-            etapa=etapa,
-            proveedor=self.provider_name,
-            endpoint=self.endpoint,
-            modelo_solicitado=model,
-            modelo_devuelto=returned_model,
-            tokens_entrada=input_tokens,
-            tokens_salida=output_tokens,
-            tokens_total=total_tokens,
-            latencia_ms=latency_ms,
-            resultado="error" if error else "ok",
-            error=error,
-            usage=copy.deepcopy(usage),
-            usage_opencode=copy.deepcopy(usage_opencode),
-            costo_usd=cost_usd,
-            costo_origen=cost_origen,
-            tarifa_fuente=rate_source,
-            tarifa_fecha=rate_date,
-            finish_reason=completion.finish_reason if completion else None,
-            ajuste=completion.ajuste if completion else None,
-        )
-        with self._lock:
-            self.calls.append(record)
-        exceeded = self.budget.record(tokens=total_tokens, cost_usd=cost_usd)
-        event(
-            "proveedor",
-            etapa=etapa,
-            proveedor=self.provider_name,
-            modelo=returned_model or model,
-            tokens_entrada=input_tokens,
-            tokens_salida=output_tokens,
-            tokens_total=total_tokens,
-            latencia_ms=latency_ms,
-            resultado=record.resultado,
-            error=error,
-            costo_usd=cost_usd,
-        )
-        if error:
-            raise ProviderError(error) from None
-        if exceeded is not None:
-            raise BudgetExceeded(self.budget.message(exceeded))
-        if data is None:
-            raise ProviderError(f"{self.label} devolvió un formato inesperado")
-        return data
+        atributos = {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.provider.name": nombre_proveedor_genai(self.provider_name, model),
+            "gen_ai.request.model": model,
+            "gen_ai.output.type": "json",
+            "rag_sin.call.etapa": etapa,
+            "rag_sin.provider.adapter": self.provider_name,
+        }
+        with trazar(f"chat {model}", atributos, tipo="CLIENT") as span:
+            self.budget.check()
+            started = perf_counter()
+            completion: _Completion | None = None
+            data: dict[str, Any] | None = None
+            error: str | None = None
+            try:
+                completion = self._request(etapa, model, messages, limit)
+                data = completion.data
+                if etapa == "auditoria":
+                    try:
+                        data = Audit.model_validate(data).model_dump()
+                    except (ValidationError, TypeError):
+                        raise _InvalidResponse(
+                            f"{self.label} devolvió una auditoría con formato inesperado", completion,
+                        ) from None
+            except _InvalidResponse as exc:
+                completion = exc.completion
+                error = str(exc)
+            except ProviderError as exc:
+                error = str(exc)
+            latency_ms = round((perf_counter() - started) * 1000, 3)
+            usage = completion.usage if completion else None
+            usage_opencode = completion.usage_opencode if completion else None
+            input_tokens, output_tokens, total_tokens = _token_counts(usage)
+            returned_model = completion.model if completion else None
+            cost_usd, cost_origen, rate_source, rate_date = self._cost(
+                usage, usage_opencode, returned_model, model,
+            )
+            record = CallRecord(
+                etapa=etapa,
+                proveedor=self.provider_name,
+                endpoint=self.endpoint,
+                modelo_solicitado=model,
+                modelo_devuelto=returned_model,
+                tokens_entrada=input_tokens,
+                tokens_salida=output_tokens,
+                tokens_total=total_tokens,
+                latencia_ms=latency_ms,
+                resultado="error" if error else "ok",
+                error=error,
+                usage=copy.deepcopy(usage),
+                usage_opencode=copy.deepcopy(usage_opencode),
+                costo_usd=cost_usd,
+                costo_origen=cost_origen,
+                tarifa_fuente=rate_source,
+                tarifa_fecha=rate_date,
+                finish_reason=completion.finish_reason if completion else None,
+                ajuste=completion.ajuste if completion else None,
+            )
+            with self._lock:
+                self.calls.append(record)
+            exceeded = self.budget.record(tokens=total_tokens, cost_usd=cost_usd)
+            event(
+                "proveedor",
+                etapa=etapa,
+                proveedor=self.provider_name,
+                modelo=returned_model or model,
+                tokens_entrada=input_tokens,
+                tokens_salida=output_tokens,
+                tokens_total=total_tokens,
+                latencia_ms=latency_ms,
+                resultado=record.resultado,
+                error=error,
+                costo_usd=cost_usd,
+            )
+            anotar_span(span, {
+                "gen_ai.response.model": returned_model,
+                "gen_ai.usage.input_tokens": input_tokens,
+                "gen_ai.usage.output_tokens": output_tokens,
+                "gen_ai.response.finish_reasons": [record.finish_reason] if record.finish_reason else None,
+            })
+            if error:
+                raise ProviderError(error) from None
+            if exceeded is not None:
+                raise BudgetExceeded(self.budget.message(exceeded))
+            if data is None:
+                raise ProviderError(f"{self.label} devolvió un formato inesperado")
+            return data
 
     def answer(self, question: str, evidence: list[dict]) -> dict[str, Any]:
         documentary_evidence = [
@@ -521,6 +537,7 @@ class FakeProvider(ModelProvider):
         fixtures_path: Path | None = None,
         rates: Mapping[str, ModelRate] | None = None,
         budget: Budget | None = None,
+        usage: Mapping[str, Any] | None = None,
     ):
         super().__init__(
             generation_model=generation_model or os.environ.get("SIN_GENERATION_MODEL") or DEFAULT_GO_GENERATION_MODEL,
@@ -528,6 +545,7 @@ class FakeProvider(ModelProvider):
             rates=rates,
             budget=budget,
         )
+        self._usage = copy.deepcopy(dict(usage)) if usage is not None else None
         file_responses: dict[str, dict[str, Any]] = {}
         file_audits: dict[str, dict[str, Any]] = {}
         if fixtures_path is not None:
@@ -570,12 +588,17 @@ class FakeProvider(ModelProvider):
                         "afirmaciones": [],
                         "evidencia_faltante": "El proveedor falso no tiene evidencia para responder.",
                     }
-            return _Completion(data=data, model=model, finish_reason="stop")
+            return _Completion(
+                data=data, model=model, finish_reason="stop", usage=copy.deepcopy(self._usage),
+            )
         if etapa == "auditoria":
             question = payload.get("pregunta", "")
             fixture = self._audits.get(str(question)) or self._audits.get("default")
             if fixture is not None:
-                return _Completion(data=copy.deepcopy(fixture), model=model, finish_reason="stop")
+                return _Completion(
+                    data=copy.deepcopy(fixture), model=model, finish_reason="stop",
+                    usage=copy.deepcopy(self._usage),
+                )
             response = payload.get("respuesta")
             claims = response.get("afirmaciones") if isinstance(response, dict) else None
             audits = []
@@ -596,7 +619,9 @@ class FakeProvider(ModelProvider):
                 "afirmaciones": audits,
                 "motivo": "Auditoría simulada por el proveedor falso.",
             }
-            return _Completion(data=data, model=model, finish_reason="stop")
+            return _Completion(
+                data=data, model=model, finish_reason="stop", usage=copy.deepcopy(self._usage),
+            )
         raise ProviderError("El proveedor falso no implementa extracción")
 
 

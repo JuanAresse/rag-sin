@@ -41,6 +41,7 @@ from .domain_rules import (
     TABLE_QUERY,
 )
 from .domain_rules import ARTICLE_NUMBER as ARTICLE_NUMBER
+from .observabilidad import anotar_span, resumen_filtro, trazar
 from .query_analysis import (
     _article_references,
     _entity_labels,
@@ -320,7 +321,13 @@ class Index:
         def retrieve(filter_=None, count=candidate_limit, query_vectors=None):
             selected_vectors = vectors if query_vectors is None else query_vectors
             effective = _merge_filters(filtro, filter_)
-            found = sparse_candidates(self.client, collection, selected_vectors, count, effective)
+            filtros_resumen = resumen_filtro(effective)
+            with trazar("rag_sin.retrieval.lexical", {
+                "rag_sin.retrieval.limite": count,
+                "rag_sin.retrieval.filtros": filtros_resumen,
+            }) as span_lexical:
+                found = sparse_candidates(self.client, collection, selected_vectors, count, effective)
+                anotar_span(span_lexical, {"rag_sin.retrieval.candidatos": len(found)})
             if dense_vector is not None and query_vectors is None:
                 return self.dense.fuse(collection, dense_vector, found, effective, count)
             return found
@@ -438,9 +445,17 @@ class Index:
         if budget_amount and fiscal_documents:
             scoped = [row for row in candidates if row["document_id"] in fiscal_documents]
             candidates = scoped or candidates
-        ranked = _rerank(rank_question, candidates) if rerank else candidates
-        if rerank and dense_vector is not None:
-            ranked = self._rank_thematic(question, candidates, ranked)
+        if rerank:
+            with trazar("rag_sin.retrieval.rerank", {
+                "rag_sin.retrieval.candidatos": len(candidates),
+                "rag_sin.retrieval.tematico": dense_vector is not None,
+            }) as span_rerank:
+                ranked = _rerank(rank_question, candidates)
+                if dense_vector is not None:
+                    ranked = self._rank_thematic(question, candidates, ranked)
+                anotar_span(span_rerank, {"rag_sin.retrieval.resultados": len(ranked)})
+        else:
+            ranked = candidates
         required = []
         evidence_groups = [[point] for point in preferred] + article_groups
         if len(groups) > 1:
@@ -512,9 +527,22 @@ class Index:
                 return []
             remaining -= 1
             attempted.add(key)
-            points = sparse_candidates(self.client, collection, search_vectors(query), CANDIDATE_LIMIT,
-                                       filters, timeout=seconds)
-            hits = _rerank(query, [dict(point.payload, id=str(point.id)) for point in points])
+            with trazar("rag_sin.retrieval.lexical", {
+                "rag_sin.retrieval.etapa": stage,
+                "rag_sin.retrieval.limite": CANDIDATE_LIMIT,
+                "rag_sin.retrieval.filtros": resumen_filtro(filters),
+                "rag_sin.retrieval.busqueda_adicional": True,
+            }) as span_lexical:
+                points = sparse_candidates(self.client, collection, search_vectors(query), CANDIDATE_LIMIT,
+                                           filters, timeout=seconds)
+                anotar_span(span_lexical, {"rag_sin.retrieval.candidatos": len(points)})
+            with trazar("rag_sin.retrieval.rerank", {
+                "rag_sin.retrieval.etapa": stage,
+                "rag_sin.retrieval.candidatos": len(points),
+                "rag_sin.retrieval.busqueda_adicional": True,
+            }) as span_rerank:
+                hits = _rerank(query, [dict(point.payload, id=str(point.id)) for point in points])
+                anotar_span(span_rerank, {"rag_sin.retrieval.resultados": len(hits)})
             if trace is not None:
                 trace.append({"etapa": stage, "consulta": query, "filtro": filter_json,
                               "pasaje_relacion": source, "candidatos": len(hits)})

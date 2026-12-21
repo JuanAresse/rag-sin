@@ -40,6 +40,14 @@ services:
       SIN_BUDGET_MAX_USD: ${SIN_BUDGET_MAX_USD:-}
       SIN_BUDGET_MAX_SECONDS: ${SIN_BUDGET_MAX_SECONDS:-}
       SIN_FAKE_FIXTURES: ${SIN_FAKE_FIXTURES:-}
+      SIN_OTEL_ENABLED: ${SIN_OTEL_ENABLED:-}
+      SIN_OTEL_CAPTURE_CONTENT: ${SIN_OTEL_CAPTURE_CONTENT:-}
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
+      OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: ${OTEL_EXPORTER_OTLP_TRACES_ENDPOINT:-}
+      OTEL_EXPORTER_OTLP_PROTOCOL: ${OTEL_EXPORTER_OTLP_PROTOCOL:-}
+      OTEL_EXPORTER_OTLP_HEADERS: ${OTEL_EXPORTER_OTLP_HEADERS:-}
+      OTEL_SERVICE_NAME: ${OTEL_SERVICE_NAME:-}
+      SIN_SERVICE_VERSION: ${SIN_SERVICE_VERSION:-}
     volumes:
       - model-cache:/app/.data/fastembed
     depends_on:
@@ -82,6 +90,14 @@ services:
       SIN_BUDGET_MAX_SECONDS: ${SIN_BUDGET_MAX_SECONDS:-}
       SIN_FAKE_FIXTURES: ${SIN_FAKE_FIXTURES:-}
       SIN_EVAL_COMMIT: ${SIN_EVAL_COMMIT:-}
+      SIN_OTEL_ENABLED: ${SIN_OTEL_ENABLED:-}
+      SIN_OTEL_CAPTURE_CONTENT: ${SIN_OTEL_CAPTURE_CONTENT:-}
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
+      OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: ${OTEL_EXPORTER_OTLP_TRACES_ENDPOINT:-}
+      OTEL_EXPORTER_OTLP_PROTOCOL: ${OTEL_EXPORTER_OTLP_PROTOCOL:-}
+      OTEL_EXPORTER_OTLP_HEADERS: ${OTEL_EXPORTER_OTLP_HEADERS:-}
+      OTEL_SERVICE_NAME: ${OTEL_SERVICE_NAME:-}
+      SIN_SERVICE_VERSION: ${SIN_SERVICE_VERSION:-}
     volumes:
       - .:/repo
       - model-cache:/repo/.data/fastembed
@@ -105,6 +121,24 @@ services:
       - "8"
       - --output
       - /eval-out/evaluacion-final-v3.json
+  jaeger:
+    image: jaegertracing/all-in-one:1.65.0
+    profiles: ["observability"]
+    environment:
+      COLLECTOR_OTLP_ENABLED: "true"
+    ports:
+      - "127.0.0.1:16686:16686"
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.121.0
+    profiles: ["observability"]
+    command: ["--config=/etc/otelcol-contrib/config.yaml"]
+    volumes:
+      - ./deploy/otel-collector.yaml:/etc/otelcol-contrib/config.yaml:ro
+    ports:
+      - "127.0.0.1:4317:4317"
+      - "127.0.0.1:4318:4318"
+    depends_on:
+      - jaeger
 volumes:
   qdrant-data:
   model-cache:

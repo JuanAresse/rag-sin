@@ -4,6 +4,8 @@ from functools import partial
 
 from qdrant_client import QdrantClient, models
 
+from .observabilidad import anotar_span, resumen_filtro, trazar
+
 MODEL = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 RERANK_MODEL = "BAAI/bge-reranker-v2-m3-int8"
 LAYOUT = "minilm_multilingue_v1"
@@ -102,21 +104,35 @@ class DenseIndex:
             if self.allow_sparse_fallback:
                 return sparse
             raise DenseUnavailable("La revisión publicada requiere preparar su colección densa")
-        hits = self.client.query_points(ready, query=vector, query_filter=filters, limit=limit,
-                                        with_payload=False).points
-        scores: dict[str, float] = {}
-        for ranking in (sparse, hits):
-            for rank, point in enumerate(ranking, 1):
-                point_id = str(point.id)
-                scores[point_id] = scores.get(point_id, 0.0) + 1 / (RRF_K + rank)
-        ranked = [point_id for point_id, _ in sorted(scores.items(), key=lambda item: item[1], reverse=True)]
-        points = {str(point.id): point for point in sparse}
-        missing = [point_id for point_id in ranked if point_id not in points]
-        if missing:
-            points.update({str(point.id): point for point in self.client.retrieve(source, missing, with_payload=True)})
-        if not all(point_id in points for point_id in ranked):
-            raise DenseUnavailable("La colección densa contiene pasajes ajenos a la revisión publicada")
-        return [points[point_id] for point_id in ranked]
+        filtros_resumen = resumen_filtro(filters)
+        with trazar("rag_sin.retrieval.dense", {
+            "rag_sin.retrieval.limite": limit,
+            "rag_sin.retrieval.filtros": filtros_resumen,
+        }) as span_denso:
+            hits = self.client.query_points(ready, query=vector, query_filter=filters, limit=limit,
+                                            with_payload=False).points
+            anotar_span(span_denso, {"rag_sin.retrieval.resultados": len(hits)})
+        with trazar("rag_sin.retrieval.fusion", {
+            "rag_sin.retrieval.estrategia": "rrf",
+            "rag_sin.retrieval.rrf_k": RRF_K,
+            "rag_sin.retrieval.candidatos_lexicos": len(sparse),
+            "rag_sin.retrieval.candidatos_densos": len(hits),
+            "rag_sin.retrieval.filtros": filtros_resumen,
+        }) as span_fusion:
+            scores: dict[str, float] = {}
+            for ranking in (sparse, hits):
+                for rank, point in enumerate(ranking, 1):
+                    point_id = str(point.id)
+                    scores[point_id] = scores.get(point_id, 0.0) + 1 / (RRF_K + rank)
+            ranked = [point_id for point_id, _ in sorted(scores.items(), key=lambda item: item[1], reverse=True)]
+            points = {str(point.id): point for point in sparse}
+            missing = [point_id for point_id in ranked if point_id not in points]
+            if missing:
+                points.update({str(point.id): point for point in self.client.retrieve(source, missing, with_payload=True)})
+            if not all(point_id in points for point_id in ranked):
+                raise DenseUnavailable("La colección densa contiene pasajes ajenos a la revisión publicada")
+            anotar_span(span_fusion, {"rag_sin.retrieval.resultados": len(ranked)})
+            return [points[point_id] for point_id in ranked]
 
 
 def local_semantic_ranker():
