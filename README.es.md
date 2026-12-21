@@ -40,6 +40,27 @@ flowchart LR
 - **Contrato de respuestas y citas:** el modelo debe devolver JSON estructurado con identificadores de evidencia por afirmación. FastAPI valida que cada ID citado haya sido recuperado y reemplaza la cita por el registro físico de Qdrant; una salida inválida se convierte en abstención. Las respuestas parciales y las abstenciones nombran la evidencia faltante.
 - **Entrega:** Docker Compose ejecuta Qdrant, una tarea de inicialización, FastAPI y nginx. Solo nginx publica un puerto, enlazado a loopback, con límites de tasa y concurrencia. La imagen de ejecución corre como usuario no root y las imágenes base están fijadas por digest.
 
+## Proveedores de modelos
+
+El acceso a modelos se concentra en una interfaz única de `rag_sin.providers` con dos operaciones de dominio —generar respuestas (`RespuestaModelo`) y auditar (`Audit`)— y registro tipado por llamada (`CallRecord`). Se elige por configuración, sin tocar el pipeline:
+
+| Variable | Valor / comportamiento |
+| --- | --- |
+| `SIN_PROVIDER` | `opencode_go`, `deepseek` o `fake`. Si está vacío: `opencode_go` si existe `OPENCODE_API_KEY`; si no, `deepseek` con `DEEPSEEK_API_KEY`; si no, `fake`. |
+| `OPENCODE_API_KEY` | Clave de OpenCode Go. Se lee del entorno (en el programa, exportada desde `.env.local` del hub) o del `.env` local de Compose; nunca se imprime, registra ni versiona. |
+| `OPENCODE_GO_BASE_URL` | Base compatible OpenAI de Go; por defecto `https://opencode.ai/inference/go/openai/v1`. El adaptador usa `/chat/completions` y nunca `/inference/openai/v1`. |
+| `SIN_OPENCODE_SESSION` | Identificador estable por conversación/corrida enviado en `x-opencode-session`; si falta, se genera uno por instancia. |
+| `DEEPSEEK_API_KEY` | Clave del adaptador legado DeepSeek directo (`https://api.deepseek.com/chat/completions`). |
+| `SIN_GENERATION_MODEL` / `SIN_JUDGE_MODEL` | Modelos por etapa. Defaults: `deepseek-v4.1-flash` y `claude-haiku-5-5` en OpenCode Go (y en el falso); `deepseek-flash` en ambas en DeepSeek directo. |
+| `SIN_MODEL_RATES` | Tarifas explícitas por modelo en JSON (entrada/salida en USD por millón, con fuente y fecha opcionales). El costo usa `usage.opencode.list_cost` si viene; si no, estas tarifas; si no hay ninguna, queda «no disponible» (nunca 0 ni una estimación). |
+| `SIN_BUDGET_MAX_CALLS`, `SIN_BUDGET_MAX_TOKENS`, `SIN_BUDGET_MAX_USD`, `SIN_BUDGET_MAX_SECONDS` | Topes de presupuesto por corrida. Al superarse, la corrida se detiene (`BudgetExceeded`) y se marca incompleta. |
+| `SIN_FAKE_FIXTURES` | JSON opcional con respuestas grabadas `{"generation": {...}, "audit": {...}}` para el proveedor falso. |
+
+- **`opencode_go`** registra `usage.opencode` crudo por llamada y toma `list_cost` como costo USD cuando es numérico. Envía `Authorization: Bearer`, `Content-Type`, `User-Agent` propio y `x-opencode-session`. No envía `thinking`; si un modelo rechaza `response_format` con HTTP 400/422, reintenta una vez sin ese campo y lo registra (`sin_response_format`). Si un modelo exigiera el endpoint Anthropic de Go (`/anthropic/v1`), el adaptador no hace un fallback silencioso: devuelve el error HTTP registrado; al 21/12/2026 `deepseek-v4.1-flash`, `claude-haiku-5-5` y `gpt-5.6-luna` funcionaron por el endpoint OpenAI-compatible.
+- **`deepseek`** conserva el contrato legado (`deepseek-flash`, `thinking: disabled`, `response_format` JSON).
+- **`fake`** es determinista, sin red ni claves, con respuestas configurables para generación y auditoría; es el default sin claves y permite correr API, evaluador, tests y CI.
+- Cada llamada registra etapa, proveedor, endpoint, modelo solicitado y devuelto, tokens de entrada/salida/total, latencia en ms, resultado/error, `usage.opencode` crudo y `costo_usd`.
+
 ## Resultados medidos
 
 La evaluación final v3 auditó **140 casos**: 80 regresiones históricas, las mismas 40 preguntas respondibles del banco v2 (ya expuesto) y 20 casos nuevos de evidencia insuficiente congelados antes de ajustar la configuración final de generación.
@@ -70,7 +91,7 @@ Requisitos: Docker Desktop o Docker Engine con Compose v2.17+, acceso a red para
 
 ```sh
 cp .env.example .env
-# copiar .env.example a .env y configurar DEEPSEEK_API_KEY en ese archivo local ignorado
+# copiar .env.example a .env y configurar el proveedor (DEEPSEEK_API_KEY legado, OPENCODE_API_KEY para Go o SIN_PROVIDER=fake sin clave)
 docker compose up --build -d
 docker compose logs -f index
 ```
@@ -86,7 +107,7 @@ mypy
 python -m pytest -q --cov=rag_sin --cov-fail-under=80
 ```
 
-La suite tiene 94 pruebas; el CI exige un piso de 80 % de cobertura, sintaxis de JavaScript, configuración de Compose y una prueba real de humo del stack local a través del gateway con el inventario de 61 documentos.
+La suite tiene 127 pruebas; el CI exige un piso de 80 % de cobertura, sintaxis de JavaScript, configuración de Compose y una prueba real de humo del stack local a través del gateway con el inventario de 61 documentos.
 
 ### Reproducir la evaluación final
 
