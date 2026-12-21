@@ -10,11 +10,19 @@ from qdrant_client import QdrantClient
 from rag_sin import api
 from rag_sin.corpus import Passage
 from rag_sin.index import Index, published_collection
+from rag_sin.juez import (
+    HASH_PROMPT,
+    RUBRICA_VERSION,
+    ErrorIndependencia,
+    ErrorJuez,
+    Juez,
+)
 from rag_sin.providers import (
     Budget,
     BudgetExceeded,
     BudgetLimits,
     FakeProvider,
+    ProviderConfig,
     ProviderError,
     create_provider,
 )
@@ -83,6 +91,99 @@ def test_evaluador_con_sin_provider_fake_genera_y_audita_sin_red(monkeypatch):
     assert row["auditoria"]["afirmaciones"][0]["citas"] == ["exacta"]
     assert [(call["etapa"], call["proveedor"]) for call in row["generacion"]] == [("generacion", "fake")]
     assert [(call["etapa"], call["proveedor"]) for call in row["auditor"]] == [("auditoria", "fake")]
+    assert (row["juez_modelo"], row["juez_familia"], row["juez_proveedor"]) == (
+        "claude-haiku-5-5", "anthropic", "fake",
+    )
+    assert row["juez_prompt_sha256"] == HASH_PROMPT
+    assert row["juez_rubrica_version"] == RUBRICA_VERSION == "v4"
+    assert row["juez_intentos"] == 1
+    assert row["juez_error"] is None
+    assert row["generacion"][0]["modelo_solicitado"] == "deepseek-v4.1-flash"
+    assert row["auditor"][0]["modelo_solicitado"] == "claude-haiku-5-5"
+    assert row["procedencia"] is True
+    assert row["citas_exactas_indice"] == [[True]]
+    assert row["posiciones_evidencia"] == []
+
+
+def test_evaluador_politica_de_reintentos_del_juez_en_dev_y_reanudacion(monkeypatch, tmp_path):
+    monkeypatch.delenv("OPENCODE_API_KEY", raising=False)
+    monkeypatch.delenv("DEEPSEEK_API_KEY", raising=False)
+    monkeypatch.setenv("SIN_PROVIDER", "fake")
+    fixtures = tmp_path / "fixtures.json"
+    fixtures.write_text(json.dumps({
+        "generation": {},
+        "audit": {
+            "¿Qué horario fija la Ley 1?": {
+                "correccion": "dudosa", "faltante_correcto": False, "falsa_abstencion": False,
+                "afirmaciones": [], "motivo": "Esquema inválido.",
+            },
+        },
+    }), encoding="utf-8")
+    monkeypatch.setenv("SIN_FAKE_FIXTURES", str(fixtures))
+    with closing(QdrantClient(":memory:")) as database:
+        index = Index(database)
+        index.publish([Passage(
+            "1", "Ley 1", "rev", "1", 1, "https://example.org/l#page=1",
+            "La ley fija el horario de atención.",
+        )])
+        physical = published_collection(database, index.alias)
+        catalog = {item["documento"]: item for item in index.documents()}
+        case = {
+            "id": "caso-1",
+            "pregunta": "¿Qué horario fija la Ley 1?",
+            "resultado_esperado": "respuesta_con_evidencia",
+        }
+        with httpx.Client() as session:
+            sin_reintentos = evaluator.evaluate(
+                index, database, physical, session, ("final", case, {}),
+                (0.003, 0.15, 0.6), catalog, reintentos_juez=0,
+            )
+            con_reintentos = evaluator.evaluate(
+                index, database, physical, session, ("final", case, {}),
+                (0.003, 0.15, 0.6), catalog, reintentos_juez=2,
+            )
+            reanudado = evaluator.evaluate(
+                index, database, physical, session, ("final", case, {}),
+                (0.003, 0.15, 0.6), catalog, previous=sin_reintentos,
+                reintentos_juez=1,
+            )
+    assert "ErrorJuez" in (sin_reintentos["error"] or "")
+    assert sin_reintentos["auditoria"] is None
+    assert sin_reintentos["juez_intentos"] == 1
+    assert "válida" in (sin_reintentos["juez_error"] or "")
+    assert len(sin_reintentos["auditor"]) == 1
+    assert sin_reintentos["auditor"][0]["resultado"] == "error"
+    assert sin_reintentos["procedencia"] is True
+    assert sin_reintentos["citas_exactas_indice"] == [[True]]
+    assert sin_reintentos["posiciones_evidencia"] == []
+
+    assert "ErrorJuez" in (con_reintentos["error"] or "")
+    assert con_reintentos["juez_intentos"] == 3
+    assert "tras 3 intento(s)" in (con_reintentos["juez_error"] or "")
+    assert con_reintentos["juez_error"].count("formato inesperado") == 3
+    assert len(con_reintentos["auditor"]) == 3
+    assert all(call["resultado"] == "error" for call in con_reintentos["auditor"])
+
+    assert "ErrorJuez" in (reanudado["error"] or "")
+    assert "tras 2 intento(s)" in (reanudado["juez_error"] or "")
+    assert reanudado["juez_intentos"] == 3
+    assert len(reanudado["auditor"]) == 3
+    assert reanudado["intentos_fallidos"] == [sin_reintentos["error"]]
+
+
+def test_evaluador_rechaza_juez_de_la_misma_familia_conocida():
+    config = ProviderConfig.from_env({
+        "SIN_PROVIDER": "opencode_go",
+        "OPENCODE_API_KEY": "secreto",
+        "SIN_GENERATION_MODEL": "deepseek-v4.1-flash",
+        "SIN_JUDGE_MODEL": "deepseek-flash",
+    })
+    with pytest.raises(ErrorIndependencia, match="familia"):
+        evaluator.evaluate(
+            None, None, None, None,
+            ("final", {"id": "c1", "pregunta": "¿?", "resultado_esperado": "respuesta_con_evidencia"}, {}),
+            (0.003, 0.15, 0.6), {}, config=config,
+        )
 
 
 def test_evaluador_detiene_el_caso_al_agotarse_el_presupuesto(monkeypatch):
@@ -115,18 +216,19 @@ def test_evaluador_detiene_el_caso_al_agotarse_el_presupuesto(monkeypatch):
     assert row["auditoria"] is None
 
 
-def test_judge_usa_auditoria_del_proveedor_y_valida_alineacion():
+def test_juez_usa_auditoria_del_proveedor_y_valida_alineacion():
     provider = FakeProvider()
     case = {"id": "c1", "pregunta": "¿Cuándo?", "resultado_esperado": "respuesta_con_evidencia"}
     result = {"afirmaciones": [{"texto": "Abre el 1 de enero.", "citas": [{"id": "x"}]}]}
-    audit = evaluator.judge(provider, case, {}, "final", result)
+    audit = Juez(provider).auditar(case, result, cambio={}, grupo="final")
     assert audit["correccion"] == "correcta"
     assert provider.calls[-1].etapa == "auditoria"
-    with pytest.raises(ValueError, match="omitió"):
-        evaluator.judge(FakeProvider(audits={"¿Cuándo?": {
+    with pytest.raises(ErrorJuez, match="omitió") as excinfo:
+        Juez(FakeProvider(audits={"¿Cuándo?": {
             "correccion": "correcta", "faltante_correcto": False, "falsa_abstencion": False,
             "afirmaciones": [], "motivo": "Vacía.",
-        }}), case, {}, "final", result)
+        }})).auditar(case, result, cambio={}, grupo="final")
+    assert excinfo.value.intentos == 1
 
 
 def test_presupuesto_compartido_entre_etapas_y_segundos(monkeypatch):

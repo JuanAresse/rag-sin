@@ -1,3 +1,5 @@
+from rag_sin.juez import HASH_PROMPT, RUBRICA_VERSION, hash_prompt
+from rag_sin.providers import ANSWER_PROMPT, ProviderConfig
 from scripts import evaluar_respuestas_sin as evaluator
 from scripts import verificar_bancos_evaluacion_sin as verifier
 from scripts.evaluar_respuestas_sin import (
@@ -71,3 +73,64 @@ def test_citation_must_match_retrieved_passage_and_physical_record():
 def test_cost_uses_cache_and_output_rates():
     assert cost_usd({'prompt_cache_hit_tokens': 1000000, 'prompt_cache_miss_tokens': 1000000,
                      'completion_tokens': 1000000}, (0.003, 0.15, 0.6)) == 0.753
+
+
+def test_metadatos_modelos_distinguen_generador_y_juez_y_claves_de_reanudacion():
+    config = ProviderConfig.from_env({
+        "SIN_PROVIDER": "opencode_go",
+        "OPENCODE_API_KEY": "secreto",
+    })
+    meta = evaluator.metadatos_modelos(config)
+    assert meta["modelo"] == "deepseek-v4.1-flash"
+    assert meta["auditor"] == "claude-haiku-5-5"
+    assert meta["proveedor"] == "opencode_go"
+    assert meta["generador"] == {
+        "proveedor": "opencode_go",
+        "modelo": "deepseek-v4.1-flash",
+        "familia": "deepseek",
+        "prompt_sha256": hash_prompt(ANSWER_PROMPT),
+        "rubrica_version": None,
+    }
+    assert meta["juez"] == {
+        "proveedor": "opencode_go",
+        "modelo": "claude-haiku-5-5",
+        "familia": "anthropic",
+        "prompt_sha256": HASH_PROMPT,
+        "rubrica_version": RUBRICA_VERSION,
+    }
+    for key in ("modelo", "auditor", "generador", "juez", "reintentos_juez"):
+        assert key in evaluator.CLAVES_REANUDACION
+    previo_sin_campos_nuevos = {"modelo": meta["modelo"], "auditor": meta["auditor"]}
+    assert any(
+        previo_sin_campos_nuevos.get(key) != meta.get(key)
+        for key in evaluator.CLAVES_REANUDACION
+    )
+
+
+def test_summarize_cuenta_intentos_reintentos_y_fallos_del_juez():
+    def row(**extra):
+        base = {
+            "banco": "final", "error": None, "procedencia": True,
+            "citas_exactas_indice": [], "posiciones_evidencia": [],
+            "respuesta": {"estado": "completa"},
+            "auditoria": {
+                "correccion": "correcta", "faltante_correcto": False,
+                "falsa_abstencion": False, "afirmaciones": [],
+            },
+            "generacion": [], "auditor": [],
+        }
+        return base | extra
+
+    rows = [
+        row(juez_intentos=1),
+        row(juez_intentos=3),
+        row(error="ErrorJuez: inválida", auditoria=None, juez_intentos=2,
+            juez_error="ErrorJuez: inválida"),
+    ]
+    resumen = evaluator.summarize(rows)
+    assert resumen["juez_intentos"] == 6
+    assert resumen["juez_reintentos"] == 3
+    assert resumen["juez_fallos"] == 1
+    assert resumen["errores"] == 1
+    assert resumen["procedencia_incorrecta"] == 0
+    assert resumen["citas_incorrectas_indice"] == 0
