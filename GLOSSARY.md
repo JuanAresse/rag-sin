@@ -43,3 +43,11 @@ Módulo de `rag_sin` independiente de FastAPI y de MCP que expone operaciones de
 ### Herramienta MCP
 
 Operación expuesta por un servidor MCP a un agente cliente. En este proyecto son `buscar_normativa`, `obtener_pasaje` y `responder_con_citas`, adaptadores delgados del servicio de consulta con nombres, descripciones y esquemas en español.
+
+### Juez independiente
+
+Modelo de otra familia que audita las respuestas generadas por el sistema mediante el contrato `Audit` y una rúbrica propia versionada. Registra modelo, familia, proveedor, hash del prompt, tokens y latencia en cada juicio. En holdout no se reintenta una salida inválida; en dev/regresión se admiten reintentos acotados y contados. Los controles deterministas de procedencia y de correspondencia de citas con el registro físico se informan aparte del juez.
+
+### Rúbrica
+
+Conjunto versionado de reglas con el que el juez independiente califica una respuesta: corrección global, respaldo de afirmaciones y citas, faltante correcto, falsa abstención, errores temporales o de cifra y tratamiento de casos fuera de alcance (correcto si redirige o se abstiene sin inventar; incorrecto si responde fuera del dominio o inventa). El texto completo del prompt con la rúbrica y el esquema se identifica por un SHA-256 registrado en cada juicio y en los metadatos del reporte.

@@ -1,0 +1,28 @@
+{
+  "id": "chatcmpl-fixture-no-list-cost",
+  "object": "chat.completion",
+  "created": 1766361720,
+  "model": "deepseek-v4.1-flash",
+  "choices": [
+    {
+      "index": 0,
+      "finish_reason": "stop",
+      "message": {
+        "role": "assistant",
+        "content": "{\"estado\": \"abstencion\", \"afirmaciones\": [], \"evidencia_faltante\": \"Falta el acta de recepción.\"}"
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1000,
+    "completion_tokens": 500,
+    "total_tokens": 1500,
+    "opencode": {
+      "billing_source": "go",
+      "allowance": "go",
+      "prompt_tokens": 1000,
+      "completion_tokens": 500,
+      "total_tokens": 1500
+    }
+  }
+}

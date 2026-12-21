@@ -60,8 +60,9 @@ DESCRIPCION_RESPONDER = (
     "artículo, página, URL y fragmento), evidencia_faltante y pasajes_recuperados; si la evidencia no alcanza se "
     "abstiene o responde parcialmente indicando el faltante, y si la consulta está fuera de alcance la redirige. "
     "Las citas se validan contra los pasajes recuperados y el registro físico del índice. Límite: pregunta de "
-    "hasta 2000 caracteres y presupuesto de hasta 5 pasajes. Requiere proveedor configurado: SIN_PROVIDER=fake "
-    "para demo/tests sin clave, SIN_PROVIDER=deepseek con DEEPSEEK_API_KEY, u opencode_go si está disponible."
+    "hasta 2000 caracteres y presupuesto de hasta 5 pasajes. Usa el proveedor configurado por entorno: "
+    "SIN_PROVIDER=fake (determinista, sin clave), deepseek con DEEPSEEK_API_KEY, u opencode_go con OPENCODE_API_KEY; "
+    "si SIN_PROVIDER está vacío se elige opencode_go, deepseek o fake según la clave presente."
 )
 
 INSTRUCCIONES = (
@@ -108,8 +109,9 @@ def _tool_error(exc: BaseException, *, accion: str) -> ToolError:
         )
     if isinstance(exc, ProviderError):
         return ToolError(
-            f"No se pudo generar la respuesta: {exc}. Para demo/tests sin clave configurá SIN_PROVIDER=fake; "
-            "para DeepSeek configurá SIN_PROVIDER=deepseek y DEEPSEEK_API_KEY. "
+            f"No se pudo generar la respuesta: {exc}. Configurá SIN_PROVIDER=fake para demo/tests sin clave, "
+            "SIN_PROVIDER=deepseek con DEEPSEEK_API_KEY, o SIN_PROVIDER=opencode_go con OPENCODE_API_KEY "
+            "(con SIN_PROVIDER vacío se elige según la clave presente). "
             "buscar_normativa y obtener_pasaje funcionan sin clave."
         )
     return ToolError(f"No se pudo completar la operación: {accion}.")

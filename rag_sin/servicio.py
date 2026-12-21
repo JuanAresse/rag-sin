@@ -28,7 +28,7 @@ from .index import (
     norm_references,
     published_collection,
 )
-from .providers import ProviderError, Providers
+from .providers import create_provider
 from .query_analysis import _plain_text, _reference, _reference_year
 from .routing import (
     LEGAL,
@@ -611,49 +611,9 @@ def build_query_pipeline(index: Any, answer: Answer):
     return QueryPipeline()
 
 
-def fake_answer(_question: str, evidence: list[dict[str, Any]]) -> dict[str, Any]:
-    """Proveedor falso determinista: cita el primer pasaje recuperado o se abstiene sin evidencia."""
-    if evidence:
-        return {
-            "estado": "completa",
-            "afirmaciones": [{
-                "texto": "Respuesta simulada por el proveedor falso.",
-                "evidencias": [evidence[0]["id"]],
-            }],
-            "evidencia_faltante": None,
-        }
-    return {
-        "estado": "abstencion",
-        "afirmaciones": [],
-        "evidencia_faltante": "El proveedor falso no tiene evidencia para responder.",
-    }
-
-
 def answer_desde_entorno(session: httpx.Client) -> Answer:
-    """Resuelve el generador según SIN_PROVIDER sin exigir clave al arrancar."""
-    selected = os.environ.get("SIN_PROVIDER", "").strip().lower()
-    from . import providers as modulo_proveedores
-
-    factory = getattr(modulo_proveedores, "create_provider", None)
-    if callable(factory):
-        # Cuando está integrado el proveedor conmutable, su fábrica resuelve el entorno.
-        return cast(Answer, factory(session).answer)
-    if selected == "fake":
-        return fake_answer
-    if selected in ("", "deepseek"):
-        return Providers(session).answer
-
-    def proveedor_no_disponible(_question: str, _evidence: list[dict[str, Any]]) -> dict[str, Any]:
-        if selected == "opencode_go":
-            raise ProviderError(
-                "SIN_PROVIDER=opencode_go no está disponible en esta versión; "
-                "usá SIN_PROVIDER=fake para demo/tests o SIN_PROVIDER=deepseek con DEEPSEEK_API_KEY."
-            )
-        raise ProviderError(
-            f"SIN_PROVIDER={selected!r} no es válido; usá fake, deepseek u opencode_go."
-        )
-
-    return proveedor_no_disponible
+    """Crea el proveedor conmutable según el entorno y devuelve su generador de respuestas."""
+    return cast(Answer, create_provider(session).answer)
 
 
 def qdrant_client() -> QdrantClient:

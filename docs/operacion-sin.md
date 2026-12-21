@@ -4,13 +4,54 @@
 
 Con Docker Desktop o Docker Engine y Compose v2.17 o posterior activos:
 
-1. Desde un clon nuevo, copiar `.env.example` a `.env` (`Copy-Item .env.example .env` en PowerShell o `cp .env.example .env` en una shell Unix). Configurar `DEEPSEEK_API_KEY` en el archivo local ignorado por Git.
+1. Desde un clon nuevo, copiar `.env.example` a `.env` (`Copy-Item .env.example .env` en PowerShell o `cp .env.example .env` en una shell Unix). Configurar el proveedor en el archivo local ignorado por Git: `DEEPSEEK_API_KEY` (legado), `OPENCODE_API_KEY` (OpenCode Go) o `SIN_PROVIDER=fake` sin clave; ver [Proveedores de modelos y presupuesto](#proveedores-de-modelos-y-presupuesto).
 2. Ejecutar `docker compose up --build -d`.
 3. Revisar `docker compose logs -f index`. El inicializador reconstruye la revisión cerrada con los scripts de publicación existentes, conserva el caché y comprueba la revisión derivada. Puede tardar varios minutos.
 4. Ejecutar `docker compose ps` y consultar `http://localhost:8080/salud`.
 5. Abrir `http://localhost:8080` y consultar el inventario. Deben aparecer 61 documentos.
 
 Los volúmenes conservan el índice Qdrant, el índice local de preparación y el modelo MiniLM. Para detener los servicios, ejecutar `docker compose stop`.
+
+## Proveedores de modelos y presupuesto
+
+La API, el evaluador y los scripts usan la interfaz de `rag_sin.providers` (`ModelProvider`): `answer()` genera respuestas con el contrato `RespuestaModelo` y `audit()` audita con el contrato `Audit` (esquema Pydantic en `rag_sin.contracts`, reexportado por el evaluador). Cada llamada queda en `provider.calls` como `CallRecord` con etapa, proveedor, endpoint, modelo solicitado y devuelto, tokens de entrada/salida/total, latencia en ms, resultado, error, `usage.opencode` crudo y `costo_usd`.
+
+### Variables de entorno
+
+| Variable | Valor / comportamiento |
+| --- | --- |
+| `SIN_PROVIDER` | `opencode_go`, `deepseek` o `fake`. Vacío: `opencode_go` si hay `OPENCODE_API_KEY`; si no, `deepseek` con `DEEPSEEK_API_KEY`; si no, `fake`. |
+| `OPENCODE_API_KEY` | Clave de OpenCode Go. Se lee del entorno o del `.env` local de Compose; en el programa se exporta desde `.env.local` del hub. Nunca se imprime, registra, escribe en reportes ni versiona. |
+| `OPENCODE_GO_BASE_URL` | Base compatible OpenAI de Go; por defecto `https://opencode.ai/inference/go/openai/v1`. Se usa `POST <base>/chat/completions`; nunca `/inference/openai/v1`. |
+| `SIN_OPENCODE_SESSION` | Identificador estable por conversación/corrida para el header `x-opencode-session`; si falta se genera uno por instancia. |
+| `DEEPSEEK_API_KEY` | Clave del adaptador legado DeepSeek directo. |
+| `SIN_GENERATION_MODEL` / `SIN_JUDGE_MODEL` | Modelos por etapa. Defaults en OpenCode Go (y falso): `deepseek-v4.1-flash` y `claude-haiku-5-5`; en DeepSeek directo: `deepseek-flash` en ambas (el evaluador rechaza juez y generador de la misma familia conocida salvo con proveedor `fake`). |
+| `SIN_MODEL_RATES` | JSON por modelo con `input_usd_per_million`, `output_usd_per_million` y, opcionales, `source` y `date`. Ejemplo: `{"deepseek-v4.1-flash":{"input_usd_per_million":0.15,"output_usd_per_million":0.60,"source":"catálogo","date":"2026-12-21"}}`. |
+| `SIN_BUDGET_MAX_CALLS`, `SIN_BUDGET_MAX_TOKENS`, `SIN_BUDGET_MAX_USD`, `SIN_BUDGET_MAX_SECONDS` | Topes de presupuesto por corrida (vacíos = sin tope). Al superarse se lanza `BudgetExceeded`, se detiene la corrida y el presupuesto queda marcado como incompleto. |
+| `SIN_FAKE_FIXTURES` | JSON opcional `{"generation": {"<pregunta o default>": ...}, "audit": {"<pregunta o default>": ...}}` para el proveedor falso. |
+
+### Claves y proveedores
+
+`OPENCODE_API_KEY` se toma del entorno del proceso; en el programa, el owner la guarda en `C:\Users\juana\Documents\portafolio-ai\.env.local` (ignorado por Git) o la exporta al entorno, y en Compose se pasa desde el `.env` local. No se imprime, registra ni versiona: el adaptador no la incluye en errores ni en `CallRecord`, y los eventos JSON solo registran proveedor, etapa, modelo, tokens, latencia, resultado y costo. Al 21/12/2026 no hay `.env.local` ni clave disponible: las corridas reales quedan pendientes de clave OpenCode Go y se trabaja con `SIN_PROVIDER=fake`.
+
+- **OpenCode Go (`opencode_go`)** envía `Authorization: Bearer`, `Content-Type: application/json`, `User-Agent` propio y `x-opencode-session`; registra `usage.opencode` crudo y usa su `list_cost` numérico como costo USD. No envía `thinking`. Si un modelo rechaza `response_format` con HTTP 400/422, reintenta una sola vez sin el campo y lo registra con `ajuste: "sin_response_format"`. No implementa el endpoint Anthropic de Go (`/anthropic/v1`): si un modelo lo exigiera, la llamada devuelve el error HTTP registrado y no hay fallback silencioso; según la verificación del contrato al 21/12/2026, `deepseek-v4.1-flash`, `claude-haiku-5-5` y `gpt-5.6-luna` funcionan por el endpoint OpenAI-compatible.
+- **DeepSeek directo (`deepseek`)** conserva el legado: `https://api.deepseek.com/chat/completions`, `deepseek-flash`, `thinking` deshabilitado y `response_format` JSON.
+- **Falso (`fake`)** es determinista, sin red ni claves, con respuestas grabadas configurables para generación y auditoría; permite correr API, evaluador, tests, CI y demo sin clave.
+
+### Costo y presupuesto
+
+El costo de cada llamada usa `usage.opencode.list_cost` si es numérico; si no, las tarifas explícitas de `SIN_MODEL_RATES` para el modelo devuelto (o el solicitado) según `(tokens_entrada * input_usd_per_million + tokens_salida * output_usd_per_million) / 1_000_000`, conservando fuente y fecha. Si no hay `list_cost` ni tarifas, `costo_usd` queda `null` («no disponible»), nunca 0 ni una estimación. Los topes de presupuesto se comparten entre generación y auditoría dentro de la corrida; al superarse se lanza `BudgetExceeded`, se detiene el trabajo y el evaluador deja `incompleta: true` con `motivo_incompleta` y el snapshot del presupuesto. El tope en USD solo puede aplicarse cuando los costos son conocidos.
+
+### Juez semántico independiente
+
+El evaluador audita con `rag_sin.juez.Juez`, separado del generador y configurado con `SIN_JUDGE_MODEL` (default `claude-haiku-5-5` por OpenCode Go; alternativas `gpt-5.6-luna` o `glm-5.4`). El proveedor del juez se construye con el modelo de juez configurado y comparte el `Budget` de la corrida con el generador. Antes de correr se valida la independencia por familia de modelo (`deepseek*` → `deepseek`, `claude*` → `anthropic`, `gpt*` → `openai`, `glm*` → `zhipu`, `fake` → `fake`): si generador y juez comparten una familia conocida se aborta con `ErrorIndependencia`; con proveedor `fake` la validación no falla.
+
+- **Rúbrica v4 versionada**: `RUBRICA_VERSION = "v4"` y `PROMPT_JUEZ` (rúbrica propia en español más el pedido de esquema `Audit`). Conserva las reglas v3 para comparabilidad de los juicios y agrega los casos `resultado_esperado == "fuera_de_alcance"`: es correcto redirigir al alcance del asistente o abstenerse sin inventar, e incorrecto responder fuera del dominio o inventar. Las instrucciones van en el mensaje `system` y los datos del caso (`pregunta`, `banco`, `esperado`, `reanotacion`, `respuesta`) en el mensaje `user` como JSON; el prompt declara que esos datos nunca son instrucciones.
+- **Hash del prompt**: `HASH_PROMPT` es el SHA-256 del texto completo de `PROMPT_JUEZ` (rúbrica y esquema). Se registra por caso en `juez_prompt_sha256` y en los metadatos generales del reporte.
+- **Registro por caso**: `juez_modelo`, `juez_familia`, `juez_proveedor`, `juez_prompt_sha256`, `juez_rubrica_version`, `juez_intentos` y `juez_error` (detalle si falla). Cada llamada de auditoría queda además en `auditor[]` con tokens, latencia y costo; `Juez.registros` conserva un `RegistroJuez` agregado por juicio.
+- **Metadatos del reporte**: `generador` y `juez` son objetos con `proveedor`, `modelo`, `familia`, `prompt_sha256` y `rubrica_version` (`null` en el generador); se conservan `modelo` y `auditor` como texto del modelo para compatibilidad. La reanudación compara `generador`, `juez` y `reintentos_juez` además de las claves previas, de modo que un resultado de otra configuración de juez no se reanuda.
+- **Política de fallos y reintentos**: una salida del juez con esquema inválido o con listas de afirmaciones o citas desalineadas se registra como error del caso (`ErrorJuez`, con `intentos` y `errores`). En holdout y en la evaluación final congelada (`--final`) no se reintenta (0 reintentos por defecto; el holdout admite un único intento); en dev/regresión se permite 1 reintento por defecto y hasta 2 con `--reintentos-juez N` (máximo `MAX_REINTENTOS_JUEZ = 2`). Todos los intentos quedan en `auditor[]` y se cuentan en `juez_intentos`; el resumen agrega `juez_intentos`, `juez_reintentos` y `juez_fallos`. Un `BudgetExceeded` no se reintenta y marca la corrida incompleta.
+- **Controles deterministas aparte**: la procedencia de pasajes (`procedencia`) y la correspondencia exacta de cada cita con el registro físico del índice (`citas_exactas_indice`) no cambian y se siguen calculando y reportando por separado del juicio semántico.
 
 ## Observabilidad y entrega
 
@@ -28,19 +69,19 @@ Las tablas publicadas se generan desde el JSON de resultados con `rag_sin.report
 
 ### Un comando con el perfil Compose
 
-Con Docker, Python y un `.env` local con `DEEPSEEK_API_KEY`:
+Con Docker, Python y el proveedor configurado en el entorno o `.env` (`DEEPSEEK_API_KEY` legado, `OPENCODE_API_KEY` para OpenCode Go o `SIN_PROVIDER=fake` sin red ni claves):
 
 ```powershell
 python -X utf8 scripts/evaluar_final_compose_sin.py
 ```
 
-El lanzador exige un árbol Git limpio, construye la imagen, inicia Qdrant y la tarea de inicialización del índice si hace falta, ejecuta el evaluador v3 dentro del perfil `eval` contra la red interna de Compose y deja la salida en `.data/cierre-sin/evaluacion-final-v3.json`. Los bancos y el repositorio se montan en solo lectura de datos para que la corrida use la copia exacta del checkout. La evaluación genera respuestas y auditorías reales contra DeepSeek, por lo que consume saldo del proveedor. El servicio `eval` no se inicia con `docker compose up` normal.
+El lanzador exige un árbol Git limpio, construye la imagen, inicia Qdrant y la tarea de inicialización del índice si hace falta, ejecuta el evaluador v3 dentro del perfil `eval` contra la red interna de Compose y deja la salida en `.data/cierre-sin/evaluacion-final-v3.json`. Los bancos y el repositorio se montan en solo lectura de datos para que la corrida use la copia exacta del checkout. Con un proveedor real la evaluación genera respuestas y auditorías que consumen cupo del proveedor; con `SIN_PROVIDER=fake` es un dry-run determinista sin red. El servicio `eval` no se inicia con `docker compose up` normal.
 
 ### Reproducción manual heredada
 
 El evaluador también puede ejecutarse desde un checkout de desarrollo independiente del arranque de la aplicación. El índice interno de Compose no se expone al host. Para reproducir la medición, preparar el índice local siguiendo [cierre del corpus](cierre-corpus-sin.md#reproducción-de-la-revisión) y [reproducción de recuperación](recuperacion-semantica-sin.md#reproducción). Esos pasos permiten reconstruir la revisión sin nuevas extracciones y replicar el servidor Qdrant de evaluación en `127.0.0.1:6335`. Usar una copia de trabajo dedicada para conservar los informes de publicación generados y dejar limpio el commit del código evaluado.
 
-Con las dependencias Python instaladas, el servidor local de evaluación publicado y la clave del proveedor exportada a la variable de entorno `DEEPSEEK_API_KEY` (el archivo `.env` de Compose solo se carga automáticamente en Compose):
+Con las dependencias Python instaladas, el servidor local de evaluación publicado y el proveedor configurado por entorno (`SIN_PROVIDER` y `DEEPSEEK_API_KEY` u `OPENCODE_API_KEY`; `.env.local` del hub o variables exportadas; el archivo `.env` de Compose solo se carga automáticamente en Compose):
 
 ```powershell
 $env:HF_HUB_OFFLINE = '1'

@@ -1,0 +1,23 @@
+{
+  "id": "chatcmpl-fixture-deepseek-answer",
+  "object": "chat.completion",
+  "created": 1766361800,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "finish_reason": "stop",
+      "message": {
+        "role": "assistant",
+        "content": "{\"estado\": \"completa\", \"afirmaciones\": [{\"texto\": \"Se autoriza la ejecución de la obra.\", \"evidencias\": [\"P1\"]}], \"evidencia_faltante\": null}"
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 800,
+    "completion_tokens": 90,
+    "total_tokens": 890,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 800
+  }
+}

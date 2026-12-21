@@ -12,7 +12,7 @@ from fastapi.staticfiles import StaticFiles
 
 from .dense import DenseIndex, DenseUnavailable  # noqa: F401 (DenseIndex: compatibilidad de monkeypatch)
 from .index import ALIAS, Index, IndexUnavailable, published_collection
-from .providers import ProviderError, Providers  # noqa: F401 (Providers: compatibilidad de monkeypatch)
+from .providers import ProviderError, Providers, create_provider  # noqa: F401 (compatibilidad)
 from .servicio import OUT_OF_SCOPE as OUT_OF_SCOPE
 from .servicio import Afirmacion as Afirmacion
 from .servicio import AfirmacionModelo as AfirmacionModelo
@@ -23,7 +23,6 @@ from .servicio import RespuestaModelo as RespuestaModelo
 from .servicio import Resultado as Resultado
 from .servicio import (
     ServicioConsulta,
-    answer_desde_entorno,
     crear_indice,
 )
 from .servicio import build_query_pipeline as build_query_pipeline
@@ -41,6 +40,8 @@ def create_app(index: Index | None = None, answer=None) -> FastAPI:
             yield
             return
         with httpx.Client(timeout=120) as session:
+            provider = create_provider(session)
+            application.state.provider = provider
             client = qdrant_client()
             try:
                 alias = os.environ.get("SIN_INDEX_ALIAS", ALIAS)
@@ -48,7 +49,7 @@ def create_app(index: Index | None = None, answer=None) -> FastAPI:
                     client, fastembed_instalado=find_spec("fastembed") is not None,
                 )
                 event("arranque", revision=published_collection(client, alias), hibrida=hibrida)
-                service = ServicioConsulta(index_adapter, answer=answer_desde_entorno(session))
+                service = ServicioConsulta(index_adapter, answer=provider.answer)
                 application.state.service = service
                 application.state.query = service.pipeline
                 yield

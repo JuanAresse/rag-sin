@@ -234,7 +234,7 @@ def test_responder_con_citas_se_abstiene_con_proveedor_falso(indice, monkeypatch
 
 
 def test_responder_con_citas_sin_clave_da_error_accionable_y_buscar_sigue_funcionando(indice, monkeypatch):
-    monkeypatch.delenv("SIN_PROVIDER", raising=False)
+    monkeypatch.setenv("SIN_PROVIDER", "deepseek")
     monkeypatch.delenv("DEEPSEEK_API_KEY", raising=False)
     servidor = crear_servidor(ServicioConsulta(indice))
 

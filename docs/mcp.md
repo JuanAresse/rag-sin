@@ -6,7 +6,7 @@
 
 ## Inicio rápido
 
-Requisitos: Python 3.11 o posterior, un índice Qdrant publicado (local o remoto) y, solo para `responder_con_citas` con un proveedor real, la clave del proveedor. `buscar_normativa` y `obtener_pasaje` funcionan sin clave.
+Requisitos: Python 3.11 o posterior, un índice Qdrant publicado (local o remoto) y, solo para `responder_con_citas` con un proveedor real, la clave del proveedor. `buscar_normativa` y `obtener_pasaje` funcionan sin clave; sin claves ni configuración de proveedor, `responder_con_citas` usa el proveedor falso determinista.
 
 ```sh
 pip install -c deploy/constraints.txt '.[mcp]'
@@ -214,8 +214,12 @@ El stack `docker compose` de este repositorio mantiene Qdrant en la red interna 
 | `SIN_QDRANT_PATH` | Ruta de almacenamiento local de Qdrant. | `.data/sin-qdrant` |
 | `SIN_INDEX_ALIAS` | Alias o nombre de la colección física a consultar. | `sin_judicial_activo` |
 | `SIN_HYBRID_SEARCH` | `0` fuerza búsqueda léxica (no requiere `fastembed`); `1` exige índice denso preparado; sin definir usa la variante híbrida si `fastembed` está instalado y la revisión densa está preparada. | Sin definir (automática). |
-| `SIN_PROVIDER` | Proveedor de generación para `responder_con_citas`: `fake` (determinista, sin red ni clave), `deepseek` o vacío (`DEEPSEEK_API_KEY`). `opencode_go` queda pendiente del proveedor conmutable. Un valor inválido devuelve error accionable al responder; buscar y obtener siguen funcionando. | Vacío (`deepseek`). |
+| `SIN_PROVIDER` | Proveedor de generación para `responder_con_citas`: `opencode_go`, `deepseek` o `fake` (determinista, sin red ni clave). Vacío elige `opencode_go` si hay `OPENCODE_API_KEY`, si no `deepseek` si hay `DEEPSEEK_API_KEY`, y si no `fake`. Un valor inválido hace fallar el arranque. | Vacío (autoelegido). |
+| `OPENCODE_API_KEY` | Clave de OpenCode Go cuando el proveedor es `opencode_go`. Solo se lee del entorno. | Sin definir. |
+| `OPENCODE_GO_BASE_URL` | Endpoint compatible OpenAI de OpenCode Go (`/inference/go/...`). | `https://opencode.ai/inference/go/openai/v1` |
 | `DEEPSEEK_API_KEY` | Clave del proveedor DeepSeek; solo se lee del entorno del proceso. | Sin definir. |
+| `SIN_GENERATION_MODEL` | Modelo de generación para `responder_con_citas` (el modelo juez y el presupuesto se documentan en `.env.example`). | Según proveedor (`deepseek-v4.1-flash` en OpenCode Go/fake; `deepseek-flash` en DeepSeek directo). |
+| `SIN_FAKE_FIXTURES` | Archivo JSON opcional con respuestas grabadas para `SIN_PROVIDER=fake`. | Sin definir. |
 | `SIN_MCP_TRANSPORT` | Transporte: `stdio` o `streamable-http`. | `stdio` |
 | `SIN_MCP_HOST` | Host para `streamable-http`. Mantener loopback salvo uso interno en contenedor. | `127.0.0.1` |
 | `SIN_MCP_PORT` | Puerto para `streamable-http`. | `8000` |
@@ -275,7 +279,7 @@ Las herramientas devuelven errores como resultado MCP `isError=true` con texto a
 | --- | --- | --- |
 | Índice sin revisión publicada | "El índice no tiene una revisión publicada…" | Configurar `SIN_QDRANT_URL` o `SIN_QDRANT_PATH`, revisar `SIN_INDEX_ALIAS` e inicializar/publicar el índice. |
 | `SIN_HYBRID_SEARCH=1` sin colección densa | "La búsqueda híbrida no está disponible…" | Preparar la colección densa o usar `SIN_HYBRID_SEARCH=0`. |
-| `responder_con_citas` sin proveedor | "No se pudo generar la respuesta: Falta configurar DEEPSEEK_API_KEY…" | Usar `SIN_PROVIDER=fake` para demo/tests o configurar `DEEPSEEK_API_KEY` (o el proveedor conmutable cuando esté integrado). |
+| `responder_con_citas` con `SIN_PROVIDER=deepseek` u `opencode_go` sin clave | "No se pudo generar la respuesta: Falta configurar DEEPSEEK_API_KEY…" u `OPENCODE_API_KEY` | Configurar la clave correspondiente o usar `SIN_PROVIDER=fake` para demo/tests sin clave. |
 | `obtener_pasaje` con id inexistente | "No existe un pasaje con id …" | Pedir un id nuevo con `buscar_normativa` o `responder_con_citas`. |
 | `top_k` fuera de 1–10, filtros desconocidos o consulta vacía | Error de validación con el campo y el rango | Ajustar los argumentos al esquema publicado. |
 
@@ -290,4 +294,4 @@ Las herramientas devuelven errores como resultado MCP `isError=true` con texto a
 
 ## English summary
 
-`rag-sin-mcp` is a thin Model Context Protocol server over the shared read-only query service in `rag_sin/servicio.py`. It exposes three tools — `buscar_normativa(consulta, filtros, top_k)`, `obtener_pasaje(id)` and `responder_con_citas(pregunta)` — with Spanish descriptions and schemas, stable passage IDs, validated citations or explicit abstention, stdio transport by default (optional streamable-http), stderr-only logs, a non-root Docker image (`deploy/mcp.Dockerfile`) and an `[mcp]` extra pinned to `mcp==2.4.0` in `deploy/constraints.txt`. Search and passage retrieval work without a provider key; `SIN_PROVIDER=fake` serves deterministic demo/tests. Publishing `rag-sin-mcp` on PyPI/GHCR and the MCP registry labels remain a P5 handoff. See [ADR 0009](adr/0009-servidor-mcp-rag-sin.md).
+`rag-sin-mcp` is a thin Model Context Protocol server over the shared read-only query service in `rag_sin/servicio.py`. It exposes three tools — `buscar_normativa(consulta, filtros, top_k)`, `obtener_pasaje(id)` and `responder_con_citas(pregunta)` — with Spanish descriptions and schemas, stable passage IDs, validated citations or explicit abstention, stdio transport by default (optional streamable-http), stderr-only logs, a non-root Docker image (`deploy/mcp.Dockerfile`) and an `[mcp]` extra pinned to `mcp==2.4.0` in `deploy/constraints.txt`. Search and passage retrieval work without a provider key; `responder_con_citas` uses the configurable provider (`SIN_PROVIDER=fake` is deterministic for demo/tests; without keys it falls back to fake). Publishing `rag-sin-mcp` on PyPI/GHCR and the MCP registry labels remain a P5 handoff. See [ADR 0009](adr/0009-servidor-mcp-rag-sin.md).

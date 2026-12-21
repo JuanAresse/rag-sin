@@ -328,10 +328,10 @@ def test_responder_con_citas_proveedor_falso_se_abstiene_sin_evidencia(indice, m
     assert "proveedor falso" in (resultado.evidencia_faltante or "")
 
 
-def test_responder_con_citas_sin_clave_reporta_proveedor_no_configurado(indice, monkeypatch):
+def test_responder_con_citas_sin_clave_deepseek_reporta_proveedor_no_configurado(indice, monkeypatch):
     from rag_sin.providers import ProviderError
 
-    monkeypatch.delenv("SIN_PROVIDER", raising=False)
+    monkeypatch.setenv("SIN_PROVIDER", "deepseek")
     monkeypatch.delenv("DEEPSEEK_API_KEY", raising=False)
     servicio = ServicioConsulta(indice)
 
@@ -339,16 +339,31 @@ def test_responder_con_citas_sin_clave_reporta_proveedor_no_configurado(indice, 
         servicio.responder_con_citas("¿Dónde funciona el juzgado de Gobernador Crespo?")
 
 
-@pytest.mark.parametrize(("proveedor", "fragmento"), [
-    ("opencode_go", "opencode_go no está disponible"),
-    ("otro", "no es válido"),
-])
-def test_responder_con_citas_reporta_proveedor_no_disponible(indice, monkeypatch, proveedor, fragmento):
+def test_responder_con_citas_sin_claves_usa_proveedor_falso_por_defecto(indice, monkeypatch):
+    for nombre in ("SIN_PROVIDER", "OPENCODE_API_KEY", "DEEPSEEK_API_KEY"):
+        monkeypatch.delenv(nombre, raising=False)
+    servicio = ServicioConsulta(indice)
+
+    resultado = servicio.responder_con_citas("¿Dónde funciona el juzgado de Gobernador Crespo?")
+
+    assert resultado.estado == "completa"
+    assert resultado.afirmaciones[0].citas[0].id
+
+
+def test_responder_con_citas_reporta_opencode_go_sin_clave(indice, monkeypatch):
     from rag_sin.providers import ProviderError
 
-    monkeypatch.setenv("SIN_PROVIDER", proveedor)
+    monkeypatch.setenv("SIN_PROVIDER", "opencode_go")
+    monkeypatch.delenv("OPENCODE_API_KEY", raising=False)
     servicio = ServicioConsulta(indice)
-    with pytest.raises(ProviderError, match=fragmento):
+    with pytest.raises(ProviderError, match="OPENCODE_API_KEY"):
+        servicio.responder_con_citas("¿Dónde funciona el juzgado de Gobernador Crespo?")
+
+
+def test_responder_con_citas_rechaza_sin_provider_invalido(indice, monkeypatch):
+    monkeypatch.setenv("SIN_PROVIDER", "otro")
+    servicio = ServicioConsulta(indice)
+    with pytest.raises(ValueError, match="SIN_PROVIDER debe ser opencode_go, deepseek o fake"):
         servicio.responder_con_citas("¿Dónde funciona el juzgado de Gobernador Crespo?")
 
 
