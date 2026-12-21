@@ -42,18 +42,18 @@ flowchart LR
 
 ## Measured results
 
-The final v3 evaluation audited **140 cases**: 80 historical regressions, the same 40 answerable questions from the v2 bank (already exposed), and 20 new insufficiency cases frozen before tuning the final generation configuration.
+The v1, v2 and v3 banks are explicitly labeled as the **dev/regression open benchmark**: they are published, exposed banks and not a blind holdout. The final v3 evaluation audited **140 cases**: 80 historical regressions (v1 dev/regression), the same 40 answerable questions from the v2 dev/regression bank (already exposed), and 20 new insufficiency cases frozen before tuning the final generation configuration.
 
 | Metric | Final result | Target | Context |
 | --- | ---: | ---: | --- |
-| Historical regression retrieval, complete top-five evidence | **80/80** | 80/80 | Frozen corpus revision `sin_judicial_fc6504b8a67a5cc9311bce2c` |
-| Answerable retrieval, complete top-five evidence | **34/40** | 34/40 | v2 bank, tuned and then exposed; **not a final blind holdout** |
-| Insufficiency decisions with fully supported context | **20/20** | 19/20 | New independent v3 bank; 18 pure abstentions + 2 supported partial answers |
+| Historical regression retrieval, complete top-five evidence | **80/80** | 80/80 | Dev/regression v1; frozen corpus revision `sin_judicial_fc6504b8a67a5cc9311bce2c` |
+| Answerable retrieval, complete top-five evidence | **34/40** | 34/40 | Dev/regression v2 bank, tuned and then exposed; **not a blind holdout** |
+| Insufficiency decisions with fully supported context | **20/20** | 19/20 | Dev/regression v3 bank (new independent insufficiency cases); 18 pure abstentions + 2 supported partial answers |
 | Auditor judgments across 140 cases | **137 correct / 2 partial / 1 incorrect** | — | Auditor is DeepSeek Flash, the same model family that generates |
 | Answerable responses judged complete and supported | **36/40** | — | Strict answer-completeness check |
 | Citation provenance and index-record mismatches | **0** | 0 | Deterministic validation against retrieved passages and Qdrant records |
 
-Auditor-level claim and citation labels in the v3 run: 215 claims with exact support and 5 partial; 248 exact citations, 22 partial and 2 irrelevant; no temporal or figure errors were flagged. Individual completeness and support failures remain documented in the [v3 report](docs/evaluacion-final-v3-sin.md).
+Auditor-level claim and citation labels in the v3 run: 215 claims with exact support and 5 partial; 248 exact citations, 22 partial and 2 irrelevant; no temporal or figure errors were flagged. Individual completeness and support failures remain documented in the [v3 report](docs/evaluacion-final-v3-sin.md). Historical v1/v2/v3 reports keep their original measured results intact; the dev/regression relabeling does not rewrite them.
 
 ### Latency and cost
 
@@ -86,7 +86,7 @@ mypy
 python -m pytest -q --cov=rag_sin --cov-fail-under=80
 ```
 
-The suite has 94 tests; CI enforces an 80% coverage floor, JavaScript syntax, Compose configuration and a real local stack smoke test through the gateway with the 61-document inventory.
+The suite has 137 tests; CI enforces an 80% coverage floor, JavaScript syntax, Compose configuration and a real local stack smoke test through the gateway with the 61-document inventory.
 
 ### Reproduce the final evaluation
 
@@ -100,10 +100,10 @@ This runs the frozen v3 evaluation through the `eval` Compose profile and writes
 
 ## Limitations and honest notes
 
-- **No final blind holdout of answerable questions.** The first blind answerable bank (v1) scored 31/40 with literal anchors and 33/40 with two documented equivalences, below the 34/40 target. The v2 bank reached 34/40 after tuning and was then exposed; v3 adds 20 new independent insufficiency cases but reuses the exposed v2 answerables. This is documented in the [English evaluation summary](docs/en/evaluation.md) and the [v3 report](docs/evaluacion-final-v3-sin.md).
+- **No final blind holdout of answerable questions.** The first blind answerable bank (v1) scored 31/40 with literal anchors and 33/40 with two documented equivalences, below the 34/40 target. The v2 bank reached 34/40 after tuning and was then exposed; v3 adds 20 new independent insufficiency cases but reuses the exposed v2 answerables. The v1, v2 and v3 banks are now labeled dev/regression. This is documented in the [English evaluation summary](docs/en/evaluation.md) and the [v3 report](docs/evaluacion-final-v3-sin.md).
 - **Same-model semantic audit.** DeepSeek Flash generates and audits completeness and support. Citation provenance and citation-to-Qdrant equality checks are deterministic and independent of the model; there is no independent human adjudication in the final v3 run.
 - **Degraded final run.** Provider failures and interruptions produced 144 failed attempts and 142 calls without usage information. The v3 registered cost is a lower bound and its latency is not normal operating latency.
-- **Open benchmark.** The v1, v2 and v3 banks are published in [docs/evaluacion-bancos](docs/evaluacion-bancos/README.md) for reproducibility and regression. They are not hidden evaluation data; future improvements need new unseen cases.
+- **Open benchmark.** The v1, v2 and v3 banks are published in [docs/evaluacion-bancos](docs/evaluacion-bancos/README.md) as the open **dev/regression** benchmark for reproducibility and regression. They are not hidden evaluation data; future improvements need new unseen cases.
 - **Domain-specific rules.** Query patterns and legal/budget vocabulary in `rag_sin/domain_rules.py` are explicit, reviewable rules for this bounded corpus, not learned parameters. Inferred article identifiers are a location aid; answers rely on passage text, title and physical page. Generalizing beyond this corpus requires new measurement.
 - **Local-first delivery.** The first launch prepares the index locally and requires Docker, network access and a provider key for generated answers.
 
@@ -114,7 +114,7 @@ This runs the frozen v3 evaluation through the `eval` Compose profile and writes
 - [Operations guide (Spanish)](docs/operacion-sin.md)
 - [Design of the SIN RAG](docs/diseno-rag-sin.md)
 - [Decision records](docs/adr/): modular indexing, FastAPI/Qdrant, DeepSeek Flash, local FastEmbed/MiniLM embeddings, explicit query pipeline, request-scoped state without PostgreSQL, ficha revision history, and hybrid retrieval with physical anchors.
-- [Open evaluation banks](docs/evaluacion-bancos/README.md) and [final v3 report](docs/evaluacion-final-v3-sin.md)
+- [Open evaluation banks](docs/evaluacion-bancos/README.md) (dev/regression benchmark) and [historical v3 report](docs/evaluacion-final-v3-sin.md)
 - [API contract](rag_sin/api.py) and [web interface](rag_sin/web/)
 
 ## License

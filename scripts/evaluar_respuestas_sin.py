@@ -27,6 +27,7 @@ from rag_sin.corpus import read_json, write_atomic
 from rag_sin.dense import MODEL, DenseIndex
 from rag_sin.index import Index, published_collection
 from rag_sin.providers import FLASH, Providers
+from rag_sin.reporte import etiqueta_grupo
 from scripts.evaluar_recuperacion_sin import (
     ALIAS,
     ANNOTATIONS,
@@ -356,7 +357,9 @@ def main():
             for row in ordered:
                 groups[row['banco']].append(row)
                 families[row['familia']].append(row)
-            report = meta | {'resumen': summarize(ordered), 'por_banco': {g: summarize(rs) for g, rs in groups.items()},
+            report = meta | {'resumen': summarize(ordered),
+                             'por_banco': {etiqueta_grupo(g): summarize(rs) for g, rs in groups.items()},
+                             'etiquetas_banco': {g: etiqueta_grupo(g) for g in groups},
                              'por_familia': {f: summarize(rs) for f, rs in families.items()}, 'casos': ordered}
             if args.final:
                 def complete_evidence(row):

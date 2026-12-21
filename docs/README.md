@@ -26,9 +26,11 @@ Esta guía ordena la documentación vigente del proyecto. El [README principal](
 
 ## Evaluación y evidencia
 
-- [Evaluación final v3](evaluacion-final-v3-sin.md): configuración congelada, resultados, costos y límites.
-- [Evaluación final v1](evaluacion-final-sin.md) y [evaluación v2](evaluacion-final-v2-sin.md): historial de métricas y fallos.
-- [Bancos de evaluación abiertos](evaluacion-bancos/README.md): distribución, protocolo, manifiestos y comandos de verificación.
+> **Nota de reetiquetado (dev/regresión):** los bancos v1, v2 y v3 se denominan explícitamente **dev/regresión** (benchmark abierto, no holdout ciego). Los informes históricos v1/v2/v3 enlazados abajo se conservan intactos con sus resultados originales. En las salidas y reportes nuevos los grupos usan las etiquetas `dev`, `regresion` y `dev (insuficiencia)`; el evaluador mantiene los códigos internos de `casos[].banco` para reanudar JSON históricos.
+
+- [Evaluación final v3 (dev/regresión)](evaluacion-final-v3-sin.md): configuración congelada, resultados, costos y límites.
+- [Evaluación final v1](evaluacion-final-sin.md) y [evaluación v2](evaluacion-final-v2-sin.md): historial de métricas y fallos (dev/regresión, benchmark abierto).
+- [Bancos de evaluación abiertos](evaluacion-bancos/README.md): distribución, protocolo, manifiestos, reetiquetado dev/regresión y comandos de verificación.
 - [Evaluación de respuestas, citas y abstenciones](evaluacion-respuestas-sin.md).
 - [Recuperación semántica](recuperacion-semantica-sin.md), [multietapa](recuperacion-multietapa-sin.md) y [comparación complementaria v2](recuperacion-complementaria-v2-sin.md).
 - [Abstención v3](abstencion-v3-sin.md).

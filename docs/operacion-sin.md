@@ -22,7 +22,9 @@ GitHub Actions comprueba cobertura y calidad (`ruff`, `mypy`, suite con piso de 
 
 ## Evaluación final
 
-La configuración de entrega usa la revisión física `sin_judicial_fc6504b8a67a5cc9311bce2c`, MiniLM multilingüe, DeepSeek Flash sin razonamiento, recuperación multietapa y un máximo de cinco pasajes. El evaluador comprueba los bancos abiertos y registra el commit limpio, sus huellas, el modelo, la revisión y resultados por categoría y habilidad. Los límites de la evidencia están en el [informe final v3](evaluacion-final-v3-sin.md) y en el [resumen en inglés](en/evaluation.md).
+La configuración de entrega usa la revisión física `sin_judicial_fc6504b8a67a5cc9311bce2c`, MiniLM multilingüe, DeepSeek Flash sin razonamiento, recuperación multietapa y un máximo de cinco pasajes. Los bancos v1, v2 y v3 son el benchmark abierto de dev/regresión, no un holdout ciego; los informes históricos no se reescriben. El evaluador comprueba los bancos abiertos y registra el commit limpio, sus huellas, el modelo, la revisión y resultados por categoría y habilidad. Los límites de la evidencia están en el [informe final v3](evaluacion-final-v3-sin.md) y en el [resumen en inglés](en/evaluation.md).
+
+Las tablas publicadas se generan desde el JSON de resultados con `rag_sin.reporte` (resumen global, por grupo, por categoría SIN, por resultado esperado y por habilidad; N, aciertos, proporción e IC 95 % de Wilson con `rag_sin.estadistica`). El generador etiqueta `final` como `dev`, `regresion` como `regresion` e `insuficiencia` como `dev (insuficiencia)`. Para no romper la reanudación de JSON históricos, el evaluador conserva los códigos originales en `casos[].banco` y escribe `por_banco` con las etiquetas nuevas.
 
 ### Un comando con el perfil Compose
 
