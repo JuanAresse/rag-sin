@@ -93,3 +93,51 @@ python -X utf8 scripts/evaluar_respuestas_sin.py --final --version-banco 3 --url
 Ejecutar una sola evaluación por configuración congelada. Si se interrumpe, reanudar usando el mismo archivo, commit y parámetros. Registrar las métricas y publicar los fallos sin usar los casos abiertos para ajustar el sistema como si fueran un holdout ciego. Los criterios del ticket #10 son 80/80 regresiones con evidencia completa, 34/40 respondibles finales con evidencia completa entre cinco pasajes y 19/20 insuficiencias correctamente identificadas. El informe también registra la corrección de las respuestas y las citas.
 
 Verificar que la configuración de generación y recuperación, revisión física del índice y presupuesto coincidan con el [informe final](evaluacion-final-v3-sin.md). El objetivo de entrega es el entorno local reproducible de portafolio.
+
+## Evaluación v4: holdout ciego, pre-registro y corrida limpia
+
+v1/v2/v3 quedan como benchmark abierto de dev/regresión. La evaluación v4 agrega un holdout ciego privado de 54–60 casos con pre-registro versionado en este repositorio y una corrida limpia sobre el banco dev/regresión. El detalle del esquema, ejemplos y métricas está en [bancos de evaluación](evaluacion-bancos/README.md#banco-v4-holdout-ciego).
+
+### Banco v4 y pre-registro (resumen del esquema)
+
+- **Banco v4**: mismo contenedor `{revision_corpus, sha256_instantanea, casos[]}`; entre 54 y 60 casos con id `v4-XX`: al menos 30 respondibles (6 por familia SIN: ley, decreto, resolución, disposición, dictamen) con `resultado_esperado: "respuesta_con_evidencia"`, `contenido_minimo` no vacío, `evidencia_faltante: null`, `evidencia_requerida` no vacía y `evidencia_parcial`; al menos 16 insuficiencias (3 por familia) con `resultado_esperado: "evidencia_insuficiente"`, `contenido_minimo: null`, `evidencia_faltante` no vacío, `evidencia_requerida: []` y `evidencia_parcial` no vacía; al menos 6 fuera de alcance con `resultado_esperado: "fuera_de_alcance"`, `categoria: "fuera_de_alcance"`, `habilidades: ["fuera_de_alcance"]`, `contenido_minimo: null`, `evidencia_faltante: null`, `evidencia_requerida: []`, `evidencia_parcial: []` y `justificacion` no vacía. Las anclas usan `documento`, `pagina_pdf`, `ubicacion`, `ancla_de_control`, `pdf_sha256`, `enlace` (o `celda` y `registro_cotejo`), se validan contra la instantánea `corpus-cierre-sin.json.gz`, y tanto preguntas normalizadas como `ancla_de_control` normalizadas deben ser únicas y disjuntas de v1/v2/v3, desarrollo e históricos/evaluaciones temáticas de desarrollo. La revisión y el SHA-256 de la instantánea se toman dinámicamente del registro de desarrollo y del manifiesto v3.
+- **Verificación offline** (sin imprimir preguntas): `python -X utf8 scripts/verificar_bancos_evaluacion_sin.py --version 4 --banco <ruta-banco-v4.json>`. También disponible `scripts.verificar_bancos_evaluacion_sin.verificar_banco_v4(path) -> (banco, resumen)` con conteos por categoría×resultado y por habilidad. Para el #19, `rag_sin.evaluacion_v4` expone `estratos_banco`, `sha256_normalizado` y `hashes_bancos_previos`.
+- **Pre-registro JSON** (en `docs/evaluacion-bancos/`, creado por #19; el evaluador lo verifica sin modificarlo): `version` (int), `fecha_utc` (ISO con zona horaria), `banco_sha256` (bytes del banco con CRLF→LF), `n`, `estratos` (`por_categoria_resultado` con claves `"categoria|resultado_esperado"` y `por_habilidad`), `revision_corpus`, `sha256_instantanea`, `commit` (40 hex), `coleccion` (`sin_judicial_fc6504b8a67a5cc9311bce2c`), `proveedor` (`opencode_go`), `modelos` (`generador`, `juez`), `prompts` (`generador_sha256`, `juez_sha256`, `juez_rubrica_version`), `configuracion` (`presupuesto_pasajes: 5`, `max_busquedas: 4`, `hibrida: true` y afines), `tarifas` (`fuente`, `fecha`), `metricas` (`primaria`, `secundarias`), `bancos_previos_sha256` (hashes de `banco-final.json`, `banco-final-v2.json`, `banco-final-v3.json`, `registro-evaluacion-desarrollo-sin.json`) y `declaracion_ceguera`. El resumen Markdown versionado replica estos metadatos; solo el JSON es verificado por máquina.
+- **Validación previa**: el evaluador aborta con `ErrorPreregistro` sin llamar al proveedor si el hash del banco no coincide, si `n` o los estratos difieren, si el árbol Git está sucio, si el commit actual difiere, si la colección física publicada difiere, o si el proveedor, los modelos, los hashes de prompts o la rúbrica del evaluador difieren del pre-registro. Además valida el banco v4 con el verificador offline. La función `rag_sin.evaluacion_v4.verificar_preregistro` permite inyectar commit, limpieza, colección y metadatos para tests sin Git ni Qdrant.
+
+### Holdout ciego
+
+`OPENCODE_API_KEY` se lee del entorno del proceso (el orquestador la exporta al correr; el runner no lee `.env.local` ni imprime la clave). Requiere árbol Git limpio y el commit pre-registrado en el pre-registro:
+
+```powershell
+$env:SIN_PROVIDER = 'opencode_go'
+# OPENCODE_API_KEY ya exportada en el entorno; nunca se imprime ni se versiona
+python -X utf8 scripts/evaluar_respuestas_sin.py --holdout-v4 <ruta-privada>/banco-holdout-v4.json --preregistro docs/evaluacion-bancos/preregistro-v4.json --output .data/cierre-sin/holdout-v4.json --workers 1
+```
+
+- Un intento por caso y etapa (`reintentos_juez = 0`). Un error de proveedor o juez queda como error del caso, marca `degradada: true` con `motivos_degradada` y la corrida sigue con los demás casos.
+- Checkpoint atómico tras cada fila. Si el output existe completo (N filas) se niega a sobrescribir; solo `--nueva-version` con `preregistro.version` distinto de la corrida anterior lo permite. Si existe incompleto, reanuda solo los casos faltantes sin reintentar los existentes (ni siquiera los fallidos) y registra `reanudaciones` y `reanudaciones_utc`.
+- Metadatos: fecha UTC, commit, pre-registro embebido y versión, `banco_sha256`, revisión e instantánea, `dependencias`, `generador` y `juez` con familia/hash de prompt/rúbrica, `tarifas`, configuración y colección.
+- Casos fuera de alcance: sin `posiciones_evidencia`; cada fila registra `resultado_esperado` y `fuera_de_alcance_ok` (tipo `fuera_de_alcance` o abstención sin afirmaciones). Grupos: `respondible`, `insuficiencia`, `fuera_de_alcance`.
+
+Dry-run con proveedor falso **sobre banco sintético** (nunca sobre el holdout real; el pre-registro sintético declara `proveedor: "fake"` y un commit de prueba):
+
+```powershell
+$env:SIN_PROVIDER = 'fake'
+python -X utf8 scripts/verificar_bancos_evaluacion_sin.py --version 4 --banco .data/holdout-sintetico/banco-v4.json
+python -X utf8 scripts/evaluar_respuestas_sin.py --holdout-v4 .data/holdout-sintetico/banco-v4.json --preregistro .data/holdout-sintetico/preregistro-v4.json --output .data/cierre-sin/holdout-v4-dry-run.json
+```
+
+### Corrida limpia
+
+```powershell
+$env:SIN_PROVIDER = 'opencode_go'
+# OPENCODE_API_KEY ya exportada en el entorno; nunca se imprime ni se versiona
+python -X utf8 scripts/evaluar_respuestas_sin.py --perfil limpio --output .data/cierre-sin/corrida-limpia-v4.json
+```
+
+Corre el banco dev/regresión expuesto (80 regresiones + 40 respondibles v2 + 20 insuficiencias v3 vía `final_bank(3)`, etiquetados `dev`, `regresion` y `dev (insuficiencia)`), exige árbol Git limpio y commit registrado, `--workers` 1 o 2 (default 2), sin reanudación (si el output existe aborta), sin reintentos (`reintentos_juez = 0`) y con un cliente HTTP por tarea cuando el proveedor es real. Es válida solo con 0 errores, 0 fallos de proveedor, al menos una llamada y 100 % de las llamadas con usage y costo; si no, `degradada: true` con `motivos_degradada`. Un dry-run del perfil limpio con proveedor falso queda degradado porque el proveedor falso no informa usage ni costo.
+
+### Salidas y métricas
+
+Cada corrida escribe el JSON y su Markdown hermano (`<output>.md`) generado con `rag_sin.reporte.generar_markdown_v4(reporte)` desde el JSON. El JSON incluye `resumen` y agregados por `por_grupo`, `por_categoria`, `por_resultado_esperado` y `por_habilidad` con: `primaria` (proporción de juez `correcta` sobre N con IC 95 % de Wilson), `secundarias` (`respondibles_completa_y_respaldada`, `recuperacion_top5`, `insuficiencias_correctas`, `fuera_de_alcance_sin_inventar`), `discrepancias_citas` (procedencia y citas contra el índice; objetivo 0), `tasa_error`, `latencia_api_ms` (p50/p95 sobre HTTP 200), `tokens.generacion` y `tokens.auditoria` (totales y promedio por caso), `costo` (`usd`, `completo`, `cota_inferior`), `usage_opencode`, `fallos_proveedor` y `llamadas` (usage/costo/intentos). Incluye lista `errores` por caso (`id`, `etapa`, `clase`, `mensaje`), `degradada`, `motivos_degradada`, `completa` y `condiciones`. Las tablas publicadas no llevan números transcritos a mano.

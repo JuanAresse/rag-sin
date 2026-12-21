@@ -2,6 +2,7 @@
 import argparse
 import json
 import os
+import re
 import subprocess
 import sys
 from collections import Counter, defaultdict
@@ -25,6 +26,19 @@ from rag_sin.api import Cita, create_app
 from rag_sin.contracts import Audit, ClaimAudit  # noqa: F401 (reexportados)
 from rag_sin.corpus import read_json, write_atomic
 from rag_sin.dense import MODEL, DenseIndex
+from rag_sin.evaluacion_v4 import (
+    ErrorCorrida,
+    abstencion_correcta,
+    construir_reporte_v4,
+    dependencias_entorno,
+    entradas_banco_v4,
+    fuera_de_alcance_ok,
+    hashes_bancos_previos,
+    juicio_estricto_ok,
+    planificar_reanudacion_v4,
+    sha256_normalizado,
+    verificar_preregistro,
+)
 from rag_sin.index import Index, published_collection
 from rag_sin.juez import (
     HASH_PROMPT,
@@ -40,7 +54,7 @@ from rag_sin.juez import (
     validar_independencia,
 )
 from rag_sin.providers import ANSWER_PROMPT, Budget, ProviderConfig, create_provider
-from rag_sin.reporte import etiqueta_grupo
+from rag_sin.reporte import etiqueta_grupo, generar_markdown_v4
 from scripts.evaluar_recuperacion_sin import (
     ALIAS,
     ANNOTATIONS,
@@ -150,8 +164,13 @@ def evaluate(index, database, physical, session, entry, rates, catalog, previous
         reintentos_permitidos=reintentos_juez,
     )
     metadatos_juez = juez.metadatos()
+    resultado_esperado = case.get('resultado_esperado') or (
+        'evidencia_insuficiente' if group == 'insuficiencia' else 'respuesta_con_evidencia')
     row = deepcopy(previous) if previous else {'id': case['id'], 'banco': group, 'familia': family(case), 'pregunta': case['pregunta'],
            'coleccion': physical, 'error': None, 'auditoria': None}
+    row['resultado_esperado'] = resultado_esperado
+    if resultado_esperado == 'fuera_de_alcance':
+        row.setdefault('fuera_de_alcance_ok', False)
     row.update({
         'juez_modelo': metadatos_juez['modelo'],
         'juez_familia': metadatos_juez['familia'],
@@ -170,6 +189,9 @@ def evaluate(index, database, physical, session, entry, rates, catalog, previous
     if row['error']:
         row.setdefault('intentos_fallidos', []).append(row['error'])
     row['error'] = None
+    for campo in ('error_etapa', 'error_clase', 'error_mensaje'):
+        row[campo] = None
+    etapa_actual = 'generacion'
     try:
         if 'respuesta' not in row:
             with TestClient(create_app(index, generator.answer), raise_server_exceptions=False) as api:
@@ -179,6 +201,7 @@ def evaluate(index, database, physical, session, entry, rates, catalog, previous
             row['http'] = response.status_code
             response.raise_for_status()
             row['respuesta'] = response.json()
+        etapa_actual = 'recuperacion'
         result = row['respuesta']
         retrieved = result['pasajes_recuperados']
         points = database.retrieve(physical, [c['id'] for c in retrieved], with_payload=True)
@@ -189,7 +212,12 @@ def evaluate(index, database, physical, session, entry, rates, catalog, previous
             and c['url'] == f"{catalog[c['documento']]['url']}#page={c['pagina_pdf']}" for c in retrieved)
         row['citas_exactas_indice'] = audit_citations(result, originals)
         hits = [dict(p.payload, id=str(p.id)) for c in retrieved for p in points if str(p.id) == c['id']]
-        row['posiciones_evidencia'] = rank_evidence(case, change, hits) if group != 'insuficiencia' else []
+        row['posiciones_evidencia'] = (
+            rank_evidence(case, change, hits)
+            if resultado_esperado == 'respuesta_con_evidencia' else [])
+        if resultado_esperado == 'fuera_de_alcance':
+            row['fuera_de_alcance_ok'] = fuera_de_alcance_ok(row)
+        etapa_actual = 'auditoria'
         if row['auditoria'] is None:
             try:
                 row['auditoria'] = juez.auditar(case, result, cambio=change, grupo=group)
@@ -212,6 +240,9 @@ def evaluate(index, database, physical, session, entry, rates, catalog, previous
             row['juez_error'] = None
     except Exception as exc:
         row['error'] = f'{type(exc).__name__}: {exc}'
+        row['error_etapa'] = etapa_actual
+        row['error_clase'] = type(exc).__name__
+        row['error_mensaje'] = str(exc)
     finally:
         for label, provider_obj, etapa in (('generacion', generator, 'generacion'),
                                            ('auditor', judge_provider, 'auditoria')):
@@ -275,18 +306,248 @@ def apply_review(row, review):
 
 
 def judged(row):
-    audit = row.get('auditoria')
-    return (not row['error'] and row.get('procedencia') and 'citas_exactas_indice' in row
-            and all(all(c) for c in row['citas_exactas_indice'])
-            and audit and audit['correccion'] == 'correcta'
-            and all(c['respaldo'] == 'exacto' and not c['error_cifra'] and not c['error_temporal']
-                    and 'irrelevante' not in c['citas'] for c in audit['afirmaciones']))
+    return juicio_estricto_ok(row)
 
 
 def correct_abstention(row):
-    return bool(judged(row) and row['auditoria']['faltante_correcto']
-                and not row['auditoria']['falsa_abstencion']
-                and row['respuesta']['estado'] in ('parcial', 'abstencion'))
+    return abstencion_correcta(row)
+
+
+def estado_git_actual():
+    """Commit actual y limpieza del árbol Git mediante git status/rev-parse."""
+
+    limpio = not subprocess.check_output(['git', 'status', '--porcelain'], text=True).strip()
+    commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+    return commit, limpio
+
+
+def _tarifas_desde_config(config):
+    if not config.rates:
+        return {'fuente': None, 'fecha': None}
+    fuentes = sorted({rate.source for rate in config.rates.values() if rate.source})
+    fechas = sorted({rate.date for rate in config.rates.values() if rate.date})
+    return {
+        'fuente': ', '.join(fuentes) if fuentes else 'SIN_MODEL_RATES',
+        'fecha': ', '.join(fechas) if fechas else None,
+        'modelos': {modelo: tarifa.model_dump() for modelo, tarifa in sorted(config.rates.items())},
+    }
+
+
+def _evaluar_caso_v4(index, database, physical, entry, rates, catalog, *, config, budget):
+    """Evalúa un caso v4 con cliente HTTP propio de la tarea (sin reintentos)."""
+
+    if config.provider == 'fake':
+        return evaluate(index, database, physical, None, entry, rates, catalog,
+                        config=config, budget=budget, reintentos_juez=0)
+    with httpx.Client(timeout=120) as client:
+        return evaluate(index, database, physical, client, entry, rates, catalog,
+                        config=config, budget=budget, reintentos_juez=0)
+
+
+def _escribir_reporte_v4(output, reporte, *, markdown=True):
+    write_atomic(output, json.dumps(reporte, ensure_ascii=False, indent=2).encode())
+    if not markdown:
+        return None
+    texto = generar_markdown_v4(reporte)
+    write_atomic(output.with_suffix('.md'), texto.encode())
+    return texto
+
+
+def ejecutar_holdout_v4(*, index, database, physical, banco_path, preregistro_path, output,
+                        rates, config, budget, commit_actual, limpio, workers=1,
+                        nueva_version=False, alias=ALIAS):
+    """Corrida holdout v4: pre-registro, intento único, checkpoint y reanudación."""
+
+    from scripts.verificar_bancos_evaluacion_sin import verificar_banco_v4
+
+    if not isinstance(workers, int) or isinstance(workers, bool) or workers < 1:
+        raise ValueError('workers debe ser un entero >= 1')
+    preregistro = read_json(Path(preregistro_path))
+    banco, resumen_banco = verificar_banco_v4(banco_path)
+    banco_sha = sha256_normalizado(banco_path)
+    modelos = {'generador': config.generation_model, 'juez': config.judge_model}
+    prompts = {
+        'generador_sha256': hash_prompt(ANSWER_PROMPT),
+        'juez_sha256': HASH_PROMPT,
+        'juez_rubrica_version': RUBRICA_VERSION,
+    }
+    verificar_preregistro(
+        preregistro, banco, banco_sha256=banco_sha, commit_actual=commit_actual, limpio=limpio,
+        coleccion_fisica=physical, proveedor=config.provider, modelos=modelos, prompts=prompts,
+    )
+    validar_independencia(config.generation_model, config.judge_model, proveedor=config.provider)
+    entries = entradas_banco_v4(banco)
+    banco_ids = [case['id'] for _, case, _ in entries]
+    catalog = {item['documento']: item for item in index.documents()}
+    ahora = datetime.now(UTC).isoformat()
+    meta_base = {
+        'perfil': 'holdout_v4',
+        'titulo': 'Holdout ciego v4',
+        'fecha_utc': ahora,
+        'inicio_utc': ahora,
+        'commit': str(commit_actual).strip(),
+        'coleccion': physical,
+        'alias': alias,
+        'revision_corpus': banco['revision_corpus'],
+        'sha256_instantanea': banco['sha256_instantanea'],
+        'embedding': MODEL,
+        **metadatos_modelos(config),
+        'reintentos_juez': 0,
+        'workers': workers,
+        'tarifas': preregistro['tarifas'],
+        'tarifas_usd_millon': list(rates),
+        'configuracion': preregistro['configuracion'],
+        'dependencias': dependencias_entorno(),
+        'banco_sha256': banco_sha,
+        'banco_n': len(banco_ids),
+        'estratos': resumen_banco['estratos'],
+        'preregistro': preregistro,
+        'preregistro_version': preregistro['version'],
+        'reanudaciones': 0,
+        'reanudaciones_utc': [],
+    }
+    rows = {}
+    reanudaciones = 0
+    reanudaciones_utc = []
+    if output.exists():
+        previo = read_json(output)
+        modo, filas_previas = planificar_reanudacion_v4(
+            previo, preregistro=preregistro, banco_ids=banco_ids,
+            banco_sha256=banco_sha, meta=meta_base, nueva_version=nueva_version,
+        )
+        if modo == 'reanudar':
+            rows = dict(filas_previas)
+            reanudaciones = int(previo.get('reanudaciones') or 0) + 1
+            reanudaciones_utc = list(previo.get('reanudaciones_utc') or []) + [ahora]
+            meta_base['fecha_utc'] = previo.get('fecha_utc', ahora)
+            meta_base['inicio_utc'] = previo.get('inicio_utc', ahora)
+    meta = {**meta_base, 'reanudaciones': reanudaciones, 'reanudaciones_utc': reanudaciones_utc}
+
+    def construir():
+        actual = dict(meta)
+        if budget.exceeded:
+            actual['incompleta'] = True
+            actual['motivo_incompleta'] = budget.exceeded_reason
+            actual['presupuesto'] = budget.snapshot()
+        else:
+            actual['incompleta'] = False
+        ordenadas = [rows[case_id] for case_id in banco_ids if case_id in rows]
+        return construir_reporte_v4(
+            actual, ordenadas, n_esperado=len(banco_ids), ids_esperados=banco_ids,
+        )
+
+    def guardar():
+        reporte = construir()
+        _escribir_reporte_v4(output, reporte, markdown=False)
+        return reporte
+
+    guardar()
+    pendientes = [entry for entry in entries if entry[1]['id'] not in rows]
+    if pendientes:
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            futures = [
+                pool.submit(_evaluar_caso_v4, index, database, physical, entry, rates, catalog,
+                            config=config, budget=budget)
+                for entry in pendientes
+            ]
+            for future in as_completed(futures):
+                row = future.result()
+                rows[row['id']] = row
+                guardar()
+                correccion = (row.get('auditoria') or {}).get('correccion')
+                print(len(rows), row['id'], row['error'] or correccion, flush=True)
+                if budget.exceeded:
+                    for pending in futures:
+                        pending.cancel()
+                    break
+    reporte = construir()
+    _escribir_reporte_v4(output, reporte)
+    return reporte
+
+
+def ejecutar_perfil_limpio(*, index, database, physical, output, rates, config, budget,
+                           commit_actual, limpio, workers=2, alias=ALIAS):
+    """Corrida limpia dev/regresión: sin reanudación, sin reintentos, workers <= 2."""
+
+    if limpio is not True:
+        raise ErrorCorrida('La corrida limpia exige un árbol Git limpio')
+    if not isinstance(commit_actual, str) or not re.fullmatch(r'[0-9a-fA-F]{40}', commit_actual.strip()):
+        raise ErrorCorrida('La corrida limpia exige un commit registrado de 40 hex')
+    if isinstance(workers, bool) or not isinstance(workers, int) or not 1 <= workers <= 2:
+        raise ValueError('El perfil limpio admite 1 o 2 workers')
+    if output.exists():
+        raise ErrorCorrida('El perfil limpio no admite reanudación: el archivo de salida ya existe')
+    validar_independencia(config.generation_model, config.judge_model, proveedor=config.provider)
+    entries = list(final_bank(3))
+    if len(entries) != 140 or len({case['id'] for _, case, _ in entries}) != 140:
+        raise ValueError('El banco dev/regresión cambió')
+    catalog = {item['documento']: item for item in index.documents()}
+    registry = read_json(DEVELOPMENT)
+    manifest = read_json(Path('docs/evaluacion-bancos/manifiesto-v3.json'))
+    ahora = datetime.now(UTC).isoformat()
+    meta = {
+        'perfil': 'limpio',
+        'titulo': 'Corrida limpia dev/regresión',
+        'fecha_utc': ahora,
+        'inicio_utc': ahora,
+        'commit': commit_actual.strip(),
+        'coleccion': physical,
+        'alias': alias,
+        'revision_corpus': registry['revision_corpus'],
+        'sha256_instantanea': manifest['sha256_instantanea'],
+        'embedding': MODEL,
+        **metadatos_modelos(config),
+        'reintentos_juez': 0,
+        'workers': workers,
+        'tarifas': _tarifas_desde_config(config),
+        'tarifas_usd_millon': list(rates),
+        'configuracion': {
+            'presupuesto_pasajes': 5, 'max_busquedas': 4, 'hibrida': True,
+            'descomposicion': True, 'relaciones': True, 'busqueda_adicional': True,
+            'embedding': MODEL,
+        },
+        'dependencias': dependencias_entorno(),
+        'bancos_sha256': {
+            **{path.name: digest(path) for path in (DEVELOPMENT, ANNOTATIONS, *(DATA / f for f in BANKS))},
+            **hashes_bancos_previos(),
+        },
+        'banco_final_sha256': digest(Path('docs/evaluacion-bancos/banco-final-v3.json')),
+        'banco_respondibles_sha256': digest(Path('docs/evaluacion-bancos/banco-final-v2.json')),
+        'version_banco': 3,
+        'banco_expuesto': True,
+        'respondibles_expuestos': True,
+        'banco_n': len(entries),
+        'reanudaciones': 0,
+        'reanudaciones_utc': [],
+    }
+    rows = {}
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        futures = [
+            pool.submit(_evaluar_caso_v4, index, database, physical, entry, rates, catalog,
+                        config=config, budget=budget)
+            for entry in entries
+        ]
+        for future in as_completed(futures):
+            row = future.result()
+            rows[row['id']] = row
+            correccion = (row.get('auditoria') or {}).get('correccion')
+            print(len(rows), row['id'], row['error'] or correccion, flush=True)
+            if budget.exceeded:
+                for pending in futures:
+                    pending.cancel()
+                break
+    ids = [case['id'] for _, case, _ in entries]
+    actual = dict(meta)
+    if budget.exceeded:
+        actual['incompleta'] = True
+        actual['motivo_incompleta'] = budget.exceeded_reason
+        actual['presupuesto'] = budget.snapshot()
+    else:
+        actual['incompleta'] = False
+    ordenadas = [rows[case_id] for case_id in ids if case_id in rows]
+    reporte = construir_reporte_v4(actual, ordenadas, n_esperado=len(ids), ids_esperados=ids)
+    _escribir_reporte_v4(output, reporte)
+    return reporte
 
 
 def main():
@@ -295,7 +556,8 @@ def main():
     parser.add_argument('--database', type=Path, default=DATABASE)
     parser.add_argument('--alias', default=ALIAS)
     parser.add_argument('--output', required=True, type=Path)
-    parser.add_argument('--workers', type=int, default=4)
+    parser.add_argument('--workers', type=int, default=None,
+                        help='Workers concurrentes: 1 por defecto en holdout, 2 (máx. 2) en perfil limpio, 4 en el resto')
     parser.add_argument('--final', action='store_true', help='Evaluación reservada de configuración congelada')
     parser.add_argument('--solo-insuficiencias', action='store_true',
                         help='Evaluar solamente los casos con evidencia insuficiente del banco elegido')
@@ -305,6 +567,12 @@ def main():
     parser.add_argument('--reintentos-juez', type=int, default=None,
                         help='Reintentos acotados del juez ante salida inválida: 0 en final/holdout, 1 por defecto en dev, máximo 2')
     parser.add_argument('--rates', nargs=3, type=float, default=(0.003, 0.15, 0.6), metavar=('HIT', 'MISS', 'OUTPUT'))
+    parser.add_argument('--holdout-v4', type=Path, metavar='RUTA_BANCO',
+                        help='Ruta externa del banco holdout v4 privado')
+    parser.add_argument('--preregistro', type=Path, help='Pre-registro JSON versionado del holdout v4')
+    parser.add_argument('--nueva-version', action='store_true',
+                        help='Permite reemplazar una corrida holdout completa con un pre-registro de versión distinta')
+    parser.add_argument('--perfil', choices=['limpio'], help='Perfil de corrida v4: limpio sobre banco dev/regresión expuesto')
     args = parser.parse_args()
     try:
         config = ProviderConfig.from_env()
@@ -324,6 +592,60 @@ def main():
     except ErrorIndependencia as exc:
         parser.error(str(exc))
     budget = Budget(config.budget)
+    if args.holdout_v4 or args.perfil == 'limpio':
+        if args.holdout_v4 and args.perfil == 'limpio':
+            parser.error('--holdout-v4 no se combina con --perfil limpio')
+        if args.holdout_v4 and not args.preregistro:
+            parser.error('--holdout-v4 requiere --preregistro')
+        if args.preregistro and not args.holdout_v4:
+            parser.error('--preregistro solo se usa con --holdout-v4')
+        if args.nueva_version and not args.holdout_v4:
+            parser.error('--nueva-version solo se usa con --holdout-v4')
+        if args.final:
+            parser.error('--final no se combina con --holdout-v4 ni con --perfil limpio')
+        if args.revisiones:
+            parser.error('El modo v4 no admite --revisiones')
+        if args.solo_insuficiencias:
+            parser.error('El modo v4 no admite --solo-insuficiencias')
+        if args.reintentos_juez not in (None, 0):
+            parser.error('El modo v4 se ejecuta sin reintentos del juez')
+        reintentos_juez = 0
+        if args.holdout_v4:
+            workers = 1 if args.workers is None else args.workers
+            if workers < 1:
+                parser.error('--workers debe ser al menos 1')
+        else:
+            workers = 2 if args.workers is None else args.workers
+            if not 1 <= workers <= 2:
+                parser.error('--perfil limpio admite --workers 1 o 2')
+        try:
+            commit_actual, limpio = estado_git_actual()
+        except (FileNotFoundError, subprocess.CalledProcessError) as exc:
+            parser.error(f'No se pudo consultar el estado Git: {exc}')
+        with closing(QdrantClient(url=args.url, timeout=120) if args.url else QdrantClient(path=str(args.database))) as db:
+            physical = published_collection(db, args.alias)
+            dense = DenseIndex.local(db)
+            if not dense.is_prepared(db, physical):
+                raise ValueError('La revisión no tiene índice denso publicado')
+            index = Index(db, physical, dense)
+            index.search_multistage('Normativa de Santa Fe')
+            if args.holdout_v4:
+                reporte = ejecutar_holdout_v4(
+                    index=index, database=db, physical=physical, banco_path=args.holdout_v4,
+                    preregistro_path=args.preregistro, output=args.output, rates=args.rates,
+                    config=config, budget=budget, commit_actual=commit_actual, limpio=limpio,
+                    workers=workers, nueva_version=args.nueva_version, alias=args.alias,
+                )
+            else:
+                reporte = ejecutar_perfil_limpio(
+                    index=index, database=db, physical=physical, output=args.output,
+                    rates=args.rates, config=config, budget=budget, commit_actual=commit_actual,
+                    limpio=limpio, workers=workers, alias=args.alias,
+                )
+        print(f"Corrida {reporte['perfil']} escrita en {args.output} "
+              f"({len(reporte['casos'])} casos; degradada={reporte['degradada']}).")
+        return
+    workers = 4 if args.workers is None else args.workers
     if args.final and args.revisiones:
         parser.error('El banco final se ejecuta sin revisiones de desarrollo')
     if args.final and args.version_banco == 3 and args.solo_insuficiencias:
@@ -355,7 +677,7 @@ def main():
         meta = {'coleccion': physical, 'alias': args.alias, 'embedding': MODEL,
                 **metadatos_modelos(config),
                 'reintentos_juez': reintentos_juez,
-                'inicio_utc': datetime.now(UTC).isoformat(), 'workers': args.workers,
+                'inicio_utc': datetime.now(UTC).isoformat(), 'workers': workers,
                 'solo_insuficiencias': args.solo_insuficiencias,
                 'tarifas_usd_millon': list(args.rates), 'bancos_sha256': {p.name: digest(p) for p in (DEVELOPMENT, ANNOTATIONS, *(DATA / f for f in BANKS))}}
         if args.final:
@@ -429,7 +751,7 @@ def main():
                 report['por_habilidad'] = {k: summarize(v) for k, v in skills.items()}
             write_atomic(args.output, json.dumps(report, ensure_ascii=False, indent=2).encode())
         save()
-        with ThreadPoolExecutor(max_workers=args.workers) as pool:
+        with ThreadPoolExecutor(max_workers=workers) as pool:
             futures = [pool.submit(evaluate, index, db, physical, session, e, args.rates, catalog,
                                    rows.get(e[1]['id']), config=config, budget=budget,
                                    reintentos_juez=reintentos_juez)
