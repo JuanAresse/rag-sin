@@ -1,0 +1,6 @@
+{
+  "error": {
+    "message": "Insufficient balance",
+    "type": "insufficient_quota"
+  }
+}

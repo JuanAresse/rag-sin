@@ -1,0 +1,6 @@
+{
+  "error": {
+    "message": "response_format is not supported for this model",
+    "type": "invalid_request_error"
+  }
+}

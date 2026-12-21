@@ -15,6 +15,7 @@ from pydantic import BaseModel, Field, ValidationError, field_validator
 from qdrant_client import QdrantClient
 
 from .answer_support import clarify_tax_scope, relevant_evidence, unspecified_tax_scope
+from .contracts import AfirmacionModelo, RespuestaModelo  # noqa: F401 (reexportados)
 from .dense import DenseIndex, DenseUnavailable
 from .index import (
     ALIAS,
@@ -25,7 +26,7 @@ from .index import (
     norm_references,
     published_collection,
 )
-from .providers import ProviderError, Providers
+from .providers import ProviderError, Providers, create_provider  # noqa: F401 (Providers: compatibilidad)
 from .routing import (
     LEGAL,
     PAGE_COUNT,
@@ -60,17 +61,6 @@ class Consulta(BaseModel):
         if not value:
             raise ValueError("La consulta está vacía")
         return value
-
-
-class AfirmacionModelo(BaseModel):
-    texto: str = Field(min_length=1)
-    evidencias: list[str] = Field(min_length=1)
-
-
-class RespuestaModelo(BaseModel):
-    estado: Literal["completa", "parcial", "abstencion", "fuera_de_alcance"]
-    afirmaciones: list[AfirmacionModelo]
-    evidencia_faltante: str | None = None
 
 
 class Cita(BaseModel):
@@ -291,7 +281,8 @@ def create_app(index: Index | None = None, answer=None) -> FastAPI:
             yield
             return
         with httpx.Client(timeout=120) as session:
-            providers = Providers(session)
+            provider = create_provider(session)
+            application.state.provider = provider
             client = qdrant_client()
             try:
                 alias = os.environ.get("SIN_INDEX_ALIAS", ALIAS)
@@ -301,7 +292,7 @@ def create_app(index: Index | None = None, answer=None) -> FastAPI:
                 dense = DenseIndex.local(client, allow_sparse_fallback=automatic) if prepared or mode == "1" else None
                 index_adapter = Index(client, alias=alias, dense=dense)
                 event("arranque", revision=published_collection(client, alias), hibrida=dense is not None)
-                application.state.query = build_query_pipeline(index_adapter, providers.answer)
+                application.state.query = build_query_pipeline(index_adapter, provider.answer)
                 yield
             finally:
                 client.close()

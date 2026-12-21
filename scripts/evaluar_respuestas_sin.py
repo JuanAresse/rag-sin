@@ -14,19 +14,18 @@ from importlib.metadata import version
 from pathlib import Path
 from statistics import median, quantiles
 from time import perf_counter
-from typing import Literal
 
 import httpx
 from fastapi.testclient import TestClient
-from pydantic import BaseModel
 from qdrant_client import QdrantClient
 
 sys.path.insert(0, str(Path.cwd()))
 from rag_sin.api import Cita, create_app
+from rag_sin.contracts import Audit, ClaimAudit  # noqa: F401 (reexportados)
 from rag_sin.corpus import read_json, write_atomic
 from rag_sin.dense import MODEL, DenseIndex
 from rag_sin.index import Index, published_collection
-from rag_sin.providers import FLASH, Providers
+from rag_sin.providers import Budget, ProviderConfig, create_provider
 from scripts.evaluar_recuperacion_sin import (
     ALIAS,
     ANNOTATIONS,
@@ -39,22 +38,6 @@ from scripts.evaluar_recuperacion_sin import (
     family,
     rank_evidence,
 )
-
-
-class ClaimAudit(BaseModel):
-    respaldo: Literal['exacto', 'parcial', 'sin_respaldo']
-    citas: list[Literal['exacta', 'parcial', 'irrelevante']]
-    error_temporal: bool
-    error_cifra: bool
-    motivo: str
-
-
-class Audit(BaseModel):
-    correccion: Literal['correcta', 'parcial', 'incorrecta']
-    faltante_correcto: bool
-    falsa_abstencion: bool
-    afirmaciones: list[ClaimAudit]
-    motivo: str
 
 
 def development_bank():
@@ -85,23 +68,6 @@ def final_bank(version=3):
     for case in bank['casos']:
         group = 'insuficiencia' if case['resultado_esperado'] == 'evidencia_insuficiente' else 'final'
         yield group, case, {}
-
-
-class MeteredProvider(Providers):
-    def __init__(self, client):
-        super().__init__(client)
-        self.calls = []
-
-    def _post(self, body):
-        started = perf_counter()
-        record = {'modelo': body['model'], 'usage': None}
-        self.calls.append(record)
-        try:
-            response = super()._post(body)
-            record.update(modelo=response.get('model', body['model']), usage=response.get('usage'))
-            return response
-        finally:
-            record['ms'] = round((perf_counter() - started) * 1000, 3)
 
 
 def cost_usd(usage, rates):
@@ -153,8 +119,11 @@ def judge(provider, case, change, group, result):
     )
     payload = {'pregunta': case['pregunta'], 'banco': group, 'esperado': expected,
                'reanotacion': change, 'respuesta': result}
-    raw, _ = provider._flash([{'role': 'system', 'content': instruction},
-                              {'role': 'user', 'content': json.dumps(payload, ensure_ascii=False)}], 3500)
+    raw = provider.audit(
+        [{'role': 'system', 'content': instruction},
+         {'role': 'user', 'content': json.dumps(payload, ensure_ascii=False)}],
+        3500,
+    )
     audit = Audit.model_validate(raw)
     if len(audit.afirmaciones) != len(result['afirmaciones']) or any(
         len(a.citas) != len(c['citas']) for a, c in zip(audit.afirmaciones, result['afirmaciones'], strict=False)
@@ -163,10 +132,9 @@ def judge(provider, case, change, group, result):
     return audit.model_dump()
 
 
-def evaluate(index, database, physical, session, entry, rates, catalog, previous=None):
+def evaluate(index, database, physical, session, entry, rates, catalog, previous=None, *, config=None, budget=None):
     group, case, change = entry
-    generation = MeteredProvider(session)
-    auditor = MeteredProvider(session)
+    provider = create_provider(session, config=config, budget=budget)
     row = deepcopy(previous) if previous else {'id': case['id'], 'banco': group, 'familia': family(case), 'pregunta': case['pregunta'],
            'coleccion': physical, 'error': None, 'auditoria': None}
     if 'categoria' in case:
@@ -176,7 +144,7 @@ def evaluate(index, database, physical, session, entry, rates, catalog, previous
     row['error'] = None
     try:
         if 'respuesta' not in row:
-            with TestClient(create_app(index, generation.answer), raise_server_exceptions=False) as api:
+            with TestClient(create_app(index, provider.answer), raise_server_exceptions=False) as api:
                 start = perf_counter()
                 response = api.post('/consultas', json={'pregunta': case['pregunta']})
                 row['latencia_ms'] = round((perf_counter() - start) * 1000, 3)
@@ -195,12 +163,12 @@ def evaluate(index, database, physical, session, entry, rates, catalog, previous
         hits = [dict(p.payload, id=str(p.id)) for c in retrieved for p in points if str(p.id) == c['id']]
         row['posiciones_evidencia'] = rank_evidence(case, change, hits) if group != 'insuficiencia' else []
         if row['auditoria'] is None:
-            row['auditoria'] = judge(auditor, case, change, group, result)
+            row['auditoria'] = judge(provider, case, change, group, result)
     except Exception as exc:
         row['error'] = f'{type(exc).__name__}: {exc}'
     finally:
-        for label, provider in [('generacion', generation), ('auditor', auditor)]:
-            row[label] = row.get(label, []) + [call | {'costo_usd': cost_usd(call['usage'], rates)} for call in provider.calls]
+        for label, etapa in [('generacion', 'generacion'), ('auditor', 'auditoria')]:
+            row[label] = row.get(label, []) + [call.to_dict() for call in provider.calls if call.etapa == etapa]
     return row
 
 
@@ -213,7 +181,8 @@ def summarize(rows):
     for stage in ('generacion', 'auditor'):
         calls = [c for r in rows for c in r[stage]]
         stages[stage] = {'llamadas': len(calls),
-                         'tokens': sum((c['usage'] or {}).get('total_tokens', 0) for c in calls),
+                         'tokens': sum((c.get('tokens_total') if c.get('tokens_total') is not None
+                                        else (c.get('usage') or {}).get('total_tokens', 0)) or 0 for c in calls),
                          'costo_usd': round(sum(c['costo_usd'] or 0 for c in calls), 9)}
     return {'casos': len(rows), 'auditados': len(audited), 'errores': sum(bool(r['error']) for r in rows),
             'intentos_fallidos': sum(len(r.get('intentos_fallidos', [])) for r in rows),
@@ -285,8 +254,13 @@ def main():
     parser.add_argument('--revisiones', type=Path, help='Revisiones de respuestas concretas, vinculadas por SHA-256')
     parser.add_argument('--rates', nargs=3, type=float, default=(0.003, 0.15, 0.6), metavar=('HIT', 'MISS', 'OUTPUT'))
     args = parser.parse_args()
-    if not os.getenv('DEEPSEEK_API_KEY'):
-        parser.error('Falta DEEPSEEK_API_KEY')
+    try:
+        config = ProviderConfig.from_env()
+    except ValueError as exc:
+        parser.error(str(exc))
+    if config.required_key_env and not os.getenv(config.required_key_env):
+        parser.error(f'Falta {config.required_key_env}')
+    budget = Budget(config.budget)
     if args.final and args.revisiones:
         parser.error('El banco final se ejecuta sin revisiones de desarrollo')
     if args.final and args.version_banco == 3 and args.solo_insuficiencias:
@@ -315,8 +289,10 @@ def main():
         index = Index(db, physical, dense)
         catalog = {item['documento']: item for item in index.documents()}
         index.search_multistage('Normativa de Santa Fe')
-        meta = {'coleccion': physical, 'alias': args.alias, 'embedding': MODEL, 'modelo': FLASH,
-                'auditor': FLASH, 'inicio_utc': datetime.now(UTC).isoformat(), 'workers': args.workers,
+        meta = {'coleccion': physical, 'alias': args.alias, 'embedding': MODEL,
+                'modelo': config.generation_model, 'auditor': config.judge_model,
+                'proveedor': config.provider,
+                'inicio_utc': datetime.now(UTC).isoformat(), 'workers': args.workers,
                 'solo_insuficiencias': args.solo_insuficiencias,
                 'tarifas_usd_millon': list(args.rates), 'bancos_sha256': {p.name: digest(p) for p in (DEVELOPMENT, ANNOTATIONS, *(DATA / f for f in BANKS))}}
         if args.final:
@@ -326,7 +302,7 @@ def main():
             meta.update(commit=frozen_commit, presupuesto_pasajes=5, version_banco=args.version_banco,
                         banco_expuesto=args.version_banco in (1, 2),
                         respondibles_expuestos=True,
-                        configuracion={'modelo': FLASH, 'embedding': MODEL, 'hibrida': True,
+                        configuracion={'modelo': config.generation_model, 'embedding': MODEL, 'hibrida': True,
                                        'descomposicion': True, 'relaciones': True, 'busqueda_adicional': True},
                         dependencias={name: version(name) for name in ('fastapi', 'qdrant-client', 'fastembed', 'httpx')},
                         qdrant_servidor=db.info().version if args.url else None,
@@ -343,7 +319,7 @@ def main():
                         'configuracion', 'dependencias', 'qdrant_servidor'):
                 if prior.get(key) != meta.get(key):
                     raise ValueError(f'La corrida anterior difiere en {key}')
-            meta = {key: prior[key] for key in meta}
+            meta = {key: prior.get(key, meta[key]) for key in meta}
             rows = {row['id']: row for row in prior['casos']}
         reviews = read_json(args.revisiones) if args.revisiones else {}
         for case_id, review in reviews.items():
@@ -358,6 +334,10 @@ def main():
                 families[row['familia']].append(row)
             report = meta | {'resumen': summarize(ordered), 'por_banco': {g: summarize(rs) for g, rs in groups.items()},
                              'por_familia': {f: summarize(rs) for f, rs in families.items()}, 'casos': ordered}
+            if budget.exceeded:
+                report['incompleta'] = True
+                report['motivo_incompleta'] = budget.exceeded_reason
+                report['presupuesto'] = budget.snapshot()
             if args.final:
                 def complete_evidence(row):
                     return bool(row.get('procedencia') and row.get('posiciones_evidencia')
@@ -386,7 +366,8 @@ def main():
             write_atomic(args.output, json.dumps(report, ensure_ascii=False, indent=2).encode())
         save()
         with ThreadPoolExecutor(max_workers=args.workers) as pool:
-            futures = [pool.submit(evaluate, index, db, physical, session, e, args.rates, catalog, rows.get(e[1]['id']))
+            futures = [pool.submit(evaluate, index, db, physical, session, e, args.rates, catalog,
+                                   rows.get(e[1]['id']), config=config, budget=budget)
                        for e in entries if e[1]['id'] not in rows or rows[e[1]['id']]['error']]
             for future in as_completed(futures):
                 row = future.result()
@@ -395,6 +376,10 @@ def main():
                 rows[row['id']] = row
                 save()
                 print(len(rows), row['id'], row['error'] or row['auditoria']['correccion'], flush=True)
+                if budget.exceeded:
+                    for pending in futures:
+                        pending.cancel()
+                    break
         save()
 
 
