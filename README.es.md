@@ -107,7 +107,20 @@ mypy
 python -m pytest -q --cov=rag_sin --cov-fail-under=80
 ```
 
-La suite tiene 170 pruebas; el CI exige un piso de 80 % de cobertura, sintaxis de JavaScript, configuración de Compose y una prueba real de humo del stack local a través del gateway con el inventario de 61 documentos.
+La suite tiene 250 pruebas; el CI exige un piso de 80 % de cobertura, sintaxis de JavaScript, configuración de Compose y una prueba real de humo del stack local a través del gateway con el inventario de 61 documentos.
+
+### Servidor MCP para agentes
+
+`rag-sin-mcp` expone el mismo servicio de consulta de solo lectura y el mismo contrato de citas mediante el Model Context Protocol (stdio por defecto; HTTP interno opcional con streamable HTTP), con tres herramientas: `buscar_normativa`, `obtener_pasaje` y `responder_con_citas`. La búsqueda y la obtención de pasajes funcionan sin clave de proveedor; `SIN_PROVIDER=fake` sirve para demo y tests de forma determinista.
+
+```sh
+pip install -c deploy/constraints.txt '.[mcp]'
+rag-sin-mcp --help
+uvx --from "rag-sin[mcp] @ git+https://github.com/JuanAresse/rag-sin" rag-sin-mcp
+docker build -f deploy/mcp.Dockerfile -t rag-sin-mcp:local .
+```
+
+Ver la [guía del servidor MCP](docs/mcp.md) para herramientas, configuración JSON del cliente, variables de entorno, ejemplos y límites, y el [ADR 0009](docs/adr/0009-servidor-mcp-rag-sin.md). La publicación del paquete en PyPI/GHCR queda como handoff pendiente.
 
 ### Reproducir la evaluación final
 
@@ -134,7 +147,8 @@ Esto ejecuta la evaluación v3 congelada mediante el perfil `eval` de Compose y 
 - [Resumen en inglés: operación](docs/en/operations.md) y [evaluación](docs/en/evaluation.md)
 - [Guía de operación (español)](docs/operacion-sin.md)
 - [Diseño del RAG del SIN](docs/diseno-rag-sin.md)
-- [Registros de decisiones](docs/adr/): indexación modular, FastAPI/Qdrant, DeepSeek Flash, embeddings locales FastEmbed/MiniLM, pipeline explícito de consultas, estado por solicitud sin PostgreSQL, historial de revisiones de fichas y recuperación híbrida con anclas físicas.
+- [Registros de decisiones](docs/adr/): indexación modular, FastAPI/Qdrant, DeepSeek Flash, embeddings locales FastEmbed/MiniLM, pipeline explícito de consultas, estado por solicitud sin PostgreSQL, historial de revisiones de fichas, recuperación híbrida con anclas físicas y el servidor MCP sobre el servicio de consulta compartido.
+- [Guía del servidor MCP](docs/mcp.md) (español, con resumen en inglés)
 - [Bancos de evaluación abiertos](docs/evaluacion-bancos/README.md) (benchmark de dev/regresión) e [informe histórico v3](docs/evaluacion-final-v3-sin.md)
 - [Contrato de la API](rag_sin/api.py) e [interfaz web](rag_sin/web/)
 

@@ -28,6 +28,22 @@ Respuesta que identifica qué evidencia falta para resolver la consulta en el al
 
 Respuesta que cita lo que pudo confirmar e identifica qué parte de la consulta quedó sin evidencia suficiente.
 
+### Pasaje
+
+Unidad textual recuperable del corpus con procedencia física: identificador estable en la revisión publicada, documento, norma, revisión, artículo inferido cuando existe, página física del PDF, URL oficial y texto. Los pasajes de tabla se identifican como `tabla` y conservan sus metadatos de cotejo en el payload cuando existen.
+
+### Extracto
+
+Texto acotado de un pasaje que devuelve la búsqueda compacta para que un agente evalúe pertinencia sin recibir el fragmento completo; el texto íntegro se obtiene con el identificador del pasaje.
+
+### Servicio de consulta
+
+Módulo de `rag_sin` independiente de FastAPI y de MCP que expone operaciones de solo lectura sobre el índice publicado: buscar normativa con filtros, obtener un pasaje por identificador y responder con citas validadas o abstención. FastAPI y el servidor MCP lo consumen con el mismo contrato.
+
+### Herramienta MCP
+
+Operación expuesta por un servidor MCP a un agente cliente. En este proyecto son `buscar_normativa`, `obtener_pasaje` y `responder_con_citas`, adaptadores delgados del servicio de consulta con nombres, descripciones y esquemas en español.
+
 ### Juez independiente
 
 Modelo de otra familia que audita las respuestas generadas por el sistema mediante el contrato `Audit` y una rúbrica propia versionada. Registra modelo, familia, proveedor, hash del prompt, tokens y latencia en cada juicio. En holdout no se reintenta una salida inválida; en dev/regresión se admiten reintentos acotados y contados. Los controles deterministas de procedencia y de correspondencia de citas con el registro físico se informan aparte del juez.

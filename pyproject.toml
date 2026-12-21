@@ -14,8 +14,12 @@ dependencies = [
 
 [project.optional-dependencies]
 hybrid = ["fastembed>=0.10,<0.11"]
+mcp = ["mcp>=2.3,<3"]
 test = ["pytest>=8,<10"]
 quality = ["mypy>=2.5,<3", "pytest-cov>=7.1,<8", "ruff>=0.17,<1"]
+
+[project.scripts]
+rag-sin-mcp = "rag_sin.mcp_server:main"
 
 [build-system]
 requires = ["setuptools>=68"]

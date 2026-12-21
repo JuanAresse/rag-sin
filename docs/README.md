@@ -7,6 +7,7 @@ Esta guía ordena la documentación vigente del proyecto. El [README principal](
 - [README principal](../README.md): problema, arquitectura, inicio rápido y tabla final de resultados.
 - [README en español](../README.es.md).
 - [Operación local](operacion-sin.md): Docker Compose, red, límites, CI y reproducción de la evaluación.
+- [Servidor MCP](mcp.md): herramientas `buscar_normativa`, `obtener_pasaje` y `responder_con_citas`, configuración de cliente MCP, variables de entorno, Docker y `uvx`.
 - [English summary: operations](en/operations.md) y [English summary: evaluation](en/evaluation.md).
 - [Demostración](demostracion-sin.md) y [video local](demo-sin.webm).
 - [Glosario del dominio](../GLOSSARY.md).
@@ -22,6 +23,7 @@ Esta guía ordena la documentación vigente del proyecto. El [README principal](
 - [ADR 0006: estado acotado por solicitud, sin PostgreSQL](adr/0006-estado-acotado-por-solicitud.md)
 - [ADR 0007: historial de fichas del SIN](adr/0007-historial-de-fichas-del-sin.md)
 - [ADR 0008: recuperación híbrida con anclas físicas y reglas declarativas](adr/0008-recuperacion-hibrida-y-anclas-fisicas.md)
+- [ADR 0009: servidor MCP `rag-sin-mcp` sobre un servicio de consulta compartido](adr/0009-servidor-mcp-rag-sin.md)
 - [Especificación del piloto judicial](especificacion-piloto-rag-judicial-sin.md)
 
 ## Evaluación y evidencia
