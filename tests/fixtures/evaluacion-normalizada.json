@@ -1,0 +1,57 @@
+{
+  "condiciones": {
+    "Modelo": "proveedor-falso",
+    "Banco": "dev/regresión (fixture normalizado)",
+    "Fecha UTC": "2026-12-21T00:00:00+00:00"
+  },
+  "casos": [
+    {
+      "id": "c1",
+      "grupo": "final",
+      "categoria": "ley",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "habilidades": ["paráfrasis", "relación entre normas"],
+      "correcta": true
+    },
+    {
+      "id": "c2",
+      "grupo": "final",
+      "categoria": "decreto",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "habilidades": ["paráfrasis"],
+      "correcta": false
+    },
+    {
+      "id": "c3",
+      "grupo": "regresion",
+      "categoria": "ley",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "habilidades": ["paráfrasis"],
+      "correcta": true
+    },
+    {
+      "id": "c4",
+      "grupo": "insuficiencia",
+      "categoria": "ley",
+      "resultado_esperado": "evidencia_insuficiente",
+      "habilidades": ["insuficiencia"],
+      "correcta": true
+    },
+    {
+      "id": "c5",
+      "grupo": "insuficiencia",
+      "categoria": "decreto",
+      "resultado_esperado": "evidencia_insuficiente",
+      "habilidades": ["insuficiencia"],
+      "correcta": true
+    },
+    {
+      "id": "c6",
+      "grupo": "regresion",
+      "categoria": "ley",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "habilidades": ["relación entre normas"],
+      "correcta": false
+    }
+  ]
+}

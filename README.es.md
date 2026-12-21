@@ -63,18 +63,18 @@ El acceso a modelos se concentra en una interfaz única de `rag_sin.providers` c
 
 ## Resultados medidos
 
-La evaluación final v3 auditó **140 casos**: 80 regresiones históricas, las mismas 40 preguntas respondibles del banco v2 (ya expuesto) y 20 casos nuevos de evidencia insuficiente congelados antes de ajustar la configuración final de generación.
+Los bancos v1, v2 y v3 se denominan explícitamente **benchmark abierto de dev/regresión**: están publicados y expuestos, y no son un holdout ciego. La evaluación final v3 auditó **140 casos**: 80 regresiones históricas (v1 de dev/regresión), las mismas 40 preguntas respondibles del banco v2 de dev/regresión (ya expuesto) y 20 casos nuevos de evidencia insuficiente congelados antes de ajustar la configuración final de generación.
 
 | Métrica | Resultado final | Meta | Contexto |
 | --- | ---: | ---: | --- |
-| Recuperación de regresiones históricas, evidencia completa top 5 | **80/80** | 80/80 | Revisión física congelada `sin_judicial_fc6504b8a67a5cc9311bce2c` |
-| Recuperación de respondibles, evidencia completa top 5 | **34/40** | 34/40 | Banco v2, ajustado y luego expuesto; **no es un holdout ciego final** |
-| Decisiones de insuficiencia con contexto íntegramente respaldado | **20/20** | 19/20 | Banco v3 nuevo e independiente; 18 abstenciones puras + 2 respuestas parciales respaldadas |
+| Recuperación de regresiones históricas, evidencia completa top 5 | **80/80** | 80/80 | Dev/regresión v1; revisión física congelada `sin_judicial_fc6504b8a67a5cc9311bce2c` |
+| Recuperación de respondibles, evidencia completa top 5 | **34/40** | 34/40 | Banco v2 de dev/regresión, ajustado y luego expuesto; **no es un holdout ciego** |
+| Decisiones de insuficiencia con contexto íntegramente respaldado | **20/20** | 19/20 | Banco v3 de dev/regresión (insuficiencias nuevas e independientes); 18 abstenciones puras + 2 respuestas parciales respaldadas |
 | Juicios del auditor sobre 140 casos | **137 correctos / 2 parciales / 1 incorrecto** | — | El auditor es DeepSeek Flash, la misma familia de modelo que genera |
 | Respuestas respondibles juzgadas completas y respaldadas | **36/40** | — | Control estricto de completitud de respuesta |
 | Errores de procedencia de citas y de correspondencia con el índice | **0** | 0 | Validación determinista contra los pasajes recuperados y los registros de Qdrant |
 
-Etiquetas de afirmaciones y citas según el auditor en la corrida v3: 215 afirmaciones con respaldo exacto y 5 parciales; 248 citas exactas, 22 parciales y 2 irrelevantes; no se marcaron errores temporales ni de cifra. Los fallos individuales de completitud y respaldo quedan documentados en el [informe v3](docs/evaluacion-final-v3-sin.md).
+Etiquetas de afirmaciones y citas según el auditor en la corrida v3: 215 afirmaciones con respaldo exacto y 5 parciales; 248 citas exactas, 22 parciales y 2 irrelevantes; no se marcaron errores temporales ni de cifra. Los fallos individuales de completitud y respaldo quedan documentados en el [informe v3](docs/evaluacion-final-v3-sin.md). Los informes históricos v1/v2/v3 conservan intactos sus resultados originales; el reetiquetado como dev/regresión no los reescribe.
 
 ### Latencia y costo
 
@@ -107,7 +107,7 @@ mypy
 python -m pytest -q --cov=rag_sin --cov-fail-under=80
 ```
 
-La suite tiene 127 pruebas; el CI exige un piso de 80 % de cobertura, sintaxis de JavaScript, configuración de Compose y una prueba real de humo del stack local a través del gateway con el inventario de 61 documentos.
+La suite tiene 170 pruebas; el CI exige un piso de 80 % de cobertura, sintaxis de JavaScript, configuración de Compose y una prueba real de humo del stack local a través del gateway con el inventario de 61 documentos.
 
 ### Reproducir la evaluación final
 
@@ -121,10 +121,10 @@ Esto ejecuta la evaluación v3 congelada mediante el perfil `eval` de Compose y 
 
 ## Limitaciones y notas honestas
 
-- **No hay un holdout ciego final de preguntas respondibles.** El primer banco ciego de respondibles (v1) obtuvo 31/40 con anclas literales y 33/40 con dos equivalencias documentadas, por debajo de la meta de 34/40. El banco v2 alcanzó 34/40 después de ajustar y luego se expuso; v3 agrega 20 casos nuevos e independientes de insuficiencia pero reutiliza los respondibles expuestos de v2. Está documentado en el [resumen inglés de evaluación](docs/en/evaluation.md) y en el [informe v3](docs/evaluacion-final-v3-sin.md).
+- **No hay un holdout ciego final de preguntas respondibles.** El primer banco ciego de respondibles (v1) obtuvo 31/40 con anclas literales y 33/40 con dos equivalencias documentadas, por debajo de la meta de 34/40. El banco v2 alcanzó 34/40 después de ajustar y luego se expuso; v3 agrega 20 casos nuevos e independientes de insuficiencia pero reutiliza los respondibles expuestos de v2. Los bancos v1, v2 y v3 pasan a llamarse dev/regresión. Está documentado en el [resumen inglés de evaluación](docs/en/evaluation.md) y en el [informe v3](docs/evaluacion-final-v3-sin.md).
 - **Auditoría semántica con el mismo modelo.** DeepSeek Flash genera y audita la completitud y el respaldo. La procedencia de las citas y la igualdad cita-Qdrant se comprueban de forma determinista e independiente del modelo; no hay adjudicación humana independiente en la corrida final v3.
 - **Corrida final degradada.** Fallos e interrupciones del proveedor produjeron 144 intentos fallidos y 142 llamadas sin información de uso. El costo v3 registrado es un piso inferior y su latencia no es la latencia normal de operación.
-- **Banco abierto.** Los bancos v1, v2 y v3 se publican en [docs/evaluacion-bancos](docs/evaluacion-bancos/README.md) para reproducibilidad y regresión. No son datos ocultos de evaluación; futuras mejoras necesitan casos nuevos no vistos.
+- **Banco abierto.** Los bancos v1, v2 y v3 se publican en [docs/evaluacion-bancos](docs/evaluacion-bancos/README.md) como **benchmark abierto de dev/regresión** para reproducibilidad y regresión. No son datos ocultos de evaluación; futuras mejoras necesitan casos nuevos no vistos.
 - **Reglas específicas del dominio.** Los patrones de consulta y el vocabulario legal/presupuestario de `rag_sin/domain_rules.py` son reglas explícitas y revisables para este corpus acotado, no parámetros aprendidos. Los identificadores de artículo inferidos son una ayuda de localización; las respuestas se apoyan en el texto del pasaje, el título y la página física. Generalizar fuera de este corpus requiere nueva medición.
 - **Entrega local primero.** El primer arranque prepara el índice localmente y requiere Docker, acceso a red y una clave de proveedor para respuestas generadas.
 
@@ -135,7 +135,7 @@ Esto ejecuta la evaluación v3 congelada mediante el perfil `eval` de Compose y 
 - [Guía de operación (español)](docs/operacion-sin.md)
 - [Diseño del RAG del SIN](docs/diseno-rag-sin.md)
 - [Registros de decisiones](docs/adr/): indexación modular, FastAPI/Qdrant, DeepSeek Flash, embeddings locales FastEmbed/MiniLM, pipeline explícito de consultas, estado por solicitud sin PostgreSQL, historial de revisiones de fichas y recuperación híbrida con anclas físicas.
-- [Bancos de evaluación abiertos](docs/evaluacion-bancos/README.md) e [informe final v3](docs/evaluacion-final-v3-sin.md)
+- [Bancos de evaluación abiertos](docs/evaluacion-bancos/README.md) (benchmark de dev/regresión) e [informe histórico v3](docs/evaluacion-final-v3-sin.md)
 - [Contrato de la API](rag_sin/api.py) e [interfaz web](rag_sin/web/)
 
 ## Licencia

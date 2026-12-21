@@ -40,7 +40,7 @@ Named volumes preserve Qdrant storage, the preparation cache and the MiniLM mode
 - nginx enforces rate limits (5 requests/minute per IP with burst 2, 30/minute global with burst 5) and four concurrent queries. Excess requests receive HTTP 429.
 - The API key stays server-side in the local environment. The runtime image runs as a non-root user, pins base images by digest and does not include tests or evaluation banks.
 - `docker compose logs -f api` emits JSON events for startup, retrieval, generation and queries, including durations, revision, error class and token usage when the provider reports it. Questions and secrets are not logged.
-- CI installs pinned dependencies, runs `ruff`, `mypy`, the 127-test suite with an 80% coverage floor, JavaScript syntax checks, Compose validation and a real local stack smoke test through the gateway with the 61-document inventory. It also validates the optional `eval` Compose profile.
+- CI installs pinned dependencies, runs `ruff`, `mypy`, the 170-test suite with an 80% coverage floor, JavaScript syntax checks, Compose validation and a real local stack smoke test through the gateway with the 61-document inventory. It also validates the optional `eval` Compose profile.
 - The manual *Release image* workflow builds and publishes the image tagged with the commit SHA to GHCR.
 
 ## Reproducing the evaluation
@@ -53,6 +53,6 @@ With a clean checkout, Docker and the provider configured in the environment or 
 python -X utf8 scripts/evaluar_final_compose_sin.py
 ```
 
-The launcher checks that the Git working tree is clean, starts the local Compose index and Qdrant services, runs the frozen v3 evaluation inside the `eval` profile and writes `.data/cierre-sin/evaluacion-final-v3.json`. It uses the published open banks and, with a real provider, makes real provider calls that consume provider quota; with `SIN_PROVIDER=fake` it is a deterministic dry run without network. Run one frozen evaluation per configuration; resume an interrupted run with the same commit, parameters and output file.
+The launcher checks that the Git working tree is clean, starts the local Compose index and Qdrant services, runs the frozen historical v3 evaluation (dev/regression open benchmark, not a blind holdout) inside the `eval` profile and writes `.data/cierre-sin/evaluacion-final-v3.json`. It uses the published open banks and, with a real provider, makes real provider calls that consume provider quota; with `SIN_PROVIDER=fake` it is a deterministic dry run without network. Run one frozen evaluation per configuration; resume an interrupted run with the same commit, parameters and output file.
 
 For the manual host-process workflow and the legacy configuration details, see [Operación del RAG del SIN](../operacion-sin.md). The Spanish [final v3 report](../evaluacion-final-v3-sin.md) records metrics, failures, service interruptions and recovery. The main limitations are summarized in [Evaluation summary](evaluation.md).
