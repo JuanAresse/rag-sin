@@ -314,3 +314,232 @@ def generar_reporte_markdown(datos: Mapping[str, Any], titulo: str = "Evaluació
         ]
     )
     return "\n\n".join(secciones) + "\n"
+
+
+NOMBRES_SECUNDARIAS_V4: dict[str, str] = {
+    "respondibles_completa_y_respaldada": "Respondibles completa y respaldada",
+    "recuperacion_top5": "Recuperación top-5 con anclas deterministas",
+    "insuficiencias_correctas": "Insuficiencias correctas con respaldo íntegro",
+    "fuera_de_alcance_sin_inventar": "Fuera de alcance sin inventar",
+}
+
+
+def _proporcion_desde_json(datos: Any) -> Proporcion:
+    if not isinstance(datos, Mapping):
+        raise ValueError("La proporción del reporte v4 debe ser un objeto JSON")
+    n = datos.get("n")
+    aciertos = datos.get("aciertos")
+    if isinstance(n, bool) or not isinstance(n, int) or isinstance(aciertos, bool) or not isinstance(aciertos, int):
+        raise ValueError("La proporción del reporte v4 requiere n y aciertos enteros")
+    proporcion = datos.get("proporcion")
+    if proporcion is not None and not isinstance(proporcion, (int, float)):
+        raise ValueError("La proporción del reporte v4 es inválida")
+    intervalo_datos = datos.get("intervalo")
+    intervalo = None
+    if intervalo_datos is not None:
+        if not isinstance(intervalo_datos, Mapping):
+            raise ValueError("El intervalo del reporte v4 es inválido")
+        inferior = intervalo_datos.get("inferior")
+        superior = intervalo_datos.get("superior")
+        if not isinstance(inferior, (int, float)) or not isinstance(superior, (int, float)):
+            raise ValueError("El intervalo del reporte v4 es inválido")
+        intervalo = IntervaloConfianza(float(inferior), float(superior))
+    return Proporcion(
+        n=n,
+        aciertos=aciertos,
+        proporcion=None if proporcion is None else float(proporcion),
+        intervalo=intervalo,
+    )
+
+
+def _tabla_resumen_v4(grupos: Any, columna: str) -> str:
+    if not isinstance(grupos, Mapping):
+        grupos = {}
+    filas = [
+        (str(nombre), _proporcion_desde_json(resumen.get("primaria") if isinstance(resumen, Mapping) else None))
+        for nombre, resumen in grupos.items()
+    ]
+    return tabla_markdown(filas, columna=columna)
+
+
+def _numero_texto(valor: Any) -> str:
+    if valor is None:
+        return "—"
+    if isinstance(valor, bool):
+        return "sí" if valor else "no"
+    if isinstance(valor, (int, float)):
+        return str(valor).replace(".", ",")
+    return str(valor)
+
+
+def _ms_texto(valor: Any) -> str:
+    if not isinstance(valor, (int, float)) or isinstance(valor, bool):
+        return "—"
+    return f"{_numero_texto(valor)} ms"
+
+
+def _tabla_errores_v4(errores: Any) -> str:
+    if not isinstance(errores, list) or not errores:
+        return "Sin errores por caso."
+    lineas = [
+        "| ID | Etapa | Clase | Mensaje |",
+        "| --- | --- | --- | --- |",
+    ]
+    for error in errores:
+        if not isinstance(error, Mapping):
+            continue
+        lineas.append(
+            "| "
+            + " | ".join(_celda(str(error.get(campo) if error.get(campo) is not None else "—"))
+                         for campo in ("id", "etapa", "clase", "mensaje"))
+            + " |"
+        )
+    return "\n".join(lineas)
+
+
+def _condiciones_v4_markdown(reporte: Mapping[str, Any]) -> str:
+    condiciones = condiciones_markdown(reporte)
+    return condiciones if condiciones else "- Sin condiciones registradas."
+
+
+def _mapa(valor: Any) -> Mapping[str, Any]:
+    return valor if isinstance(valor, Mapping) else {}
+
+
+def _seccion_operativa_v4(resumen: Mapping[str, Any]) -> str:
+    latencia = _mapa(resumen.get("latencia_api_ms"))
+    tokens = _mapa(resumen.get("tokens"))
+    gen = _mapa(tokens.get("generacion"))
+    aud = _mapa(tokens.get("auditoria"))
+    costo = _mapa(resumen.get("costo"))
+    usage = _mapa(resumen.get("usage_opencode"))
+    fallos = _mapa(resumen.get("fallos_proveedor"))
+    por_etapa = _mapa(fallos.get("por_etapa"))
+    llamadas = _mapa(resumen.get("llamadas"))
+    tasa = _mapa(resumen.get("tasa_error"))
+    discrepancias = _mapa(resumen.get("discrepancias_citas"))
+    if costo.get("completo") is True:
+        costo_texto = f"USD {_numero_texto(costo.get('usd'))} (completo)"
+    else:
+        costo_texto = (
+            f"USD {_numero_texto(costo.get('usd'))} como cota inferior; "
+            f"faltan costos en {_numero_texto(costo.get('llamadas_sin_costo'))} llamada(s)"
+        )
+    allowance_texto = ""
+    if isinstance(usage.get("allowance_valores"), list) and usage["allowance_valores"]:
+        allowance_texto = "; valores de allowance = " + ", ".join(str(v) for v in usage["allowance_valores"])
+    lineas = [
+        f"- **Latencia API (HTTP 200):** p50 = {_ms_texto(latencia.get('p50'))}; "
+        f"p95 = {_ms_texto(latencia.get('p95'))}; n = {_numero_texto(latencia.get('n'))}.",
+        f"- **Tokens de generación:** total = {_numero_texto(gen.get('tokens_total'))} "
+        f"(entrada = {_numero_texto(gen.get('tokens_entrada'))}, salida = {_numero_texto(gen.get('tokens_salida'))}); "
+        f"promedio por caso = {_numero_texto(gen.get('promedio_por_caso'))}; llamadas = {_numero_texto(gen.get('llamadas'))}.",
+        f"- **Tokens de auditoría:** total = {_numero_texto(aud.get('tokens_total'))} "
+        f"(entrada = {_numero_texto(aud.get('tokens_entrada'))}, salida = {_numero_texto(aud.get('tokens_salida'))}); "
+        f"promedio por caso = {_numero_texto(aud.get('promedio_por_caso'))}; llamadas = {_numero_texto(aud.get('llamadas'))}.",
+        f"- **Costo:** {costo_texto}.",
+        f"- **usage.opencode agregado:** list_cost = {_numero_texto(usage.get('list_cost_total'))}; "
+        f"allowance = {_numero_texto(usage.get('allowance_total'))}; "
+        f"tokens entrada = {_numero_texto(usage.get('tokens_entrada'))}; "
+        f"tokens salida = {_numero_texto(usage.get('tokens_salida'))}; "
+        f"llamadas con usage.opencode = {_numero_texto(usage.get('llamadas_con_usage_opencode'))}"
+        f"{allowance_texto}.",
+        f"- **Fallos de proveedor:** {_numero_texto(fallos.get('total'))} "
+        f"(generación {_numero_texto(por_etapa.get('generacion'))}, "
+        f"auditoría {_numero_texto(por_etapa.get('auditoria'))}).",
+        f"- **Llamadas:** totales = {_numero_texto(llamadas.get('totales'))}; "
+        f"con usage = {_numero_texto(llamadas.get('con_usage'))}; "
+        f"sin usage = {_numero_texto(llamadas.get('sin_usage'))}; "
+        f"con costo = {_numero_texto(llamadas.get('con_costo'))}; "
+        f"sin costo = {_numero_texto(llamadas.get('sin_costo'))}.",
+        f"- **Juez:** intentos = {_numero_texto(llamadas.get('juez_intentos'))}; "
+        f"reintentos = {_numero_texto(llamadas.get('juez_reintentos'))}; "
+        f"fallos = {_numero_texto(llamadas.get('juez_fallos'))}.",
+        f"- **Tasa de error:** {formatear_porcentaje(tasa.get('proporcion') if isinstance(tasa.get('proporcion'), (int, float)) else None)} "
+        f"({_numero_texto(tasa.get('eventos'))}/{_numero_texto(tasa.get('n'))}).",
+        f"- **Discrepancias deterministas de citas (objetivo 0):** "
+        f"procedencia incorrecta = {_numero_texto(discrepancias.get('procedencia_incorrecta_total'))}; "
+        f"citas incorrectas contra el índice = {_numero_texto(discrepancias.get('citas_incorrectas_indice_total'))}.",
+    ]
+    return "\n".join(lineas)
+
+
+def _limites_v4(reporte: Mapping[str, Any]) -> str:
+    resumen = _mapa(reporte.get("resumen"))
+    llamadas = _mapa(resumen.get("llamadas"))
+    costo = _mapa(resumen.get("costo"))
+    perfil = reporte.get("perfil")
+    lineas = [
+        f"- N = {_numero_texto(resumen.get('casos'))}: con muestras pequeñas el IC 95 % de Wilson es amplio; "
+        "el resultado no es concluyente.",
+        "- El IC de Wilson usa z = 1,959964; un ámbito con N = 0 se informa como «—» sin inventar proporción.",
+    ]
+    if perfil == "limpio":
+        lineas.append(
+            "- Corrida limpia sobre el banco dev/regresión expuesto: es una comparación abierta, "
+            "no un holdout ciego; no admite reanudación ni reintentos."
+        )
+    else:
+        lineas.append(
+            "- Holdout ciego de corrida única pre-registrada: no admite reintentos ni sobrescritura silenciosa; "
+            "los errores cuentan en N y no como aciertos."
+        )
+    if reporte.get("proveedor") == "fake":
+        lineas.append(
+            "- Corrida con proveedor falso determinista (sin red ni claves): no mide el rendimiento real de modelos."
+        )
+    if costo.get("completo") is not True:
+        lineas.append("- Costo incompleto: se informa como cota inferior porque hay llamadas sin costo.")
+    if isinstance(llamadas.get("sin_usage"), int) and llamadas["sin_usage"] > 0:
+        lineas.append("- Hay llamadas sin usage: los tokens y costos informados son parciales.")
+    lineas.append(
+        "- Las tablas se generan desde el JSON de resultados; los controles deterministas de procedencia y citas "
+        "se informan separados del juez semántico."
+    )
+    return "\n".join(lineas)
+
+
+def generar_markdown_v4(reporte: Mapping[str, Any]) -> str:
+    """Genera el reporte Markdown v4 desde el JSON del evaluador v4."""
+
+    if not isinstance(reporte, Mapping):
+        raise ValueError("Los resultados v4 deben ser un objeto JSON")
+    resumen = reporte.get("resumen")
+    if not isinstance(resumen, Mapping):
+        raise ValueError("El JSON v4 debe contener un objeto 'resumen'")
+    perfil = reporte.get("perfil") or "holdout_v4"
+    titulo = reporte.get("titulo") or (
+        "Corrida limpia dev/regresión" if perfil == "limpio" else "Holdout ciego v4"
+    )
+    primaria = _proporcion_desde_json(resumen.get("primaria"))
+    secundarias = _mapa(resumen.get("secundarias"))
+    orden = list(NOMBRES_SECUNDARIAS_V4) + sorted(set(secundarias) - set(NOMBRES_SECUNDARIAS_V4))
+    filas_secundarias = [
+        (NOMBRES_SECUNDARIAS_V4.get(clave, clave), _proporcion_desde_json(secundarias[clave]))
+        for clave in orden if clave in secundarias
+    ]
+    secciones = [
+        f"# Evaluación RAG del SIN — {titulo}",
+        "## Condiciones",
+        _condiciones_v4_markdown(reporte),
+        "## Resumen global (métrica primaria)",
+        tabla_markdown([("Global", primaria)], columna="Ámbito"),
+        "## Métricas secundarias",
+        tabla_markdown(filas_secundarias, columna="Métrica secundaria"),
+        "## Por grupo",
+        _tabla_resumen_v4(reporte.get("por_grupo"), "Grupo"),
+        "## Por categoría SIN",
+        _tabla_resumen_v4(reporte.get("por_categoria"), "Categoría SIN"),
+        "## Por resultado esperado",
+        _tabla_resumen_v4(reporte.get("por_resultado_esperado"), "Resultado esperado"),
+        "## Por habilidad",
+        _tabla_resumen_v4(reporte.get("por_habilidad"), "Habilidad"),
+        NOTA_REPORTE,
+        "## Errores por caso",
+        _tabla_errores_v4(reporte.get("errores")),
+        "## Latencia, tokens y costo",
+        _seccion_operativa_v4(resumen),
+        "## Límites",
+        _limites_v4(reporte),
+    ]
+    return "\n\n".join(secciones) + "\n"
