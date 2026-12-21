@@ -6,7 +6,7 @@ from collections import Counter
 from collections.abc import Callable, Iterable
 from hashlib import sha256
 from time import monotonic
-from typing import Any
+from typing import Any, cast
 from urllib.parse import urldefrag
 from uuid import NAMESPACE_URL, uuid5
 
@@ -66,6 +66,15 @@ from .ranking import thematic_rerank
 
 def _must_filter(conditions: Any) -> models.Filter:
     return models.Filter(must=conditions)
+
+
+def _merge_filters(*filtros: models.Filter | None) -> models.Filter | None:
+    activos: list[Any] = [filtro for filtro in filtros if filtro is not None]
+    if not activos:
+        return None
+    if len(activos) == 1:
+        return cast(models.Filter, activos[0])
+    return models.Filter(must=activos)
 
 
 class IndexUnavailable(RuntimeError):
@@ -225,7 +234,23 @@ class Index:
             raise IndexUnavailable("El índice necesita reconstruirse para consultar su inventario")
         return sorted(entries, key=lambda entry: (entry["titulo"].casefold(), entry["documento"]))
 
-    def search(self, question: str, limit: int = 5, *, rerank: bool = True, expand: bool = True) -> list[dict]:
+    def get_passage(self, passage_id: str) -> dict | None:
+        collection = published_collection(self.client, self.alias)
+        if not self.client.collection_exists(collection):
+            raise IndexEmpty("Todavía no hay un índice judicial publicado")
+        try:
+            points = self.client.retrieve(collection, ids=[passage_id], with_payload=True, with_vectors=False)
+        except (TypeError, ValueError):
+            return None
+        for point in points:
+            payload = dict(point.payload or {})
+            if payload.get("tipo_registro") == "documento" or "text" not in payload:
+                return None
+            return payload | {"id": str(point.id)}
+        return None
+
+    def search(self, question: str, limit: int = 5, *, rerank: bool = True, expand: bool = True,
+               filtro: models.Filter | None = None) -> list[dict]:
         collection = published_collection(self.client, self.alias)
         if not self.client.collection_exists(collection):
             raise IndexEmpty("Todavía no hay un índice judicial publicado")
@@ -250,7 +275,8 @@ class Index:
                 condition = models.FieldCondition(key="article", match=models.MatchValue(value=article))
                 hits = self.client.query_points(
                     collection, query=vectors["lexica"], using="lexica",
-                    query_filter=_must_filter([*scope, condition]), limit=2, with_payload=True,
+                    query_filter=_merge_filters(filtro, _must_filter([*scope, condition])),
+                    limit=2, with_payload=True,
                 ).points
                 if hits:
                     article_groups.append(hits)
@@ -263,7 +289,7 @@ class Index:
                 ]
                 if year_condition := _year_condition(question, reference):
                     exact_conditions.append(year_condition)
-                exact = _must_filter(exact_conditions)
+                exact = _merge_filters(filtro, _must_filter(exact_conditions))
                 primary.extend(self.client.query_points(
                     collection, query=vectors["lexica"], using="lexica", query_filter=exact,
                     limit=min(2, limit) if len(exact_refs) == 1 else 1, with_payload=True,
@@ -293,9 +319,10 @@ class Index:
 
         def retrieve(filter_=None, count=candidate_limit, query_vectors=None):
             selected_vectors = vectors if query_vectors is None else query_vectors
-            found = sparse_candidates(self.client, collection, selected_vectors, count, filter_)
+            effective = _merge_filters(filtro, filter_)
+            found = sparse_candidates(self.client, collection, selected_vectors, count, effective)
             if dense_vector is not None and query_vectors is None:
-                return self.dense.fuse(collection, dense_vector, found, filter_, count)
+                return self.dense.fuse(collection, dense_vector, found, effective, count)
             return found
 
         sources = []
@@ -346,7 +373,7 @@ class Index:
             for code in sorted(codes)[:limit]:
                 hits = self.client.query_points(
                     collection, query=_sparse([code]), using="lexica",
-                    query_filter=_must_filter(explicit_scope) if explicit_scope else None,
+                    query_filter=_merge_filters(filtro, _must_filter(explicit_scope) if explicit_scope else None),
                     limit=limit, with_payload=True,
                 ).points
                 matches = [point for point in hits if code in _words((point.payload or {})["text"])]
@@ -372,7 +399,8 @@ class Index:
             kind = models.FieldCondition(key="kind", match=models.MatchValue(value="tabla"))
             preferred.extend(self.client.query_points(
                 collection, query=vectors["lexica"], using="lexica",
-                query_filter=_must_filter([*explicit_scope, *fiscal_scope, kind]), limit=1, with_payload=True,
+                query_filter=_merge_filters(filtro, _must_filter([*explicit_scope, *fiscal_scope, kind])),
+                limit=1, with_payload=True,
             ).points)
         if AMOUNT_QUERY.search(fiscal_query) and (
             fiscal_scope or (len(norms) == 1 and explicit_scope and (fiscal_phrases or budget_amount))
@@ -387,7 +415,7 @@ class Index:
                     text=max(fiscal_phrases, key=len),
                 ))
                 exact_matches, _ = self.client.scroll(
-                    collection, scroll_filter=_must_filter([*filters, phrase]),
+                    collection, scroll_filter=_merge_filters(filtro, _must_filter([*filters, phrase])),
                     limit=candidate_limit, with_vectors=False,
                 )
                 table_results = list({point.id: point for point in [*table_results, *exact_matches]}.values())
@@ -440,20 +468,21 @@ class Index:
             if anchor is None and len(refs) <= 1:
                 anchor = 0
             if anchor is not None:
-                neighbor = self._article_neighbor(collection, selected[anchor])
+                neighbor = self._article_neighbor(collection, selected[anchor], filtro)
                 if neighbor and len(required) < limit and all(row["id"] != neighbor["id"] for row in selected):
                     position = min(max(anchor + 1, len(required)), limit - 1)
                     selected.insert(position, neighbor)
         if expand and self.contextual_expansion and dense_vector is not None and limit >= 3 and selected:
             selected = selected[:limit]
-            if complement := self._nearby_context(collection, vectors, selected):
+            if complement := self._nearby_context(collection, vectors, selected, filtro):
                 selected = selected[:limit - 1] + [complement]
         return selected[:limit]
 
     def search_multistage(self, question: str, limit: int = 5, *, decompose: bool = True,
                           relations: bool = True, followup: bool = True,
                           max_searches: int = 4, time_budget: float = 2.0,
-                          trace: list[dict] | None = None) -> list[dict]:
+                          trace: list[dict] | None = None,
+                          filtro: models.Filter | None = None) -> list[dict]:
         """Retrieve complementary original passages with bounded additional searches."""
         if limit <= 0:
             return []
@@ -463,7 +492,7 @@ class Index:
         index = Index(self.client, collection, self.dense, self.semantic_ranker,
                       balance_thematic=self.balance_thematic,
                       contextual_expansion=self.contextual_expansion, expand_terms=self.expand_terms)
-        selected = index.search(question, limit)
+        selected = index.search(question, limit, filtro=filtro)
         remaining = max(0, max_searches - 1)
         protected = set()
         attempted = set()
@@ -476,7 +505,7 @@ class Index:
         def extra(stage, query, conditions, source=None):
             nonlocal remaining
             seconds = int(time_budget - (monotonic() - started))
-            filters = _must_filter(conditions) if conditions else None
+            filters = _merge_filters(filtro, _must_filter(conditions) if conditions else None)
             filter_json = filters.model_dump(mode="json", exclude_none=True) if filters else None
             key = (query, json.dumps(filter_json, sort_keys=True))
             if remaining <= 0 or seconds < 1 or key in attempted:
@@ -666,16 +695,17 @@ class Index:
             semantic_ranker=self.semantic_ranker,
         )
 
-    def _nearby_context(self, collection, vectors, selected):
+    def _nearby_context(self, collection, vectors, selected, filtro: models.Filter | None = None):
         """Find one additional page in an anchor's document and observed revision."""
         represented = {(row["document_id"], row["page"]) for row in selected}
         for anchor in selected[:2]:
-            scope = _must_filter([
+            scope = _merge_filters(filtro, _must_filter([
                 models.FieldCondition(key="document_id", match=models.MatchValue(value=anchor["document_id"])),
                 models.FieldCondition(key="revision", match=models.MatchValue(value=anchor["revision"])),
                 models.FieldCondition(key="page", range=models.Range(
                     gte=max(1, anchor["page"] - 2), lte=anchor["page"] + 2)),
-            ])
+            ]))
+            assert scope is not None
             nearby = sparse_candidates(self.client, collection, vectors, 6, scope)
             complement = next((point for point in nearby
                                if (point.payload["document_id"], point.payload["page"]) not in represented), None)
@@ -683,16 +713,19 @@ class Index:
                 adjacent, _ = self.client.scroll(collection, scroll_filter=scope, limit=16,
                                                  with_payload=True, with_vectors=False)
                 eligible = [point for point in adjacent
-                            if (point.payload["document_id"], point.payload["page"]) not in represented]
+                            if point.payload is not None
+                            and (point.payload["document_id"], point.payload["page"]) not in represented]
                 # When the text has no lexical overlap, prefer the nearest physical page.
                 complement = min(eligible, key=lambda point: (
-                    abs(point.payload["page"] - anchor["page"]), point.payload["page"], str(point.id)
+                    abs((point.payload or {})["page"] - anchor["page"]),
+                    (point.payload or {})["page"], str(point.id),
                 ), default=None)
             if complement:
-                return dict(complement.payload, id=str(complement.id))
+                return dict(complement.payload or {}, id=str(complement.id))
         return None
 
-    def _article_neighbor(self, collection: str, first: dict) -> dict | None:
+    def _article_neighbor(self, collection: str, first: dict,
+                          filtro: models.Filter | None = None) -> dict | None:
         if not first["article"] or "continuation" not in first or first.get("kind") != "articulo":
             return None
         previous = first["continuation"]
@@ -709,7 +742,7 @@ class Index:
         if not previous:
             same_article.append(models.FieldCondition(key="continuation", match=models.MatchValue(value=True)))
         points, _ = self.client.scroll(
-            collection, scroll_filter=_must_filter(same_article),
+            collection, scroll_filter=_merge_filters(filtro, _must_filter(same_article)),
             limit=16, with_payload=True, with_vectors=False,
         )
         neighbors = [dict(point.payload or {}, id=str(point.id)) for point in points]

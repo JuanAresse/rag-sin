@@ -1,0 +1,293 @@
+# Servidor MCP `rag-sin-mcp`
+
+`rag-sin-mcp` expone el RAG del SIN de Santa Fe a agentes mediante el protocolo MCP (Model Context Protocol) y el SDK oficial `mcp` 2.x. Es un adaptador delgado del [servicio de consulta](../rag_sin/servicio.py) compartido con FastAPI: mismas reglas de recuperación, mismo contrato de citas validadas y misma abstención. La decisión está registrada en el [ADR 0009](adr/0009-servidor-mcp-rag-sin.md).
+
+> Los ejemplos de salida de esta página son ilustrativos (usan `https://example.org` y quedan truncados); no son una corrida real del corpus.
+
+## Inicio rápido
+
+Requisitos: Python 3.11 o posterior, un índice Qdrant publicado (local o remoto) y, solo para `responder_con_citas` con un proveedor real, la clave del proveedor. `buscar_normativa` y `obtener_pasaje` funcionan sin clave.
+
+```sh
+pip install -c deploy/constraints.txt '.[mcp]'
+rag-sin-mcp --help
+```
+
+El servidor habla JSON-RPC por stdio por defecto; los logs van a stderr. El mismo entrypoint se ejecuta con `python -X utf8 -m rag_sin.mcp_server`. No carga `.env` automáticamente: las variables se exportan en el proceso o se declaran en el cliente MCP.
+
+## Herramientas
+
+| Herramienta | Cuándo usarla | Argumentos | Devuelve | Límites |
+| --- | --- | --- | --- | --- |
+| `buscar_normativa` | Explorar normativa, ubicar evidencia o verificar qué dice una fuente sin redactar respuesta. | `consulta` (texto, 1–2000 caracteres); `filtros` opcional con `norma`, `tipo`, `anio`, `articulo`; `top_k` entero 1–10 (por defecto 5). | Objeto `{pasajes, total}`. Cada pasaje compacto trae `id`, `norma`, `documento`, `articulo`, `pagina_pdf`, `extracto` (hasta 600 caracteres), `url` y `score` (o `null` si el índice no lo informa). | Filtros descritos abajo; la búsqueda usa el presupuesto multietapa existente. |
+| `obtener_pasaje` | Leer el texto completo de un pasaje antes de citar o auditar una cita. | `id` estable devuelto por las otras herramientas. | Registro físico completo: `id`, `documento`, `norma`, `revision`, `articulo`, `pagina_pdf`, `url`, `fragmento`, `tipo` (`articulo`, `tabla` o `adjunto`), `es_tabla`, `continuacion`, `pagina_inicio_articulo`, `norma_referencia`, `norma_anio` y `metadatos` extra del payload (incluidos metadatos de tabla si existen). | Un id inexistente devuelve error accionable. No devuelve fichas de catálogo (`tipo_registro="documento"`). |
+| `responder_con_citas` | Pregunta normativa que requiere una respuesta redactada y respaldada. | `pregunta` (texto, 1–2000 caracteres). | Mismo `Resultado` que `POST /consultas`: `tipo`, `estado` (`completa`, `parcial`, `abstencion`), `afirmaciones` con citas completas, `evidencia_faltante`, `pasajes_recuperados` y, en inventario o fuera de alcance, `mensaje` y `documentos`. | Requiere proveedor configurado; presupuesto de hasta 5 pasajes; las citas se validan contra los pasajes recuperados y el registro físico. |
+
+Las herramientas son de solo lectura y declaran `readOnlyHint=true`. Los nombres son exactamente `buscar_normativa`, `obtener_pasaje` y `responder_con_citas`; los IDs son los identificadores del punto en la revisión publicada de Qdrant (estables dentro de la misma revisión).
+
+### Semántica de filtros de `buscar_normativa`
+
+- `norma`: referencia canónica (`Ley 14.500`, `Decreto 233/2024`, `ley:14500`) o texto del título (`Código Fiscal`, `texto ordenado`). Si resuelve a una referencia canónica se empuja a Qdrant por `norma_referencia` (y año si la referencia lo incluye); si es texto de título se filtra por metadatos del payload.
+- `tipo`: `ley`, `decreto`, `resolucion`, `disposicion` o `dictamen` (se aceptan mayúsculas y acentos). Se empuja a Qdrant sobre `norma_referencia`.
+- `anio`: entero entre 1900 y 2100. Coincide con `norma_anio`, el año registrado en los metadatos de la norma (derivado del título); las normas sin año registrado no coinciden al filtrar por año.
+- `articulo`: número normalizado (`5`, `5 bis`, `artículo 5`, `Art. 5º`). Se empuja a Qdrant sobre `article`.
+- Los filtros empujables se aplican en la recuperación (`Index.search` / `Index.search_multistage`). Si hay filtros activos no empujables o residuales, el servicio recupera hasta 40 candidatos con la misma recuperación y filtra por metadatos del payload antes de recortar a `top_k`.
+- Los campos desconocidos en `filtros` se rechazan con un error de validación accionable.
+
+## Ejemplos de pedido y respuesta
+
+### `buscar_normativa`
+
+Pedido (argumentos de la herramienta):
+
+```json
+{
+  "consulta": "juzgado de Gobernador Crespo",
+  "filtros": {"tipo": "ley", "articulo": "1"},
+  "top_k": 5
+}
+```
+
+Resultado estructurado (ejemplo ilustrativo):
+
+```json
+{
+  "pasajes": [
+    {
+      "id": "00000000-0000-5000-8000-000000000001",
+      "norma": "Ley 14.500",
+      "documento": "14500",
+      "articulo": "1",
+      "pagina_pdf": 1,
+      "extracto": "Artículo 1. Créase el juzgado de Gobernador Crespo en el distrito judicial…",
+      "url": "https://example.org/14500#page=1",
+      "score": null
+    }
+  ],
+  "total": 1
+}
+```
+
+### `obtener_pasaje`
+
+Pedido:
+
+```json
+{"id": "00000000-0000-5000-8000-000000000001"}
+```
+
+Resultado estructurado (ejemplo ilustrativo):
+
+```json
+{
+  "id": "00000000-0000-5000-8000-000000000001",
+  "documento": "14500",
+  "norma": "Ley 14.500",
+  "revision": "000000000000000000000000",
+  "articulo": "1",
+  "pagina_pdf": 1,
+  "url": "https://example.org/14500#page=1",
+  "fragmento": "Artículo 1. Créase el juzgado de Gobernador Crespo en el distrito judicial.",
+  "tipo": "articulo",
+  "es_tabla": false,
+  "continuacion": false,
+  "pagina_inicio_articulo": 1,
+  "norma_referencia": "ley:14500",
+  "norma_anio": null,
+  "metadatos": {"entidades": [], "clausulas": [], "conclusion": false}
+}
+```
+
+### `responder_con_citas`
+
+Pedido:
+
+```json
+{"pregunta": "¿Dónde funciona el juzgado de Gobernador Crespo según la Ley 14.500?"}
+```
+
+Resultado estructurado con `SIN_PROVIDER=fake` (ejemplo ilustrativo):
+
+```json
+{
+  "tipo": "normativa",
+  "mensaje": null,
+  "documentos": [],
+  "estado": "completa",
+  "afirmaciones": [
+    {
+      "texto": "Respuesta simulada por el proveedor falso.",
+      "citas": [
+        {
+          "id": "00000000-0000-5000-8000-000000000001",
+          "documento": "14500",
+          "norma": "Ley 14.500",
+          "revision": "000000000000000000000000",
+          "articulo": "1",
+          "pagina_pdf": 1,
+          "url": "https://example.org/14500#page=1",
+          "fragmento": "Artículo 1. Créase el juzgado de Gobernador Crespo en el distrito judicial."
+        }
+      ]
+    }
+  ],
+  "evidencia_faltante": null,
+  "pasajes_recuperados": ["…citas completas de los pasajes recuperados…"]
+}
+```
+
+Si la evidencia no alcanza, `estado` es `abstencion` (sin afirmaciones) o `parcial`, con `evidencia_faltante` describiendo el faltante; si la consulta está fuera de alcance, `tipo` es `fuera_de_alcance` y `estado` es `abstencion`. Una respuesta del modelo con citas a IDs no recuperados se convierte en abstención.
+
+## Configuración del cliente MCP (stdio)
+
+Ejemplo con `python` desde un checkout local (reemplazar rutas y alias por los reales; no incluir claves reales en archivos versionados):
+
+```json
+{
+  "mcpServers": {
+    "rag-sin": {
+      "command": "python",
+      "args": ["-X", "utf8", "-m", "rag_sin.mcp_server"],
+      "cwd": "C:\\ruta\\a\\rag-sin",
+      "env": {
+        "SIN_QDRANT_PATH": "C:\\ruta\\a\\rag-sin\\.data\\cierre-sin\\qdrant-final",
+        "SIN_INDEX_ALIAS": "sin_portafolio_recuperacion",
+        "SIN_HYBRID_SEARCH": "0",
+        "SIN_PROVIDER": "fake"
+      }
+    }
+  }
+}
+```
+
+Ejemplo con `uvx` (ver [Empaquetado con uvx](#empaquetado-con-uvx)):
+
+```json
+{
+  "mcpServers": {
+    "rag-sin": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "rag-sin[mcp] @ git+https://github.com/JuanAresse/rag-sin",
+        "rag-sin-mcp"
+      ],
+      "env": {
+        "SIN_QDRANT_URL": "http://127.0.0.1:6333",
+        "SIN_INDEX_ALIAS": "sin_judicial_activo",
+        "SIN_HYBRID_SEARCH": "0",
+        "SIN_PROVIDER": "fake"
+      }
+    }
+  }
+}
+```
+
+Ejemplo con Docker (stdio, índice Qdrant accesible desde el contenedor):
+
+```json
+{
+  "mcpServers": {
+    "rag-sin": {
+      "command": "docker",
+      "args": [
+        "run", "-i", "--rm",
+        "-e", "SIN_QDRANT_URL=http://host.docker.internal:6333",
+        "-e", "SIN_INDEX_ALIAS=sin_judicial_activo",
+        "-e", "SIN_HYBRID_SEARCH=0",
+        "-e", "SIN_PROVIDER=fake",
+        "rag-sin-mcp:local"
+      ]
+    }
+  }
+}
+```
+
+El stack `docker compose` de este repositorio mantiene Qdrant en la red interna sin publicar puerto al host. Para usar el MCP local contra ese índice hay que reconstruir el índice local (ver [cierre del corpus](cierre-corpus-sin.md#reproducción-de-la-revisión) y [operación](operacion-sin.md)) y apuntar `SIN_QDRANT_PATH` al almacenamiento local, o exponer un Qdrant remoto con el índice publicado y usar `SIN_QDRANT_URL`.
+
+## Variables de entorno
+
+| Variable | Uso | Valor por defecto |
+| --- | --- | --- |
+| `SIN_QDRANT_URL` | URL de Qdrant remoto; si está definida tiene prioridad sobre la ruta local. | Sin definir (usa ruta local). |
+| `SIN_QDRANT_API_KEY` | Clave opcional de Qdrant remoto. Nunca se registra en logs. | Sin definir. |
+| `SIN_QDRANT_PATH` | Ruta de almacenamiento local de Qdrant. | `.data/sin-qdrant` |
+| `SIN_INDEX_ALIAS` | Alias o nombre de la colección física a consultar. | `sin_judicial_activo` |
+| `SIN_HYBRID_SEARCH` | `0` fuerza búsqueda léxica (no requiere `fastembed`); `1` exige índice denso preparado; sin definir usa la variante híbrida si `fastembed` está instalado y la revisión densa está preparada. | Sin definir (automática). |
+| `SIN_PROVIDER` | Proveedor de generación para `responder_con_citas`: `fake` (determinista, sin red ni clave), `deepseek` o vacío (`DEEPSEEK_API_KEY`). `opencode_go` queda pendiente del proveedor conmutable. Un valor inválido devuelve error accionable al responder; buscar y obtener siguen funcionando. | Vacío (`deepseek`). |
+| `DEEPSEEK_API_KEY` | Clave del proveedor DeepSeek; solo se lee del entorno del proceso. | Sin definir. |
+| `SIN_MCP_TRANSPORT` | Transporte: `stdio` o `streamable-http`. | `stdio` |
+| `SIN_MCP_HOST` | Host para `streamable-http`. Mantener loopback salvo uso interno en contenedor. | `127.0.0.1` |
+| `SIN_MCP_PORT` | Puerto para `streamable-http`. | `8000` |
+
+Los flags `--transport`, `--host` y `--port` sobrescriben las variables correspondientes.
+
+## Empaquetado con uvx
+
+El extra `[mcp]` declara `mcp>=2.3,<3` y `deploy/constraints.txt` fija `mcp==2.4.0`. Desde un checkout limpio, sin publicar en PyPI:
+
+```sh
+uvx --from "rag-sin[mcp] @ git+https://github.com/JuanAresse/rag-sin" rag-sin-mcp
+```
+
+Verificado con `uv` 0.14.0 contra el checkout local usando la misma sintaxis PEP 508 (`rag-sin[mcp] @ file:///…`). El comando objetivo `uvx --from git+https://github.com/JuanAresse/rag-sin rag-sin-mcp` no instala extras: hoy falla al importar `mcp` porque el paquete declara `mcp` solo en `[mcp]`. Quedará operativo cuando P5 publique la distribución `rag-sin-mcp` con `mcp` como dependencia base (handoff del [ADR 0009](adr/0009-servidor-mcp-rag-sin.md)).
+
+## Docker
+
+Imagen no root con el entrypoint `rag-sin-mcp` (uid 10001, usuario `app`):
+
+```sh
+docker build -f deploy/mcp.Dockerfile -t rag-sin-mcp:local .
+docker run --rm rag-sin-mcp:local --help
+docker run --rm --entrypoint id rag-sin-mcp:local
+```
+
+Uso por stdio (el cliente debe abrir stdin con `-i`):
+
+```sh
+docker run -i --rm \
+  -e SIN_QDRANT_URL=http://host.docker.internal:6333 \
+  -e SIN_INDEX_ALIAS=sin_judicial_activo \
+  -e SIN_HYBRID_SEARCH=0 \
+  -e SIN_PROVIDER=fake \
+  rag-sin-mcp:local
+```
+
+HTTP interno opcional (streamable-http en `/mcp`), pensado para red interna o loopback:
+
+```sh
+docker run --rm -p 127.0.0.1:8000:8000 \
+  -e SIN_MCP_TRANSPORT=streamable-http \
+  -e SIN_MCP_HOST=0.0.0.0 \
+  -e SIN_QDRANT_URL=http://host.docker.internal:6333 \
+  -e SIN_INDEX_ALIAS=sin_judicial_activo \
+  -e SIN_HYBRID_SEARCH=0 \
+  rag-sin-mcp:local
+```
+
+La imagen MCP instala `'.[mcp]'` (sin `fastembed`); la búsqueda léxica funciona por defecto y la híbrida requiere construir la imagen con `[hybrid,mcp]` y preparar el índice denso. El servidor no tiene autenticación: no exponer el transporte HTTP a redes públicas.
+
+## Errores frecuentes
+
+Las herramientas devuelven errores como resultado MCP `isError=true` con texto accionable, sin trazas ni claves. Mensajes típicos:
+
+| Situación | Respuesta | Cómo resolver |
+| --- | --- | --- |
+| Índice sin revisión publicada | "El índice no tiene una revisión publicada…" | Configurar `SIN_QDRANT_URL` o `SIN_QDRANT_PATH`, revisar `SIN_INDEX_ALIAS` e inicializar/publicar el índice. |
+| `SIN_HYBRID_SEARCH=1` sin colección densa | "La búsqueda híbrida no está disponible…" | Preparar la colección densa o usar `SIN_HYBRID_SEARCH=0`. |
+| `responder_con_citas` sin proveedor | "No se pudo generar la respuesta: Falta configurar DEEPSEEK_API_KEY…" | Usar `SIN_PROVIDER=fake` para demo/tests o configurar `DEEPSEEK_API_KEY` (o el proveedor conmutable cuando esté integrado). |
+| `obtener_pasaje` con id inexistente | "No existe un pasaje con id …" | Pedir un id nuevo con `buscar_normativa` o `responder_con_citas`. |
+| `top_k` fuera de 1–10, filtros desconocidos o consulta vacía | Error de validación con el campo y el rango | Ajustar los argumentos al esquema publicado. |
+
+## Límites
+
+- Solo lectura: no hay herramientas de escritura, ingesta ni administración del índice.
+- Sin estado conversacional ni memoria entre llamadas; cada herramienta es independiente.
+- Sin autenticación ni multiusuario; el transporte HTTP opcional es para loopback o red interna.
+- `responder_con_citas` consume una llamada al proveedor configurado; `buscar_normativa` y `obtener_pasaje` no.
+- La calidad de los filtros no empujables depende del sobre muestreo acotado (hasta 40 candidatos); `anio` solo aplica a normas con año registrado.
+- El extracto de `buscar_normativa` se trunca a 600 caracteres; el texto completo está en `obtener_pasaje`.
+
+## English summary
+
+`rag-sin-mcp` is a thin Model Context Protocol server over the shared read-only query service in `rag_sin/servicio.py`. It exposes three tools — `buscar_normativa(consulta, filtros, top_k)`, `obtener_pasaje(id)` and `responder_con_citas(pregunta)` — with Spanish descriptions and schemas, stable passage IDs, validated citations or explicit abstention, stdio transport by default (optional streamable-http), stderr-only logs, a non-root Docker image (`deploy/mcp.Dockerfile`) and an `[mcp]` extra pinned to `mcp==2.4.0` in `deploy/constraints.txt`. Search and passage retrieval work without a provider key; `SIN_PROVIDER=fake` serves deterministic demo/tests. Publishing `rag-sin-mcp` on PyPI/GHCR and the MCP registry labels remain a P5 handoff. See [ADR 0009](adr/0009-servidor-mcp-rag-sin.md).

@@ -86,7 +86,20 @@ mypy
 python -m pytest -q --cov=rag_sin --cov-fail-under=80
 ```
 
-The suite has 137 tests; CI enforces an 80% coverage floor, JavaScript syntax, Compose configuration and a real local stack smoke test through the gateway with the 61-document inventory.
+The suite has 188 tests; CI enforces an 80% coverage floor, JavaScript syntax, Compose configuration and a real local stack smoke test through the gateway with the 61-document inventory.
+
+### MCP server for agents
+
+`rag-sin-mcp` exposes the same read-only query service and citation contract over the Model Context Protocol (stdio by default; optional internal streamable HTTP) with three tools: `buscar_normativa`, `obtener_pasaje` and `responder_con_citas`. Search and passage lookup work without a provider key; `SIN_PROVIDER=fake` serves deterministic demo and tests.
+
+```sh
+pip install -c deploy/constraints.txt '.[mcp]'
+rag-sin-mcp --help
+uvx --from "rag-sin[mcp] @ git+https://github.com/JuanAresse/rag-sin" rag-sin-mcp
+docker build -f deploy/mcp.Dockerfile -t rag-sin-mcp:local .
+```
+
+See the [MCP server guide](docs/mcp.md) for tools, client configuration JSON, environment variables, examples and limits, and [ADR 0009](docs/adr/0009-servidor-mcp-rag-sin.md). Publishing the package on PyPI/GHCR remains a pending handoff.
 
 ### Reproduce the final evaluation
 
@@ -113,7 +126,8 @@ This runs the frozen v3 evaluation through the `eval` Compose profile and writes
 - [English summary: operations](docs/en/operations.md) and [evaluation](docs/en/evaluation.md)
 - [Operations guide (Spanish)](docs/operacion-sin.md)
 - [Design of the SIN RAG](docs/diseno-rag-sin.md)
-- [Decision records](docs/adr/): modular indexing, FastAPI/Qdrant, DeepSeek Flash, local FastEmbed/MiniLM embeddings, explicit query pipeline, request-scoped state without PostgreSQL, ficha revision history, and hybrid retrieval with physical anchors.
+- [Decision records](docs/adr/): modular indexing, FastAPI/Qdrant, DeepSeek Flash, local FastEmbed/MiniLM embeddings, explicit query pipeline, request-scoped state without PostgreSQL, ficha revision history, hybrid retrieval with physical anchors, and the MCP server over the shared query service.
+- [MCP server guide](docs/mcp.md) (Spanish, with English summary)
 - [Open evaluation banks](docs/evaluacion-bancos/README.md) (dev/regression benchmark) and [historical v3 report](docs/evaluacion-final-v3-sin.md)
 - [API contract](rag_sin/api.py) and [web interface](rag_sin/web/)
 
