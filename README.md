@@ -107,7 +107,7 @@ mypy
 python -m pytest -q --cov=rag_sin --cov-fail-under=80
 ```
 
-The suite has 266 tests; CI enforces an 80% coverage floor, JavaScript syntax, Compose configuration and a real local stack smoke test through the gateway with the 61-document inventory.
+The suite has 338 tests; CI enforces an 80% coverage floor, JavaScript syntax, Compose configuration and a real local stack smoke test through the gateway with the 61-document inventory.
 
 ### MCP server for agents
 

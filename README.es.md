@@ -107,7 +107,7 @@ mypy
 python -m pytest -q --cov=rag_sin --cov-fail-under=80
 ```
 
-La suite tiene 266 pruebas; el CI exige un piso de 80 % de cobertura, sintaxis de JavaScript, configuración de Compose y una prueba real de humo del stack local a través del gateway con el inventario de 61 documentos.
+La suite tiene 338 pruebas; el CI exige un piso de 80 % de cobertura, sintaxis de JavaScript, configuración de Compose y una prueba real de humo del stack local a través del gateway con el inventario de 61 documentos.
 
 ### Servidor MCP para agentes
 

@@ -65,7 +65,7 @@ The reproducible sanitized example (fake provider, synthetic index, no network) 
 - nginx enforces rate limits (5 requests/minute per IP with burst 2, 30/minute global with burst 5) and four concurrent queries. Excess requests receive HTTP 429.
 - The API key stays server-side in the local environment. The runtime image runs as a non-root user, pins base images by digest and does not include tests or evaluation banks.
 - `docker compose logs -f api` emits JSON events for startup, retrieval, generation and queries, including durations, revision, error class and token usage when the provider reports it. Questions and secrets are not logged.
-- CI installs pinned dependencies (including the `[mcp]` and `[otel]` extras), runs `ruff`, `mypy`, the 266-test suite with an 80% coverage floor, JavaScript syntax checks, Compose validation (including the `eval` and `observability` profiles) and a real local stack smoke test through the gateway with the 61-document inventory. It also validates the optional `eval` Compose profile and builds the non-root MCP image.
+- CI installs pinned dependencies (including the `[mcp]` and `[otel]` extras), runs `ruff`, `mypy`, the 338-test suite with an 80% coverage floor, JavaScript syntax checks, Compose validation (including the `eval` and `observability` profiles) and a real local stack smoke test through the gateway with the 61-document inventory. It also validates the optional `eval` Compose profile and builds the non-root MCP image.
 - The manual *Release image* workflow builds and publishes the image tagged with the commit SHA to GHCR.
 
 ## Reproducing the evaluation
