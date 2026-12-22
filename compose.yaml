@@ -74,6 +74,7 @@ services:
     profiles: ["eval"]
     working_dir: /repo
     user: "${SIN_EVAL_UID:-0}:${SIN_EVAL_GID:-0}"
+    entrypoint: ["python", "-X", "utf8", "scripts/eval_sin.py", "run-compose"]
     environment:
       SIN_QDRANT_URL: http://qdrant:6333
       SIN_PROVIDER: ${SIN_PROVIDER:-}
@@ -90,6 +91,11 @@ services:
       SIN_BUDGET_MAX_SECONDS: ${SIN_BUDGET_MAX_SECONDS:-}
       SIN_FAKE_FIXTURES: ${SIN_FAKE_FIXTURES:-}
       SIN_EVAL_COMMIT: ${SIN_EVAL_COMMIT:-}
+      SIN_EVAL_MODE: ${SIN_EVAL_MODE:-}
+      SIN_EVAL_ARGS: ${SIN_EVAL_ARGS:-}
+      SIN_EVAL_OUTPUT: ${SIN_EVAL_OUTPUT:-}
+      SIN_EVAL_BANCO: ${SIN_EVAL_BANCO:-}
+      SIN_EVAL_PREREGISTRO: ${SIN_EVAL_PREREGISTRO:-}
       SIN_OTEL_ENABLED: ${SIN_OTEL_ENABLED:-}
       SIN_OTEL_CAPTURE_CONTENT: ${SIN_OTEL_CAPTURE_CONTENT:-}
       OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
@@ -107,20 +113,6 @@ services:
         condition: service_healthy
       index:
         condition: service_completed_successfully
-    command:
-      - python
-      - -X
-      - utf8
-      - scripts/evaluar_respuestas_sin.py
-      - --final
-      - --version-banco
-      - "3"
-      - --url
-      - http://qdrant:6333
-      - --workers
-      - "8"
-      - --output
-      - /eval-out/evaluacion-final-v3.json
   jaeger:
     image: jaegertracing/all-in-one:1.65.0
     profiles: ["observability"]

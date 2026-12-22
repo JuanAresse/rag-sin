@@ -92,7 +92,7 @@ python -X utf8 scripts/traza_ejemplo_sin.py --otlp-endpoint http://127.0.0.1:431
 docker compose --profile observability down
 ```
 
-El colector recibe OTLP gRPC en `127.0.0.1:4317` y OTLP HTTP en `127.0.0.1:4318` con la configuración [deploy/otel-collector.yaml](../deploy/otel-collector.yaml), y reenvía las trazas a Jaeger por OTLP gRPC. El comando `make trace` queda para el ticket #25 y reutiliza este script y el perfil.
+El colector recibe OTLP gRPC en `127.0.0.1:4317` y OTLP HTTP en `127.0.0.1:4318` con la configuración [deploy/otel-collector.yaml](../deploy/otel-collector.yaml), y reenvía las trazas a Jaeger por OTLP gRPC. El comando `make trace` (o, en Windows sin `make`, los dos comandos anteriores) reutiliza este script y el perfil.
 
 Para exportar también las trazas de la API en Compose, definir en el `.env` local `OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4318` (y opcionalmente `SIN_SERVICE_VERSION=<commit>`), levantar el perfil y consultar la API; sin endpoint configurado la API sigue siendo no-op. La exportación usa `BatchSpanProcessor`: un colector caído no bloquea las consultas.
 
