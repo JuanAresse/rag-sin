@@ -12,6 +12,7 @@ La calibración ciega mide cuánto coincide el **juez independiente** de rag-sin
 - **Desacuerdos:** 6, adjudicados 6, pendientes 0.
 - **Acuerdo por dimensión:** respaldo de afirmaciones 21/21 (100 %), faltante correcto 25/39 (64,1 %), falsa abstención 39/39 (100 %).
 - **Lectura honesta:** es acuerdo juez–agente externo, no calibración humana; el κ bajo indica que el acuerdo está cerca del esperado por azar y no valida al juez contra un estándar humano.
+- **Trazabilidad del paquete:** el `instructivo.md` del paquete se actualizó el 22/12/2026 para documentar los argumentos obligatorios `--evaluador` y `--evaluador-tipo`; `manifiesto.json` registra el hash nuevo y conserva el original en `hashes_originales.instructivo.md`.
 
 ## Metodología
 

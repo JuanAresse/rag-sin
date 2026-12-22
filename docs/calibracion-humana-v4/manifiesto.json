@@ -68,7 +68,7 @@
   "excluidos_sin_respuesta": 0,
   "fecha_utc": "2026-12-22T01:46:14Z",
   "hashes": {
-    "instructivo.md": "ff10830839e7d7fe46e628c7663f4d18bce63a739d10835f6caf75416911ab44",
+    "instructivo.md": "8baccfb2667739a4ed2bbc3203baf28b1fa4f98ce1e7bee2bbc23d5edb659add",
     "muestra.md": "569a6f94fe2f2a06bb6c58796163086f6a7fd9d8cb902f3996f26cb3dbae8cd2",
     "planilla.csv": "24bb9f15c0560baf9701a45a851d75110eed77be6794b22db88a90ddc0705572",
     "rubrica.md": "ab04de31e7eabcbe0ea48771ea9cb1da7610a19db07549abf54b4e96531fd599"
@@ -76,5 +76,9 @@
   "n": 40,
   "semilla": 20261221,
   "total_casos": 60,
-  "version": 1
+  "version": 1,
+  "hashes_originales": {
+    "instructivo.md": "ff10830839e7d7fe46e628c7663f4d18bce63a739d10835f6caf75416911ab44"
+  },
+  "nota_actualizacion": "instructivo.md actualizado el 2026-12-22 para los argumentos obligatorios --evaluador y --evaluador-tipo del analizador (#23); se conserva el hash original en hashes_originales."
 }

@@ -46,7 +46,7 @@ Calificar 40 respuestas de la muestra ciega en unos 45 minutos, usando solo la m
 - Al terminar, avisá a quien analiza. El análisis se corre con:
 
 ```powershell
-python -X utf8 scripts/calibracion_humana_sin.py analizar --paquete <carpeta-del-paquete> --reporte <resultado-holdout.json> --planilla <carpeta-del-paquete>/planilla.csv --salida-json <analisis.json> --salida-md <analisis.md>
+python -X utf8 scripts/calibracion_humana_sin.py analizar --paquete <carpeta-del-paquete> --reporte <resultado-holdout.json> --planilla <carpeta-del-paquete>/planilla.csv --evaluador "<quién completa la planilla>" --evaluador-tipo <persona|agente_externo|otro> --salida-json <analisis.json> --salida-md <analisis.md>
 ```
 
 - Si aparecen desacuerdos, se genera `planilla-adjudicacion.csv` con una fila por desacuerdo para registrar la decisión final (`veredicto_final` y `nota`) y volver a correr el análisis con `--adjudicacion <ruta>`.

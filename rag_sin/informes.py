@@ -984,9 +984,11 @@ def _es_agente_externo(calibracion: Mapping[str, Any] | None) -> bool:
 
 
 def _pendientes_calibracion(calibracion: Mapping[str, Any] | None) -> int:
+    desacuerdos = calibracion.get("desacuerdos") if isinstance(calibracion, Mapping) else None
+    n_desacuerdos = len(desacuerdos) if isinstance(desacuerdos, list) else 0
     adjudicacion = calibracion.get("adjudicacion") if isinstance(calibracion, Mapping) else None
     if not isinstance(adjudicacion, Mapping):
-        return 0
+        return n_desacuerdos
     pendientes = adjudicacion.get("pendientes")
     return len(pendientes) if isinstance(pendientes, list) else 0
 
@@ -1043,8 +1045,9 @@ def _fila_calibracion(calibracion: Mapping[str, Any] | None) -> str:
     externo = _es_agente_externo(calibracion)
     etiqueta = "Calibración con agente externo" if externo else "Calibración ciega"
     nota = "; no humana" if externo else ""
+    estado = "completa" if _pendientes_calibracion(calibracion) == 0 else "parcial"
     return (
-        f"| {etiqueta} ({n} respuestas, #23{nota}) | **completa** | {n} ({pares} pares) | "
+        f"| {etiqueta} ({n} respuestas, #23{nota}) | **{estado}** | {n} ({pares} pares) | "
         f"Acuerdo crudo {coincidencias}/{pares} = {_pct(resumen.get('acuerdo_crudo'))} "
         f"(IC 95 % {_itv_calibracion(resumen)}); κ de Cohen {_kappa_texto(resumen)} | — | "
         "[`calibracion-humana-v4-sin.md`](calibracion-humana-v4-sin.md) · "
@@ -1112,6 +1115,8 @@ def _seccion_calibracion(
             f"| Adjudicación | {adjudicacion.get('adjudicados')} decisiones finales; "
             f"{n_pendientes} pendientes{extra} |"
         )
+    else:
+        filas.append(f"| Adjudicación | no registrada; {n_desacuerdos} desacuerdos pendientes |")
     evaluador = _evaluador_calibracion(calibracion)
     externo = _es_agente_externo(calibracion)
     if externo:
@@ -1175,7 +1180,9 @@ def _parrafo_calibracion_en(
             f"{_pendientes_calibracion(calibracion)} pending"
         )
     else:
-        adjudicacion_texto = f"{n_desacuerdos} disagreements; no adjudication recorded"
+        adjudicacion_texto = (
+            f"{n_desacuerdos} disagreements; 0 adjudicated, {n_desacuerdos} pending (no adjudication sheet)"
+        )
     evaluador = _evaluador_calibracion(calibracion)
     externo = _es_agente_externo(calibracion)
     if externo:
