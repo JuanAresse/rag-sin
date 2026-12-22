@@ -565,7 +565,7 @@ def test_calibracion_sin_script_indica_requiere_ticket_22(tmp_path, capsys):
     codigo = eval_sin.ejecutar_calibracion("generar", [], root=tmp_path)
     assert codigo == 2
     assert "requiere el ticket #22" in capsys.readouterr().err
-    codigo = eval_sin.main(["calibracion-analizar", "--paquete", "x"])
+    codigo = eval_sin.ejecutar_calibracion("analizar", ["--paquete", "x"], root=tmp_path)
     assert codigo == 2
     assert "requiere el ticket #22" in capsys.readouterr().err
 
