@@ -6,7 +6,8 @@ Esta guía ordena la documentación vigente del proyecto. El [README principal](
 
 - [README principal](../README.md): problema, arquitectura, inicio rápido y tabla final de resultados.
 - [README en español](../README.es.md).
-- [Operación local](operacion-sin.md): Docker Compose, red, límites, CI y reproducción de la evaluación.
+- [Operación local](operacion-sin.md): Docker Compose, red, límites, CI, comandos `make eval`/`page`/`eval-fake`/`trace` con equivalentes Windows y reproducción de la evaluación.
+- [Página estática de resultados](pagina-resultados.md): generación desde los JSON, estados pendientes, verificación de consistencia y runbook de publicación con OK del owner; sitio generado en [site/index.html](../site/index.html).
 - [Servidor MCP](mcp.md): herramientas `buscar_normativa`, `obtener_pasaje` y `responder_con_citas`, configuración de cliente MCP, variables de entorno, Docker y `uvx`.
 - [Observabilidad OTel GenAI](observabilidad.md): spans `gen_ai.*` y `rag_sin.*`, variables de entorno, privacidad, traza de ejemplo sanitizada, colector OTLP + Jaeger y huecos del estándar.
 - [English summary: operations](en/operations.md) y [English summary: evaluation](en/evaluation.md).

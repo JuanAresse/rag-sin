@@ -180,6 +180,8 @@ python -X utf8 scripts/verificar_bancos_evaluacion_sin.py --version 4 --banco .d
 python -X utf8 scripts/evaluar_respuestas_sin.py --holdout-v4 .data/holdout-sintetico/banco-v4.json --preregistro .data/holdout-sintetico/preregistro-v4.json --output .data/cierre-sin/holdout-v4-dry-run.json
 ```
 
+La forma automatizada es `make eval-fake` (o `python -X utf8 scripts/eval_sin.py fake`): construye el banco y el pre-registro sintéticos en una carpeta temporal ignorada, ejecuta el evaluador v4 en modo holdout con proveedor falso, genera JSON + Markdown + página de prueba y no toca `docs/datos` ni `site/` publicados. `make eval` (o `python -X utf8 scripts/eval_sin.py reproducir`) verifica offline los bancos v1–v3, el pre-registro publicado (hash, composición, estratos, prompts/modelos/colección y hashes de bancos previos) y la consistencia de los JSON/Markdown publicados, y regenera la página estática en `site/` sin red ni claves.
+
 ### Perfil `limpio` (dev/regresión)
 
 ```powershell

@@ -55,9 +55,32 @@ By default no attribute contains the question, passages, answer, missing evidenc
 python -X utf8 scripts/traza_ejemplo_sin.py
 docker compose --profile observability up -d otel-collector jaeger
 python -X utf8 scripts/traza_ejemplo_sin.py --otlp-endpoint http://127.0.0.1:4318
+# `make trace` wraps the last two commands; on Windows run them directly.
 ```
 
 The reproducible sanitized example (fake provider, synthetic index, no network) is in [docs/datos/traza-ejemplo-v4-sin.json](../datos/traza-ejemplo-v4-sin.json) and [docs/traza-ejemplo-v4-sin.png](../traza-ejemplo-v4-sin.png). See the [observability guide](../observabilidad.md) (Spanish) and [ADR 0010](../adr/0010-juez-independiente-y-otel-genai.md) for the attribute mapping, environment variables and standard gaps (fusion, rerank, citation validation, abstention, claim support, structured retrieval filters and judge rubric).
+
+## Reproducible commands: Makefile and Windows equivalents
+
+The root `Makefile` delegates to `scripts/eval_sin.py` (Python ≥ 3.11). Linux/macOS and CI (ubuntu) use `make`; Windows without `make` uses the equivalent Python commands. `make eval` and `make eval-fake` use no network, providers or keys.
+
+| Target | What it does | Key needed? | Windows equivalent (PowerShell) |
+| --- | --- | --- | --- |
+| `make help` | Lists targets and descriptions | No | `python -X utf8 scripts/eval_sin.py --help` or read this guide |
+| `make eval` | Offline verification of open banks v1–v3, the published v4 pre-registration and published JSON/Markdown consistency; regenerates `site/` and checks it is up to date | No | `python -X utf8 scripts/eval_sin.py reproducir` |
+| `make eval-fake` | Full fake-provider holdout v4 dry run on a **synthetic** bank and pre-registration in a temporary/ignored folder; writes JSON, Markdown and a test page without touching published `docs/datos` or `site/`. `ARGS="--workdir .data/eval-fake"` keeps outputs | No | `python -X utf8 scripts/eval_sin.py fake` |
+| `make eval-run ARGS="..."` | Real OpenCode Go run (`SIN_PROVIDER=opencode_go` + `OPENCODE_API_KEY`); `ARGS="--holdout-v4 <bank> --preregistro <prereg> --output <json>"` or `ARGS="--perfil limpio --output <json>"`. Never allows output inside `docs/datos` and never overwrites an existing holdout (except `--nueva-version` with a different pre-registration version) | Yes: `OPENCODE_API_KEY`; without it fails with “pendiente de clave OpenCode Go” | `python -X utf8 scripts/eval_sin.py run --holdout-v4 <bank> --preregistro docs/evaluacion-bancos/preregistro-v4.json --output .data/cierre-sin/holdout-v4.json` (or `run --perfil limpio --output .data/cierre-sin/evaluacion-limpia-v4.json`) |
+| `make page` | Regenerates `site/index.html`, `site/style.css` and `site/datos.json` from the JSON files in `docs/datos/` plus human calibration if present | No | `python -X utf8 scripts/eval_sin.py page` |
+| `make trace` | Starts the `observability` profile (`otel-collector` + Jaeger) and sends the sanitized example trace over local OTLP | No (needs Docker and the `[otel]` extra) | `docker compose --profile observability up -d otel-collector jaeger` then `python -X utf8 scripts/traza_ejemplo_sin.py --otlp-endpoint http://127.0.0.1:4318` |
+| `make calibracion-generar ARGS="..."` | Generates the blind human-calibration HITL package (#22) by delegating to `scripts/calibracion_humana_sin.py`; fails with “requiere el ticket #22” if the script is not in the branch | No | `python -X utf8 scripts/eval_sin.py calibracion-generar --reporte <holdout.json> --salida docs/calibracion-humana-v4 --n 40 --semilla 20261221 --banco <bank-v4.json>` |
+| `make calibracion-analizar ARGS="..."` | Analyzes the completed spreadsheet and writes the judge–human agreement JSON/Markdown (#22/#23) | No | `python -X utf8 scripts/eval_sin.py calibracion-analizar --paquete docs/calibracion-humana-v4 --reporte <holdout.json> --planilla <planilla.csv> --salida-json <analisis.json> --salida-md <analisis.md>` |
+| `make test` | `ruff check .`, `mypy` and `pytest -q --cov=rag_sin --cov-fail-under=80` (same as CI) | No | `python -m ruff check .`; `python -m mypy`; `python -m pytest -q --cov=rag_sin --cov-fail-under=80` |
+
+- `make` is not installed on the local Windows machine; targets are checked in CI (ubuntu) and the Python equivalent is verified locally. The `Makefile` accepts `PYTHON ?= python` and `ARGS ?=`.
+- `make eval` is deterministic and offline; `scripts/eval_sin.py verify` performs the same checks without writing and fails if `site/` differs from the generated output.
+- `make eval-fake` builds a 56-case synthetic v4 bank (30 answerable, 20 insufficiency, 6 out-of-scope) and its pre-registration with `proveedor: "fake"` and a test commit against the documentary snapshot; it never uses the real holdout. Fake-provider results do not measure real model performance.
+- `make eval-run` checks key and output before launching `scripts/evaluar_respuestas_sin.py`; it rejects outputs inside `docs/datos`, existing holdout outputs (unless `--nueva-version` with a distinct pre-registration version) and existing clean-run outputs. Without the key it exits with code 2 and “pendiente de clave OpenCode Go”.
+- The static results page, its generator and the publishing runbook (owner approval required) are documented in [página de resultados](../pagina-resultados.md) (Spanish).
 
 ## Security and delivery
 
@@ -65,7 +88,7 @@ The reproducible sanitized example (fake provider, synthetic index, no network) 
 - nginx enforces rate limits (5 requests/minute per IP with burst 2, 30/minute global with burst 5) and four concurrent queries. Excess requests receive HTTP 429.
 - The API key stays server-side in the local environment. The runtime image runs as a non-root user, pins base images by digest and does not include tests or evaluation banks.
 - `docker compose logs -f api` emits JSON events for startup, retrieval, generation and queries, including durations, revision, error class and token usage when the provider reports it. Questions and secrets are not logged.
-- CI installs pinned dependencies (including the `[mcp]` and `[otel]` extras), runs `ruff`, `mypy`, the 338-test suite with an 80% coverage floor, JavaScript syntax checks, Compose validation (including the `eval` and `observability` profiles) and a real local stack smoke test through the gateway with the 61-document inventory. It also validates the optional `eval` Compose profile and builds the non-root MCP image.
+- CI installs pinned dependencies (including the `[mcp]` and `[otel]` extras), runs `ruff`, `mypy`, the test suite with an 80% coverage floor, JavaScript syntax checks, Compose validation (including the `eval` and `observability` profiles), offline `make eval` with `git diff --exit-code site/`, the fake-provider dry run `make eval-fake`, and a real local stack smoke test through the gateway with the 61-document inventory. It also builds the non-root MCP image.
 - The manual *Release image* workflow builds and publishes the image tagged with the commit SHA to GHCR.
 
 ## Reproducing the evaluation
@@ -78,7 +101,7 @@ With a clean checkout, Docker and the provider configured in the environment or 
 python -X utf8 scripts/evaluar_final_compose_sin.py
 ```
 
-The launcher checks that the Git working tree is clean, starts the local Compose index and Qdrant services, runs the frozen historical v3 evaluation (dev/regression open benchmark, not a blind holdout) inside the `eval` profile and writes `.data/cierre-sin/evaluacion-final-v3.json`. It uses the published open banks and, with a real provider, makes real provider calls that consume provider quota; with `SIN_PROVIDER=fake` it is a deterministic dry run without network. Run one frozen evaluation per configuration; resume an interrupted run with the same commit, parameters and output file.
+The launcher checks that the Git working tree is clean, starts the local Compose index and Qdrant services, runs the evaluation inside the `eval` profile and writes the output under `.data/cierre-sin/` (the only writable mount, exposed as `/eval-out`). By default it runs the frozen historical v3 evaluation (dev/regression open benchmark, not a blind holdout) and writes `.data/cierre-sin/evaluacion-final-v3.json`; it uses published open banks and, with a real provider, makes real provider calls that consume provider quota; with `SIN_PROVIDER=fake` it is a deterministic dry run without network. The `eval` Compose service no longer hardcodes the v3 command: its entrypoint is `python -X utf8 scripts/eval_sin.py run-compose` and it is configured through `SIN_EVAL_MODE` (`final-v3`, `holdout-v4`, `limpio`), `SIN_EVAL_OUTPUT`, `SIN_EVAL_BANCO`, `SIN_EVAL_PREREGISTRO` and `SIN_EVAL_ARGS`. The launcher accepts `--mode`, `--holdout-v4 <private-bank>`, `--preregistro`, `--output`, `--workers` and `--reintentos-juez`; for `holdout-v4` it bind-mounts the private bank read-only at `/eval-in/banco-v4.json` with `docker compose run -v` and never copies it into the repository. Run one frozen evaluation per configuration; resume an interrupted run with the same commit, parameters and output file. See [Operación del RAG del SIN](../operacion-sin.md) (Spanish) for examples.
 
 For the manual host-process workflow and the legacy configuration details, see [Operación del RAG del SIN](../operacion-sin.md). The Spanish [final v3 report](../evaluacion-final-v3-sin.md) records metrics, failures, service interruptions and recovery. The main limitations are summarized in [Evaluation summary](evaluation.md).
 

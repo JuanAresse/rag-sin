@@ -20,6 +20,14 @@ jobs:
       - run: docker compose config --quiet
       - run: docker compose --profile eval config --quiet
       - run: docker compose --profile observability config --quiet
+      - name: Help target lists documented commands
+        run: make help
+      - name: Offline evaluation reproduction and static page check
+        run: |
+          make eval
+          git diff --exit-code site/
+      - name: Fake-provider holdout v4 dry run
+        run: make eval-fake
       - name: Build non-root MCP server image
         run: docker build -f deploy/mcp.Dockerfile -t rag-sin-mcp:ci .
       - name: Smoke test MCP server entrypoint

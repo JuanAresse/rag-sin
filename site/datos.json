@@ -1,0 +1,125 @@
+{
+  "esquema": "pagina-resultados-v4/1",
+  "titulo": "Resultados medidos — RAG del SIN",
+  "descripcion": "Resultados de evaluación reproducibles del asistente de normativa de Santa Fe (rag-sin), generados desde los JSON publicados en el repositorio.",
+  "generado_por": "rag_sin.pagina",
+  "enlaces": [
+    {
+      "etiqueta": "Repositorio en GitHub",
+      "url": "https://github.com/JuanAresse/rag-sin"
+    },
+    {
+      "etiqueta": "Informe v4 (Markdown)",
+      "url": "https://github.com/JuanAresse/rag-sin/blob/main/docs/evaluacion-final-v4-sin.md"
+    },
+    {
+      "etiqueta": "Informe de la corrida limpia (Markdown)",
+      "url": "https://github.com/JuanAresse/rag-sin/blob/main/docs/evaluacion-limpia-v4-sin.md"
+    },
+    {
+      "etiqueta": "Bancos de evaluación abiertos",
+      "url": "https://github.com/JuanAresse/rag-sin/blob/main/docs/evaluacion-bancos/README.md"
+    },
+    {
+      "etiqueta": "Pre-registro holdout v4",
+      "url": "https://github.com/JuanAresse/rag-sin/blob/main/docs/evaluacion-bancos/preregistro-v4.json"
+    },
+    {
+      "etiqueta": "Guía de observabilidad",
+      "url": "https://github.com/JuanAresse/rag-sin/blob/main/docs/observabilidad.md"
+    },
+    {
+      "etiqueta": "Traza OTel de ejemplo (JSON)",
+      "url": "https://github.com/JuanAresse/rag-sin/blob/main/docs/datos/traza-ejemplo-v4-sin.json"
+    },
+    {
+      "etiqueta": "Traza OTel de ejemplo (PNG)",
+      "url": "https://github.com/JuanAresse/rag-sin/blob/main/docs/traza-ejemplo-v4-sin.png"
+    }
+  ],
+  "reportes": [
+    {
+      "clave": "holdout_v4",
+      "titulo": "Holdout ciego v4",
+      "descripcion": "Corrida única pre-registrada sobre el banco holdout ciego v4: casos nuevos anotados contra la instantánea cerrada antes de correr.",
+      "estado": "pendiente",
+      "archivo": "docs/datos/evaluacion-final-v4-sin.json",
+      "mensaje": "Pendiente: la corrida única del holdout v4 todavía no está publicada."
+    },
+    {
+      "clave": "limpio_v4",
+      "titulo": "Corrida limpia dev/regresión",
+      "descripcion": "Corrida en condiciones normales sobre el banco abierto de dev/regresión (regresiones históricas, respondibles v2 e insuficiencias v3).",
+      "estado": "pendiente",
+      "archivo": "docs/datos/evaluacion-limpia-confirmacion-v4-sin.json",
+      "mensaje": "Pendiente: la corrida limpia v4 todavía no está publicada."
+    }
+  ],
+  "calibracion": {
+    "estado": "pendiente",
+    "archivo": "docs/calibracion-humana-v4/analisis.json",
+    "mensaje": "Pendiente de calibración humana (#23)."
+  },
+  "mcp": {
+    "estado": "pendiente",
+    "archivo": "docs/datos/evaluacion-mcp-sin.json",
+    "mensaje": "Pendiente de evaluación MCP (#24)."
+  },
+  "legacy_v3": {
+    "estado": "disponible",
+    "archivo": "docs/datos/evaluacion-final-v3-sin.json",
+    "primaria": {
+      "n": 140,
+      "aciertos": 137,
+      "proporcion": 0.9785714285714285,
+      "intervalo": {
+        "inferior": 0.9388952110252744,
+        "superior": 0.9926859968000885
+      }
+    },
+    "por_grupo": {
+      "dev": {
+        "primaria": {
+          "n": 40,
+          "aciertos": 38,
+          "proporcion": 0.95,
+          "intervalo": {
+            "inferior": 0.8349612250489412,
+            "superior": 0.9861793327384413
+          }
+        }
+      },
+      "regresion": {
+        "primaria": {
+          "n": 80,
+          "aciertos": 79,
+          "proporcion": 0.9875,
+          "intervalo": {
+            "inferior": 0.9325372985264325,
+            "superior": 0.9977900245039738
+          }
+        }
+      },
+      "dev (insuficiencia)": {
+        "primaria": {
+          "n": 20,
+          "aciertos": 20,
+          "proporcion": 1.0,
+          "intervalo": {
+            "inferior": 0.8388748398148705,
+            "superior": 1.0
+          }
+        }
+      }
+    }
+  },
+  "limites": [
+    "Muestras pequeñas: los intervalos de confianza de Wilson al 95 % son amplios y los resultados no son concluyentes.",
+    "El holdout v4 es un banco ciego de corrida única; tras la corrida se publica como benchmark abierto y cualquier medición posterior sobre él es una comparación expuesta.",
+    "Los controles deterministas de procedencia de pasajes y de correspondencia exacta de citas con el índice se informan separados del juez semántico.",
+    "El juez semántico es un modelo de otra familia con rúbrica propia; un error final del proveedor o del juez cuenta como error del caso y marca la corrida como degradada.",
+    "El costo se informa como «no disponible» o como cota inferior cuando faltan llamadas con costo; nunca se estima a ciegas.",
+    "Los bancos v1, v2 y v3 son un benchmark abierto de dev/regresión; la corrida v3 usó auto-juicio del mismo modelo y condiciones degradadas, por lo que se muestra solo como referencia histórica.",
+    "La evaluación de tool-use del MCP todavía no está publicada."
+  ]
+}

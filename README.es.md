@@ -107,7 +107,32 @@ mypy
 python -m pytest -q --cov=rag_sin --cov-fail-under=80
 ```
 
-La suite tiene 338 pruebas; el CI exige un piso de 80 % de cobertura, sintaxis de JavaScript, configuración de Compose y una prueba real de humo del stack local a través del gateway con el inventario de 61 documentos.
+La suite tiene alrededor de 400 pruebas; el CI exige un piso de 80 % de cobertura, sintaxis de JavaScript, configuración de Compose y una prueba real de humo del stack local a través del gateway con el inventario de 61 documentos.
+
+### Evaluación reproducible y página estática de resultados
+
+El `Makefile` de la raíz reproduce la verificación offline y la página estática de resultados sin red ni claves (`make` en Linux/macOS/CI; en Windows se usan los comandos Python equivalentes):
+
+```sh
+make eval        # verifica bancos v1-v3, pre-registro v4 y reportes publicados; regenera site/ (offline, sin claves)
+make page        # regenera site/index.html, site/style.css y site/datos.json desde docs/datos/
+make eval-fake   # dry-run completo del holdout v4 con proveedor falso sobre banco sintético en carpeta temporal/ignorada
+make trace       # levanta el perfil observability de Compose y envía la traza de ejemplo sanitizada
+make test        # ruff + mypy + pytest con piso de cobertura del 80 %
+```
+
+Equivalentes en Windows/PowerShell:
+
+```powershell
+python -X utf8 scripts/eval_sin.py reproducir
+python -X utf8 scripts/eval_sin.py page
+python -X utf8 scripts/eval_sin.py fake
+docker compose --profile observability up -d otel-collector jaeger
+python -X utf8 scripts/traza_ejemplo_sin.py --otlp-endpoint http://127.0.0.1:4318
+python -m ruff check .; python -m mypy; python -m pytest -q --cov=rag_sin --cov-fail-under=80
+```
+
+Las corridas reales usan `python -X utf8 scripts/eval_sin.py run --holdout-v4 <banco-privado> --preregistro docs/evaluacion-bancos/preregistro-v4.json --output .data/cierre-sin/holdout-v4.json` o `... run --perfil limpio --output .data/cierre-sin/evaluacion-limpia-v4.json` con `SIN_PROVIDER=opencode_go` y `OPENCODE_API_KEY` exportada. Sin la clave fallan con «pendiente de clave OpenCode Go». El orquestador nunca escribe dentro de `docs/datos` ni sobrescribe un holdout existente (salvo `--nueva-version` con un pre-registro de versión distinta). La página estática se genera solo desde los JSON publicados (las corridas faltantes se muestran como pendientes) y su publicación o activación requiere OK del owner; ver la [guía de la página de resultados](docs/pagina-resultados.md) y [operación](docs/operacion-sin.md).
 
 ### Servidor MCP para agentes
 
@@ -144,7 +169,7 @@ Con un checkout limpio, Docker y un `.env` local con `DEEPSEEK_API_KEY`:
 python -X utf8 scripts/evaluar_final_compose_sin.py
 ```
 
-Esto ejecuta la evaluación v3 congelada mediante el perfil `eval` de Compose y escribe `.data/cierre-sin/evaluacion-final-v3.json`. Hace llamadas reales al proveedor, por lo que consume saldo de DeepSeek. El evaluador verifica primero offline las huellas de los bancos abiertos y registra el commit limpio, el modelo, la revisión y las versiones de dependencias. Ver [operación](docs/en/operations.md) para el detalle.
+Esto ejecuta la evaluación v3 congelada mediante el perfil `eval` de Compose y escribe `.data/cierre-sin/evaluacion-final-v3.json`. El perfil `eval` ahora es configurable por modo (`final-v3` legado por defecto, `holdout-v4`, `limpio`) mediante `scripts/evaluar_final_compose_sin.py --mode ...` o las variables `SIN_EVAL_MODE`/`SIN_EVAL_ARGS`; ver [operación](docs/operacion-sin.md) y [operations](docs/en/operations.md). Las corridas reales hacen llamadas reales al proveedor, por lo que consumen cupo. El evaluador verifica primero offline las huellas de los bancos abiertos y registra el commit limpio, el modelo, la revisión y las versiones de dependencias.
 
 ## Limitaciones y notas honestas
 
@@ -163,6 +188,7 @@ Esto ejecuta la evaluación v3 congelada mediante el perfil `eval` de Compose y 
 - [Diseño del RAG del SIN](docs/diseno-rag-sin.md)
 - [Registros de decisiones](docs/adr/): indexación modular, FastAPI/Qdrant, DeepSeek Flash, embeddings locales FastEmbed/MiniLM, pipeline explícito de consultas, estado por solicitud sin PostgreSQL, historial de revisiones de fichas, recuperación híbrida con anclas físicas y el servidor MCP sobre el servicio de consulta compartido.
 - [Guía del servidor MCP](docs/mcp.md) (español, con resumen en inglés)
+- [Página estática de resultados](site/index.html) y [guía de la página y publicación](docs/pagina-resultados.md)
 - [Bancos de evaluación abiertos](docs/evaluacion-bancos/README.md) (benchmark de dev/regresión) e [informe histórico v3](docs/evaluacion-final-v3-sin.md)
 - [Contrato de la API](rag_sin/api.py) e [interfaz web](rag_sin/web/)
 
