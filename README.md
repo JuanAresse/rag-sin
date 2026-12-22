@@ -205,6 +205,11 @@ docker build -f deploy/mcp.Dockerfile -t rag-sin-mcp:local .
 
 See the [MCP server guide](docs/mcp.md) for tools, client configuration, environment variables, examples and limits, [ADR 0009](docs/adr/0009-servidor-mcp-rag-sin.md) and [ADR 0011](docs/adr/0011-publicacion-paquetes-pypi-ghcr.md) for the packaging and publication decision.
 
+### Listings
+
+- **Official MCP Registry:** `io.github.JuanAresse/rag-sin-mcp` version 0.1.0.
+- **Glama:** [![rag-sin-mcp MCP server – quality and maintenance score on Glama](https://glama.ai/mcp/servers/JuanAresse/rag-sin/badges/score.svg)](https://glama.ai/mcp/servers/JuanAresse/rag-sin) — browse the server's tools and quality score, and test it online with the [MCP Inspector](https://glama.ai/mcp/inspector).
+
 ## Tests, CI and observability
 
 - **Tests:** more than 500 tests in the local suite; no network or keys (fake provider, in-memory Qdrant, recorded HTTP contracts). Coverage floor 80 % on `rag_sin`.
