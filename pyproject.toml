@@ -1,10 +1,25 @@
 [project]
 name = "rag-sin"
 version = "0.1.0"
+description = "Verifiable Spanish RAG over Santa Fe public regulations: hybrid retrieval, cited answers, abstention and reproducible evaluations."
+readme = "README.md"
 requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Juan Arese" }]
+keywords = ["rag", "evals", "spanish", "santa-fe", "citations", "mcp", "opentelemetry"]
+classifiers = [
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
 dependencies = [
     "fastapi>=0.115,<1",
     "httpx>=0.28,<1",
+    "mcp>=2.3,<3",
     "pypdf>=5,<7",
     "pillow>=11,<14",
     "pdfplumber>=0.11,<0.12",
@@ -22,8 +37,13 @@ quality = ["mypy>=2.5,<3", "pytest-cov>=7.1,<8", "ruff>=0.17,<1"]
 [project.scripts]
 rag-sin-mcp = "rag_sin.mcp_server:main"
 
+[project.urls]
+Homepage = "https://github.com/JuanAresse/rag-sin"
+Repository = "https://github.com/JuanAresse/rag-sin"
+Issues = "https://github.com/JuanAresse/rag-sin/issues"
+
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools]

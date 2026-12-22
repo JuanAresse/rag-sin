@@ -184,6 +184,16 @@ El acceso a modelos se concentra en `rag_sin.providers` con dos operaciones de d
 
 `rag-sin-mcp` expone el servicio de consulta compartido de solo lectura mediante MCP (stdio por defecto; HTTP interno opcional con streamable HTTP) con tres herramientas: `buscar_normativa`, `obtener_pasaje` y `responder_con_citas`. La búsqueda y la obtención de pasajes funcionan sin clave de proveedor; `SIN_PROVIDER=fake` sirve para demo y tests de forma determinista.
 
+Con el release `mcp-v0.1.0` publicado (workflow del tag, ejecutado por el owner):
+
+```sh
+uvx rag-sin-mcp --help
+pip install rag-sin-mcp
+docker run -i --rm ghcr.io/juanaresse/rag-sin-mcp:0.1.0 --help
+```
+
+El paquete PyPI [`rag-sin-mcp`](packages/rag-sin-mcp/README.md) es un metapaquete que depende de `rag-sin==0.1.0` y `mcp>=2.3,<3`; al instalarlo se obtiene el script de consola `rag-sin-mcp` que aporta `rag-sin`. La imagen GHCR `ghcr.io/juanaresse/rag-sin-mcp` se construye desde `deploy/mcp.Dockerfile` (no root, stdio, label `io.modelcontextprotocol.server.name`). Ambos paquetes y la imagen se publican con los workflows del tag `mcp-v*` (`publish-mcp-pypi.yaml`, `release-mcp-image.yaml`), que verifican que el tag coincida con la versión de los paquetes. Desde un checkout sin PyPI:
+
 ```sh
 pip install -c deploy/constraints.txt '.[mcp]'
 rag-sin-mcp --help
@@ -191,9 +201,9 @@ uvx --from "rag-sin[mcp] @ git+https://github.com/JuanAresse/rag-sin" rag-sin-mc
 docker build -f deploy/mcp.Dockerfile -t rag-sin-mcp:local .
 ```
 
-El comando `uvx` operativo hoy es el que incluye el extra `[mcp]` (arriba). El literal `uvx --from git+https://github.com/JuanAresse/rag-sin rag-sin-mcp` sin extra requiere que P5 publique `rag-sin-mcp` con `mcp` como dependencia base y **todavía no está verificado**.
+`mcp` es dependencia base de `rag-sin` (así `pip install rag-sin` no deja un script `rag-sin-mcp` roto) y del metapaquete `rag-sin-mcp`; el extra `[mcp]` se mantiene como alias de compatibilidad para los comandos de instalación existentes.
 
-Ver la [guía del servidor MCP](docs/mcp.md) para herramientas, configuración del cliente, variables de entorno, ejemplos y límites, y el [ADR 0009](docs/adr/0009-servidor-mcp-rag-sin.md). La publicación del paquete en PyPI/GHCR queda como handoff pendiente (P5, con OK del owner).
+Ver la [guía del servidor MCP](docs/mcp.md) para herramientas, configuración del cliente, variables de entorno, ejemplos y límites, el [ADR 0009](docs/adr/0009-servidor-mcp-rag-sin.md) y el [ADR 0011](docs/adr/0011-publicacion-paquetes-pypi-ghcr.md) para la decisión de empaquetado y publicación.
 
 ## Tests, CI y observabilidad
 
@@ -225,7 +235,7 @@ Ver la [guía de observabilidad](docs/observabilidad.md), la [traza de ejemplo s
 - **Bancos abiertos:** v1–v4 y `mcp-v1` están publicados; las mejoras futuras necesitan casos nuevos no vistos y un pre-registro nuevo. La v3 es un anexo histórico separado, no comparable 1:1 con la v4.
 - **Reglas específicas del dominio:** los patrones de consulta y el vocabulario legal/presupuestario de `rag_sin/domain_rules.py` son reglas explícitas para este corpus acotado de 61 PDFs, no parámetros aprendidos; generalizar requiere nueva medición.
 - **Entrega local primero:** el primer arranque prepara el índice localmente y requiere Docker, acceso a red y una clave de proveedor para respuestas generadas (o el proveedor falso para comportamiento determinista).
-- **Próximos pasos:** completar la calibración humana ciega (#23) y llevar sus números al informe, los README y la página; grabar y editar el video v4 de 2 minutos (paso del owner); aprobar y publicar la release/tag v4.0.0 (paso del owner); decidir la activación de la página estática y la demo read-only (paso del owner); handoff del empaquetado de `rag-sin-mcp` a P5; cualquier mejora necesita un holdout nuevo no visto y un pre-registro nuevo.
+- **Próximos pasos:** completar la calibración humana ciega (#23) y llevar sus números al informe, los README y la página; grabar y editar el video v4 de 2 minutos (paso del owner); aprobar y publicar la release/tag v4.0.0 (paso del owner); decidir la activación de la página estática y la demo read-only (paso del owner); publicar `rag-sin` y `rag-sin-mcp` en PyPI y la imagen `rag-sin-mcp` en GHCR con el tag `mcp-v0.1.0` (paso del owner); cualquier mejora necesita un holdout nuevo no visto y un pre-registro nuevo.
 - **Limitaciones de proceso (Fase B):** el checkpoint humano de #19 no tuvo firma separada (redacción agéntica bajo aprobación del owner «dale») y el arranque en frío <10 min de `docker compose up` no se volvió a medir en la Fase B; el CI cubre el smoke del inventario de 61 documentos. Ambas quedan como pendientes explícitos.
 
 ## Documentación
@@ -236,7 +246,7 @@ Ver la [guía de observabilidad](docs/observabilidad.md), la [traza de ejemplo s
 - [Guía de calibración humana](docs/calibracion-humana.md) y el [paquete real de 40 respuestas](docs/calibracion-humana-v4/) (pendiente #23)
 - [Guía del servidor MCP](docs/mcp.md) · [guía de observabilidad](docs/observabilidad.md) · [guía de la página de resultados](docs/pagina-resultados.md) · [runbook de despliegue público](docs/despliegue-publico.md)
 - [Write-up (ES)](docs/writeups/lo-que-aprendi-rompiendo-mi-eval.md) · [resumen del write-up (EN)](docs/writeups/lo-que-aprendi-rompiendo-mi-eval-en.md) · [notas de release v4.0.0](docs/release-notes-v4.0.0.md) · [guion de video v4](docs/demostracion-v4-sin.md) · [guion de video v3](docs/demostracion-sin.md)
-- [Diseño del RAG del SIN](docs/diseno-rag-sin.md) · [registros de decisiones](docs/adr/) (0001–0010) · [contrato de la API](rag_sin/api.py) · [interfaz web](rag_sin/web/)
+- [Diseño del RAG del SIN](docs/diseno-rag-sin.md) · [registros de decisiones](docs/adr/) (0001–0011) · [contrato de la API](rag_sin/api.py) · [interfaz web](rag_sin/web/)
 
 ## Licencia
 
