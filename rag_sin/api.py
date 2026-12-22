@@ -12,6 +12,7 @@ from fastapi.staticfiles import StaticFiles
 
 from .dense import DenseIndex, DenseUnavailable  # noqa: F401 (DenseIndex: compatibilidad de monkeypatch)
 from .index import ALIAS, Index, IndexUnavailable, published_collection
+from .observabilidad import configurar_si_habilitado
 from .providers import ProviderError, Providers, create_provider  # noqa: F401 (compatibilidad)
 from .servicio import OUT_OF_SCOPE as OUT_OF_SCOPE
 from .servicio import Afirmacion as Afirmacion
@@ -33,6 +34,7 @@ from .telemetry import event, measure
 def create_app(index: Index | None = None, answer=None) -> FastAPI:
     @asynccontextmanager
     async def lifespan(application: FastAPI):
+        configurar_si_habilitado()
         if index is not None and answer is not None:
             service = ServicioConsulta(index, answer=answer)
             application.state.service = service

@@ -51,3 +51,11 @@ Modelo de otra familia que audita las respuestas generadas por el sistema median
 ### Rúbrica
 
 Conjunto versionado de reglas con el que el juez independiente califica una respuesta: corrección global, respaldo de afirmaciones y citas, faltante correcto, falsa abstención, errores temporales o de cifra y tratamiento de casos fuera de alcance (correcto si redirige o se abstiene sin inventar; incorrecto si responde fuera del dominio o inventa). El texto completo del prompt con la rúbrica y el esquema se identifica por un SHA-256 registrado en cada juicio y en los metadatos del reporte.
+
+### Traza
+
+Registro correlacionado de los spans emitidos durante una consulta o una auditoría, con un span raíz y spans hijos anidados por etapa (recuperación, generación, validación, juez). En `rag-sin` las trazas son opt-in, siguen OpenTelemetry GenAI semantic conventions v0.1.0 para los atributos `gen_ai.*` y usan atributos locales `rag_sin.*` para las etapas que el estándar no cubre. Por defecto no contienen pregunta, pasajes, respuesta ni claves.
+
+### Span
+
+Unidad de trabajo nombrada de una traza con padre, duración, estado y atributos. Los spans de `rag-sin` incluyen `invoke_agent rag-sin`, `gen_ai.retrieval` con sus ramas léxica/densa/fusión/rerank, los spans de inferencia `chat <modelo>` y el span de validación de citas `rag_sin.validation`.

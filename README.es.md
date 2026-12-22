@@ -107,7 +107,7 @@ mypy
 python -m pytest -q --cov=rag_sin --cov-fail-under=80
 ```
 
-La suite tiene 250 pruebas; el CI exige un piso de 80 % de cobertura, sintaxis de JavaScript, configuración de Compose y una prueba real de humo del stack local a través del gateway con el inventario de 61 documentos.
+La suite tiene 338 pruebas; el CI exige un piso de 80 % de cobertura, sintaxis de JavaScript, configuración de Compose y una prueba real de humo del stack local a través del gateway con el inventario de 61 documentos.
 
 ### Servidor MCP para agentes
 
@@ -121,6 +121,20 @@ docker build -f deploy/mcp.Dockerfile -t rag-sin-mcp:local .
 ```
 
 Ver la [guía del servidor MCP](docs/mcp.md) para herramientas, configuración JSON del cliente, variables de entorno, ejemplos y límites, y el [ADR 0009](docs/adr/0009-servidor-mcp-rag-sin.md). La publicación del paquete en PyPI/GHCR queda como handoff pendiente.
+
+### Observabilidad (OTel GenAI)
+
+El trazado es opt-in con el extra `[otel]` y es no-op sin endpoint OTLP ni `SIN_OTEL_ENABLED=1`. Cada consulta puede emitir una raíz `invoke_agent rag-sin`, `gen_ai.retrieval` con hijos léxico/denso/fusión/rerank, un span de inferencia `chat <modelo>`, `rag_sin.validation` y el span del juez. Por defecto las trazas no contienen pregunta, pasajes ni respuesta; la captura de contenido es opt-in explícita (`SIN_OTEL_CAPTURE_CONTENT=1`).
+
+![Árbol de spans de la traza de ejemplo sanitizada](docs/traza-ejemplo-v4-sin.png)
+
+```sh
+python -X utf8 scripts/traza_ejemplo_sin.py
+docker compose --profile observability up -d otel-collector jaeger
+python -X utf8 scripts/traza_ejemplo_sin.py --otlp-endpoint http://127.0.0.1:4318
+```
+
+Ver la [guía de observabilidad](docs/observabilidad.md), la [traza de ejemplo sanitizada](docs/datos/traza-ejemplo-v4-sin.json) y el [ADR 0010](docs/adr/0010-juez-independiente-y-otel-genai.md).
 
 ### Reproducir la evaluación final
 

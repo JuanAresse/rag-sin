@@ -6,6 +6,7 @@ No depende de FastAPI ni de MCP.
 """
 from __future__ import annotations
 
+import json
 import os
 import re
 from collections.abc import Callable, Mapping
@@ -27,6 +28,12 @@ from .index import (
     main_reference,
     norm_references,
     published_collection,
+)
+from .observabilidad import (
+    anotar_span,
+    captura_contenido_activa,
+    marcar_error,
+    trazar,
 )
 from .providers import create_provider
 from .query_analysis import _plain_text, _reference, _reference_year
@@ -459,26 +466,61 @@ def _public_missing_evidence(reason: str, cited: dict[str, Cita]) -> str:
     return STANDALONE_LABEL.sub(public_reference, text).strip() or "Falta evidencia verificable."
 
 
+def _contar_citas_recibidas(data: Any, supported: dict[str, Cita]) -> tuple[int, int, int]:
+    afirmaciones = data.get("afirmaciones") if isinstance(data, dict) else None
+    if not isinstance(afirmaciones, list):
+        return 0, 0, 0
+    validas = 0
+    rechazadas = 0
+    for claim in afirmaciones:
+        evidencias = claim.get("evidencias") if isinstance(claim, dict) else None
+        if not isinstance(evidencias, list):
+            continue
+        for evidencia in evidencias:
+            if isinstance(evidencia, str) and evidencia in supported:
+                validas += 1
+            else:
+                rechazadas += 1
+    return len(afirmaciones), validas, rechazadas
+
+
 def _validated(data: dict, supported: dict[str, Cita]) -> RespuestaModelo:
-    try:
-        response = RespuestaModelo.model_validate(data)
-        if any(
-            not claim.texto.strip() or not set(claim.evidencias) <= supported.keys()
-            for claim in response.afirmaciones
-        ):
-            raise ValueError
-        missing = (response.evidencia_faltante or "").strip()
-        if response.estado == "parcial" and not response.afirmaciones and missing:
-            return _abstain(missing)
-        if response.estado == "fuera_de_alcance" and not response.afirmaciones:
-            return response
-        if response.estado == "fuera_de_alcance" or (response.estado == "abstencion") != (not response.afirmaciones):
-            raise ValueError
-        if response.estado != "completa" and not (response.evidencia_faltante or "").strip():
-            raise ValueError
+    recibidas, validas, rechazadas = _contar_citas_recibidas(data, supported)
+    with trazar("rag_sin.validation", {
+        "rag_sin.validation.afirmaciones_recibidas": recibidas,
+        "rag_sin.validation.citas_validadas": validas,
+        "rag_sin.validation.citas_rechazadas": rechazadas,
+    }) as span:
+        invalida = False
+        try:
+            response = RespuestaModelo.model_validate(data)
+            if any(
+                not claim.texto.strip() or not set(claim.evidencias) <= supported.keys()
+                for claim in response.afirmaciones
+            ):
+                raise ValueError
+            missing = (response.evidencia_faltante or "").strip()
+            if response.estado == "parcial" and not response.afirmaciones and missing:
+                response = _abstain(missing)
+            elif response.estado == "fuera_de_alcance" and not response.afirmaciones:
+                pass
+            elif response.estado == "fuera_de_alcance" or (response.estado == "abstencion") != (not response.afirmaciones):
+                raise ValueError
+            elif response.estado != "completa" and not (response.evidencia_faltante or "").strip():
+                raise ValueError
+        except (ValidationError, TypeError, ValueError):
+            invalida = True
+            response = _abstain("Falta evidencia verificable que respalde una respuesta a esta consulta.")
+        citas_aceptadas = sum(len(claim.evidencias) for claim in response.afirmaciones)
+        anotar_span(span, {
+            "rag_sin.validation.afirmaciones_aceptadas": len(response.afirmaciones),
+            "rag_sin.validation.citas_reemplazadas": citas_aceptadas,
+            "rag_sin.validation.salida_invalida_abstencion": invalida,
+            "rag_sin.validation.estado": response.estado,
+        })
+        if invalida:
+            marcar_error(span, "invalid_output")
         return response
-    except (ValidationError, TypeError, ValueError):
-        return _abstain("Falta evidencia verificable que respalde una respuesta a esta consulta.")
 
 
 def build_query_pipeline(index: Any, answer: Answer):
@@ -548,9 +590,17 @@ def build_query_pipeline(index: Any, answer: Answer):
 
     def retrieve(state: Estado) -> Estado:
         try:
-            with measure("recuperar"):
-                return {"evidence": (index.search_multistage(state["pregunta"])
-                                     if isinstance(index, Index) else index.search(state["pregunta"]))}
+            with trazar("gen_ai.retrieval", {
+                "gen_ai.operation.name": "retrieval",
+                "gen_ai.retrieval.top_k": TOP_K_DEFAULT,
+            }) as span:
+                if span is not None and captura_contenido_activa():
+                    anotar_span(span, {"gen_ai.retrieval.query.text": state["pregunta"]})
+                with measure("recuperar"):
+                    evidence = (index.search_multistage(state["pregunta"], limit=TOP_K_DEFAULT)
+                                if isinstance(index, Index) else index.search(state["pregunta"]))
+                anotar_span(span, {"rag_sin.retrieval.resultados": len(evidence)})
+                return {"evidence": evidence}
         except IndexEmpty:
             if LEGAL.search(normalized_question(state["pregunta"])):
                 raise
@@ -670,12 +720,36 @@ class ServicioConsulta:
         filtros_validados = _coercionar_filtros(filtros)
         filtro_qdrant = _filtro_qdrant(filtros_validados)
         con_filtros = filtros_validados.activos()
+        filtros_resumen = (
+            json.dumps(filtros_validados.model_dump(exclude_none=True), ensure_ascii=False, sort_keys=True)
+            if con_filtros else None
+        )
         limite_recuperacion = min(max(limite * 4, 20), 40) if con_filtros else limite
-        with measure("recuperar"):
-            filas = self._recuperar(texto, limite_recuperacion, filtro_qdrant)
-        if con_filtros:
-            filas = [fila for fila in filas if _coincide(fila, filtros_validados)]
-        return [_fila_a_compacto(fila) for fila in filas[:limite]]
+        with trazar("invoke_agent rag-sin", {
+            "gen_ai.operation.name": "invoke_agent",
+            "gen_ai.agent.name": "rag-sin",
+            "rag_sin.operation.name": "buscar_normativa",
+        }) as raiz:
+            if raiz is not None and captura_contenido_activa():
+                anotar_span(raiz, {"rag_sin.content.consulta": texto})
+            with trazar("gen_ai.retrieval", {
+                "gen_ai.operation.name": "retrieval",
+                "gen_ai.retrieval.top_k": limite,
+                "rag_sin.retrieval.filtros": filtros_resumen,
+            }) as span:
+                if span is not None and captura_contenido_activa():
+                    anotar_span(span, {"gen_ai.retrieval.query.text": texto})
+                with measure("recuperar"):
+                    filas = self._recuperar(texto, limite_recuperacion, filtro_qdrant)
+                if con_filtros:
+                    filas = [fila for fila in filas if _coincide(fila, filtros_validados)]
+                pasajes = [_fila_a_compacto(fila) for fila in filas[:limite]]
+                anotar_span(span, {
+                    "rag_sin.retrieval.candidatos": len(filas),
+                    "rag_sin.retrieval.resultados": len(pasajes),
+                })
+            anotar_span(raiz, {"rag_sin.result.pasajes": len(pasajes)})
+            return pasajes
 
     def obtener_pasaje(self, id: str) -> Pasaje:
         """Devuelve el registro físico completo de un pasaje o falla explícitamente."""
@@ -693,5 +767,23 @@ class ServicioConsulta:
     def responder_con_citas(self, pregunta: str) -> Resultado:
         """Ejecuta el pipeline completo de la API con citas validadas y abstención."""
         texto = _validar_consulta(pregunta)
-        resultado = self._pipeline.invoke({"pregunta": texto})["result"]
-        return Resultado.model_validate(resultado)
+        with trazar("invoke_agent rag-sin", {
+            "gen_ai.operation.name": "invoke_agent",
+            "gen_ai.agent.name": "rag-sin",
+            "rag_sin.operation.name": "responder_con_citas",
+        }) as span:
+            if span is not None and captura_contenido_activa():
+                anotar_span(span, {"rag_sin.content.pregunta": texto})
+            resultado = Resultado.model_validate(self._pipeline.invoke({"pregunta": texto})["result"])
+            anotar_span(span, {
+                "rag_sin.result.estado": resultado.estado,
+                "rag_sin.result.afirmaciones": len(resultado.afirmaciones),
+                "rag_sin.result.pasajes_recuperados": len(resultado.pasajes_recuperados),
+            })
+            if span is not None and captura_contenido_activa():
+                anotar_span(span, {
+                    "rag_sin.content.respuesta": json.dumps(
+                        resultado.model_dump(), ensure_ascii=False, sort_keys=True,
+                    ),
+                })
+            return resultado

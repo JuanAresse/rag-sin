@@ -12,13 +12,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install -c deploy/constraints.txt '.[hybrid,mcp,test,quality]'
+      - run: pip install -c deploy/constraints.txt '.[hybrid,mcp,otel,test,quality]'
       - run: ruff check .
       - run: mypy
       - run: python -m pytest -q --cov=rag_sin --cov-report=term-missing --cov-fail-under=80
       - run: node --check rag_sin/web/app.js
       - run: docker compose config --quiet
       - run: docker compose --profile eval config --quiet
+      - run: docker compose --profile observability config --quiet
       - name: Build non-root MCP server image
         run: docker build -f deploy/mcp.Dockerfile -t rag-sin-mcp:ci .
       - name: Smoke test MCP server entrypoint
