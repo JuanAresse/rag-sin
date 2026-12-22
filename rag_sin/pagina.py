@@ -437,10 +437,17 @@ _MCP_EXTRAS: tuple[tuple[str, str], ...] = (
     ("latencia_p50_ms", "Latencia p50 (ms)"),
     ("latencia_p95_ms", "Latencia p95 (ms)"),
     ("costo_usd", "Costo (USD)"),
+    ("costo_combinado_usd", "Costo combinado (USD)"),
 )
 
+_COSTOS_MCP = frozenset({"costo_usd", "costo_combinado_usd"})
 
-def _normalizar_fila_mcp(nombre: str, entrada: Mapping[str, Any]) -> dict[str, Any]:
+
+def _normalizar_fila_mcp(
+    nombre: str,
+    entrada: Mapping[str, Any],
+    resumen_extra: Mapping[str, Any] | None = None,
+) -> dict[str, Any]:
     primaria: dict[str, Any] | None = None
     resumen = _mapa(entrada.get("resumen"))
     for candidato in (entrada.get("primaria"), resumen.get("primaria"), entrada.get("exito")):
@@ -481,8 +488,38 @@ def _normalizar_fila_mcp(nombre: str, entrada: Mapping[str, Any]) -> dict[str, A
         if proporcion is not None:
             extras.append({"clave": clave, "etiqueta": etiqueta, "tipo": "proporcion", "valor": proporcion})
         elif isinstance(valor, (str, bool, int, float)):
-            extras.append({"clave": clave, "etiqueta": etiqueta, "tipo": "escalar", "valor": valor})
+            tipo = "costo" if clave in _COSTOS_MCP and not isinstance(valor, bool) else "escalar"
+            extras.append({"clave": clave, "etiqueta": etiqueta, "tipo": tipo, "valor": valor})
+    if (
+        "costo_combinado_usd" not in entrada
+        and isinstance(resumen_extra, Mapping)
+        and isinstance(resumen_extra.get("costo_combinado"), Mapping)
+    ):
+        usd_combinado = _numero_opcional(_mapa(resumen_extra.get("costo_combinado")).get("usd_total"))
+        if usd_combinado is not None:
+            extras.append({
+                "clave": "costo_combinado_usd",
+                "etiqueta": "Costo combinado (USD)",
+                "tipo": "costo",
+                "valor": usd_combinado,
+            })
     return {"modelo": nombre, "primaria": primaria, "extras": extras}
+
+
+def _normalizar_banco_mcp(valor: Any) -> dict[str, Any]:
+    banco = _mapa(valor)
+    categorias: dict[str, int] = {}
+    for nombre, conteo in _mapa(banco.get("categorias")).items():
+        entero = _entero_opcional(conteo)
+        if entero is not None:
+            categorias[str(nombre)] = entero
+    normalizado = {
+        "version": _texto_opcional(banco.get("version")),
+        "n": _entero_opcional(banco.get("n")),
+        "sha256": _texto_opcional(banco.get("sha256")),
+        "categorias": categorias,
+    }
+    return normalizado if any(valor is not None for valor in normalizado.values()) or categorias else {}
 
 
 def _normalizar_mcp(datos: Any, archivo: str) -> dict[str, Any]:
@@ -517,8 +554,13 @@ def _normalizar_mcp(datos: Any, archivo: str) -> dict[str, Any]:
     if candidatos is None:
         resumen = _mapa(datos.get("resumen"))
         candidatos = {"Global": resumen} if resumen else {}
+    resumenes_extra = {
+        str(nombre): _mapa(entrada.get("resumen"))
+        for nombre, entrada in _mapa(datos.get("modelos")).items()
+        if isinstance(entrada, Mapping) and isinstance(entrada.get("resumen"), Mapping)
+    }
     filas = [
-        _normalizar_fila_mcp(str(nombre), entrada)
+        _normalizar_fila_mcp(str(nombre), entrada, resumenes_extra.get(str(nombre)))
         for nombre, entrada in candidatos.items()
         if isinstance(entrada, Mapping)
     ]
@@ -526,7 +568,13 @@ def _normalizar_mcp(datos: Any, archivo: str) -> dict[str, Any]:
         fila = _normalizar_fila_mcp("Global", datos)
         if fila["primaria"] is not None or fila["extras"]:
             filas.append(fila)
-    return {"estado": "disponible", "archivo": archivo, "condiciones": condiciones, "filas": filas}
+    return {
+        "estado": "disponible",
+        "archivo": archivo,
+        "condiciones": condiciones,
+        "banco": _normalizar_banco_mcp(datos.get("banco")),
+        "filas": filas,
+    }
 
 
 def _normalizar_legacy_v3(datos: Any, archivo: str) -> dict[str, Any]:
@@ -585,8 +633,16 @@ def _enlace(etiqueta: str, url: str) -> dict[str, str]:
 def _construir_enlaces(raiz: Path) -> list[dict[str, str]]:
     enlaces = [
         _enlace("Repositorio en GitHub", REPO_URL),
-        _enlace("Informe v4 (Markdown)", f"{BLOB_URL}/docs/evaluacion-final-v4-sin.md"),
-        _enlace("Informe de la corrida limpia (Markdown)", f"{BLOB_URL}/docs/evaluacion-limpia-v4-sin.md"),
+        _enlace("Informe v4 consolidado (Markdown)", f"{BLOB_URL}/docs/evaluacion-final-v4-sin.md"),
+        _enlace(
+            "Corrida limpia de confirmación (Markdown)",
+            f"{BLOB_URL}/docs/evaluacion-limpia-confirmacion-v4-sin.md",
+        ),
+        _enlace(
+            "Primera corrida limpia degradada (Markdown)",
+            f"{BLOB_URL}/docs/evaluacion-limpia-v4-sin.md",
+        ),
+        _enlace("Evaluación de tool-use MCP (Markdown)", f"{BLOB_URL}/docs/evaluacion-mcp-sin.md"),
         _enlace("Bancos de evaluación abiertos", f"{BLOB_URL}/docs/evaluacion-bancos/README.md"),
         _enlace("Pre-registro holdout v4", f"{BLOB_URL}/docs/evaluacion-bancos/preregistro-v4.json"),
         _enlace("Guía de observabilidad", f"{BLOB_URL}/docs/observabilidad.md"),
@@ -597,6 +653,10 @@ def _construir_enlaces(raiz: Path) -> list[dict[str, str]]:
         if (raiz / ruta).is_file():
             etiqueta = "Write-up (resumen EN)" if ruta.endswith("-en.md") else "Write-up (ES)"
             enlaces.append(_enlace(etiqueta, f"{BLOB_URL}/{ruta}"))
+    if (raiz / "docs" / "release-notes-v4.0.0.md").is_file():
+        enlaces.append(
+            _enlace("Notas de release v4.0.0", f"{BLOB_URL}/docs/release-notes-v4.0.0.md")
+        )
     if (raiz / "docs" / "calibracion-humana.md").is_file():
         enlaces.append(_enlace("Calibración humana (guía)", f"{BLOB_URL}/docs/calibracion-humana.md"))
     return enlaces
@@ -678,6 +738,11 @@ def _construir_limites(
             "La muestra de calibración humana es estratificada y no aleatoria simple; un solo "
             "calibrador no permite estimar variabilidad inter-calibrador."
         )
+    else:
+        limites.append(
+            "La calibración humana del juez (muestra ciega de 40 respuestas del holdout) está "
+            "pendiente (#23): todavía no hay acuerdo crudo ni κ juez–humano publicados."
+        )
     if mcp.get("estado") == "pendiente":
         limites.append("La evaluación de tool-use del MCP todavía no está publicada.")
     return limites
@@ -737,9 +802,10 @@ def construir_datos_pagina(
             "clave": "limpio_v4",
             "titulo": "Corrida limpia dev/regresión",
             "descripcion": (
-                "Corrida en condiciones normales sobre el banco abierto de dev/regresión "
+                "Corrida del perfil limpio sobre el banco abierto de dev/regresión "
                 "(regresiones históricas, respondibles v2 e insuficiencias v3). "
-                "Es una comparación expuesta, no un holdout ciego."
+                "Es una comparación expuesta, no un holdout ciego; si terminó degradada, "
+                "sus cifras no se presentan como condiciones normales."
             ),
             **_normalizar_reporte_v4(datos_limpio, _ruta_display(limpio_path, raiz_path)),
         }
@@ -1268,6 +1334,9 @@ def _valor_extra_html(extra: Mapping[str, Any]) -> str:
         n, aciertos, prop, intervalo = _celdas_proporcion(proporcion)
         return f"{aciertos}/{n} ({prop}; IC 95 % {intervalo})"
     valor = extra.get("valor")
+    if extra.get("tipo") == "costo":
+        numero = _numero_opcional(valor)
+        return f"USD {_formatear_decimal(numero, 6)}" if numero is not None else "no disponible"
     if isinstance(valor, bool):
         return "sí" if valor else "no"
     if isinstance(valor, float):
@@ -1306,6 +1375,25 @@ def _render_mcp(mcp: Mapping[str, Any]) -> str:
             partes.append(
                 f"<dt>{_esc(etiquetas.get(str(clave), str(clave)))}</dt><dd>{_esc(valor)}</dd>"
             )
+        partes.append("</dl>")
+    banco = _mapa(mcp.get("banco"))
+    if banco:
+        filas_banco: list[tuple[str, str]] = []
+        version = _texto_opcional(banco.get("version")) or "—"
+        n_banco = _entero_opcional(banco.get("n"))
+        texto_banco = version if n_banco is None else f"{version} — {_formatear_entero(n_banco)} tareas"
+        filas_banco.append(("Banco de tareas", texto_banco))
+        categorias = _mapa(banco.get("categorias"))
+        if categorias:
+            texto_categorias = "; ".join(
+                f"{nombre}: {_formatear_entero(conteo)}" for nombre, conteo in categorias.items()
+            )
+            filas_banco.append(("Categorías", texto_categorias))
+        if banco.get("sha256"):
+            filas_banco.append(("SHA-256 del banco", str(banco.get("sha256"))))
+        partes.append('<dl class="condiciones">')
+        for etiqueta, valor in filas_banco:
+            partes.append(f"<dt>{_esc(etiqueta)}</dt><dd>{_esc(valor)}</dd>")
         partes.append("</dl>")
     filas = [fila for fila in _lista(mcp.get("filas")) if isinstance(fila, Mapping)]
     if not filas:
@@ -1417,7 +1505,7 @@ def _render_english_summary(datos: Mapping[str, Any]) -> str:
             f"({calibracion.get('n_pares', '—')} paired judgments)."
         )
     else:
-        items.append("Blind human calibration: pending.")
+        items.append("Blind human calibration: pending (#23).")
     mcp = _mapa(datos.get("mcp"))
     items.append(
         "MCP tool-use evaluation: available." if mcp.get("estado") == "disponible"

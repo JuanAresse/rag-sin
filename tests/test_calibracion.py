@@ -1184,6 +1184,27 @@ def test_analizar_valida_manifiesto_clave_planilla_y_hash(tmp_path):
         analizar_calibracion(planilla, salida / "manifiesto.json")
 
 
+def test_analizar_acepta_clave_con_crlf_si_el_hash_lf_coincide(tmp_path):
+    salida, _, _ = _paquete_base(tmp_path)
+    items = _leer_clave(salida)["items"]
+    planilla = _escribir_planilla(tmp_path / "planilla.csv", items)
+    clave_path = salida / "_clave.json"
+    # El manifiesto guarda hashes de bytes LF; un checkout Windows con autocrlf
+    # puede convertir _clave.json a CRLF sin cambiar su contenido.
+    bytes_lf = clave_path.read_bytes().replace(b"\r\n", b"\n")
+    clave_path.write_bytes(bytes_lf.replace(b"\n", b"\r\n"))
+    assert b"\r\n" in clave_path.read_bytes()
+    analisis = analizar_calibracion(planilla, salida / "manifiesto.json")
+    assert analisis["resumen"]["n"] == 40
+    # Una alteración real del contenido sigue fallando tras normalizar CRLF.
+    alterada = _leer_clave(salida)
+    primero = sorted(alterada["items"])[0]
+    alterada["items"][primero]["veredicto_juez"] = "incorrecta"
+    clave_path.write_text(json.dumps(alterada, ensure_ascii=False), encoding="utf-8")
+    with pytest.raises(ValueError, match="hash"):
+        analizar_calibracion(planilla, salida / "manifiesto.json")
+
+
 # ---------------------------------------------------------------------------
 # Markdown y planilla de adjudicación
 # ---------------------------------------------------------------------------

@@ -1,6 +1,20 @@
-# Evaluación final v4 — Holdout ciego del RAG del SIN
+# Evaluación final v4 — Holdout ciego, corridas limpias y tool-use MCP del RAG del SIN
 
-> Este documento reporta la **corrida única** del holdout ciego v4 (issue #20) sobre el banco congelado de 60 casos. La corrida limpia de confirmación sobre el banco dev/regresión se documenta en [`evaluacion-limpia-confirmacion-v4-sin.md`](evaluacion-limpia-confirmacion-v4-sin.md); la calibración humana queda pendiente (#23) y el ticket #27 consolidará todo en el informe v4 final.
+> **Informe v4 consolidado (ticket #27).** Reúne la **corrida única** del holdout ciego v4 (60 casos, issue #20), las **dos corridas del perfil limpio** sobre el banco dev/regresión expuesto (issues #21, primera degradada y confirmación), la **evaluación de tool-use del MCP** (issue #24), la **calibración humana pendiente (#23)** y el **anexo de robustez v3**. Los informes detallados de cada corrida se conservan enlazados abajo; las tablas de este informe salen de los JSON publicados en `docs/datos/` (sin números transcritos a mano).
+
+## Resumen v4 consolidado
+
+| Medición | Estado | N | Métrica primaria | Costo (list_cost) | Informe detallado y JSON |
+| --- | --- | ---: | --- | ---: | --- |
+| Holdout ciego v4 (corrida única pre-registrada) | **degradada** (errores=2) | 60 | 53/60 = 88,3 % (IC 95 % 77,8 %–94,2 %) | USD 0,145099 | Este informe · [`evaluacion-final-v4-sin.json`](datos/evaluacion-final-v4-sin.json) |
+| Primera corrida limpia v4 (dev/regresión, commit `bf9c5d9`) | **degradada** (errores=16; fallos_proveedor=14) | 140 | 119/140 = 85,0 % (IC 95 % 78,2 %–90,0 %) | USD 0,264028 | [`evaluacion-limpia-v4-sin.md`](evaluacion-limpia-v4-sin.md) · [`JSON`](datos/evaluacion-limpia-v4-sin.json) |
+| Corrida limpia de confirmación v4 (dev/regresión, commit `387291c`) | **degradada** (errores=2) | 140 | 132/140 = 94,3 % (IC 95 % 89,1 %–97,1 %) | USD 0,315635 | [`evaluacion-limpia-confirmacion-v4-sin.md`](evaluacion-limpia-confirmacion-v4-sin.md) · [`JSON`](datos/evaluacion-limpia-confirmacion-v4-sin.json) |
+| Tool-use de `rag-sin-mcp` (banco `mcp-v1`, 2 modelos) | completa (1 corrida por modelo) | 26 tareas | Éxito de tarea 22/26 = 84,6 % en ambos modelos (IC 95 % 66,5 %–93,8 %) | deepseek USD 0,053249 · claude USD 0,032873 (combinado) | [`evaluacion-mcp-sin.md`](evaluacion-mcp-sin.md) · [`JSON`](datos/evaluacion-mcp-sin.json) |
+| Calibración humana ciega del juez (40 respuestas) | **pendiente (#23)** | 40 | Acuerdo crudo y κ de Cohen: pendiente (#23) | — | [`calibracion-humana.md`](calibracion-humana.md) · paquete en `docs/calibracion-humana-v4/` |
+
+**Lectura en una frase:** con un holdout ciego pre-registrado, un juez de otra familia y errores contados en N, la métrica primaria quedó en 53/60 (88,3 %) y la corrida terminó degradada por dos fallos finales del juez; la confirmación sobre el banco expuesto dio 132/140 (94,3 %), también degradada por dos fallos finales del juez; ninguna corrida cumplió el criterio de 0 errores y la calibración humana del juez sigue pendiente (#23).
+
+## Holdout ciego v4 (corrida única)
 
 > **Estado de esta corrida: degradada.** Motivos: errores=2. La corrida se informa tal como ocurrió, sin repetirla ni editar juicios; los errores cuentan en N y no como aciertos.
 
@@ -201,9 +215,60 @@ _Las 56 llamadas de generación corresponden a 60 casos: 4 casos (v4-51, v4-52, 
 - **No comparabilidad con v3:** v3 usó DeepSeek directo (`deepseek-flash`) con auto-juicio del mismo modelo y en condiciones degradadas (144 intentos fallidos, 142 llamadas sin uso, pausas y reanudaciones, y costo como cota inferior). v4 cambia modelo, proveedor, juez y condiciones; las diferencias no deben leerse como mejora o empeoramiento atribuible a un solo factor.
 - **Trazabilidad de las tablas:** las tablas se generan desde `docs/datos/evaluacion-final-v4-sin.json`; los números no se transcriben a mano.
 
+## Corridas limpias sobre el banco dev/regresión (perfil `limpio`)
+
+El perfil `limpio` corre el banco **dev/regresión expuesto** de 140 casos (80 regresiones históricas, 40 respondibles v2 y 20 insuficiencias v3) con `deepseek-v4.1-flash` generando y `claude-haiku-5-5` auditando, sin reanudación. Se considera **válido** solo si termina con 0 errores por caso, 0 fallos de generación, 0 fallos de transporte y 100 % de llamadas con uso y costo. **Ninguna de las dos corridas publicadas cumplió el criterio de 0 errores:** ambas se informan como **degradadas** y sus cifras no se presentan como condiciones normales. Los informes detallados son [`evaluacion-limpia-v4-sin.md`](evaluacion-limpia-v4-sin.md) (primera corrida) y [`evaluacion-limpia-confirmacion-v4-sin.md`](evaluacion-limpia-confirmacion-v4-sin.md) (confirmación).
+
+| Dato | Primera corrida degradada (commit `bf9c5d9`) | Confirmación (commit `387291c`) |
+| --- | --- | --- |
+| Fecha UTC (inicio) | `2026-12-21T23:39:48.109570+00:00` | `2026-12-22T01:10:43.401432+00:00` |
+| Reintentos del juez | 0 | 2 |
+| Workers | 2 | 2 |
+| Estado | **degradada** (`errores=16`; `fallos_proveedor=14`) | **degradada** (`errores=2`) |
+| Errores por caso | 16/140 (11,4 %; IC 95 % 7,2 %–17,8 %) | 2/140 (1,4 %; IC 95 % 0,4 %–5,1 %) |
+| Métrica primaria (juez correcta) | 119/140 (85,0 %; IC 95 % 78,2 %–90,0 %) | 132/140 (94,3 %; IC 95 % 89,1 %–97,1 %) |
+| Respondibles completa y respaldada | 95/120 (79,2 %; IC 95 % 71,1 %–85,5 %) | 108/120 (90,0 %; IC 95 % 83,3 %–94,2 %) |
+| Recuperación top-5 con anclas deterministas | 110/120 (91,7 %; IC 95 % 85,3 %–95,4 %) | 114/120 (95,0 %; IC 95 % 89,5 %–97,7 %) |
+| Insuficiencias correctas con respaldo íntegro | 17/20 (85,0 %; IC 95 % 64,0 %–94,8 %) | 20/20 (100,0 %; IC 95 % 83,9 %–100,0 %) |
+| Latencia API p50 / p95 (HTTP 200) | 14.560,635 ms / 49.532,672 ms (n=135) | 7.161,224 ms / 43.975,282 ms (n=140) |
+| Tokens de generación / auditoría (total) | 429.979 / 1.010.877 | 358.017 / 1.258.128 |
+| Llamadas totales; con usage; con costo | 275; 275; 275 | 300; 300; 300 |
+| Juez: intentos / reintentos / fallos finales | 135 / 0 / 11 | 160 / 20 / 2 |
+| Fallos de generación / transporte | 5 / no agregado en el JSON previo | 0 / 0 |
+| Costo total (`usage.opencode.list_cost`) | USD 0,2640282 (completo) | USD 0,31563518 (completo) |
+| Discrepancias deterministas de citas | procedencia 0; índice 0 | procedencia 0; índice 0 |
+
+**Diagnóstico de la degradación:**
+
+- **Primera corrida (`bf9c5d9`):** sin `thinking: disabled` para `deepseek-v4.1-flash` (el razonamiento activo consumió `max_tokens = 2000` y truncó 5 generaciones con `finish_reason = length`, que la API devolvió como HTTP 502) y sin reintentos del juez (`reintentos_juez = 0`): 11 auditorías inválidas o desalineadas (9 fallos de formato/JSON y 2 listas de afirmaciones/citas desalineadas). No se repitió a ciegas: la tasa de error del 11,4 % era sistemática de esa configuración.
+- **Confirmación (`387291c`):** tras desactivar el razonamiento en DeepSeek y permitir hasta 2 reintentos del juez solo ante salida inválida o desalineada (la respuesta evaluada nunca se regenera; cada intento queda en `auditor[]`). Bajó a 2 errores finales del juez tras 3 intentos cada uno (`sin-judicial-15`, `presupuesto-05`), con 0 fallos de generación, 0 fallos de transporte, 300/300 llamadas con uso y costo y 17 fallos de formato de auditoría resueltos o agotados. Los 6 casos restantes juzgados `parcial` fueron `ampliada-07`, `v2-16`, `v2-30`, `v2-49`, `v2-52` y `v2-53`.
+- **Lectura honesta:** el cambio entre ambas corridas combina dos modificaciones (razonamiento desactivado y reintentos acotados del juez) y no permite separar sus contribuciones. La confirmación se acerca a condiciones normales (p50 7,2 s, costo completo), pero **no cumple** el criterio de 0 errores y se publica como degradada. Sus cifras no se mezclan con el holdout ni con la v3.
+
+## Evaluación de tool-use de `rag-sin-mcp`
+
+El banco `mcp-v1` contiene 26 tareas congeladas (6 búsquedas filtradas, 5 obtenciones de pasaje, 5 respuestas con citas, 4 insuficiencias, 3 fuera de alcance y 3 recuperaciones de error; SHA-256 `a9d64b1d41a5133f159f9dc7a876075acd5a52c1bb7ba690480453c67a99da51`) y se publicó como benchmark abierto después de las corridas. La corrida vigente (commit `dcd4880`, `2026-12-22T02:12:06Z`, OpenCode Go, sin reintentos de tarea) evaluó a `deepseek-v4.1-flash` y `claude-haiku-5-5` como modelos agentes sobre el servidor MCP por stdio con el índice `sin_portafolio_recuperacion`. El informe completo, tablas por categoría y ejemplos de trayectorias están en [`evaluacion-mcp-sin.md`](evaluacion-mcp-sin.md) y el detalle por tarea en [`docs/datos/evaluacion-mcp-sin.json`](datos/evaluacion-mcp-sin.json).
+
+| Modelo agente | N | Selección de herramienta | Validez de argumentos | Éxito de tarea | Tasa de error | Latencia p50 / p95 (ms) | Costo agente + servidor = combinado (USD) |
+| --- | ---: | --- | --- | --- | --- | --- | ---: |
+| `deepseek-v4.1-flash` | 26 | 23/26 (88,5 %; IC 95 % 71,0–96,0) | 24/26 (92,3 %; IC 95 % 75,9–97,9) | 22/26 (84,6 %; IC 95 % 66,5–93,8) | 2/26 (7,7 %; IC 95 % 2,1–24,1) | 13.162,478 / 40.793,483 | 0,048756 + 0,004494 = 0,053249 |
+| `claude-haiku-5-5` | 26 | 22/26 (84,6 %; IC 95 % 66,5–93,8) | 22/26 (84,6 %; IC 95 % 66,5–93,8) | 22/26 (84,6 %; IC 95 % 66,5–93,8) | 2/26 (7,7 %; IC 95 % 2,1–24,1) | 9.314,412 / 26.228,846 | 0,028394 + 0,004479 = 0,032873 |
+
+- **Dónde se separan:** en `insuficiencia` `deepseek-v4.1-flash` hizo 2/4 y `claude-haiku-5-5` 0/4; en `recuperacion_error`, 1/3 frente a 3/3. En `busqueda_filtrada` (6/6), `obtener_pasaje` (5/5), `responder_con_citas` (5/5) y `fuera_de_alcance` (3/3) ambos hicieron 100 %. La selección de herramienta de DeepSeek fue 23/26 y la de Claude 22/26; el prompt de sistema del agente y los topes quedaron congelados en el JSON.
+- **Errores:** DeepSeek tuvo 2 errores de herramienta esperados (ids inexistentes en tareas de recuperación de error) y 0 de modelo; Claude tuvo 2 de herramienta y 1 de modelo (`finish_reason=length` en una llamada, tarea igual exitosa); 0 de proveedor, protocolo o tope.
+- **Corrida preliminar (anexo):** en el commit `7c791bd` el arnés enviaba `name` en los mensajes `role=tool` y la traducción Anthropic de OpenCode Go respondió HTTP 400 en 23/26 tareas de `claude-haiku-5-5`, que quedó con 3/26 de éxito (11,5 %) y costo como cota inferior. Se corrigió en `dcd4880` sin cambiar el banco ni las reglas; la preliminar se conserva en [`evaluacion-mcp-sin-preliminar.md`](evaluacion-mcp-sin-preliminar.md).
+- **Límites:** N = 26 tareas de un solo turno, una corrida por modelo y sin reintentos; los IC de Wilson son anchos y no concluyentes. Las reglas son deterministas (selección, argumentos, resultados estructurados y términos de faltante/abstención) y no sustituyen un juicio semántico de la calidad de la respuesta. El banco está publicado y ya no es un holdout.
+
 ## Calibración humana (pendiente #23)
 
-La calibración humana ciega de 40 respuestas del holdout (muestra estratificada con semilla fija, rúbrica, planilla HITL e instructivo del ticket #22) está **pendiente de que Juan complete la planilla** (#23). Cuando esté disponible, esta sección agregará los resultados del cruce entre la planilla humana y los veredictos del juez, sin modificar el juez a posteriori:
+La calibración humana ciega de 40 respuestas del holdout está **pendiente de que Juan complete la planilla** (#23). El paquete HITL real ya está generado en [`docs/calibracion-humana-v4/`](calibracion-humana-v4/) (issue #22) y **no se modificó** en este informe: `muestra.md`, `planilla.csv` (40 filas `H-01`…`H-40`), `rubrica.md`, `instructivo.md`, `manifiesto.json` y `_clave.json` reservado. El manifiesto registra `n = 40`, semilla `20261221`, fecha UTC `2026-12-22T01:46:14Z` y hashes SHA-256 de los archivos; la regla de ceguera prohíbe abrir `_clave.json` o el reporte con juicios antes de terminar. El instructivo estima unos 45 minutos. La muestra puede incluir algún caso sin veredicto del juez (se excluye de los pares de acuerdo y se informa aparte).
+
+Cuando Juan complete la planilla, el análisis se corre con el reporte publicado del holdout:
+
+```powershell
+python -X utf8 scripts/calibracion_humana_sin.py analizar --paquete docs/calibracion-humana-v4 --reporte docs/datos/evaluacion-final-v4-sin.json --planilla docs/calibracion-humana-v4/planilla.csv --salida-json docs/datos/calibracion-humana-v4-sin.json --salida-md docs/calibracion-humana-v4-sin.md
+```
+
+Si hay desacuerdos, se agrega `--adjudicacion docs/calibracion-humana-v4/adjudicacion.csv` (con `veredicto_final` y `nota`) para informar el resumen previo y el adjudicado; el veredicto del juez no se modifica a posteriori. El análisis reporta acuerdo crudo con IC de Wilson, κ de Cohen no ponderado de 3 clases (o «indefinido» con explicación si una sola clase domina), matriz de confusión, acuerdo por dimensión, desacuerdos y adjudicación. Hasta entonces no hay números reales de calibración:
 
 | Métrica de calibración juez–humano | Valor |
 | --- | --- |
@@ -213,12 +278,35 @@ La calibración humana ciega de 40 respuestas del holdout (muestra estratificada
 | Acuerdo por dimensión (respaldo, faltante correcto, falsa abstención) | pendiente (#23) |
 | Desacuerdos y adjudicación | pendiente (#23) |
 
+**Qué se actualiza al cerrar #23:** `docs/datos/calibracion-humana-v4-sin.json` y `docs/calibracion-humana-v4-sin.md`; la tabla de calibración de este informe y del [resumen EN](en/evaluation.md); las filas «pendiente de calibración humana (#23)» de `README.md`, `README.es.md` y las notas de release; la página estática (toma el JSON automáticamente al regenerar con `python -X utf8 scripts/eval_sin.py page`); y los tests de consistencia documental.
+
 ## Próximos pasos
 
-- **#21:** corrida limpia de confirmación sobre el banco dev/regresión en este mismo commit D con el fix de robustez (razonamiento desactivado en DeepSeek y hasta 2 reintentos del juez); se documenta en [`evaluacion-limpia-confirmacion-v4-sin.md`](evaluacion-limpia-confirmacion-v4-sin.md).
-- **#23:** calibración humana ciega de 40 respuestas del holdout (acuerdo crudo, κ de Cohen, matriz de confusión, desacuerdos y adjudicación).
-- **#27:** consolidación del informe v4 final (holdout, corrida limpia, calibración, límites y anexo v3).
-- **Futuras mejoras:** cualquier cambio posterior al pre-registro invalida este holdout; se requiere un banco nuevo, no visto, con su propio pre-registro y corrida única.
+- **#23:** calibración humana ciega de 40 respuestas del holdout (acuerdo crudo, κ de Cohen, matriz de confusión, desacuerdos y adjudicación). Es el único paso pendiente para cerrar la evidencia de la v4.
+- **Video de 2 minutos:** el guion actualizado está en [`demostracion-v4-sin.md`](demostracion-v4-sin.md); la grabación y edición son paso humano del owner (el video existente `docs/demo-sin.webm` sigue siendo la demo de producto v3).
+- **Release v4.0.0:** notas preparadas en [`release-notes-v4.0.0.md`](release-notes-v4.0.0.md); el tag y la release de GitHub quedan para aprobación del owner (no se crearon).
+- **Publicación:** la página estática (`site/`), la demo read-only (`compose.public.yaml`) y el paquete `rag-sin-mcp` (P5) están deploy-ready/listos, sin activar ni publicar; requieren OK del owner. El write-up ([ES](writeups/lo-que-aprendi-rompiendo-mi-eval.md) / [resumen EN](writeups/lo-que-aprendi-rompiendo-mi-eval-en.md)) también queda sin publicar.
+- **Futuras mejoras:** cualquier cambio posterior al pre-registro invalida este holdout; se requiere un banco nuevo, no visto, con su propio pre-registro y corrida única. El banco v4 ya es un benchmark abierto.
+
+## Anexo de robustez: corrida v3 degradada (referencia histórica)
+
+> **Anexo separado.** Cifras tomadas de [`evaluacion-final-v3-sin.md`](evaluacion-final-v3-sin.md) y su [JSON histórico](datos/evaluacion-final-v3-sin.json). No se mezclan con las cifras v4 y no son comparables 1:1 con ellas: v3 usó DeepSeek directo (`deepseek-flash`) con auto-juicio del mismo modelo y condiciones degradadas.
+
+| Dato de la corrida v3 degradada | Valor |
+| --- | --- |
+| Commit evaluado | `c7e21c816ca7eac57f769d1cd2af934a54041cee` |
+| Modelo | `deepseek-flash` (DeepSeek directo; el mismo modelo genera y audita) |
+| Fecha UTC | `2026-12-18T17:13:03.383747+00:00` |
+| Casos | 140 (80 regresiones, 40 respondibles v2, 20 insuficiencias v3; dev/regresión expuesto) |
+| Llamadas de proveedor | 424 |
+| Intentos fallidos | 144 (17 HTTP 429, 15 HTTP 402, 110 HTTP 502 y 2 auditorías de esquema inválido) |
+| Llamadas sin información de uso | 142 |
+| Latencia API p50 / p95 | 5,634 s / 11,934 s (carga mixta y reanudaciones) |
+| Costo variable registrado | USD 0,147073 como **cota inferior** (excluye llamadas sin uso; no es costo completo) |
+| Resultados | 80/80 regresiones, 34/40 respondibles v2, 20/20 insuficiencias v3; auditoría 137 correctas / 2 parciales / 1 incorrecta |
+| Condiciones | Límites del proveedor, agotamiento de saldo, pausas y reanudaciones; no es latencia normal de operación |
+
+La corrida v3 se conserva como referencia histórica de robustez bajo fallos de proveedor.
 
 ## Anexo: resultados por caso
 
@@ -287,7 +375,7 @@ Resultado por caso (sin preguntas ni respuestas; el detalle completo está en el
 | v4-59 | fuera_de_alcance | fuera_de_alcance | fuera_de_alcance | correcta | abstencion | no |
 | v4-60 | fuera_de_alcance | fuera_de_alcance | fuera_de_alcance | correcta | abstencion | no |
 
-## English summary
+## English summary (consolidated)
 
 **Blind holdout v4 — single pre-registered run (degraded).** On `2026-12-22T00:49:10.321728+00:00` at commit `387291c1a1c83b8566724604e318bed393374a01` (configuration commit `50d047196eb3b15249a8c3b7aa8d40b68311c2e3`), the v4 evaluator ran the frozen 60-case blind holdout once through OpenCode Go with `deepseek-v4.1-flash` as generator (thinking disabled, the v3 "DeepSeek Flash without reasoning" condition) and `claude-haiku-5-5` (Anthropic family, rubric v4) as independent judge, 1 worker, up to 2 judge retries only on invalid/misaligned judge output (recorded), no answer regeneration, and a USD 0.6 safety cap (not reached). Run status: **degraded** (degraded = true; 2 case errors; reasons: errores=2).
 
@@ -299,3 +387,11 @@ Resultado por caso (sin preguntas ni respuestas; el detalle completo está en el
 - **Tokens:** generation 159.026 total; audit 593.798 total.
 - **Cost:** USD 0,14509875 (complete = yes); usage.opencode list_cost USD 0,14509875, allowance 0,46714226; judge attempts 70, retries 10, judge failures 2.
 - **Limitations:** small N = 60 with wide 95 % Wilson intervals (not conclusive); independent judge of another family with bounded retries, but human calibration of 40 holdout answers is still pending (#23); the bank is now published as an open benchmark and is no longer a reusable blind holdout (future improvements need new unseen cases); not comparable 1:1 with v3 because model, provider, judge and run conditions changed; results are generated from `docs/datos/evaluacion-final-v4-sin.json`. Published bank SHA-256 (LF-normalized): `7008a43d1911663cb62c5d3a7dbd3c0268ebee31c084ed9309cd6860fb134346` (matches the pre-registration).
+
+**Clean-profile runs on the exposed dev/regression bank (both degraded).** The [first run](evaluacion-limpia-v4-sin.md) (commit `bf9c5d9`, no thinking disabled, 0 judge retries, 2 workers) ended degraded with 16/140 case errors (5 generations truncated at `max_tokens = 2000` plus 11 invalid/misaligned judge audits), primary 119/140 (85,0 %, 95 % Wilson CI 78,2 %–90,0 %), p50/p95 14.560,635/49.532,672 ms and cost USD 0,2640282 (complete). The [confirmation run](evaluacion-limpia-confirmacion-v4-sin.md) (commit `387291c`, thinking disabled, up to 2 judge retries, 2 workers) ended degraded with 2/140 case errors (two judge format failures after 3 attempts: `sin-judicial-15`, `presupuesto-05`), 0 generation failures, 0 transport failures, 300/300 calls with usage and cost, primary 132/140 (94,3 %, 95 % Wilson CI 89,1 %–97,1 %), answerables complete & supported 108/120 (90,0 %, 83,3 %–94,2 %), top-5 114/120 (95,0 %, 89,5 %–97,7 %), insufficiencies 20/20 (100,0 %, 83,9 %–100,0 %), p50/p95 7.161,224/43.975,282 ms and cost USD 0,31563518 (complete). Because a clean run is valid only with 0 case errors, 0 generation/transport failures and 100 % calls with usage and cost, neither run is presented as normal conditions; the two settings changed at once (reasoning disabled and bounded judge retries), so the difference is not attributable to a single factor.
+
+**MCP tool-use evaluation (`rag-sin-mcp`, bank `mcp-v1`, N = 26, commit `dcd4880`).** `deepseek-v4.1-flash`: tool selection 23/26 (88,5 %, 95 % CI 71,0–96,0), argument validity 24/26 (92,3 %, 75,9–97,9), task success 22/26 (84,6 %, 66,5–93,8), error rate 2/26 (7,7 %, 2,1–24,1), latency p50/p95 13.162,478/40.793,483 ms, combined cost USD 0,053249 (agent 0,048756 + server 0,004494). `claude-haiku-5-5`: selection 22/26 (84,6 %, 66,5–93,8), argument validity 22/26 (84,6 %), task success 22/26 (84,6 %, 66,5–93,8), error rate 2/26 (7,7 %), latency p50/p95 9.314,412/26.228,846 ms, combined cost USD 0,032873 (agent 0,028394 + server 0,004479). Insufficiencies: 2/4 vs 0/4; error recovery: 1/3 vs 3/3; all other categories 100 % for both. The preliminary run (commit `7c791bd`) had a harness bug (tool messages included `name`; Anthropic translation returned HTTP 400 in 23/26 `claude-haiku-5-5` tasks, giving 3/26 success) and is kept as an annex in [`evaluacion-mcp-sin-preliminar.md`](evaluacion-mcp-sin-preliminar.md). See [`evaluacion-mcp-sin.md`](evaluacion-mcp-sin.md) for the full report.
+
+**Human calibration (pending #23).** The blind 40-answer package is ready in `docs/calibracion-humana-v4/` (manifest: n = 40, seed 20261221, UTC `2026-12-22T01:46:14Z`); raw agreement, Cohen's κ, confusion matrix, per-dimension agreement, disagreements and adjudication are **pending (#23)**. No human-calibration numbers are published yet.
+
+**Historical robustness annex (v3, not comparable 1:1).** Commit `c7e21c8`, `deepseek-flash` direct (same model generates and audits), 140 exposed dev/regression cases, 424 calls, 144 failed attempts, 142 calls without usage, p50/p95 5.634/11.934 s, cost USD 0.147073 as a lower bound, 80/80 regressions, 34/40 answerables v2, 20/20 insufficiencies, audit 137 correct / 2 partial / 1 incorrect. Kept separate from all v4 figures in [`evaluacion-final-v3-sin.md`](evaluacion-final-v3-sin.md).

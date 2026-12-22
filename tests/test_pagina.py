@@ -225,6 +225,8 @@ def test_sin_json_muestra_pendientes_sin_romper_y_es_determinista(tmp_path):
     assert "Pendiente: la corrida limpia v4" in html
     assert "Pendiente de evaluación MCP (#24)" in html
     assert "Pendiente de calibración humana (#23)" in html
+    assert "pendiente (#23)" in html  # límite explícito en la sección de límites
+    assert "Blind human calibration: pending (#23)." in html
     assert "badge-pendiente" in html
     assert set(sitio.archivos) == {"index", "css", "datos"}
     assert all(ruta.is_file() for ruta in sitio.archivos.values())
@@ -362,6 +364,32 @@ def test_numeros_salen_de_los_json_y_no_estan_hardcodeados(tmp_path):
     assert "75,0 %" not in html_b
     assert "30,1 %–95,4 %" not in html_b
     assert "83,8 %" not in html_a
+
+
+def test_mcp_vigente_muestra_banco_y_costo_combinado(tmp_path):
+    # Forma real de evaluacion-mcp-sin.json: por_modelo con métricas y modelos.*.resumen
+    # con el costo combinado (agente + llamadas del servidor MCP).
+    mcp = _mcp()
+    mcp["banco"] = {
+        "version": "mcp-v1",
+        "n": 24,
+        "sha256": "e" * 64,
+        "categorias": {"busqueda_filtrada": 6, "insuficiencia": 4},
+    }
+    mcp["modelos"] = {
+        "modelo-a": {
+            "resumen": {
+                "costo_combinado": {"usd_total": 0.054321, "completo": True},
+            }
+        }
+    }
+    _, html = _generar(tmp_path, mcp=mcp)
+    assert "Banco de tareas" in html
+    assert "mcp-v1 — 24 tareas" in html
+    assert "busqueda_filtrada: 6; insuficiencia: 4" in html
+    assert "<strong>Costo (USD):</strong> USD 0,050000" in html
+    assert "<strong>Costo combinado (USD):</strong> USD 0,054321" in html
+    assert "3/26" not in html and "11,5 %" not in html
 
 
 def test_mcp_con_esquema_desconocido_y_sin_holdout_no_rompe(tmp_path):

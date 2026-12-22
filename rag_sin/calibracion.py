@@ -1271,7 +1271,10 @@ def analizar_calibracion(
         if hash_declarado is None:
             hash_declarado = manifiesto.get("clave_sha256")
         if isinstance(hash_declarado, str):
-            hash_actual = sha256(clave_path.read_bytes()).hexdigest()
+            # El manifiesto guarda hashes de bytes LF; un checkout con autocrlf
+            # (p. ej. Windows) puede convertir la clave a CRLF sin cambiar su contenido.
+            bytes_clave = clave_path.read_bytes().replace(b"\r\n", b"\n")
+            hash_actual = sha256(bytes_clave).hexdigest()
             if hash_actual != hash_declarado:
                 raise ValueError(f"El hash de {clave_rel} no coincide con el manifiesto")
     else:

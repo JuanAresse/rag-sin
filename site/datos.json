@@ -9,12 +9,20 @@
       "url": "https://github.com/JuanAresse/rag-sin"
     },
     {
-      "etiqueta": "Informe v4 (Markdown)",
+      "etiqueta": "Informe v4 consolidado (Markdown)",
       "url": "https://github.com/JuanAresse/rag-sin/blob/main/docs/evaluacion-final-v4-sin.md"
     },
     {
-      "etiqueta": "Informe de la corrida limpia (Markdown)",
+      "etiqueta": "Corrida limpia de confirmación (Markdown)",
+      "url": "https://github.com/JuanAresse/rag-sin/blob/main/docs/evaluacion-limpia-confirmacion-v4-sin.md"
+    },
+    {
+      "etiqueta": "Primera corrida limpia degradada (Markdown)",
       "url": "https://github.com/JuanAresse/rag-sin/blob/main/docs/evaluacion-limpia-v4-sin.md"
+    },
+    {
+      "etiqueta": "Evaluación de tool-use MCP (Markdown)",
+      "url": "https://github.com/JuanAresse/rag-sin/blob/main/docs/evaluacion-mcp-sin.md"
     },
     {
       "etiqueta": "Bancos de evaluación abiertos",
@@ -35,6 +43,18 @@
     {
       "etiqueta": "Traza OTel de ejemplo (PNG)",
       "url": "https://github.com/JuanAresse/rag-sin/blob/main/docs/traza-ejemplo-v4-sin.png"
+    },
+    {
+      "etiqueta": "Write-up (ES)",
+      "url": "https://github.com/JuanAresse/rag-sin/blob/main/docs/writeups/lo-que-aprendi-rompiendo-mi-eval.md"
+    },
+    {
+      "etiqueta": "Write-up (resumen EN)",
+      "url": "https://github.com/JuanAresse/rag-sin/blob/main/docs/writeups/lo-que-aprendi-rompiendo-mi-eval-en.md"
+    },
+    {
+      "etiqueta": "Notas de release v4.0.0",
+      "url": "https://github.com/JuanAresse/rag-sin/blob/main/docs/release-notes-v4.0.0.md"
     },
     {
       "etiqueta": "Calibración humana (guía)",
@@ -528,7 +548,7 @@
     {
       "clave": "limpio_v4",
       "titulo": "Corrida limpia dev/regresión",
-      "descripcion": "Corrida en condiciones normales sobre el banco abierto de dev/regresión (regresiones históricas, respondibles v2 e insuficiencias v3). Es una comparación expuesta, no un holdout ciego.",
+      "descripcion": "Corrida del perfil limpio sobre el banco abierto de dev/regresión (regresiones históricas, respondibles v2 e insuficiencias v3). Es una comparación expuesta, no un holdout ciego; si terminó degradada, sus cifras no se presentan como condiciones normales.",
       "estado": "disponible",
       "archivo": "docs/datos/evaluacion-limpia-confirmacion-v4-sin.json",
       "perfil": "limpio",
@@ -1012,6 +1032,19 @@
       "proveedor": "opencode_go",
       "estado": "completa"
     },
+    "banco": {
+      "version": "mcp-v1",
+      "n": 26,
+      "sha256": "a9d64b1d41a5133f159f9dc7a876075acd5a52c1bb7ba690480453c67a99da51",
+      "categorias": {
+        "busqueda_filtrada": 6,
+        "obtener_pasaje": 5,
+        "responder_con_citas": 5,
+        "insuficiencia": 4,
+        "fuera_de_alcance": 3,
+        "recuperacion_error": 3
+      }
+    },
     "filas": [
       {
         "modelo": "deepseek-v4.1-flash",
@@ -1130,8 +1163,14 @@
           {
             "clave": "costo_usd",
             "etiqueta": "Costo (USD)",
-            "tipo": "escalar",
+            "tipo": "costo",
             "valor": 0.04875557
+          },
+          {
+            "clave": "costo_combinado_usd",
+            "etiqueta": "Costo combinado (USD)",
+            "tipo": "costo",
+            "valor": 0.05324933
           }
         ]
       },
@@ -1252,8 +1291,14 @@
           {
             "clave": "costo_usd",
             "etiqueta": "Costo (USD)",
-            "tipo": "escalar",
+            "tipo": "costo",
             "valor": 0.0283942
+          },
+          {
+            "clave": "costo_combinado_usd",
+            "etiqueta": "Costo combinado (USD)",
+            "tipo": "costo",
+            "valor": 0.0328729
           }
         ]
       }
@@ -1314,6 +1359,7 @@
     "El juez semántico es un modelo de otra familia con rúbrica propia; un error final del proveedor o del juez cuenta como error del caso y marca la corrida como degradada.",
     "El costo se informa como «no disponible» o como cota inferior cuando faltan llamadas con costo; nunca se estima a ciegas.",
     "Los bancos v1, v2 y v3 son un benchmark abierto de dev/regresión; la corrida v3 usó auto-juicio del mismo modelo y condiciones degradadas, por lo que se muestra solo como referencia histórica.",
-    "El juez puede reintentarse hasta 2 vez/veces por caso y solo ante salida inválida o desalineada; la respuesta evaluada nunca se regenera."
+    "El juez puede reintentarse hasta 2 vez/veces por caso y solo ante salida inválida o desalineada; la respuesta evaluada nunca se regenera.",
+    "La calibración humana del juez (muestra ciega de 40 respuestas del holdout) está pendiente (#23): todavía no hay acuerdo crudo ni κ juez–humano publicados."
   ]
 }
