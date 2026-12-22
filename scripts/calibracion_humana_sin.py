@@ -80,6 +80,7 @@ def _comando_analizar(args: argparse.Namespace) -> None:
     salida_md.parent.mkdir(parents=True, exist_ok=True)
     salida_json.write_bytes((json.dumps(analisis, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
     metadatos = {
+        "evaluador": args.evaluador,
         "fecha_utc": manifiesto.get("fecha_utc"),
         "semilla": manifiesto.get("semilla"),
         "n": manifiesto.get("n"),
@@ -122,7 +123,7 @@ def _comando_analizar(args: argparse.Namespace) -> None:
 def _construir_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="calibracion_humana_sin.py",
-        description="Paquete HITL de calibración humana ciega y analizador de acuerdo para rag-sin v4.",
+        description="Paquete HITL de calibración ciega y analizador de acuerdo juez–evaluador para rag-sin v4.",
     )
     subcomandos = parser.add_subparsers(dest="comando", required=True)
 
@@ -145,12 +146,16 @@ def _construir_parser() -> argparse.ArgumentParser:
 
     analizar = subcomandos.add_parser(
         "analizar",
-        help="Cruza la planilla humana con el veredicto del juez y escribe JSON, Markdown y adjudicación",
+        help="Cruza la planilla del evaluador con el veredicto del juez y escribe JSON, Markdown y adjudicación",
     )
     analizar.add_argument("--paquete", required=True, type=Path, help="Carpeta del paquete con manifiesto.json")
     analizar.add_argument("--reporte", required=True, type=Path, help="JSON de resultados v4 que originó el paquete")
     analizar.add_argument("--planilla", required=True, type=Path, help="Planilla CSV completada")
     analizar.add_argument("--adjudicacion", type=Path, default=None, help="CSV de adjudicación con veredicto_final")
+    analizar.add_argument(
+        "--evaluador", default="persona",
+        help="Quién completó la planilla ciega (p. ej. 'persona' o 'agente externo (modelo OpenAI)')",
+    )
     analizar.add_argument("--salida-json", required=True, type=Path, help="Ruta del análisis JSON")
     analizar.add_argument("--salida-md", required=True, type=Path, help="Ruta del informe Markdown")
     analizar.add_argument(

@@ -1,6 +1,6 @@
 # Evaluación final v4 — Holdout ciego, corridas limpias y tool-use MCP del RAG del SIN
 
-> **Informe v4 consolidado (ticket #27).** Reúne la **corrida única** del holdout ciego v4 (60 casos, issue #20), las **dos corridas del perfil limpio** sobre el banco dev/regresión expuesto (issues #21, primera degradada y confirmación), la **evaluación de tool-use del MCP** (issue #24), la **calibración humana pendiente (#23)** y el **anexo de robustez v3**. Los informes detallados de cada corrida se conservan enlazados abajo; las tablas de este informe salen de los JSON publicados en `docs/datos/` (sin números transcritos a mano).
+> **Informe v4 consolidado (ticket #27).** Reúne la **corrida única** del holdout ciego v4 (60 casos, issue #20), las **dos corridas del perfil limpio** sobre el banco dev/regresión expuesto (issues #21, primera degradada y confirmación), la **evaluación de tool-use del MCP** (issue #24), la **calibración ciega con agente externo (#23; no es calibración humana)** y el **anexo de robustez v3**. Los informes detallados de cada corrida se conservan enlazados abajo; las tablas de este informe salen de los JSON publicados en `docs/datos/` (sin números transcritos a mano).
 
 ## Resumen v4 consolidado
 
@@ -11,9 +11,9 @@
 | Corrida limpia de confirmación v4 (dev/regresión, commit `387291c`) | **degradada** (errores=2) | 140 | 132/140 (94,3 %; IC 95 % 89,1 %–97,1 %) | USD 0,315635 | [`evaluacion-limpia-confirmacion-v4-sin.md`](evaluacion-limpia-confirmacion-v4-sin.md) · [`JSON`](datos/evaluacion-limpia-confirmacion-v4-sin.json) |
 | Tool-use de `rag-sin-mcp` (banco `mcp-v1`, 2 modelos) | completa (1 corrida por modelo) | 26 tareas | Éxito 22/26 = 84,6 % / Éxito 22/26 = 84,6 % | deepseek USD 0,053249 · claude USD 0,032873 (combinado) | [`evaluacion-mcp-sin.md`](evaluacion-mcp-sin.md) · [`JSON`](datos/evaluacion-mcp-sin.json) |
 
-| Calibración humana ciega del juez (40 respuestas) | **pendiente (#23)** | 40 | Acuerdo crudo y κ de Cohen: pendiente (#23) | — | [`calibracion-humana.md`](calibracion-humana.md) · paquete en `docs/calibracion-humana-v4/` |
+| Calibración con agente externo (40 respuestas, #23; no humana) | **completa** | 40 (39 pares) | Acuerdo crudo 33/39 = 84,6 % (IC 95 % 70,3 %–92,8 %); κ de Cohen 0,110 | — | [`calibracion-humana-v4-sin.md`](calibracion-humana-v4-sin.md) · [`JSON`](datos/calibracion-humana-v4-sin.json) |
 
-**Lectura en una frase:** con un holdout ciego pre-registrado, un juez de otra familia y errores contados en N, la métrica primaria quedó en 53/60 (88,3 %) y la corrida terminó degradada por 2 fallos finales del juez; la confirmación sobre el banco expuesto dio 132/140 (94,3 %), también degradada por 2 fallos finales del juez; ninguna corrida cumplió el criterio de 0 errores y la calibración humana del juez sigue pendiente (#23).
+**Lectura en una frase:** con un holdout ciego pre-registrado, un juez de otra familia y errores contados en N, la métrica primaria quedó en 53/60 (88,3 %) y la corrida terminó degradada por 2 fallos finales del juez; la confirmación sobre el banco expuesto dio 132/140 (94,3 %), también degradada por 2 fallos finales del juez; ninguna corrida cumplió el criterio de 0 errores. La calibración #23 la hizo un agente externo (no una persona): acuerdo crudo 84,6 %, κ de Cohen 0,110.
 
 ## Holdout ciego v4 (corrida única)
 
@@ -210,7 +210,7 @@ _Las 56 llamadas de generación corresponden a 60 casos: 4 casos (v4-51, v4-52, 
 
 - **Muestra pequeña:** N = 60 con IC 95 % de Wilson (z = 1,959964). El intervalo es amplio y el resultado no es concluyente; un ámbito con N = 0 se informa como «—» sin inventar proporción.
 - **Holdout ciego de corrida única:** el banco se congeló contra la instantánea documental cerrada `corpus-cierre-sin.json.gz` sin ejecutar recuperación ni generación (ver pre-registro y su declaración de ceguera). La corrida se ejecutó una sola vez; el resultado es inmutable.
-- **Juez independiente de otra familia:** la auditoría semántica la hace `claude-haiku-5-5` (familia Anthropic) con rúbrica v4 y prompt propios, separado del generador `deepseek-v4.1-flash` (familia DeepSeek). Los reintentos acotados del juez (hasta 2, solo ante salida inválida o desalineada, con nota de corrección en el mensaje `user`) quedaron registrados arriba. **La calibración humana del juez está pendiente (#23).**
+- **Juez independiente de otra familia:** la auditoría semántica la hace `claude-haiku-5-5` (familia Anthropic) con rúbrica v4 y prompt propios, separado del generador `deepseek-v4.1-flash` (familia DeepSeek). Los reintentos acotados del juez (hasta 2, solo ante salida inválida o desalineada, con nota de corrección en el mensaje `user`) quedaron registrados arriba. **La calibración #23 la hizo un agente externo (no una persona) y no es calibración humana.**
 - **Enmienda de protocolo del holdout (21/12/2026):** la especificación original fijaba 0 reintentos del juez en el holdout; antes de la corrida única el orquestador registró `reintentos_juez: 2` en el pre-registro (commit `387291c`) para no confundir errores de formato del instrumento con errores del sistema, sin regenerar nunca la respuesta evaluada. La enmienda queda **pendiente de ratificación formal del owner** (ADR 0010).
 - **Controles deterministas separados:** procedencia de pasajes y correspondencia exacta de cada cita con el registro físico de Qdrant se verifican de forma determinista y se informan aparte del juez semántico.
 - **Banco ahora publicado:** tras esta corrida única el banco v4 se publica como **benchmark abierto** en `docs/evaluacion-bancos/`. Ya **no es un holdout reutilizable ni ciego**; cualquier mejora futura del sistema necesita casos nuevos no vistos y un nuevo pre-registro. Las mediciones posteriores sobre este banco son comparaciones expuestas.
@@ -268,35 +268,39 @@ El banco `mcp-v1` contiene 26 tareas congeladas (6 búsquedas filtradas, 5 obten
 
 - **Límites:** N = 26 tareas de un solo turno, una corrida por modelo y sin reintentos; los IC de Wilson son anchos y no concluyentes. Las reglas son deterministas (selección, argumentos, resultados estructurados y términos de faltante/abstención) y no sustituyen un juicio semántico de la calidad de la respuesta. El banco está publicado y ya no es un holdout.
 
-## Calibración humana (pendiente #23)
+## Calibración ciega con agente externo (acuerdo juez–agente, #23)
 
-La calibración humana ciega de 40 respuestas del holdout está **pendiente de que Juan complete la planilla** (#23). El paquete HITL real ya está generado en [`docs/calibracion-humana-v4/`](calibracion-humana-v4/) (issue #22) y **no se modificó** en este informe: `muestra.md`, `planilla.csv` (40 filas `H-01`…`H-40`), `rubrica.md`, `instructivo.md` y `manifiesto.json`. El paquete **no incluye archivo de clave ni veredictos del juez**: el análisis reconstruye el mapeo `id_ciego`→`id_original` y el veredicto de forma determinista desde el reporte publicado y la semilla del manifiesto. El manifiesto registra `n = 40`, semilla `20261221`, fecha UTC `2026-12-22T01:46:14Z` y hashes SHA-256 de los archivos visibles; la regla de ceguera prohíbe abrir el reporte con juicios antes de terminar. El instructivo estima unos 45 minutos. La muestra puede incluir algún caso sin veredicto del juez (se excluye de los pares de acuerdo y se informa aparte).
+> **No es calibración humana.** Por decisión del owner (22/12/2026), la planilla ciega de 40 respuestas la completó un **agente externo con modelo OpenAI** que recibió solo el paquete ciego (muestra, rúbrica, instructivo y planilla) y no accedió al repositorio ni a los veredictos automáticos. Los campos JSON conservan los nombres `veredicto_humano` y `humano_correcta` por compatibilidad; aquí se leen como evaluador externo.
 
-Cuando Juan complete la planilla, el análisis se corre con el reporte publicado del holdout:
+El paquete HITL real está en [`docs/calibracion-humana-v4/`](calibracion-humana-v4/) (manifiesto `n = 40`, semilla `20261221`, fecha UTC `2026-12-22T01:46:14Z`). La planilla completada, la adjudicación y el análisis están versionados; el resultado es acuerdo juez–agente externo, no validación contra un estándar humano. Un κ de Cohen bajo indica que el acuerdo observado está cerca del esperado por azar.
 
-```powershell
-python -X utf8 scripts/calibracion_humana_sin.py analizar --paquete docs/calibracion-humana-v4 --reporte docs/datos/evaluacion-final-v4-sin.json --planilla docs/calibracion-humana-v4/planilla.csv --salida-json docs/datos/calibracion-humana-v4-sin.json --salida-md docs/calibracion-humana-v4-sin.md
-```
-
-Si hay desacuerdos, se agrega `--adjudicacion docs/calibracion-humana-v4/adjudicacion.csv` (con `veredicto_final` y `nota`) para informar el resumen previo y el adjudicado; el veredicto del juez no se modifica a posteriori. Hasta entonces no hay números reales de calibración:
-
-| Métrica de calibración juez–humano | Valor |
+| Métrica de calibración juez–evaluador externo | Valor |
 | --- | --- |
-| Acuerdo crudo | pendiente (#23) |
-| κ de Cohen (veredicto de 3 clases) | pendiente (#23) |
-| Matriz de confusión | pendiente (#23) |
-| Acuerdo por dimensión (respaldo, faltante correcto, falsa abstención) | pendiente (#23) |
-| Desacuerdos y adjudicación | pendiente (#23) |
+| Respuestas calificadas por el evaluador (N) | 40 |
+| Pares evaluador–juez | 39 (sin veredicto del juez: 1) |
+| Acuerdo crudo | 84,6 % (33/39) |
+| IC 95 % de Wilson del acuerdo crudo | 70,3 %–92,8 % |
+| κ de Cohen (3 clases, no ponderado) | 0,110 |
+| Acuerdo esperado por azar (pe) | 82,7 % |
+| Tasa de «correcta» — Evaluador externo | 38/40 (95,0 %; IC 95 % 83,5 %–98,6 %) |
+| Tasa de «correcta» — Juez | 34/39 (87,2 %; IC 95 % 73,3 %–94,4 %) |
+| Acuerdo en `respaldo_afirmaciones` | 21/21 = 100,0 % |
+| Acuerdo en `faltante_correcto` | 25/39 = 64,1 % |
+| Acuerdo en `falsa_abstencion` | 39/39 = 100,0 % |
+| Desacuerdos | 6 |
+| Adjudicación | 6 decisiones finales; 0 pendientes; resumen adjudicado: acuerdo crudo 84,6 %, κ de Cohen 0,110 |
+
+- **Lectura honesta:** el acuerdo crudo es alto, pero el κ de Cohen es bajo (0,110; acuerdo esperado por azar 82,7 %): el juez y el agente externo coinciden sobre todo en los casos fáciles y difieren en los límites; esto no demuestra que el juez coincida con una persona.
 
 ## Próximos pasos
 
-- **#23:** calibración humana ciega de 40 respuestas del holdout (acuerdo crudo, κ de Cohen, matriz de confusión, desacuerdos y adjudicación). Es el único paso pendiente para cerrar la evidencia de la v4.
+- **#23 (cerrada con agente externo, no humana):** planilla ciega completada por un agente externo con modelo OpenAI; acuerdo juez–agente 84,6 % crudo (33/39), κ de Cohen 0,110 y 6 desacuerdos adjudicados (0 pendientes). No es calibración humana ni valida al juez contra un estándar humano.
 
 - **Video de 2 minutos:** el guion actualizado está en [`demostracion-v4-sin.md`](demostracion-v4-sin.md); la grabación y edición son paso humano del owner (el video existente `docs/demo-sin.webm` sigue siendo la demo de producto v3).
 
 - **Release v4.0.0:** notas preparadas en [`release-notes-v4.0.0.md`](release-notes-v4.0.0.md); el tag y la release de GitHub quedan para aprobación del owner (no se crearon).
 
-- **Publicación:** la página estática (`site/`), la demo read-only (`compose.public.yaml`) y el paquete `rag-sin-mcp` (P5) están deploy-ready/listos, sin activar ni publicar; requieren OK del owner. El write-up ([ES](writeups/lo-que-aprendi-rompiendo-mi-eval.md) / [resumen EN](writeups/lo-que-aprendi-rompiendo-mi-eval-en.md)) también queda sin publicar.
+- **Publicación:** `rag-sin` y `rag-sin-mcp` 0.1.0 están publicados en PyPI, la imagen `rag-sin-mcp` en GHCR, el servidor en el MCP Registry oficial y la ficha en Glama; los listados en Cline Marketplace y awesome-mcp-servers están en revisión. La página estática (`site/`) y la demo read-only (`compose.public.yaml`) siguen deploy-ready sin activar; el write-up ([ES](writeups/lo-que-aprendi-rompiendo-mi-eval.md) / [resumen EN](writeups/lo-que-aprendi-rompiendo-mi-eval-en.md)) queda sin publicar.
 
 - **Futuras mejoras:** cualquier cambio posterior al pre-registro invalida este holdout; se requiere un banco nuevo, no visto, con su propio pre-registro y corrida única. El banco v4 ya es un benchmark abierto.
 
@@ -405,12 +409,12 @@ Resultado por caso (sin preguntas ni respuestas; el detalle completo está en el
 
 - **Cost:** USD 0,14509875 (complete = yes); usage.opencode list_cost USD 0,14509875, allowance 0,46714226; judge attempts 70, retries 10, judge failures 2.
 
-- **Limitations:** small N = 60 with wide 95 % Wilson intervals (not conclusive); independent judge of another family with bounded retries, but human calibration of 40 holdout answers is still pending (#23); the bank is now published as an open benchmark and is no longer a reusable blind holdout (future improvements need new unseen cases); not comparable 1:1 with v3 because model, provider, judge and run conditions changed; results are generated from `docs/datos/evaluacion-final-v4-sin.json`. Published bank SHA-256 (LF-normalized): `7008a43d1911663cb62c5d3a7dbd3c0268ebee31c084ed9309cd6860fb134346` (matches the pre-registration). Protocol amendment (2026-12-21): the original spec set 0 judge retries for the holdout; the orchestrator set `reintentos_juez: 2` in the pre-registration (commit `387291c`) for invalid/misaligned judge output only, never regenerating the evaluated answer; **pending formal owner ratification**. Human checkpoint #19 had no separate signature (agentic drafting under owner approval "dale"); the <10 min cold start of `docker compose up` was not re-measured in Phase B (CI verifies the 61-document inventory smoke).
+- **Limitations:** small N = 60 with wide 95 % Wilson intervals (not conclusive); independent judge of another family with bounded retries; calibration #23 used an external OpenAI-model agent (not a human) and is not human calibration; the bank is now published as an open benchmark and is no longer a reusable blind holdout (future improvements need new unseen cases); not comparable 1:1 with v3 because model, provider, judge and run conditions changed; results are generated from `docs/datos/evaluacion-final-v4-sin.json`. Published bank SHA-256 (LF-normalized): `7008a43d1911663cb62c5d3a7dbd3c0268ebee31c084ed9309cd6860fb134346` (matches the pre-registration). Protocol amendment (2026-12-21): the original spec set 0 judge retries for the holdout; the orchestrator set `reintentos_juez: 2` in the pre-registration (commit `387291c`) for invalid/misaligned judge output only, never regenerating the evaluated answer; **pending formal owner ratification**. Human checkpoint #19 had no separate signature (agentic drafting under owner approval "dale"); the <10 min cold start of `docker compose up` was not re-measured in Phase B (CI verifies the 61-document inventory smoke).
 
 **Clean-profile runs on the exposed dev/regression bank (both degraded).** The [first run](evaluacion-limpia-v4-sin.md) (commit `bf9c5d9`, no thinking disabled, 0 judge retries, 2 workers) ended degraded with 16/140 case errors (primary 119/140 (85,0 %, 95 % Wilson CI 78,2 %–90,0 %)), p50/p95 14.560,6 ms/49.532,7 ms and cost USD 0,2640282 (complete). The [confirmation run](evaluacion-limpia-confirmacion-v4-sin.md) (commit `387291c`, thinking disabled, up to 2 judge retries, 2 workers) ended degraded with 2/140 case errors (two judge format failures after 3 attempts: `sin-judicial-15`, `presupuesto-05`), 0 generation failures, 0 transport failures, 300/300 calls with usage and cost, primary 132/140 (94,3 %, 95 % Wilson CI 89,1 %–97,1 %), answerables complete & supported 108/120 (90,0 %, 95 % Wilson CI 83,3 %–94,2 %), top-5 114/120 (95,0 %, 95 % Wilson CI 89,5 %–97,7 %), insufficiencies 20/20 (100,0 %, 95 % Wilson CI 83,9 %–100,0 %), p50/p95 7.161,2 ms/43.975,3 ms and cost USD 0,31563518 (complete). Because a clean run is valid only with 0 case errors, 0 generation/transport failures and 100 % calls with usage and cost, neither run is presented as normal conditions; the two settings changed at once, so the difference is not attributable to a single factor.
 
 **MCP tool-use evaluation (`rag-sin-mcp`, bank `mcp-v1`, N = 26, commit `dcd4880`).** `deepseek-v4.1-flash`: tool selection 23/26 (88,5 %), argument validity 24/26 (92,3 %), task success 22/26 (84,6 %, 95 % Wilson CI 66,5 %–93,8 %), error rate 2/26 (7,7 %), latency p50/p95 13.162,5 ms/40.793,5 ms, combined cost USD 0,053249. `claude-haiku-5-5`: tool selection 22/26 (84,6 %), argument validity 22/26 (84,6 %), task success 22/26 (84,6 %, 95 % Wilson CI 66,5 %–93,8 %), error rate 2/26 (7,7 %), latency p50/p95 9.314,4 ms/26.228,8 ms, combined cost USD 0,032873. Insufficiencies: 2/4 vs 0/4; error recovery: 1/3 vs 3/3; all other categories 100 % for both. The preliminary run (commit `7c791bd`) had a harness bug (tool messages included `name`; Anthropic translation returned HTTP 400 in 23/26 `claude-haiku-5-5` tasks, giving 3/26 success) and is kept as an annex in [`evaluacion-mcp-sin-preliminar.md`](evaluacion-mcp-sin-preliminar.md). See [`evaluacion-mcp-sin.md`](evaluacion-mcp-sin.md) for the full report.
 
-**Human calibration (pending #23).** The blind 40-answer package is ready in `docs/calibracion-humana-v4/` (manifest: n = 40, seed 20261221, UTC `2026-12-22T01:46:14Z`), without a key file; raw agreement, Cohen's κ, confusion matrix, per-dimension agreement, disagreements and adjudication are **pending (#23)**. No human-calibration numbers are published yet.
+**Calibration with an external agent (#23; not human calibration).** By owner decision, an external OpenAI-model agent (not a person) filled the blind 40-answer sheet without repository or judge access. Across 39 pairs with a judge verdict: raw agreement 33/39 = 84,6 % (95 % Wilson CI 70,3 %–92,8 %), Cohen's κ = 0,110; 6 disagreements adjudicated, 0 pending. This is judge–external-agent agreement, not human calibration; the low κ indicates agreement close to chance.
 
 **Historical robustness annex (v3, not comparable 1:1).** Commit `c7e21c8`, `deepseek-flash` direct (same model generates and audits), 140 exposed dev/regression cases, 424 calls, 144 failed attempts, 142 calls without usage, p50/p95 5.634/11.934 s, cost USD 0,147073 as a lower bound, 80/80 regressions, 34/40 answerables v2, 20/20 insufficiencies, audit 137 correct / 2 partial / 1 incorrect. Kept separate from all v4 figures in [`evaluacion-final-v3-sin.md`](evaluacion-final-v3-sin.md).

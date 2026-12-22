@@ -658,7 +658,7 @@ def _construir_enlaces(raiz: Path) -> list[dict[str, str]]:
             _enlace("Notas de release v4.0.0", f"{BLOB_URL}/docs/release-notes-v4.0.0.md")
         )
     if (raiz / "docs" / "calibracion-humana.md").is_file():
-        enlaces.append(_enlace("Calibración humana (guía)", f"{BLOB_URL}/docs/calibracion-humana.md"))
+        enlaces.append(_enlace("Calibración con evaluador externo (guía)", f"{BLOB_URL}/docs/calibracion-humana.md"))
     return enlaces
 
 
@@ -735,13 +735,14 @@ def _construir_limites(
         )
     if calibracion.get("estado") == "disponible":
         limites.append(
-            "La muestra de calibración humana es estratificada y no aleatoria simple; un solo "
-            "calibrador no permite estimar variabilidad inter-calibrador."
+            "La calibración proviene de un evaluador ciego (en la corrida publicada, un agente "
+            "externo con modelo OpenAI; no una persona): la muestra es estratificada y no aleatoria "
+            "simple, y un solo evaluador no permite estimar variabilidad inter-evaluador."
         )
     else:
         limites.append(
-            "La calibración humana del juez (muestra ciega de 40 respuestas del holdout) está "
-            "pendiente (#23): todavía no hay acuerdo crudo ni κ juez–humano publicados."
+            "La calibración del juez con evaluador externo (muestra ciega de 40 respuestas del holdout) "
+            "está pendiente (#23): todavía no hay acuerdo crudo ni κ juez–evaluador publicados."
         )
     if mcp.get("estado") == "pendiente":
         limites.append("La evaluación de tool-use del MCP todavía no está publicada.")
@@ -833,7 +834,7 @@ def construir_datos_pagina(
         calibracion: dict[str, Any] = {
             "estado": "pendiente",
             "archivo": _ruta_display(calibracion_destino, raiz_path),
-            "mensaje": "Pendiente de calibración humana (#23).",
+            "mensaje": "Pendiente de calibración con evaluador externo (#23).",
         }
     else:
         calibracion = _normalizar_calibracion(
@@ -1244,15 +1245,15 @@ def _render_reporte(reporte: Mapping[str, Any]) -> str:
 
 
 def _render_calibracion(calibracion: Mapping[str, Any]) -> str:
-    partes = ['<section id="calibracion-humana" class="reporte">', "<h2>Calibración humana ciega"]
+    partes = ['<section id="calibracion-humana" class="reporte">', "<h2>Calibración ciega (evaluador externo)"]
     if calibracion.get("estado") == "pendiente":
         partes.append('<span class="badge badge-pendiente">pendiente</span></h2>')
         partes.append(
-            f'<p class="pendiente">{_esc(calibracion.get("mensaje", "Pendiente de calibración humana (#23)."))}</p>'
+            f'<p class="pendiente">{_esc(calibracion.get("mensaje", "Pendiente de calibración con evaluador externo (#23)."))}</p>'
         )
         partes.append(
-            "<p class=\"descripcion\">La calibración humana ciega compara el veredicto del juez "
-            "independiente con una persona que califica una muestra estratificada de respuestas "
+            "<p class=\"descripcion\">La calibración ciega compara el veredicto del juez "
+            "independiente con un evaluador ciego que califica una muestra estratificada de respuestas "
             "del holdout sin ver el juicio automático.</p>"
         )
         partes.append("</section>")
@@ -1270,7 +1271,7 @@ def _render_calibracion(calibracion: Mapping[str, Any]) -> str:
     acuerdo = _numero_opcional(calibracion.get("acuerdo_crudo"))
     filas: list[tuple[str, str]] = []
     if n is not None:
-        filas.append(("Respuestas calificadas (N)", _formatear_entero(n)))
+        filas.append(("Respuestas calificadas por el evaluador (N)", _formatear_entero(n)))
     if n_pares is not None:
         filas.append(("Pares con veredicto del juez", _formatear_entero(n_pares)))
     if acuerdo is not None:
@@ -1311,7 +1312,7 @@ def _render_calibracion(calibracion: Mapping[str, Any]) -> str:
         partes.append("<h3>Desacuerdos</h3>")
         partes.append(
             _tabla_generica(
-                ["ID ciego", "Veredicto humano", "Veredicto del juez", "Resultado esperado"],
+                ["ID ciego", "Veredicto del evaluador", "Veredicto del juez", "Resultado esperado"],
                 [
                     [
                         str(item.get("id_ciego", "—")),
@@ -1500,12 +1501,12 @@ def _render_english_summary(datos: Mapping[str, Any]) -> str:
         kappa = _numero_opcional(calibracion.get("kappa"))
         kappa_texto = "undefined" if calibracion.get("kappa_indefinido") or kappa is None else f"{kappa:.3f}"
         items.append(
-            f"Blind human calibration: raw agreement {_en_pct(calibracion.get('acuerdo_crudo'))}, "
-            f"Cohen's κ = {kappa_texto}, N = {calibracion.get('n', '—')} "
-            f"({calibracion.get('n_pares', '—')} paired judgments)."
+            f"Blind calibration with an external agent (not human, #23): raw agreement "
+            f"{_en_pct(calibracion.get('acuerdo_crudo'))}, Cohen's κ = {kappa_texto}, "
+            f"N = {calibracion.get('n', '—')} ({calibracion.get('n_pares', '—')} paired judgments)."
         )
     else:
-        items.append("Blind human calibration: pending (#23).")
+        items.append("Blind calibration with an external evaluator: pending (#23).")
     mcp = _mapa(datos.get("mcp"))
     items.append(
         "MCP tool-use evaluation: available." if mcp.get("estado") == "disponible"

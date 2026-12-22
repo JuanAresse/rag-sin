@@ -224,9 +224,9 @@ def test_sin_json_muestra_pendientes_sin_romper_y_es_determinista(tmp_path):
     assert "Pendiente: la corrida única del holdout v4" in html
     assert "Pendiente: la corrida limpia v4" in html
     assert "Pendiente de evaluación MCP (#24)" in html
-    assert "Pendiente de calibración humana (#23)" in html
+    assert "Pendiente de calibración con evaluador externo (#23)" in html
     assert "pendiente (#23)" in html  # límite explícito en la sección de límites
-    assert "Blind human calibration: pending (#23)." in html
+    assert "Blind calibration with an external evaluator: pending (#23)." in html
     assert "badge-pendiente" in html
     assert set(sitio.archivos) == {"index", "css", "datos"}
     assert all(ruta.is_file() for ruta in sitio.archivos.values())
@@ -301,7 +301,7 @@ def test_calibracion_y_mcp_disponibles_muestran_sus_metricas(tmp_path):
         calibracion=_calibracion(),
         mcp=_mcp(),
     )
-    assert "Calibración humana ciega" in html
+    assert "Calibración ciega (evaluador externo)" in html
     assert "aca" not in html  # sanity del texto escapado
     assert ">40<" in html and "38" in html
     assert "84,2 % (32/38)" in html
@@ -441,7 +441,7 @@ def test_resumen_ingles_usa_los_mismos_numeros(tmp_path):
     resumen = html.split('id="english-summary"', 1)[1]
     assert "31/37 correct" in resumen
     assert "83.8%" in resumen
-    assert "Blind human calibration: raw agreement 84.2%" in resumen
+    assert "Blind calibration with an external agent (not human, #23): raw agreement 84.2%" in resumen
     assert "Cohen&#x27;s κ = 0.710" in resumen or "Cohen's κ = 0.710" in resumen
     assert "N = 40" in resumen
 

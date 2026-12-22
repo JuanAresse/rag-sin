@@ -280,7 +280,7 @@ _La primera corrida no registraba `fallos_transporte` como campo agregado (su JS
 
 - **Reintentos del juez:** hasta 2 por caso solo ante salida inválida o desalineada; la respuesta evaluada nunca se regenera; todos los intentos se registran en `auditor[]` y en `juez_intentos`/`juez_reintentos`. Un fallo de formato resuelto con reintentos no degrada la corrida según la política v4; los intentos desalineados quedan marcados como error en `auditor[]` y cuentan en `fallos_proveedor`/`fallos_auditoria_formato`.
 
-- **Juez independiente de otra familia:** `claude-haiku-5-5` (Anthropic) frente a `deepseek-v4.1-flash` (DeepSeek), con rúbrica v4; su calibración humana está pendiente (#23).
+- **Juez independiente de otra familia:** `claude-haiku-5-5` (Anthropic) frente a `deepseek-v4.1-flash` (DeepSeek), con rúbrica v4; la calibración #23 la hizo un agente externo (no una persona): ver el informe consolidado.
 
 - **Controles deterministas:** procedencia y correspondencia de citas con el registro físico de Qdrant se informan aparte del juez semántico.
 
@@ -328,4 +328,4 @@ La corrida v3 se conserva como referencia histórica de robustez bajo fallos de 
 
 - **Comparison with the first degraded clean run (bf9c5d9):** that run had no thinking disabled and 0 judge retries and ended degraded with 16/140 case errors (primary 119/140 (85,0 %, 95 % Wilson CI 78,2 %–90,0 %); latency p50/p95 14.560,6 ms/49.532,7 ms; cost USD 0,26402820). The confirmation run changes two configuration settings, so differences are not attributable to a single factor. The degraded v3 run is kept as a separate robustness annex and is not mixed with these figures.
 
-- **Limitations:** exposed dev/regression benchmark (not a blind holdout); small-sample Wilson intervals; independent judge pending human calibration (#23); results are generated from `docs/datos/evaluacion-limpia-confirmacion-v4-sin.json`; see the consolidated [final v4 report](evaluacion-final-v4-sin.md).
+- **Limitations:** exposed dev/regression benchmark (not a blind holdout); small-sample Wilson intervals; calibration #23 used an external OpenAI-model agent, not a human; results are generated from `docs/datos/evaluacion-limpia-confirmacion-v4-sin.json`; see the consolidated [final v4 report](evaluacion-final-v4-sin.md).

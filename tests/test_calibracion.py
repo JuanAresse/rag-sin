@@ -1255,7 +1255,7 @@ def test_generar_markdown_calibracion_incluye_secciones_y_limites(tmp_path):
         "paquete": "docs/calibracion-humana-v4",
     }
     markdown = generar_markdown_calibracion(analisis, metadatos)
-    assert markdown.startswith("# Calibración humana ciega")
+    assert markdown.startswith("# Calibración ciega — informe de acuerdo juez–evaluador")
     assert "## Metadatos" in markdown
     assert "2026-12-21T12:00:00Z" in markdown
     assert "## Resumen" in markdown
@@ -1374,7 +1374,7 @@ def test_cli_generar_y_analizar_smoke(tmp_path):
     assert set(analisis) >= {"resumen", "matriz", "dimensiones", "desacuerdos", "adjudicacion"}
     assert analisis["resumen"]["n"] == 40
     assert len(analisis["desacuerdos"]) == 2
-    assert "Calibración humana ciega" in salida_md.read_text(encoding="utf-8")
+    assert "Calibración ciega — informe de acuerdo juez–evaluador" in salida_md.read_text(encoding="utf-8")
     adjudicacion_auto = salida_json.parent / "planilla-adjudicacion.csv"
     assert adjudicacion_auto.is_file()
     filas_adj = list(csv.DictReader(io.StringIO(adjudicacion_auto.read_text(encoding="utf-8"))))
@@ -1444,12 +1444,15 @@ def test_paquete_real_esta_completo_es_ciego_y_analizable(tmp_path):
     paquete = ROOT / "docs" / "calibracion-humana-v4"
     assert {p.name for p in paquete.iterdir()} == {
         "muestra.md", "planilla.csv", "rubrica.md", "instructivo.md", "manifiesto.json",
+        "planilla-adjudicacion.csv",
     }
     assert not (paquete / "_clave.json").exists()
     manifiesto = json.loads((paquete / "manifiesto.json").read_text(encoding="utf-8"))
     assert manifiesto["n"] == 40 and manifiesto["semilla"] == 20261221
     assert "clave" not in manifiesto and "clave_sha256" not in manifiesto
-    for nombre in ("muestra.md", "planilla.csv", "rubrica.md", "instructivo.md"):
+    # La planilla del paquete se completó en el lugar (#23): difiere de la plantilla vacía.
+    assert _sha256(paquete / "planilla.csv") != manifiesto["hashes"]["planilla.csv"]
+    for nombre in ("muestra.md", "rubrica.md", "instructivo.md"):
         contenido = (paquete / nombre).read_text(encoding="utf-8")
         assert _sha256(paquete / nombre) == manifiesto["hashes"][nombre]
         for marcador in (
@@ -1468,12 +1471,19 @@ def test_paquete_real_esta_completo_es_ciego_y_analizable(tmp_path):
         for id_ciego, info in clave["items"].items()
     }
     planilla = _escribir_planilla(tmp_path / "planilla.csv", items_planilla)
-    analisis = analizar_calibracion(planilla, paquete / "manifiesto.json", reporte=reporte)
+    # El paquete real ya tiene la planilla completada y adjudicada (#23).
+    analisis = analizar_calibracion(
+        paquete / "planilla.csv", paquete / "manifiesto.json", reporte=reporte,
+        adjudicacion_path=paquete / "planilla-adjudicacion.csv",
+    )
     assert analisis["resumen"]["n"] == 40
     assert analisis["resumen"]["n_pares"] == 39
+    assert analisis["resumen"]["acuerdo_crudo"] == pytest.approx(33 / 39)
     assert analisis["resumen"]["sin_juicio_juez"] == 1
-    assert analisis["resumen"]["acuerdo_crudo"] == 1.0
-    # Copia temporal con la planilla completada en el lugar del paquete.
+    assert analisis["resumen"]["kappa"] == pytest.approx(0.11026615969581723)
+    assert analisis["adjudicacion"]["adjudicados"] == 6
+    assert analisis["adjudicacion"]["pendientes"] == []
+    # Una planilla sintética en una copia temporal del paquete también se analiza.
     copia = tmp_path / "paquete"
     copia.mkdir()
     for nombre in ("muestra.md", "rubrica.md", "instructivo.md", "manifiesto.json"):

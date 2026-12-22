@@ -1506,7 +1506,7 @@ def _celda(valor: Any) -> str:
 
 def _matriz_markdown(matriz: Mapping[str, Any], etiquetas: Sequence[str]) -> list[str]:
     lineas = [
-        "| Humano \\ Juez | " + " | ".join(etiquetas) + " | Total |",
+        "| Evaluador \\ Juez | " + " | ".join(etiquetas) + " | Total |",
         "| --- | " + " | ".join("---:" for _ in etiquetas) + " | ---: |",
     ]
     totales_columna = {etiqueta: 0 for etiqueta in etiquetas}
@@ -1545,7 +1545,7 @@ def generar_markdown_calibracion(
     """Genera el informe Markdown del análisis de calibración.
 
     Incluye metadatos, resumen (N, acuerdo crudo con IC de Wilson, κ de Cohen
-    con explicación si es indefinido), matriz de confusión humano × juez,
+    con explicación si es indefinido), matriz de confusión evaluador × juez,
     acuerdo por dimensión, desacuerdos, adjudicación (previa y adjudicada) y
     límites (muestra estratificada no aleatoria simple, N casos, κ indefinido
     si aplica).
@@ -1556,7 +1556,7 @@ def generar_markdown_calibracion(
         raise ValueError("El análisis no contiene 'resumen'")
     etiquetas = [str(etiqueta) for etiqueta in resumen.get("etiquetas", ETIQUETAS_VEREDICTO)]
     n = resumen.get("n", 0)
-    lineas: list[str] = ["# Calibración humana ciega — informe de acuerdo", "", "## Metadatos", ""]
+    lineas: list[str] = ["# Calibración ciega — informe de acuerdo juez–evaluador", "", "## Metadatos", ""]
     if isinstance(metadatos, Mapping) and metadatos:
         for clave in sorted(metadatos):
             lineas.append(f"- **{clave}:** {_texto_metadato(metadatos[clave])}")
@@ -1564,7 +1564,7 @@ def generar_markdown_calibracion(
         lineas.append("- Sin metadatos adicionales.")
     lineas.extend(["", "## Resumen", "", "| Métrica | Valor |", "| --- | --- |"])
     lineas.append(f"| N (filas de la planilla) | {n} |")
-    lineas.append(f"| Pares humano–juez | {resumen.get('n_pares', 0)} |")
+    lineas.append(f"| Pares evaluador–juez | {resumen.get('n_pares', 0)} |")
     lineas.append(f"| Casos sin veredicto del juez | {resumen.get('sin_juicio_juez', 0)} |")
     coincidencias = resumen.get("acuerdo_crudo_coincidencias", 0)
     n_pares = resumen.get("n_pares", 0)
@@ -1579,7 +1579,7 @@ def generar_markdown_calibracion(
     kappa_texto = "indefinido" if kappa is None else f"{float(kappa):.3f}"
     lineas.append(f"| κ de Cohen ({len(etiquetas)} clases, no ponderado) | {kappa_texto} |")
     lineas.append(f"| Acuerdo esperado por azar (pe) | {_pct(resumen.get('esperado_por_azar'))} |")
-    for nombre, clave_resumen in (("humano", "humano_correcta"), ("juez", "juez_correcta")):
+    for nombre, clave_resumen in (("evaluador", "humano_correcta"), ("juez", "juez_correcta")):
         dato = resumen.get(clave_resumen)
         if isinstance(dato, Mapping):
             lineas.append(
@@ -1589,7 +1589,7 @@ def generar_markdown_calibracion(
     if kappa is None:
         explicacion = resumen.get("kappa_explicacion") or "κ indefinido para estos datos."
         lineas.extend(["", f"**κ de Cohen indefinido:** {explicacion}"])
-    lineas.extend(["", "## Matriz de confusión (filas: humano; columnas: juez)", ""])
+    lineas.extend(["", "## Matriz de confusión (filas: evaluador; columnas: juez)", ""])
     matriz = analisis.get("matriz", resumen.get("matriz", {}))
     lineas.extend(_matriz_markdown(matriz if isinstance(matriz, Mapping) else {}, etiquetas))
 
@@ -1612,7 +1612,7 @@ def generar_markdown_calibracion(
         )
     lineas.extend([
         "",
-        "`respaldo_afirmaciones`: se compara el valor humano contra el peor respaldo de las afirmaciones "
+        "`respaldo_afirmaciones`: se compara el valor del evaluador contra el peor respaldo de las afirmaciones "
         "del juez (todas exactas → exacto; alguna parcial → parcial; alguna sin_respaldo → sin_respaldo; "
         "sin afirmaciones → no_aplica). `faltante_correcto` y `falsa_abstencion` se comparan directo. "
         "Los pares en que ambos lados son `no_aplica` se excluyen del denominador; un par con un solo "
@@ -1625,7 +1625,7 @@ def generar_markdown_calibracion(
     desacuerdos = desacuerdos if isinstance(desacuerdos, list) else []
     if desacuerdos:
         lineas.extend([
-            "| id_ciego | Veredicto humano | Veredicto del juez | Estado del caso | Resultado esperado | Notas |",
+            "| id_ciego | Veredicto del evaluador | Veredicto del juez | Estado del caso | Resultado esperado | Notas |",
             "| --- | --- | --- | --- | --- | --- |",
         ])
         for desacuerdo in desacuerdos:
@@ -1642,14 +1642,14 @@ def generar_markdown_calibracion(
                 ]) + " |"
             )
     else:
-        lineas.append("Sin desacuerdos entre el veredicto humano y el del juez.")
+        lineas.append("Sin desacuerdos entre el veredicto del evaluador y el del juez.")
     sin_juicio = analisis.get("sin_juicio")
     if isinstance(sin_juicio, list) and sin_juicio:
         lineas.extend([
             "",
             "### Casos sin veredicto del juez",
             "",
-            "| id_ciego | Veredicto humano | Estado del juez | Estado del caso | Resultado esperado | Notas |",
+            "| id_ciego | Veredicto del evaluador | Estado del juez | Estado del caso | Resultado esperado | Notas |",
             "| --- | --- | --- | --- | --- | --- |",
         ])
         for entrada in sin_juicio:
@@ -1685,7 +1685,7 @@ def generar_markdown_calibracion(
         if cambios:
             lineas.extend([
                 "",
-                "| id_ciego | Veredicto humano | Veredicto del juez | Veredicto final | Nota |",
+                "| id_ciego | Veredicto del evaluador | Veredicto del juez | Veredicto final | Nota |",
                 "| --- | --- | --- | --- | --- |",
             ])
             for cambio in cambios:
@@ -1724,7 +1724,7 @@ def generar_markdown_calibracion(
                 lineas.append(f"**κ de Cohen indefinido en el resumen adjudicado:** {explicacion_adj}")
                 lineas.append("")
             lineas.append(
-                f"Tasa de «correcta» del humano adjudicado: {_pct((adjudicado.get('humano_correcta') or {}).get('proporcion'))}."
+                f"Tasa de «correcta» del evaluador adjudicado: {_pct((adjudicado.get('humano_correcta') or {}).get('proporcion'))}."
             )
             lineas.append("")
             matriz_adj = adjudicado.get("matriz")
@@ -1739,9 +1739,9 @@ def generar_markdown_calibracion(
         "estiman directamente a la población del holdout.",
         f"- N = {n} casos; los intervalos de Wilson son amplios y el acuerdo con un solo calibrador es "
         "una señal de calibración, no una validación concluyente.",
-        "- La adjudicación se registra aparte y reemplaza el veredicto humano solo en el resumen adjudicado; "
+        "- La adjudicación se registra aparte y reemplaza el veredicto del evaluador solo en el resumen adjudicado; "
         "el veredicto del juez no se modifica a posteriori.",
-        "- Las notas humanas son cualitativas y no se codifican ni se usan en los cálculos.",
+        "- Las notas del evaluador son cualitativas y no se codifican ni se usan en los cálculos.",
     ])
     if kappa is None:
         explicacion = resumen.get("kappa_explicacion") or "κ indefinido para estos datos."
