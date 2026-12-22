@@ -12,16 +12,37 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install -c deploy/constraints.txt '.[hybrid,test,quality]'
+      - run: pip install -c deploy/constraints.txt '.[hybrid,mcp,otel,test,quality]'
       - run: ruff check .
       - run: mypy
       - run: python -m pytest -q --cov=rag_sin --cov-report=term-missing --cov-fail-under=80
       - run: node --check rag_sin/web/app.js
       - run: docker compose config --quiet
       - run: docker compose --profile eval config --quiet
+      - run: docker compose --profile observability config --quiet
+      - run: docker compose -f compose.yaml -f compose.public.yaml config --quiet
+      - name: Verify public overlay bindings and demo settings
+        run: |
+          docker compose -f compose.yaml -f compose.public.yaml config --format json | python -c "import json,sys; s=json.load(sys.stdin)['services']; assert set(s) == {'qdrant','index','api','web'}; ports=s['web']['ports']; assert len(ports) == 1 and ports[0]['host_ip'] == '0.0.0.0' and ports[0]['published'] == '8080'; assert not any(service.get('ports') for name,service in s.items() if name != 'web'); assert s['api']['environment']['SIN_DEMO_MODE'] == 'readonly'; assert s['web']['read_only'] is True"
+      - name: Help target lists documented commands
+        run: make help
+      - name: Offline evaluation reproduction and static page check
+        run: |
+          make eval
+          git diff --exit-code site/ docs/evaluacion-final-v4-sin.md docs/evaluacion-limpia-v4-sin.md docs/evaluacion-limpia-confirmacion-v4-sin.md docs/evaluacion-mcp-sin.md
+      - name: Fake-provider holdout v4 dry run
+        run: make eval-fake
+      - name: Build non-root MCP server image
+        run: docker build -f deploy/mcp.Dockerfile -t rag-sin-mcp:ci .
+      - name: Smoke test MCP server entrypoint
+        run: docker run --rm rag-sin-mcp:ci --help
       - name: Verify local-only port bindings
         run: |
           docker compose config --format json | python -c "import json,sys; s=json.load(sys.stdin)['services']; ports=s['web']['ports']; assert len(ports) == 1 and ports[0]['host_ip'] == '127.0.0.1'; assert not any(service.get('ports') for name,service in s.items() if name != 'web')"
+      - name: Build API image and verify evaluation reports are excluded
+        run: |
+          docker build -t rag-sin-api:ci .
+          docker run --rm --entrypoint sh rag-sin-api:ci -c "test ! -e docs/datos/evaluacion-final-v4-sin.json && test ! -e docs/datos/evaluacion-limpia-v4-sin.json && test ! -e docs/datos/evaluacion-mcp-sin.json && test ! -e docs/datos/traza-ejemplo-v4-sin.json && test -e docs/datos/corpus-cierre-sin.json.gz"
       - name: Start local Compose stack
         run: docker compose up --build -d
       - name: Verify local routes and indexed inventory

@@ -1,15 +1,25 @@
 # Documentación del RAG del SIN
 
-Esta guía ordena la documentación vigente del proyecto. El [README principal](../README.md) presenta el resumen para portafolio y los resultados medidos. Los informes de investigación y experimentos históricos se conservan para auditoría; las decisiones vigentes están en los ADR y en el diseño del RAG.
+Esta guía ordena la documentación vigente del proyecto. El [README principal](../README.md) (y su versión en [español](../README.es.md)) presenta el resumen para portafolio y los resultados medidos. Los informes de investigación y experimentos históricos se conservan para auditoría; las decisiones vigentes están en los ADR y en el diseño del RAG.
 
 ## Primeros pasos
 
-- [README principal](../README.md): problema, arquitectura, inicio rápido y tabla final de resultados.
-- [README en español](../README.es.md).
-- [Operación local](operacion-sin.md): Docker Compose, red, límites, CI y reproducción de la evaluación.
-- [English summary: operations](en/operations.md) y [English summary: evaluation](en/evaluation.md).
-- [Demostración](demostracion-sin.md) y [video local](demo-sin.webm).
-- [Glosario del dominio](../GLOSSARY.md).
+- [README principal (EN)](../README.md) y [README en español](../README.es.md): qué es, números clave v4, límites, arquitectura, inicio rápido y documentación.
+- [Evaluación final v4 consolidada](evaluacion-final-v4-sin.md): holdout ciego pre-registrado, corridas limpias sobre dev/regresión, evaluación de tool-use del MCP, calibración humana pendiente (#23), anexo de robustez v3 y límites.
+- [Resumen de evaluación en inglés](en/evaluation.md) y [resumen de operación en inglés](en/operations.md).
+- [Write-up: «Lo que aprendí rompiendo mi propio eval»](writeups/lo-que-aprendi-rompiendo-mi-eval.md) (ES) y [resumen EN](writeups/lo-que-aprendi-rompiendo-mi-eval-en.md): borradores listos; su publicación requiere OK del owner.
+- [Notas de release v4.0.0](release-notes-v4.0.0.md): qué cambió, qué se midió y changelog; tag y release preparados para aprobación del owner.
+- [Guion del video v4 (2 min)](demostracion-v4-sin.md) y [guion/demo de producto v3](demostracion-sin.md) con [video local](demo-sin.webm). La grabación del video v4 es paso humano del owner.
+- [Operación local](operacion-sin.md): Docker Compose, red, límites, CI, comandos `make eval`/`page`/`eval-fake`/`trace`/`mcp-eval` con equivalentes Windows y reproducción de la evaluación; `make eval` verifica bancos y pre-registro y regenera/verifica los informes Markdown y la página desde JSON.
+- [Glosario del dominio y de evaluación](../GLOSSARY.md): ficha, pasaje, juez independiente, holdout ciego, pre-registro, corrida limpia, tool-use, demo read-only, traza, etc.
+
+## Página estática de resultados, demo read-only y MCP
+
+- [Página estática de resultados](pagina-resultados.md): generación desde los JSON, estados pendientes, verificación de consistencia y runbook de publicación con OK del owner; sitio generado en [site/index.html](../site/index.html).
+- [Despliegue público de la demo read-only](despliegue-publico.md): modo demo con presupuesto y rate limit, overlay `compose.public.yaml`, `deploy/nginx.public.conf`, variables, secretos, costos, operación y runbook de activación con OK del owner (deploy-ready, sin desplegar).
+- [Servidor MCP](mcp.md): herramientas `buscar_normativa`, `obtener_pasaje` y `responder_con_citas`, configuración de cliente MCP, variables de entorno, Docker y `uvx`.
+- [Evaluación de tool-use del MCP](evaluacion-mcp-sin.md): banco `mcp-v1` de 26 tareas, dos modelos vía OpenCode Go, tablas por modelo y categoría con IC de Wilson, errores, tokens, latencia y costo, resumen en inglés y límites; la corrida preliminar con bug del arnés queda como [anexo](evaluacion-mcp-sin-preliminar.md).
+- [Observabilidad OTel GenAI](observabilidad.md): spans `gen_ai.*` y `rag_sin.*`, variables de entorno, privacidad, traza de ejemplo sanitizada, colector OTLP + Jaeger y huecos del estándar.
 
 ## Arquitectura y decisiones
 
@@ -22,13 +32,23 @@ Esta guía ordena la documentación vigente del proyecto. El [README principal](
 - [ADR 0006: estado acotado por solicitud, sin PostgreSQL](adr/0006-estado-acotado-por-solicitud.md)
 - [ADR 0007: historial de fichas del SIN](adr/0007-historial-de-fichas-del-sin.md)
 - [ADR 0008: recuperación híbrida con anclas físicas y reglas declarativas](adr/0008-recuperacion-hibrida-y-anclas-fisicas.md)
+- [ADR 0009: servidor MCP `rag-sin-mcp` sobre un servicio de consulta compartido](adr/0009-servidor-mcp-rag-sin.md)
+- [ADR 0010: juez independiente y observabilidad OpenTelemetry GenAI](adr/0010-juez-independiente-y-otel-genai.md) (incluye addendum de reintentos acotados y razonamiento desactivado)
 - [Especificación del piloto judicial](especificacion-piloto-rag-judicial-sin.md)
 
-## Evaluación y evidencia
+## Evaluación v4 y evidencia
 
-- [Evaluación final v3](evaluacion-final-v3-sin.md): configuración congelada, resultados, costos y límites.
-- [Evaluación final v1](evaluacion-final-sin.md) y [evaluación v2](evaluacion-final-v2-sin.md): historial de métricas y fallos.
-- [Bancos de evaluación abiertos](evaluacion-bancos/README.md): distribución, protocolo, manifiestos y comandos de verificación.
+> **Nota de reetiquetado (dev/regresión):** los bancos v1, v2 y v3 se denominan explícitamente **dev/regresión** (benchmark abierto, no holdout ciego). Los informes históricos v1/v2/v3 enlazados abajo se conservan intactos con sus resultados originales. En las salidas y reportes nuevos los grupos usan las etiquetas `dev`, `regresion` y `dev (insuficiencia)`; el evaluador mantiene los códigos internos de `casos[].banco` para reanudar JSON históricos. El banco v4 fue holdout ciego hasta su corrida única y se publica después como benchmark abierto.
+
+- [Evaluación final v4 consolidada](evaluacion-final-v4-sin.md): resumen de todas las mediciones v4, holdout ciego (pre-registro, corrida única, resultados, errores, reintentos del juez, latencia, tokens, costo), corridas limpias, tool-use MCP, calibración pendiente (#23), anexo de robustez v3 y límites.
+- [Holdout ciego v4 — datos por caso](datos/evaluacion-final-v4-sin.json) y [pre-registro v4](evaluacion-bancos/preregistro-v4.json) / [resumen del pre-registro](evaluacion-bancos/preregistro-v4.md) / [manifiesto v4](evaluacion-bancos/manifiesto-v4.json).
+- [Corrida limpia de confirmación v4 (dev/regresión)](evaluacion-limpia-confirmacion-v4-sin.md): perfil limpio tras el fix de robustez (commit `387291c`), comparación con la primera corrida degradada, resultados, errores y límites.
+- [Primera corrida limpia v4 (dev/regresión)](evaluacion-limpia-v4-sin.md): corrida real del perfil limpio en el commit `bf9c5d9`; resultado degradado documentado con honestidad (16 errores: 5 truncamientos y 11 auditorías inválidas o desalineadas), tablas con IC de Wilson, latencia, tokens, costo y límites.
+- [Evaluación de tool-use del MCP](evaluacion-mcp-sin.md) y [datos por tarea](datos/evaluacion-mcp-sin.json); [corrida preliminar (anexo)](evaluacion-mcp-sin-preliminar.md) y [JSON preliminar](datos/evaluacion-mcp-sin-preliminar.json).
+- [Calibración humana ciega](calibracion-humana.md): muestreo estratificado determinista, paquete HITL sin archivo de clave (muestra, planilla, rúbrica, instructivo, manifiesto con hashes), ceguera, analizador de acuerdo juez-humano que reconstruye la clave desde el reporte y la semilla (acuerdo crudo, κ de Cohen, matriz de confusión, dimensiones, desacuerdos y adjudicación) y límites. El paquete real está en [`docs/calibracion-humana-v4/`](calibracion-humana-v4/) (planilla pendiente de completar por Juan; estado: **pendiente #23**).
+- [Bancos de evaluación abiertos](evaluacion-bancos/README.md): distribución, protocolo, manifiestos v1–v4 y `mcp-v1`, pre-registro v4, reetiquetado dev/regresión y comandos de verificación.
+- [Evaluación final v3 (dev/regresión)](evaluacion-final-v3-sin.md): configuración congelada, resultados, costos y límites; anexo histórico de robustez, no comparable 1:1 con v4.
+- [Evaluación final v1](evaluacion-final-sin.md) y [evaluación v2](evaluacion-final-v2-sin.md): historial de métricas y fallos (dev/regresión, benchmark abierto).
 - [Evaluación de respuestas, citas y abstenciones](evaluacion-respuestas-sin.md).
 - [Recuperación semántica](recuperacion-semantica-sin.md), [multietapa](recuperacion-multietapa-sin.md) y [comparación complementaria v2](recuperacion-complementaria-v2-sin.md).
 - [Abstención v3](abstencion-v3-sin.md).
@@ -38,7 +58,7 @@ Esta guía ordena la documentación vigente del proyecto. El [README principal](
 - [Cierre del corpus](cierre-corpus-sin.md), [alcance del portafolio](alcance-portafolio-sin.md), [plan de cobertura](plan-cobertura-sin.md), [inventario](inventario-sin.md) y [censo](censo-sin.md).
 - [Ingesta tanda 01](ingesta-sin-tanda-01.md), [02](ingesta-sin-tanda-02.md), [03](ingesta-sin-tanda-03.md), [04](ingesta-sin-tanda-04.md) y [05](ingesta-sin-tanda-05.md).
 - [Muestra documental](muestra-documental-sin.md), [validación presupuesto](validacion-presupuesto-sin.md), [validación ampliada](validacion-ampliada-sin.md) y [validación conjunta](validacion-conjunta-sin.md).
-- [Presupuesto de validación](validacion-presupuesto-sin.md), [benchmark de extracción](benchmark-extraccion-sin.md) y [prueba local de extracción](prueba-local-extraccion-sin.md).
+- [Benchmark de extracción](benchmark-extraccion-sin.md) y [prueba local de extracción](prueba-local-extraccion-sin.md).
 
 ## Investigación y experimentos
 
@@ -49,6 +69,9 @@ Estos documentos registran comparaciones y decisiones de diseño; cuando mencion
 
 ## Evidencia de evaluación y datos
 
-- [Salidas por caso de la evaluación final v3](datos/evaluacion-final-v3-sin.json) y [prueba local v3](datos/prueba-local-v3-sin.json).
-- [Instantánea documental comprimida](datos/corpus-cierre-sin.json.gz) y registros de cotejo.
-- [Manifiestos de bancos](evaluacion-bancos/) y [resultados v1/v2](datos/evaluacion-final-v2-sin.json).
+- Salidas v4: [holdout](datos/evaluacion-final-v4-sin.json), [confirmación limpia](datos/evaluacion-limpia-confirmacion-v4-sin.json), [primera limpia](datos/evaluacion-limpia-v4-sin.json), [MCP vigente](datos/evaluacion-mcp-sin.json) y [MCP preliminar](datos/evaluacion-mcp-sin-preliminar.json).
+- Salidas históricas: [evaluación final v3](datos/evaluacion-final-v3-sin.json), [prueba local v3](datos/prueba-local-v3-sin.json) y [resultados v1/v2](datos/evaluacion-final-v2-sin.json).
+- Traza OTel de ejemplo: [JSON sanitizado](datos/traza-ejemplo-v4-sin.json) y [captura PNG](traza-ejemplo-v4-sin.png).
+- [Instantánea documental comprimida](datos/corpus-cierre-sin.json.gz), [registro de desarrollo](datos/registro-evaluacion-desarrollo-sin.json) y registros de cotejo.
+- [Manifiestos de bancos](evaluacion-bancos/) (v1–v4 y `mcp-v1`), [bancos](evaluacion-bancos/) y [pre-registro v4](evaluacion-bancos/preregistro-v4.json).
+- [Borradores de write-up](writeups/) y [notas de release v4.0.0](release-notes-v4.0.0.md).

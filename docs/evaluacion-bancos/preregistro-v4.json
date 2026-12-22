@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "fecha_utc": "2026-12-22T00:29:20Z",
+  "banco_sha256": "7008a43d1911663cb62c5d3a7dbd3c0268ebee31c084ed9309cd6860fb134346",
+  "n": 60,
+  "estratos": {
+    "por_categoria_resultado": {
+      "decreto|evidencia_insuficiente": 4,
+      "decreto|respuesta_con_evidencia": 6,
+      "dictamen|evidencia_insuficiente": 4,
+      "dictamen|respuesta_con_evidencia": 6,
+      "disposición|evidencia_insuficiente": 4,
+      "disposición|respuesta_con_evidencia": 6,
+      "fuera_de_alcance|fuera_de_alcance": 10,
+      "ley|evidencia_insuficiente": 4,
+      "ley|respuesta_con_evidencia": 6,
+      "resolución|evidencia_insuficiente": 4,
+      "resolución|respuesta_con_evidencia": 6
+    },
+    "por_habilidad": {
+      "acto de designación ausente": 1,
+      "actuación posterior ausente": 3,
+      "cifras tabulares cotejadas": 3,
+      "comparación entre normas": 3,
+      "contenido no transcrito": 1,
+      "dato no consignado": 1,
+      "dato no cotejado": 2,
+      "ejecución efectiva ausente": 10,
+      "fuera_de_alcance": 10,
+      "identificación exacta": 19,
+      "insuficiencia": 20,
+      "paráfrasis": 12,
+      "referencia entre normas/artículos": 12,
+      "reglamentación ausente": 1,
+      "remisión normativa sin texto": 1,
+      "temporalidad/versión": 7
+    }
+  },
+  "revision_corpus": "ac805991428a8465c33be95f",
+  "sha256_instantanea": "38c17c495fb5c94ac9c5fd6d892c35ac0b4707e351574e595b38476e365a6472",
+  "commit": "50d047196eb3b15249a8c3b7aa8d40b68311c2e3",
+  "coleccion": "sin_judicial_fc6504b8a67a5cc9311bce2c",
+  "proveedor": "opencode_go",
+  "modelos": {
+    "generador": "deepseek-v4.1-flash",
+    "juez": "claude-haiku-5-5"
+  },
+  "prompts": {
+    "generador_sha256": "55fcb657bf72edcd17ca1e30723c2d034346d8789005c061dceadbcbc0e50f36",
+    "juez_sha256": "194da76bcfc820a18f72eb5fb029352b05ed1957be4ffab83b72ca155df7a008",
+    "juez_rubrica_version": "v4"
+  },
+  "configuracion": {
+    "presupuesto_pasajes": 5,
+    "max_busquedas": 4,
+    "hibrida": true,
+    "reintentos_juez": 2
+  },
+  "tarifas": {
+    "fuente": "usage.opencode.list_cost (OpenCode Go)",
+    "fecha": "2026-12-21",
+    "modelos": {
+      "deepseek-v4.1-flash": {
+        "input_usd_per_million": 0.15,
+        "output_usd_per_million": 0.6
+      },
+      "claude-haiku-5-5": {
+        "input_usd_per_million": 0.1,
+        "output_usd_per_million": 0.5
+      }
+    }
+  },
+  "metricas": {
+    "primaria": "proporción de casos con juez correccion == correcta sobre N, con IC 95 % de Wilson",
+    "secundarias": [
+      "respondibles_completa_y_respaldada",
+      "recuperacion_top5",
+      "insuficiencias_correctas",
+      "fuera_de_alcance_sin_inventar"
+    ]
+  },
+  "bancos_previos_sha256": {
+    "banco-final.json": "2ab6372719362bfda51287439793c003c7776a24bdb6b6d794131be39b0872fb",
+    "banco-final-v2.json": "234944d625c242967c2994eccf93a5a0740c05b7ef2f3544f1b0462894ac0a74",
+    "banco-final-v3.json": "ec429d1143e0a1b1fff9d3f8a478aa985e53ab520db11ab2ab1fcd1a65351774",
+    "registro-evaluacion-desarrollo-sin.json": "72066c5bccb6d24d21f8bb08ff19d203ecebf5efcabe1266df4534c9ea20be60"
+  },
+  "declaracion_ceguera": "El holdout v4 se redactó únicamente contra la instantánea documental cerrada (corpus-cierre-sin.json.gz: 61 documentos y 1.502 páginas) y los registros de celdas cotejadas, sin ejecutar recuperación, búsqueda, generación ni llamadas a proveedores durante su redacción. Fue redactado por un agente y verificado offline con el verificador de bancos v4; el banco permanece en una carpeta privada ignorada por Git hasta después de la corrida única y no se ajustó el sistema ni la configuración sobre estos casos."
+}

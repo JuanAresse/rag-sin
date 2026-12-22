@@ -9,7 +9,7 @@ RUN groupadd --gid 10001 app \
 COPY --chown=app:app pyproject.toml ./
 COPY --chown=app:app rag_sin ./rag_sin
 COPY --chown=app:app deploy/constraints.txt ./constraints.txt
-RUN pip install --no-cache-dir -c constraints.txt '.[hybrid]'
+RUN pip install --no-cache-dir -c constraints.txt '.[hybrid,otel]'
 
 COPY --chown=app:app scripts ./scripts
 COPY --chown=app:app docs/datos ./docs/datos

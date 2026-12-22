@@ -1,0 +1,170 @@
+{
+  "esquema": "traza-ejemplo-v4-sin/1",
+  "generado_por": "scripts/traza_ejemplo_sin.py",
+  "proveedor": "fake",
+  "nota": "Traza sintética sanitizada con proveedor falso e índice simulado; sin pregunta, pasajes, respuesta ni claves.",
+  "semconv_genai": {
+    "version": "0.1.0",
+    "release": "2026-11-21",
+    "commit": "d0e74ba",
+    "semconv_version": "1.45.0",
+    "schema_url": "https://opentelemetry.io/schemas/semconv-genai-dev/0.1.0-dev"
+  },
+  "recurso": {
+    "service.name": "rag-sin",
+    "service.version": "de062332947f410efcce402549667df3e66b76b9"
+  },
+  "spans": [
+    {
+      "id": "s01",
+      "padre": null,
+      "traza": "consulta",
+      "nombre": "invoke_agent rag-sin",
+      "clase": "INTERNAL",
+      "duracion_ms": 17.332,
+      "estado": "UNSET",
+      "atributos": {
+        "gen_ai.agent.name": "rag-sin",
+        "gen_ai.operation.name": "invoke_agent",
+        "rag_sin.operation.name": "responder_con_citas",
+        "rag_sin.result.afirmaciones": 1,
+        "rag_sin.result.estado": "completa",
+        "rag_sin.result.pasajes_recuperados": 4
+      }
+    },
+    {
+      "id": "s02",
+      "padre": "s01",
+      "traza": "consulta",
+      "nombre": "gen_ai.retrieval",
+      "clase": "INTERNAL",
+      "duracion_ms": 16.159,
+      "estado": "UNSET",
+      "atributos": {
+        "gen_ai.operation.name": "retrieval",
+        "gen_ai.retrieval.top_k": 5,
+        "rag_sin.retrieval.resultados": 4
+      }
+    },
+    {
+      "id": "s03",
+      "padre": "s02",
+      "traza": "consulta",
+      "nombre": "rag_sin.retrieval.lexical",
+      "clase": "INTERNAL",
+      "duracion_ms": 1.788,
+      "estado": "UNSET",
+      "atributos": {
+        "rag_sin.retrieval.candidatos": 4,
+        "rag_sin.retrieval.limite": 20
+      }
+    },
+    {
+      "id": "s04",
+      "padre": "s02",
+      "traza": "consulta",
+      "nombre": "rag_sin.retrieval.dense",
+      "clase": "INTERNAL",
+      "duracion_ms": 0.665,
+      "estado": "UNSET",
+      "atributos": {
+        "rag_sin.retrieval.limite": 20,
+        "rag_sin.retrieval.resultados": 4
+      }
+    },
+    {
+      "id": "s05",
+      "padre": "s02",
+      "traza": "consulta",
+      "nombre": "rag_sin.retrieval.fusion",
+      "clase": "INTERNAL",
+      "duracion_ms": 0.049,
+      "estado": "UNSET",
+      "atributos": {
+        "rag_sin.retrieval.candidatos_densos": 4,
+        "rag_sin.retrieval.candidatos_lexicos": 4,
+        "rag_sin.retrieval.estrategia": "rrf",
+        "rag_sin.retrieval.resultados": 4,
+        "rag_sin.retrieval.rrf_k": 60
+      }
+    },
+    {
+      "id": "s06",
+      "padre": "s02",
+      "traza": "consulta",
+      "nombre": "rag_sin.retrieval.rerank",
+      "clase": "INTERNAL",
+      "duracion_ms": 0.775,
+      "estado": "UNSET",
+      "atributos": {
+        "rag_sin.retrieval.candidatos": 4,
+        "rag_sin.retrieval.resultados": 4,
+        "rag_sin.retrieval.tematico": true
+      }
+    },
+    {
+      "id": "s07",
+      "padre": "s01",
+      "traza": "consulta",
+      "nombre": "chat deepseek-v4.1-flash",
+      "clase": "CLIENT",
+      "duracion_ms": 0.217,
+      "estado": "UNSET",
+      "atributos": {
+        "gen_ai.operation.name": "chat",
+        "gen_ai.output.type": "json",
+        "gen_ai.provider.name": "fake",
+        "gen_ai.request.model": "deepseek-v4.1-flash",
+        "gen_ai.response.finish_reasons": [
+          "stop"
+        ],
+        "gen_ai.response.model": "deepseek-v4.1-flash",
+        "gen_ai.usage.input_tokens": 1240,
+        "gen_ai.usage.output_tokens": 86,
+        "rag_sin.call.etapa": "generacion",
+        "rag_sin.provider.adapter": "fake"
+      }
+    },
+    {
+      "id": "s08",
+      "padre": "s01",
+      "traza": "consulta",
+      "nombre": "rag_sin.validation",
+      "clase": "INTERNAL",
+      "duracion_ms": 0.072,
+      "estado": "UNSET",
+      "atributos": {
+        "rag_sin.validation.afirmaciones_aceptadas": 1,
+        "rag_sin.validation.afirmaciones_recibidas": 1,
+        "rag_sin.validation.citas_rechazadas": 0,
+        "rag_sin.validation.citas_reemplazadas": 1,
+        "rag_sin.validation.citas_validadas": 1,
+        "rag_sin.validation.estado": "completa",
+        "rag_sin.validation.salida_invalida_abstencion": false
+      }
+    },
+    {
+      "id": "s09",
+      "padre": null,
+      "traza": "auditoria",
+      "nombre": "chat claude-haiku-5-5",
+      "clase": "CLIENT",
+      "duracion_ms": 0.22,
+      "estado": "UNSET",
+      "atributos": {
+        "gen_ai.operation.name": "chat",
+        "gen_ai.output.type": "json",
+        "gen_ai.provider.name": "fake",
+        "gen_ai.request.model": "claude-haiku-5-5",
+        "gen_ai.response.finish_reasons": [
+          "stop"
+        ],
+        "gen_ai.response.model": "claude-haiku-5-5",
+        "gen_ai.usage.input_tokens": 900,
+        "gen_ai.usage.output_tokens": 120,
+        "rag_sin.call.etapa": "auditoria",
+        "rag_sin.provider.adapter": "fake"
+      }
+    }
+  ]
+}

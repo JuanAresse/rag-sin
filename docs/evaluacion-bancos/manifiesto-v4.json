@@ -1,0 +1,77 @@
+{
+  "formato": 4,
+  "nombre": "v4 (holdout ciego publicado como benchmark abierto tras la corrida única)",
+  "revision_corpus": "ac805991428a8465c33be95f",
+  "fecha_congelacion": "2026-12-22",
+  "fecha_congelacion_utc": "2026-12-22T00:29:20Z",
+  "fecha_publicacion": "2026-12-22",
+  "fecha_publicacion_utc": "2026-12-22T01:35:19.491671+00:00",
+  "sha256_banco": "7008a43d1911663cb62c5d3a7dbd3c0268ebee31c084ed9309cd6860fb134346",
+  "sha256_banco_bytes": "96d7778f42547292206049cd51f130ecd188497f1a32369ae422d79315db6861",
+  "normalizacion": "SHA-256 del JSON UTF-8 con saltos CRLF normalizados a LF; el SHA-256 de bytes crudos se incluye aparte.",
+  "n": 60,
+  "conteos": {
+    "total": 60,
+    "respondibles": 30,
+    "insuficiencias": 20,
+    "fuera_de_alcance": 10
+  },
+  "estratos": {
+    "por_categoria_resultado": {
+      "decreto|evidencia_insuficiente": 4,
+      "decreto|respuesta_con_evidencia": 6,
+      "dictamen|evidencia_insuficiente": 4,
+      "dictamen|respuesta_con_evidencia": 6,
+      "disposición|evidencia_insuficiente": 4,
+      "disposición|respuesta_con_evidencia": 6,
+      "fuera_de_alcance|fuera_de_alcance": 10,
+      "ley|evidencia_insuficiente": 4,
+      "ley|respuesta_con_evidencia": 6,
+      "resolución|evidencia_insuficiente": 4,
+      "resolución|respuesta_con_evidencia": 6
+    },
+    "por_habilidad": {
+      "acto de designación ausente": 1,
+      "actuación posterior ausente": 3,
+      "cifras tabulares cotejadas": 3,
+      "comparación entre normas": 3,
+      "contenido no transcrito": 1,
+      "dato no consignado": 1,
+      "dato no cotejado": 2,
+      "ejecución efectiva ausente": 10,
+      "fuera_de_alcance": 10,
+      "identificación exacta": 19,
+      "insuficiencia": 20,
+      "paráfrasis": 12,
+      "referencia entre normas/artículos": 12,
+      "reglamentación ausente": 1,
+      "remisión normativa sin texto": 1,
+      "temporalidad/versión": 7
+    }
+  },
+  "sha256_instantanea": "38c17c495fb5c94ac9c5fd6d892c35ac0b4707e351574e595b38476e365a6472",
+  "semilla_seleccion": 20261221,
+  "metodo": "Anotación documental contra la instantánea documental cerrada y los registros de celdas cotejadas, sin ejecutar recuperación ni generación durante la redacción. Páginas libres (no usadas en bancos previos) ordenadas por familia con semilla 20261221; preguntas, contenidos mínimos, faltantes y anclas redactados a partir de la transcripción o de celdas verificadas. El banco se congeló antes de la corrida única, vivió fuera de repositorios públicos hasta después de esa corrida y se publica ahora como benchmark abierto.",
+  "verificacion": {
+    "comando": "python -X utf8 scripts/verificar_bancos_evaluacion_sin.py --version 4 --banco docs/evaluacion-bancos/banco-final-v4.json",
+    "resultado": "ok",
+    "salida": "Banco holdout v4 verificado: 60 casos (30 respondibles, 20 insuficiencias, 10 fuera de alcance). Huella SHA-256 verificada: 7008a43d1911663cb62c5d3a7dbd3c0268ebee31c084ed9309cd6860fb134346"
+  },
+  "pre_registro": {
+    "commit_configuracion": "50d047196eb3b15249a8c3b7aa8d40b68311c2e3",
+    "commit_corrida": "387291c1a1c83b8566724604e318bed393374a01",
+    "archivos": [
+      "docs/evaluacion-bancos/preregistro-v4.json",
+      "docs/evaluacion-bancos/preregistro-v4.md"
+    ],
+    "banco_sha256": "7008a43d1911663cb62c5d3a7dbd3c0268ebee31c084ed9309cd6860fb134346"
+  },
+  "corrida": {
+    "fecha_utc": "2026-12-22T00:49:10.321728+00:00",
+    "commit": "387291c1a1c83b8566724604e318bed393374a01",
+    "degradada": true,
+    "json": "docs/datos/evaluacion-final-v4-sin.json",
+    "informe": "docs/evaluacion-final-v4-sin.md"
+  },
+  "uso": "Benchmark abierto de evaluación y regresión. No es un holdout ciego reutilizable: publicar sus casos y resultados invalida su uso como holdout; cualquier mejora futura del sistema necesita casos nuevos no vistos con su propio pre-registro y corrida única."
+}

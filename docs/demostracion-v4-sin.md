@@ -1,0 +1,33 @@
+# Guion del video v4 (2 minutos)
+
+> **Estado: guion listo; grabación y edición pendientes (paso humano del owner).** El video existente [`demo-sin.webm`](demo-sin.webm) con su miniatura [`demo-poster.png`](demo-poster.png) **sigue siendo la demo de producto v3** (seis casos en la aplicación local). Este guion actualiza el recorrido a los resultados reales de la v4 y se puede grabar cuando el owner lo apruebe. Duración objetivo: **2:00**; subtítulos en español (y opcionalmente en inglés); pensado para verse sin sonido.
+
+## Ficha rápida
+
+- **Objetivo:** que un reclutador o entrevistador entienda en dos minutos qué es rag-sin, cómo se midió en v4 sin autoengaño y cuáles son sus límites reales.
+- **Números en pantalla (todos de los JSON publicados):** holdout ciego 53/60 = 88,3 % (IC 95 % 77,8 %–94,2 %), degradado (2 errores del juez); confirmación limpia 132/140 = 94,3 % (IC 95 % 89,1 %–97,1 %), degradada (2 errores del juez); tool-use MCP 22/26 = 84,6 % en ambos modelos; calibración humana **pendiente (#23)**.
+- **Materiales:** aplicación local (`docker compose up --build -d`, `http://localhost:8080`), [informe v4 consolidado](evaluacion-final-v4-sin.md), [página estática](../site/index.html) o `site/index.html`, tabla de la [evaluación MCP](evaluacion-mcp-sin.md) y captura de la [traza OTel](traza-ejemplo-v4-sin.png).
+- **Cuidado al grabar:** no mostrar claves, `.env` ni rutas personales; si se graba sin `OPENCODE_API_KEY` y se usa `SIN_PROVIDER=fake`, aclararlo en pantalla («demo con proveedor falso»). Para respuestas reales, exportar la clave en el entorno sin mostrarla.
+
+## Guion por bloques
+
+| Tiempo | Bloque | Voz en off (ES) | En pantalla |
+| --- | --- | --- | --- |
+| 0:00–0:12 | Problema | «Un RAG sobre normativa no sirve si aprueba su propio examen: banco ajustado y expuesto, el mismo modelo que responde juzgando, y una corrida final degradada.» | Título «rag-sin v4» y tres rótulos: banco expuesto · auto-juicio · corrida degradada (v3). |
+| 0:12–0:22 | Qué es | «rag-sin responde sobre 61 PDFs y 4.961 pasajes de normativa de Santa Fe con citas verificables a la página física del PDF, o se abstiene. También se usa como servidor MCP y emite trazas OpenTelemetry.» | Arquitectura en una línea (Mermaid del README) o pantalla de inventario con los 61 documentos. |
+| 0:22–0:36 | Caso 1: acierto | «Pregunta por el Juzgado de Circuito Nº 38: responde con la Ley 14.500 y el texto ordenado de la Ley 10.160, con la cita al artículo y página, y el pasaje expandido.» | Consulta en la app; respuesta con dos citas y pasaje citado (Ley 14.500, art. 1, pág. 1: transformación en Juzgado de Distrito con sede en Gobernador Crespo). |
+| 0:36–0:50 | Caso 2: abstención y límite | «Le pido la ejecución efectiva del presupuesto 2025: no está en el corpus y se abstiene. En el holdout, el juez la calificó parcial porque el texto del faltante agregaba una atribución sin respaldo: 17 de 20 insuficiencias quedaron correctas.» | Pregunta del caso `v4-31` del holdout (banco ya abierto) y respuesta de abstención; rótulo «juez: parcial → cuenta como no correcta». |
+| 0:50–1:05 | Caso 3: falla recuperada | «En la evaluación MCP, Claude pidió un id inexistente, recibió un error accionable, buscó de nuevo y respondió bien: recuperó 3 de 3 errores, contra 1 de 3 de DeepSeek.» | Trayectoria `mcp-24` (o resumen de la tabla por categoría de `evaluacion-mcp-sin.md`): error de herramienta → búsqueda → respuesta. |
+| 1:05–1:20 | Cómo se mide: holdout | «En v4 congelé un holdout ciego de 60 casos con pre-registro y una sola corrida. Un juez de otra familia, Claude Haiku, auditó con rúbrica propia. Resultado: 53 de 60, 88,3 %, con IC 77,8 a 94,2. Quedó degradado por dos fallos finales del juez, que cuentan en N.» | Tabla del holdout: 53/60 = 88,3 % (77,8 %–94,2 %); respondibles 26/30 = 86,7 %; top-5 28/30 = 93,3 %; insuficiencias 17/20 = 85,0 %; fuera de alcance 10/10 = 100 %; badge «degradada (errores=2)». |
+| 1:20–1:33 | Cómo se mide: corrida limpia | «Sobre el banco de desarrollo expuesto, la confirmación dio 132 de 140, 94,3 %, pero también degradada: dos errores finales del juez, cero fallos de generación y de transporte. Es una brecha frente al holdout ciego y la muestro tal cual.» | Tabla comparativa: primera limpia 119/140 = 85,0 % (16 errores) vs confirmación 132/140 = 94,3 % (2 errores); 300/300 llamadas con uso y costo; USD 0,3156; p50/p95 7,2/44,0 s. |
+| 1:33–1:42 | Tool-use MCP y calibración | «En tool-use MCP, 26 tareas y dos modelos: ambos 22 de 26 de éxito. La calibración humana del juez está pendiente: el paquete de 40 respuestas ciegas está listo y no publico acuerdo ni kappa hasta que exista.» | Tabla MCP: éxito 22/26 = 84,6 % en ambos; selección 23/26 = 88,5 % vs 22/26 = 84,6 %; costo combinado USD 0,0532 / 0,0329. Rótulo «calibración humana: pendiente (#23)». |
+| 1:42–1:52 | Decisión y trade-off | «Elegí holdout pre-registrado y juez de otra familia antes que reintentar hasta que salga lindo. Lo pagué en latencia p95 de 42 a 44 segundos, en costo y en publicar dos corridas degradadas.» | Tres bullets: pre-registro + corrida única · juez independiente con reintentos acotados · errores contados en N. |
+| 1:52–2:00 | Límites y cierre | «Sesenta casos no son concluyentes, el banco ya es abierto y las reglas son de este corpus. La v4 está en el repo: informes, bancos, traza y página generada desde los JSON.» | Rótulos: N = 60 · banco abierto · 61 PDFs · calibración humana pendiente (#23) · `rag-sin` v4.0.0 (notas preparadas). Cierre con URL del repo. |
+
+## Notas de producción
+
+- **Subtítulos:** incrustar la voz en off en español; opcionalmente una segunda pista o versión con subtítulos en inglés.
+- **Ritmo:** los números deben quedar al menos 3 segundos en pantalla; no llenar la pantalla de tablas ilegibles (usar solo las filas indicadas).
+- **Casos:** el caso 1 y el 3 salen de trayectorias reales publicadas (`mcp-01` y `mcp-24`); el caso 2 sale del holdout v4 ya publicado (`v4-31`). Si se prefiere mostrar la app local en los tres casos, usar las preguntas de desarrollo del [informe de respuestas](evaluacion-respuestas-sin.md) y aclarar que son ejemplos de producto, no del holdout.
+- **Trazas:** si se incluye la traza OTel, mostrar [`traza-ejemplo-v4-sin.png`](traza-ejemplo-v4-sin.png) (generada con proveedor falso y sin contenido sensible) o `docker compose --profile observability up -d` + `python -X utf8 scripts/traza_ejemplo_sin.py --otlp-endpoint http://127.0.0.1:4318`.
+- **Cierre:** al publicar el video, actualizar el README EN/ES para enlazarlo como «Video v4 (2 min)»; el enlace actual `docs/demo-sin.webm` corresponde a la demo de producto v3.

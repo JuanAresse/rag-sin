@@ -1,0 +1,6 @@
+{
+  "error": {
+    "message": "Upstream provider unavailable",
+    "type": "bad_gateway"
+  }
+}

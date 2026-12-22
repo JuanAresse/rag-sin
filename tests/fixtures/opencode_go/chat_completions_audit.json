@@ -1,0 +1,29 @@
+{
+  "id": "chatcmpl-fixture-audit",
+  "object": "chat.completion",
+  "created": 1766361660,
+  "model": "claude-haiku-5-5",
+  "choices": [
+    {
+      "index": 0,
+      "finish_reason": "stop",
+      "message": {
+        "role": "assistant",
+        "content": "{\"correccion\": \"parcial\", \"faltante_correcto\": true, \"falsa_abstencion\": false, \"afirmaciones\": [{\"respaldo\": \"exacto\", \"citas\": [\"exacta\"], \"error_temporal\": false, \"error_cifra\": false, \"motivo\": \"La cita respalda la afirmación.\"}], \"motivo\": \"Falta acreditar el horario.\"}"
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 900,
+    "completion_tokens": 120,
+    "total_tokens": 1020,
+    "opencode": {
+      "billing_source": "go",
+      "list_cost": 0.000123,
+      "allowance": "go",
+      "prompt_tokens": 900,
+      "completion_tokens": 120,
+      "total_tokens": 1020
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "banco": "banco-mcp-v1.json",
+  "version": "mcp-v1",
+  "fecha_utc": "2026-12-22T01:26:47Z",
+  "sha256": "a9d64b1d41a5133f159f9dc7a876075acd5a52c1bb7ba690480453c67a99da51",
+  "n": 26,
+  "categorias": {
+    "busqueda_filtrada": 6,
+    "obtener_pasaje": 5,
+    "responder_con_citas": 5,
+    "insuficiencia": 4,
+    "fuera_de_alcance": 3,
+    "recuperacion_error": 3
+  },
+  "herramientas": [
+    "buscar_normativa",
+    "obtener_pasaje",
+    "responder_con_citas"
+  ],
+  "estado": "privado_antes_de_corrida",
+  "metodo": "Redactado contra el índice sin_portafolio_recuperacion (revisión sin_judicial_fc6504b8a67a5cc9311bce2c) y verificado antes de la corrida con herramientas MCP reales sin modelo (buscar_normativa, obtener_pasaje y ruteo de responder_con_citas con proveedor fake). No se consultó el holdout v4.",
+  "verificacion_previa": {
+    "fecha_utc": "2026-12-22T01:28:14Z",
+    "total": 26,
+    "ok": 26,
+    "fallos": [],
+    "sin_modelo": true,
+    "metodo": "Llamadas directas a las herramientas MCP reales por stdio con SIN_PROVIDER=fake y SIN_HYBRID_SEARCH=1 sobre el índice sin_portafolio_recuperacion: buscar_normativa con filtros para busqueda_filtrada; obtener_pasaje por id para obtener_pasaje; buscar_normativa top-5 y responder_con_citas con proveedor fake (sin generación real) para responder_con_citas e insuficiencia; responder_con_citas fake para fuera_de_alcance; obtener_pasaje inexistente y buscar_normativa con filtro tipo inválido para recuperacion_error.",
+    "por_categoria": {
+      "busqueda_filtrada": 6,
+      "obtener_pasaje": 5,
+      "responder_con_citas": 5,
+      "insuficiencia": 4,
+      "fuera_de_alcance": 3,
+      "recuperacion_error": 3
+    }
+  }
+}

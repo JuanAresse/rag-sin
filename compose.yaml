@@ -27,7 +27,27 @@ services:
       SIN_QDRANT_URL: http://qdrant:6333
       SIN_INDEX_ALIAS: sin_judicial_fc6504b8a67a5cc9311bce2c
       SIN_HYBRID_SEARCH: "1"
+      SIN_PROVIDER: ${SIN_PROVIDER:-}
+      OPENCODE_API_KEY: ${OPENCODE_API_KEY:-}
+      OPENCODE_GO_BASE_URL: ${OPENCODE_GO_BASE_URL:-}
+      SIN_OPENCODE_SESSION: ${SIN_OPENCODE_SESSION:-}
       DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      SIN_GENERATION_MODEL: ${SIN_GENERATION_MODEL:-}
+      SIN_JUDGE_MODEL: ${SIN_JUDGE_MODEL:-}
+      SIN_MODEL_RATES: ${SIN_MODEL_RATES:-}
+      SIN_BUDGET_MAX_CALLS: ${SIN_BUDGET_MAX_CALLS:-}
+      SIN_BUDGET_MAX_TOKENS: ${SIN_BUDGET_MAX_TOKENS:-}
+      SIN_BUDGET_MAX_USD: ${SIN_BUDGET_MAX_USD:-}
+      SIN_BUDGET_MAX_SECONDS: ${SIN_BUDGET_MAX_SECONDS:-}
+      SIN_FAKE_FIXTURES: ${SIN_FAKE_FIXTURES:-}
+      SIN_OTEL_ENABLED: ${SIN_OTEL_ENABLED:-}
+      SIN_OTEL_CAPTURE_CONTENT: ${SIN_OTEL_CAPTURE_CONTENT:-}
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
+      OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: ${OTEL_EXPORTER_OTLP_TRACES_ENDPOINT:-}
+      OTEL_EXPORTER_OTLP_PROTOCOL: ${OTEL_EXPORTER_OTLP_PROTOCOL:-}
+      OTEL_EXPORTER_OTLP_HEADERS: ${OTEL_EXPORTER_OTLP_HEADERS:-}
+      OTEL_SERVICE_NAME: ${OTEL_SERVICE_NAME:-}
+      SIN_SERVICE_VERSION: ${SIN_SERVICE_VERSION:-${SIN_EVAL_COMMIT:-}}
     volumes:
       - model-cache:/app/.data/fastembed
     depends_on:
@@ -54,12 +74,38 @@ services:
     profiles: ["eval"]
     working_dir: /repo
     user: "${SIN_EVAL_UID:-0}:${SIN_EVAL_GID:-0}"
+    entrypoint: ["python", "-X", "utf8", "scripts/eval_sin.py", "run-compose"]
     environment:
       SIN_QDRANT_URL: http://qdrant:6333
+      SIN_PROVIDER: ${SIN_PROVIDER:-}
+      OPENCODE_API_KEY: ${OPENCODE_API_KEY:-}
+      OPENCODE_GO_BASE_URL: ${OPENCODE_GO_BASE_URL:-}
+      SIN_OPENCODE_SESSION: ${SIN_OPENCODE_SESSION:-}
       DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      SIN_GENERATION_MODEL: ${SIN_GENERATION_MODEL:-}
+      SIN_JUDGE_MODEL: ${SIN_JUDGE_MODEL:-}
+      SIN_MODEL_RATES: ${SIN_MODEL_RATES:-}
+      SIN_BUDGET_MAX_CALLS: ${SIN_BUDGET_MAX_CALLS:-}
+      SIN_BUDGET_MAX_TOKENS: ${SIN_BUDGET_MAX_TOKENS:-}
+      SIN_BUDGET_MAX_USD: ${SIN_BUDGET_MAX_USD:-}
+      SIN_BUDGET_MAX_SECONDS: ${SIN_BUDGET_MAX_SECONDS:-}
+      SIN_FAKE_FIXTURES: ${SIN_FAKE_FIXTURES:-}
       SIN_EVAL_COMMIT: ${SIN_EVAL_COMMIT:-}
+      SIN_EVAL_MODE: ${SIN_EVAL_MODE:-}
+      SIN_EVAL_ARGS: ${SIN_EVAL_ARGS:-}
+      SIN_EVAL_OUTPUT: ${SIN_EVAL_OUTPUT:-}
+      SIN_EVAL_BANCO: ${SIN_EVAL_BANCO:-}
+      SIN_EVAL_PREREGISTRO: ${SIN_EVAL_PREREGISTRO:-}
+      SIN_OTEL_ENABLED: ${SIN_OTEL_ENABLED:-}
+      SIN_OTEL_CAPTURE_CONTENT: ${SIN_OTEL_CAPTURE_CONTENT:-}
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
+      OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: ${OTEL_EXPORTER_OTLP_TRACES_ENDPOINT:-}
+      OTEL_EXPORTER_OTLP_PROTOCOL: ${OTEL_EXPORTER_OTLP_PROTOCOL:-}
+      OTEL_EXPORTER_OTLP_HEADERS: ${OTEL_EXPORTER_OTLP_HEADERS:-}
+      OTEL_SERVICE_NAME: ${OTEL_SERVICE_NAME:-}
+      SIN_SERVICE_VERSION: ${SIN_SERVICE_VERSION:-}
     volumes:
-      - .:/repo
+      - ./:/repo:ro
       - model-cache:/repo/.data/fastembed
       - ./.data/cierre-sin:/eval-out
     depends_on:
@@ -67,20 +113,24 @@ services:
         condition: service_healthy
       index:
         condition: service_completed_successfully
-    command:
-      - python
-      - -X
-      - utf8
-      - scripts/evaluar_respuestas_sin.py
-      - --final
-      - --version-banco
-      - "3"
-      - --url
-      - http://qdrant:6333
-      - --workers
-      - "8"
-      - --output
-      - /eval-out/evaluacion-final-v3.json
+  jaeger:
+    image: jaegertracing/all-in-one:1.65.0@sha256:12fa17a231abded2c3b5b715bd252a043678495c588cbe772173991fbdcdf7c8
+    profiles: ["observability"]
+    environment:
+      COLLECTOR_OTLP_ENABLED: "true"
+    ports:
+      - "127.0.0.1:16686:16686"
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.121.0@sha256:789689988e379c58ac12b07718dbcf4b23c2214bd804173c1c77af346d381c15
+    profiles: ["observability"]
+    command: ["--config=/etc/otelcol-contrib/config.yaml"]
+    volumes:
+      - ./deploy/otel-collector.yaml:/etc/otelcol-contrib/config.yaml:ro
+    ports:
+      - "127.0.0.1:4317:4317"
+      - "127.0.0.1:4318:4318"
+    depends_on:
+      - jaeger
 volumes:
   qdrant-data:
   model-cache:

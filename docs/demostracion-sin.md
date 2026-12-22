@@ -1,5 +1,7 @@
 # Demostración del asistente
 
+> **Video de producto v3 (vigente como demo del producto).** El guion actualizado de 2 minutos con los resultados reales de la v4 está en [`demostracion-v4-sin.md`](demostracion-v4-sin.md); su grabación y edición son un paso humano del owner. Este documento conserva el guion del video grabado en `demo-sin.webm`.
+
 La [grabación de la demostración](demo-sin.webm) dura aproximadamente dos minutos y recorre la aplicación local con seis casos reales, con leyendas en pantalla y un ritmo pausado. Su miniatura es [demo-poster.png](demo-poster.png).
 
 1. **Inventario del corpus.** Consulta de documentos disponibles: 61 PDF verificados con enlace al original y páginas procesadas.
