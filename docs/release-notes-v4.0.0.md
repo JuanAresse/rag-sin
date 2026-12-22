@@ -1,6 +1,6 @@
 # Notas de release v4.0.0 — rag-sin
 
-**Estado: release v4.0.0 publicada** (aprobación del owner, 22/12/2026). El tag `v4.0.0` y la release de GitHub fueron creados sobre `main` (`6241e03`); la página estática y la demo pública siguen sin activar. El paquete MCP ya se publicó el 22/12/2026 con el tag `mcp-v0.1.0`: PyPI `rag-sin` y `rag-sin-mcp` 0.1.0, imagen pública `ghcr.io/juanaresse/rag-sin-mcp:0.1.0`, MCP Registry oficial `io.github.JuanAresse/rag-sin-mcp` 0.1.0 y ficha reclamada en Glama. Fecha de preparación: 2026-12-22.
+**Estado: release v4.0.0 publicada** (aprobación del owner, 22/12/2026). El tag `v4.0.0` y la release de GitHub fueron creados sobre `main` (`6241e03`); la página estática y la demo pública siguen sin activar. El paquete MCP ya se publicó el 22/12/2026 con el tag `mcp-v0.1.0`: PyPI `rag-sin` y `rag-sin-mcp` 0.1.0, imagen pública `ghcr.io/juanaresse/rag-sin-mcp:0.1.0`, MCP Registry oficial `io.github.JuanAresse/rag-sin-mcp` 0.1.0 y ficha reclamada en Glama. Fecha de publicación: 2026-12-22.
 
 Esta release cierra la Fase B del workstream P1: convierte el RAG del SIN en un sistema evaluado sin autoengaño, observable y operable por agentes, sin agregar features de producto ni cambiar el corpus. El código y los reportes son los de `feat/rag-sin-v4`; la **calibración #23** la completó un **agente externo con modelo OpenAI** (no una persona): acuerdo crudo 33/39 = 84,6 %, κ de Cohen 0,110, 6 desacuerdos adjudicados (0 pendientes). Es acuerdo juez–agente externo, **no calibración humana**; el κ bajo indica acuerdo cerca del azar.
 
@@ -78,7 +78,7 @@ Todas las cifras provienen de los JSON publicados en `docs/datos/` y de las tabl
 ### No incluido / pendiente
 
 - **Calibración humana real:** no se realizó. El #23 se completó con un **agente externo con modelo OpenAI** (no una persona): acuerdo crudo 33/39 = 84,6 %, κ de Cohen 0,110, 6 desacuerdos adjudicados (0 pendientes). No es calibración humana y el κ bajo no valida al juez contra un estándar humano.
-- **Publicación:** tag/release `v4.0.0` de GitHub, activación de la página o de la demo pública y publicación del write-up requieren aprobación del owner. El paquete `rag-sin-mcp` ya está publicado (PyPI, GHCR, MCP Registry oficial y Glama; PRs de listado en Cline Marketplace y awesome-mcp-servers en revisión).
+- **Publicación:** el tag y la release `v4.0.0` ya están publicados (22/12/2026); la activación de la página o de la demo pública y la publicación del write-up requieren aprobación del owner. El paquete `rag-sin-mcp` ya está publicado (PyPI, GHCR, MCP Registry oficial y Glama; PRs de listado en Cline Marketplace y awesome-mcp-servers en revisión).
 - **Video v4:** el guion de 2 minutos está actualizado; la grabación y edición son paso humano del owner. El video existente `docs/demo-sin.webm` sigue siendo la demo de producto v3.
 - **Limitaciones de proceso de la Fase B:** el checkpoint humano de #19 no tuvo firma separada (redacción agéntica bajo aprobación del owner «dale») y el arranque en frío <10 min de `docker compose up` no se volvió a medir en la Fase B; el CI existente verifica el smoke de inventario de 61 documentos. Quedan documentados como pendientes explícitos.
 
