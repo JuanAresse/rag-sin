@@ -20,6 +20,10 @@ jobs:
       - run: docker compose config --quiet
       - run: docker compose --profile eval config --quiet
       - run: docker compose --profile observability config --quiet
+      - run: docker compose -f compose.yaml -f compose.public.yaml config --quiet
+      - name: Verify public overlay bindings and demo settings
+        run: |
+          docker compose -f compose.yaml -f compose.public.yaml config --format json | python -c "import json,sys; s=json.load(sys.stdin)['services']; assert set(s) == {'qdrant','index','api','web'}; ports=s['web']['ports']; assert len(ports) == 1 and ports[0]['host_ip'] == '0.0.0.0' and ports[0]['published'] == '8080'; assert not any(service.get('ports') for name,service in s.items() if name != 'web'); assert s['api']['environment']['SIN_DEMO_MODE'] == 'readonly'; assert s['web']['read_only'] is True"
       - name: Help target lists documented commands
         run: make help
       - name: Offline evaluation reproduction and static page check
