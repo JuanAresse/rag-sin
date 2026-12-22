@@ -276,8 +276,8 @@ El paquete HITL real está en [`docs/calibracion-humana-v4/`](calibracion-humana
 
 | Métrica de calibración juez–evaluador externo | Valor |
 | --- | --- |
-| Respuestas calificadas por el evaluador (N) | 40 |
-| Pares evaluador–juez | 39 (sin veredicto del juez: 1) |
+| Respuestas calificadas por el evaluador externo (N) | 40 |
+| Pares evaluador externo–juez | 39 (sin veredicto del juez: 1) |
 | Acuerdo crudo | 84,6 % (33/39) |
 | IC 95 % de Wilson del acuerdo crudo | 70,3 %–92,8 % |
 | κ de Cohen (3 clases, no ponderado) | 0,110 |

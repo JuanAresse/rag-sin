@@ -1102,17 +1102,22 @@ def _seccion_calibracion(
     coincidencias = resumen.get("acuerdo_crudo_coincidencias")
     desacuerdos = calibracion.get("desacuerdos") if isinstance(calibracion, Mapping) else None
     n_desacuerdos = len(desacuerdos) if isinstance(desacuerdos, list) else 0
+    tipo = _evaluador_tipo_calibracion(calibracion)
+    etiqueta_evaluador = "evaluador externo" if tipo == "agente_externo" else (
+        "evaluador humano" if tipo == "persona" else "evaluador"
+    )
     filas = [
-        "| Métrica de calibración juez–evaluador externo | Valor |",
+        f"| Métrica de calibración juez–{etiqueta_evaluador} | Valor |",
         "| --- | --- |",
-        f"| Respuestas calificadas por el evaluador (N) | {n} |",
-        f"| Pares evaluador–juez | {pares} (sin veredicto del juez: {resumen.get('sin_juicio_juez')}) |",
+        f"| Respuestas calificadas por el {etiqueta_evaluador} (N) | {n} |",
+        f"| Pares {etiqueta_evaluador}–juez | {pares} (sin veredicto del juez: {resumen.get('sin_juicio_juez')}) |",
         f"| Acuerdo crudo | {_pct(resumen.get('acuerdo_crudo'))} ({coincidencias}/{pares}) |",
         f"| IC 95 % de Wilson del acuerdo crudo | {_itv_calibracion(resumen)} |",
         f"| κ de Cohen (3 clases, no ponderado) | {_kappa_texto(resumen)} |",
         f"| Acuerdo esperado por azar (pe) | {_pct(resumen.get('esperado_por_azar'))} |",
     ]
-    for nombre, clave in (("Evaluador externo", "humano_correcta"), ("Juez", "juez_correcta")):
+    nombre_evaluador = etiqueta_evaluador.capitalize()
+    for nombre, clave in ((nombre_evaluador, "humano_correcta"), ("Juez", "juez_correcta")):
         dato = resumen.get(clave)
         if isinstance(dato, Mapping):
             filas.append(f"| Tasa de «correcta» — {nombre} | {_prop_corta(dato)} |")
@@ -1128,8 +1133,7 @@ def _seccion_calibracion(
     filas.append(f"| Desacuerdos | {n_desacuerdos} |")
     adjudicacion = calibracion.get("adjudicacion") if isinstance(calibracion, Mapping) else None
     if isinstance(adjudicacion, Mapping):
-        pendientes = adjudicacion.get("pendientes")
-        n_pendientes = len(pendientes) if isinstance(pendientes, list) else 0
+        n_pendientes = _pendientes_calibracion(calibracion)
         resumen_adj = adjudicacion.get("resumen_adjudicado")
         extra = ""
         if isinstance(resumen_adj, Mapping):
