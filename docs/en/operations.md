@@ -32,7 +32,7 @@ Named volumes preserve Qdrant storage, the preparation cache and the MiniLM mode
 
 - **OpenCode Go** sends `Authorization: Bearer`, `Content-Type: application/json`, its own `User-Agent` and `x-opencode-session`; it stores raw `usage.opencode` and uses numeric `list_cost` as USD cost. It does not send `thinking`. If a model rejects `response_format` with HTTP 400/422, it retries once without that field and records `ajuste: "sin_response_format"`. It does not implement Go's Anthropic endpoint (`/anthropic/v1`): a model requiring it returns the recorded HTTP error with no silent fallback; per the contract verification on 2026-12-21, `deepseek-v4.1-flash`, `claude-haiku-5-5` and `gpt-5.6-luna` work through the OpenAI-compatible endpoint.
 - **DeepSeek direct** keeps the legacy contract (`deepseek-flash`, disabled `thinking`, JSON `response_format`).
-- **Fake** is deterministic and keyless/networkless with configurable generation and audit fixtures; it is the keyless default for API, evaluator, tests and CI. As of 2026-12-21 no `.env.local` or OpenCode key is available in this environment, so real runs remain pending that key.
+- **Fake** is deterministic and keyless/networkless with configurable generation and audit fixtures; it is the keyless default for API, evaluator, tests and CI. Real runs use `OPENCODE_API_KEY` exported to the process environment from the hub's `.env.local` (never printed, passed on a visible command line or versioned); if the key is missing, real runs remain pending that key.
 
 ### Independent semantic judge
 
@@ -91,13 +91,19 @@ python -X utf8 scripts/verificar_bancos_evaluacion_sin.py --version 4 --banco .d
 python -X utf8 scripts/evaluar_respuestas_sin.py --holdout-v4 .data/holdout-sintetico/banco-v4.json --preregistro .data/holdout-sintetico/preregistro-v4.json --output .data/cierre-sin/holdout-v4-dry-run.json
 ```
 
-- **Clean profile** over the exposed dev/regression bank (80 historical regressions + 40 v2 answerables + 20 v3 insufficiencies via `final_bank(3)`, labelled `dev`, `regresion`, `dev (insuficiencia)`):
+- **Clean profile** over the exposed dev/regression bank (80 historical regressions + 40 v2 answerables + 20 v3 insufficiencies via `final_bank(3)`, labelled `dev`, `regresion`, `dev (insuficiencia)`). It requires a clean Git tree at the recorded commit; `--workers` defaults to 2 and is capped at 2; no resume (existing output aborts); no retries (`reintentos_juez = 0`); one HTTP client per task for real providers. Valid only with 0 errors, 0 provider failures, at least one call and 100 % of calls with non-empty usage and cost; otherwise `degradada: true` with `motivos_degradada` (a fake dry run is degraded because the fake provider reports no usage or cost). No pre-registration is used. With the local index at `.data/cierre-sin/qdrant-final` and the FastEmbed cache at `.data/fastembed` (a worktree may link `.data` to the shared directory; `.data` is Git-ignored), the reproducible command is:
 
 ```powershell
 $env:SIN_PROVIDER = 'opencode_go'
-python -X utf8 scripts/evaluar_respuestas_sin.py --perfil limpio --output .data/cierre-sin/corrida-limpia-v4.json
+$env:SIN_GENERATION_MODEL = 'deepseek-v4.1-flash'
+$env:SIN_JUDGE_MODEL = 'claude-haiku-5-5'
+$env:SIN_OPENCODE_SESSION = 'rag-sin-clean-v4-20261221'  # stable per-run id
+$env:HF_HUB_OFFLINE = '1'
+$env:SIN_BUDGET_MAX_USD = '0.6'  # optional per-run safety cap
+# OPENCODE_API_KEY and OPENCODE_GO_BASE_URL exported to the process environment from the hub's .env.local; never printed or versioned
+python -X utf8 scripts/evaluar_respuestas_sin.py --perfil limpio --output .data/cierre-sin/corrida-limpia-v4.json --workers 2
 ```
 
-  Requires a clean Git tree and records the commit; `--workers` defaults to 2 and is capped at 2; no resume (existing output aborts); no retries (`reintentos_juez = 0`); one HTTP client per task for real providers. Valid only with 0 errors, 0 provider failures, at least one call and 100 % of calls with non-empty usage and cost; otherwise `degradada: true` with `motivos_degradada` (a fake dry run is degraded because the fake provider reports no usage or cost). No pre-registration is used.
+  The result and its reading are in the Spanish [v4 clean-profile report](../evaluacion-limpia-v4-sin.md) (ticket #27 will consolidate that content into the final v4 report). If the run ends `degradada`, its figures are not presented as normal conditions and what failed is documented; an allowed second attempt must use a new output file and be documented alongside the first.
 
 - **Outputs and metrics**: every run writes the JSON plus a sibling Markdown report (`<output>.md`) from `rag_sin.reporte.generar_markdown_v4(reporte)`. The JSON carries `resumen` and breakdowns `por_grupo`, `por_categoria`, `por_resultado_esperado`, `por_habilidad`: `primaria` (judge `correcta` over N with 95 % Wilson CI), `secundarias` (`respondibles_completa_y_respaldada`, `recuperacion_top5`, `insuficiencias_correctas`, `fuera_de_alcance_sin_inventar`), `discrepancias_citas` (provenance and index-citation discrepancies; target 0), `tasa_error`, `latencia_api_ms` (p50/p95 over HTTP 200), `tokens.generacion` and `tokens.auditoria` (totals and per-case average), `costo` (`usd`, `completo`, `cota_inferior`), `usage_opencode`, `fallos_proveedor` and `llamadas` usage/cost/attempts. It also lists `errores` per case (`id`, `etapa`, `clase`, `mensaje`), `degradada`, `motivos_degradada`, `completa` and `condiciones`. Generated tables contain no hand-copied numbers.

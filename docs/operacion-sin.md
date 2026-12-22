@@ -32,7 +32,7 @@ La API, el evaluador y los scripts usan la interfaz de `rag_sin.providers` (`Mod
 
 ### Claves y proveedores
 
-`OPENCODE_API_KEY` se toma del entorno del proceso; en el programa, el owner la guarda en `C:\Users\juana\Documents\portafolio-ai\.env.local` (ignorado por Git) o la exporta al entorno, y en Compose se pasa desde el `.env` local. No se imprime, registra ni versiona: el adaptador no la incluye en errores ni en `CallRecord`, y los eventos JSON solo registran proveedor, etapa, modelo, tokens, latencia, resultado y costo. Al 21/12/2026 no hay `.env.local` ni clave disponible: las corridas reales quedan pendientes de clave OpenCode Go y se trabaja con `SIN_PROVIDER=fake`.
+`OPENCODE_API_KEY` se toma del entorno del proceso; en el programa, el owner la guarda en `C:\Users\juana\Documents\portafolio-ai\.env.local` (ignorado por Git) o la exporta al entorno, y en Compose se pasa desde el `.env` local. No se imprime, registra ni versiona: el adaptador no la incluye en errores ni en `CallRecord`, y los eventos JSON solo registran proveedor, etapa, modelo, tokens, latencia, resultado y costo. La corrida real se hace con la clave exportada al proceso desde `.env.local` (nunca por línea de comandos visible ni impresa); si falta la clave, las corridas reales quedan pendientes de clave OpenCode Go y se trabaja con `SIN_PROVIDER=fake`.
 
 - **OpenCode Go (`opencode_go`)** envía `Authorization: Bearer`, `Content-Type: application/json`, `User-Agent` propio y `x-opencode-session`; registra `usage.opencode` crudo y usa su `list_cost` numérico como costo USD. No envía `thinking`. Si un modelo rechaza `response_format` con HTTP 400/422, reintenta una sola vez sin el campo y lo registra con `ajuste: "sin_response_format"`. No implementa el endpoint Anthropic de Go (`/anthropic/v1`): si un modelo lo exigiera, la llamada devuelve el error HTTP registrado y no hay fallback silencioso; según la verificación del contrato al 21/12/2026, `deepseek-v4.1-flash`, `claude-haiku-5-5` y `gpt-5.6-luna` funcionan por el endpoint OpenAI-compatible.
 - **DeepSeek directo (`deepseek`)** conserva el legado: `https://api.deepseek.com/chat/completions`, `deepseek-flash`, `thinking` deshabilitado y `response_format` JSON.
@@ -75,7 +75,7 @@ Con Docker, Python y el proveedor configurado en el entorno o `.env` (`DEEPSEEK_
 python -X utf8 scripts/evaluar_final_compose_sin.py
 ```
 
-El lanzador exige un árbol Git limpio, construye la imagen, inicia Qdrant y la tarea de inicialización del índice si hace falta, ejecuta el evaluador v3 dentro del perfil `eval` contra la red interna de Compose y deja la salida en `.data/cierre-sin/evaluacion-final-v3.json`. Los bancos y el repositorio se montan en solo lectura de datos para que la corrida use la copia exacta del checkout. Con un proveedor real la evaluación genera respuestas y auditorías que consumen cupo del proveedor; con `SIN_PROVIDER=fake` es un dry-run determinista sin red. El servicio `eval` no se inicia con `docker compose up` normal.
+El lanzador exige un árbol Git limpio, construye la imagen, inicia Qdrant y la tarea de inicialización del índice si hace falta, ejecuta el evaluador v3 dentro del perfil `eval` contra la red interna de Compose y deja la salida en `.data/cierre-sin/evaluacion-final-v3.json`. El servicio `eval` monta el repositorio en solo lectura (`./:/repo:ro`) y escribe únicamente en `/eval-out` (bind a `./.data/cierre-sin`) y en el volumen nombrado `model-cache` montado en `/repo/.data/fastembed`, para que la corrida use la copia exacta del checkout sin modificarla. Con un proveedor real la evaluación genera respuestas y auditorías que consumen cupo del proveedor; con `SIN_PROVIDER=fake` es un dry-run determinista sin red. El servicio `eval` no se inicia con `docker compose up` normal.
 
 ### Reproducción manual heredada
 
@@ -128,13 +128,22 @@ python -X utf8 scripts/evaluar_respuestas_sin.py --holdout-v4 .data/holdout-sint
 
 ### Corrida limpia
 
+Corre el banco dev/regresión expuesto (80 regresiones históricas + 40 respondibles v2 + 20 insuficiencias v3 vía `final_bank(3)`, etiquetados `dev`, `regresion` y `dev (insuficiencia)`), exige árbol Git limpio y commit registrado, `--workers` 1 o 2 (default 2), sin reanudación (si el output existe aborta), sin reintentos (`reintentos_juez = 0`) y con un cliente HTTP por tarea cuando el proveedor es real. Es válida solo con 0 errores, 0 fallos de proveedor, al menos una llamada y 100 % de las llamadas con usage y costo; si no, `degradada: true` con `motivos_degradada`. Un dry-run del perfil limpio con proveedor falso queda degradado porque el proveedor falso no informa usage ni costo. No usa pre-registro.
+
+Con el índice local de `.data/cierre-sin/qdrant-final` y el caché FastEmbed en `.data/fastembed` (en un worktree se puede enlazar `.data` al directorio compartido; `.data` está ignorado por Git), el comando reproducible es:
+
 ```powershell
 $env:SIN_PROVIDER = 'opencode_go'
-# OPENCODE_API_KEY ya exportada en el entorno; nunca se imprime ni se versiona
-python -X utf8 scripts/evaluar_respuestas_sin.py --perfil limpio --output .data/cierre-sin/corrida-limpia-v4.json
+$env:SIN_GENERATION_MODEL = 'deepseek-v4.1-flash'
+$env:SIN_JUDGE_MODEL = 'claude-haiku-5-5'
+$env:SIN_OPENCODE_SESSION = 'rag-sin-clean-v4-20261221'  # identificador estable por corrida
+$env:HF_HUB_OFFLINE = '1'
+$env:SIN_BUDGET_MAX_USD = '0.6'  # tope de seguridad de la corrida; opcional
+# OPENCODE_API_KEY y OPENCODE_GO_BASE_URL exportadas en el entorno desde .env.local del hub; nunca se imprimen ni se versionan
+python -X utf8 scripts/evaluar_respuestas_sin.py --perfil limpio --output .data/cierre-sin/corrida-limpia-v4.json --workers 2
 ```
 
-Corre el banco dev/regresión expuesto (80 regresiones + 40 respondibles v2 + 20 insuficiencias v3 vía `final_bank(3)`, etiquetados `dev`, `regresion` y `dev (insuficiencia)`), exige árbol Git limpio y commit registrado, `--workers` 1 o 2 (default 2), sin reanudación (si el output existe aborta), sin reintentos (`reintentos_juez = 0`) y con un cliente HTTP por tarea cuando el proveedor es real. Es válida solo con 0 errores, 0 fallos de proveedor, al menos una llamada y 100 % de las llamadas con usage y costo; si no, `degradada: true` con `motivos_degradada`. Un dry-run del perfil limpio con proveedor falso queda degradado porque el proveedor falso no informa usage ni costo.
+El resultado y su lectura están en [evaluacion-limpia-v4-sin.md](evaluacion-limpia-v4-sin.md) (el ticket #27 consolidará ese contenido en el informe v4 final). La corrida debe ejecutarse sobre un árbol limpio en el commit registrado; si termina `degradada` no se presentan sus cifras como condiciones normales y se documenta qué falló. Si se hace un segundo intento permitido, debe usar una salida nueva y documentarse junto con el primero.
 
 ### Salidas y métricas
 

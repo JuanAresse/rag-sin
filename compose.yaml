@@ -83,7 +83,7 @@ services:
       SIN_FAKE_FIXTURES: ${SIN_FAKE_FIXTURES:-}
       SIN_EVAL_COMMIT: ${SIN_EVAL_COMMIT:-}
     volumes:
-      - .:/repo
+      - ./:/repo:ro
       - model-cache:/repo/.data/fastembed
       - ./.data/cierre-sin:/eval-out
     depends_on:

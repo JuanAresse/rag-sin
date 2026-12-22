@@ -4,6 +4,10 @@ This is an English summary of the final evaluation. The Spanish documents [evalu
 
 > **Relabeling note (dev/regression):** the v1, v2 and v3 banks are explicitly labeled the **dev/regression open benchmark**, not a blind holdout. Historical reports keep their original results intact. New outputs and reports use the group labels `dev`, `regresion` and `dev (insuficiencia)`; the evaluator keeps the original codes in `casos[].banco` so historical JSON checkpoints can still be resumed. Markdown tables with N, correct count, proportion and 95 % Wilson intervals are generated from JSON by `rag_sin.reporte` without hand-copied numbers.
 
+## v4 clean-profile run (dev/regression)
+
+The Spanish [v4 clean-profile report](../evaluacion-limpia-v4-sin.md) records the real run of the v4 `--perfil limpio` over the exposed dev/regression benchmark (80 historical regressions + 40 v2 answerables + 20 v3 insufficiencies) through OpenCode Go with `deepseek-v4.1-flash` generating and the independent `claude-haiku-5-5` judge auditing. The run ended **degraded** (16 case errors: 5 generations truncated at `max_tokens = 2000` and 11 invalid or misaligned judge outputs), so its figures are documented with 95 % Wilson intervals, API p50/p95 latency, generation/audit tokens, error rate and complete cost from `usage.opencode.list_cost`, but they are **not presented as normal-condition figures**. The document also keeps the degraded v3 run in a separate robustness annex. Ticket #27 will consolidate this content into the final v4 report.
+
 ## What was evaluated
 
 The final configuration uses the physical Qdrant revision `sin_judicial_fc6504b8a67a5cc9311bce2c` (61 PDFs, 1,502 processed pages, 4,961 passages), multilingual MiniLM embeddings run locally with FastEmbed, lexical/dense fusion, structured filters, reranking and multi-stage retrieval with a five-passage budget and up to four logical searches. DeepSeek Flash without reasoning generates answers and also audits their completeness and claim/citation support. Citation provenance and equality with the physical Qdrant record are checked deterministically by the evaluator.

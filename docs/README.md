@@ -31,6 +31,7 @@ Esta guía ordena la documentación vigente del proyecto. El [README principal](
 > **Nota de reetiquetado (dev/regresión):** los bancos v1, v2 y v3 se denominan explícitamente **dev/regresión** (benchmark abierto, no holdout ciego). Los informes históricos v1/v2/v3 enlazados abajo se conservan intactos con sus resultados originales. En las salidas y reportes nuevos los grupos usan las etiquetas `dev`, `regresion` y `dev (insuficiencia)`; el evaluador mantiene los códigos internos de `casos[].banco` para reanudar JSON históricos.
 
 - [Evaluación final v3 (dev/regresión)](evaluacion-final-v3-sin.md): configuración congelada, resultados, costos y límites.
+- [Perfil limpio v4 sobre dev/regresión](evaluacion-limpia-v4-sin.md): corrida real del perfil limpio con OpenCode Go (`deepseek-v4.1-flash` generando, `claude-haiku-5-5` auditando); resultado degradado documentado con honestidad (no se presenta como condiciones normales), tablas con IC de Wilson, latencia, tokens, costo, límites y anexo separado de robustez de la corrida v3 degradada. El ticket #27 consolidará este contenido en el informe v4 final.
 - [Evaluación final v1](evaluacion-final-sin.md) y [evaluación v2](evaluacion-final-v2-sin.md): historial de métricas y fallos (dev/regresión, benchmark abierto).
 - [Bancos de evaluación abiertos](evaluacion-bancos/README.md): distribución, protocolo, manifiestos, reetiquetado dev/regresión y comandos de verificación.
 - [Evaluación de respuestas, citas y abstenciones](evaluacion-respuestas-sin.md).
