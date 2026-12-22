@@ -226,19 +226,33 @@ El stack `docker compose` de este repositorio mantiene Qdrant en la red interna 
 
 Los flags `--transport`, `--host` y `--port` sobrescriben las variables correspondientes.
 
-## Empaquetado con uvx
+## Empaquetado con uvx, PyPI y GHCR
 
-El extra `[mcp]` declara `mcp>=2.3,<3` y `deploy/constraints.txt` fija `mcp==2.4.0`. Desde un checkout limpio, sin publicar en PyPI:
+La publicación se hace desde este repo con dos distribuciones PyPI y una imagen GHCR propia ([ADR 0011](adr/0011-publicacion-paquetes-pypi-ghcr.md)):
+
+- `rag-sin` (proyecto raíz): librería, API y servidor MCP; única fuente de verdad de `rag_sin`.
+- `rag-sin-mcp` (`packages/rag-sin-mcp/`): envoltorio con el script `rag-sin-mcp`, `README.md` con `mcp-name: io.github.JuanAresse/rag-sin-mcp` y dependencias base `rag-sin==0.1.0` y `mcp>=2.3,<3`, para que `uvx rag-sin-mcp` funcione sin extras.
+- El tag `mcp-v*` (p. ej. `mcp-v0.1.0`) dispara `.github/workflows/publish-mcp-pypi.yaml` (Trusted Publishing OIDC en el environment `pypi`, publica `rag-sin` y luego `rag-sin-mcp`) y `.github/workflows/release-mcp-image.yaml` (imagen `ghcr.io/juanaresse/rag-sin-mcp`, tags `0.1.0`, `<sha>` y `latest`).
+
+Con el release publicado:
+
+```sh
+uvx rag-sin-mcp --help
+pip install rag-sin-mcp
+docker run -i --rm ghcr.io/juanaresse/rag-sin-mcp:0.1.0 --help
+```
+
+Desde un checkout limpio, sin PyPI, sigue funcionando el comando con extra (verificado contra el checkout local):
 
 ```sh
 uvx --from "rag-sin[mcp] @ git+https://github.com/JuanAresse/rag-sin" rag-sin-mcp
 ```
 
-El comando `uvx` operativo hoy es `uvx --from "rag-sin[mcp] @ git+https://github.com/JuanAresse/rag-sin" rag-sin-mcp` (verificado con `uv` 0.14.0 contra el checkout local usando la misma sintaxis PEP 508 `rag-sin[mcp] @ file:///…`). El literal `uvx --from git+https://github.com/JuanAresse/rag-sin rag-sin-mcp` sin extra no está verificado y hoy falla al importar `mcp` porque el paquete declara `mcp` solo en `[mcp]`; requiere que P5 publique `rag-sin-mcp` con `mcp` como dependencia base (handoff del [ADR 0009](adr/0009-servidor-mcp-rag-sin.md)).
+El literal `uvx --from git+https://github.com/JuanAresse/rag-sin rag-sin-mcp` sin extra sigue fallando al importar `mcp` porque el proyecto raíz declara `mcp` solo en `[mcp]`; el paquete `rag-sin-mcp` sí lo declara como dependencia base. `deploy/constraints.txt` fija `mcp==2.4.0` para desarrollo, CI e imágenes.
 
 ## Docker
 
-Imagen no root con el entrypoint `rag-sin-mcp` (uid 10001, usuario `app`):
+La imagen publicada es `ghcr.io/juanaresse/rag-sin-mcp` (no root, `stdio` por defecto, label `io.modelcontextprotocol.server.name=io.github.JuanAresse/rag-sin-mcp`). También se puede construir localmente: imagen no root con el entrypoint `rag-sin-mcp` (uid 10001, usuario `app`):
 
 ```sh
 docker build -f deploy/mcp.Dockerfile -t rag-sin-mcp:local .
@@ -369,6 +383,6 @@ Sin `OPENCODE_API_KEY`, el CLI no llama a ningún modelo real: informa «corrida
 
 ## English summary
 
-`rag-sin-mcp` is a thin Model Context Protocol server over the shared read-only query service in `rag_sin/servicio.py`. It exposes three tools — `buscar_normativa(consulta, filtros, top_k)`, `obtener_pasaje(id)` and `responder_con_citas(pregunta)` — with Spanish descriptions and schemas, stable passage IDs, validated citations or explicit abstention, stdio transport by default (optional streamable-http), stderr-only logs, a non-root Docker image (`deploy/mcp.Dockerfile`) and an `[mcp]` extra pinned to `mcp==2.4.0` in `deploy/constraints.txt`. Search and passage retrieval work without a provider key; `responder_con_citas` uses the configurable provider (`SIN_PROVIDER=fake` is deterministic for demo/tests; without keys it falls back to fake). Publishing `rag-sin-mcp` on PyPI/GHCR and the MCP registry labels remain a P5 handoff. See [ADR 0009](adr/0009-servidor-mcp-rag-sin.md).
+`rag-sin-mcp` is a thin Model Context Protocol server over the shared read-only query service in `rag_sin/servicio.py`. It exposes three tools — `buscar_normativa(consulta, filtros, top_k)`, `obtener_pasaje(id)` and `responder_con_citas(pregunta)` — with Spanish descriptions and schemas, stable passage IDs, validated citations or explicit abstention, stdio transport by default (optional streamable-http), stderr-only logs, a non-root Docker image (`deploy/mcp.Dockerfile`) and an `[mcp]` extra pinned to `mcp==2.4.0` in `deploy/constraints.txt`. Search and passage retrieval work without a provider key; `responder_con_citas` uses the configurable provider (`SIN_PROVIDER=fake` is deterministic for demo/tests; without keys it falls back to fake). The `rag-sin-mcp` distribution (`packages/rag-sin-mcp/`, depending on `rag-sin==0.1.0` and `mcp>=2.3,<3`) and the GHCR image `ghcr.io/juanaresse/rag-sin-mcp` are published by the `mcp-v*` tag workflows; the PyPI README carries `mcp-name: io.github.JuanAresse/rag-sin-mcp` and the image carries `io.modelcontextprotocol.server.name` (ADR 0011). See [ADR 0009](adr/0009-servidor-mcp-rag-sin.md) and [ADR 0011](adr/0011-publicacion-paquetes-pypi-ghcr.md).
 
 **Tool-use evaluation.** `rag_sin.mcp_eval` + `scripts/evaluar_mcp_tool_use_sin.py` run a frozen 26-task bank (`mcp-v1`: filtered search, passage lookup, cited answers, insufficient evidence, out-of-scope, error recovery) against `rag-sin-mcp` over stdio with OpenCode Go tool calling or a deterministic scripted model. Metrics per model and category are tool selection, argument validity, task success with 95 % Wilson CIs, error classes (`proveedor`, `protocolo`, `herramienta`, `modelo`, `tope`), average calls, input/output tokens, per-task latency p50/p95 and `usage.opencode.list_cost` cost. The bank stays private before the single real run and is published afterwards as an open benchmark (`docs/evaluacion-bancos/banco-mcp-v1.json` + manifest); results are generated from JSON into [evaluacion-mcp-sin.md](evaluacion-mcp-sin.md) and [datos/evaluacion-mcp-sin.json](datos/evaluacion-mcp-sin.json). Without `OPENCODE_API_KEY` the CLI exits with status 2 and reports "pending OpenCode Go key"; tests use `--fake --guion` without network.
