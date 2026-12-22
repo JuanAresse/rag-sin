@@ -1491,7 +1491,7 @@ def generar_informe_holdout(
         "## Próximos pasos",
         _bullet_calibracion(calibracion),
         "- **Video de 2 minutos:** el guion actualizado está en [`demostracion-v4-sin.md`](demostracion-v4-sin.md); la grabación y edición son paso humano del owner (el video existente `docs/demo-sin.webm` sigue siendo la demo de producto v3).",
-        "- **Release v4.0.0:** notas preparadas en [`release-notes-v4.0.0.md`](release-notes-v4.0.0.md); el tag y la release de GitHub quedan para aprobación del owner (no se crearon).",
+        "- **Release v4.0.0:** publicada el 22/12/2026 (tag y release de GitHub sobre `main`); notas en [`release-notes-v4.0.0.md`](release-notes-v4.0.0.md).",
         "- **Publicación:** `rag-sin` y `rag-sin-mcp` 0.1.0 están publicados en PyPI, la imagen `rag-sin-mcp` en GHCR, el servidor en el MCP Registry oficial y la ficha en Glama; los listados en Cline Marketplace y awesome-mcp-servers están en revisión. La página estática (`site/`) y la demo read-only (`compose.public.yaml`) siguen deploy-ready sin activar; el write-up ([ES](writeups/lo-que-aprendi-rompiendo-mi-eval.md) / [resumen EN](writeups/lo-que-aprendi-rompiendo-mi-eval-en.md)) queda sin publicar.",
         "- **Futuras mejoras:** cualquier cambio posterior al pre-registro invalida este holdout; se requiere un banco nuevo, no visto, con su propio pre-registro y corrida única. El banco v4 ya es un benchmark abierto.",
     ])

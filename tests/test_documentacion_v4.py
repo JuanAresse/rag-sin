@@ -149,6 +149,8 @@ def test_readmes_muestran_cifras_clave_formateadas_desde_json():
         assert "agente externo" in texto.lower() or "external" in texto.lower()
         assert "no es calibración humana" in texto.lower() or "not human calibration" in texto.lower()
         assert "degrad" in texto.lower()
+    assert "approve and publish the v4.0.0" not in _texto("README.md")
+    assert "aprobar y publicar la release/tag v4.0.0" not in _texto("README.es.md")
 
 
 def test_pagina_muestra_cifras_vigentes_y_no_la_preliminar():
@@ -358,11 +360,14 @@ def test_resumen_en_tiene_extension_y_estado_de_publicacion_pendiente():
     _comprobar_urls_del_repo(texto, documento)
 
 
-def test_notas_de_release_v4_preparadas_sin_tag_ni_release():
+def test_notas_de_release_v4_publicadas():
     documento = "docs/release-notes-v4.0.0.md"
     texto = _texto(documento)
     assert "# Notas de release v4.0.0" in texto
-    assert "NO se crearon" in texto
+    assert "release v4.0.0 publicada" in texto
+    assert "tag `v4.0.0` y la release de GitHub fueron creados" in texto
+    assert "NO se crearon" not in texto
+    assert "requieren aprobación del owner" in texto  # solo página/demo/write-up
     assert "no calibración humana" in texto.lower()
     calibracion = _cargar("calibracion-humana-v4-sin.json")["resumen"]
     assert f"{calibracion['acuerdo_crudo_coincidencias']}/{calibracion['n_pares']}" in texto
