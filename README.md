@@ -55,7 +55,7 @@ All tables are generated from the JSON files in `docs/datos/`; percentages use S
 
 - By group (primary): answerable 26/30 = 86,7 % (70,3 %–94,7 %); insufficiency 17/20 = 85,0 % (64,0 %–94,8 %); out-of-scope 10/10 = 100,0 % (72,2 %–100,0 %); error rate 2/60 = 3,3 % (0,9 %–11,4 %).
 - Weakest skills (small strata): comparison between norms 1/3 (33,3 %) and verified table figures 2/3 (66,7 %); categories ley, decreto and resolución 8/10 each, disposición 9/10, dictamen 10/10.
-- Calls: 56 generation (4 out-of-scope cases resolved by scope routing) + 70 judge attempts = 126; judge attempts 70, retries 10 across 7 cases, final failures 2. Tokens: generation 159.026, audit 593.798. Cost **USD 0,1451** complete (`usage.opencode.list_cost`). API latency (HTTP 200): p50 6.675,8 ms, p95 42.050,8 ms. Deterministic citation discrepancies: 0 provenance, 0 against the index.
+- Calls: 56 generation (4 out-of-scope cases resolved by scope routing) + 70 judge attempts = 126; judge attempts 70, retries 10 across 7 cases, final failures 2. Audit failures recorded: 12 (10 format/JSON + 2 misalignments marked as error). Tokens: generation 159.026, audit 593.798. Cost **USD 0,1451** complete (`usage.opencode.list_cost`). API latency (HTTP 200): p50 6.675,8 ms, p95 42.050,8 ms. Deterministic citation discrepancies: 0 provenance, 0 against the index.
 - Details, per-category/habilidad tables and error list: [consolidated v4 report](docs/evaluacion-final-v4-sin.md) · per-case JSON: [docs/datos/evaluacion-final-v4-sin.json](docs/datos/evaluacion-final-v4-sin.json) · published bank: [docs/evaluacion-bancos/banco-final-v4.json](docs/evaluacion-bancos/banco-final-v4.json).
 
 ### Clean runs on the exposed dev/regression benchmark (N = 140, both degraded)
@@ -64,11 +64,11 @@ The `limpio` profile runs the open 140-case dev/regression bank (80 historical r
 
 | Run (commit) | Status | Primary (judge correct) | Answerables complete & supported | Top-5 | Insufficiencies | Case errors | API p50 / p95 | Cost |
 | --- | --- | --- | --- | --- | --- | --- | --- | ---: |
-| First run (`bf9c5d9`, 0 judge retries, reasoning active) | **degraded** (16 errors; 14 provider failures) | 119/140 = 85,0 % (78,2 %–90,0 %) | 95/120 = 79,2 % (71,1 %–85,5 %) | 110/120 = 91,7 % (85,3 %–95,4 %) | 17/20 = 85,0 % (64,0 %–94,8 %) | 16/140 = 11,4 % (7,2 %–17,8 %) | 14.560,6 ms / 49.532,7 ms | USD 0,2640 |
+| First run (`bf9c5d9`, 0 judge retries, reasoning active) | **degraded** (16 errors; 16 provider failures) | 119/140 = 85,0 % (78,2 %–90,0 %) | 95/120 = 79,2 % (71,1 %–85,5 %) | 110/120 = 91,7 % (85,3 %–95,4 %) | 17/20 = 85,0 % (64,0 %–94,8 %) | 16/140 = 11,4 % (7,2 %–17,8 %) | 14.560,6 ms / 49.532,7 ms | USD 0,2640 |
 | Confirmation (`387291c`, up to 2 judge retries, thinking disabled) | **degraded** (2 errors; 0 generation, 0 transport) | 132/140 = 94,3 % (89,1 %–97,1 %) | 108/120 = 90,0 % (83,3 %–94,2 %) | 114/120 = 95,0 % (89,5 %–97,7 %) | 20/20 = 100,0 % (83,9 %–100,0 %) | 2/140 = 1,4 % (0,4 %–5,1 %) | 7.161,2 ms / 43.975,3 ms | USD 0,3156 |
 
-- **First run:** 5 generations truncated at `max_tokens = 2000` with `finish_reason = length` (active reasoning; the API surfaced HTTP 502) + 11 invalid or misaligned judge audits (9 schema/JSON failures, 2 claim/citation misalignments), with 0 judge retries. 275/275 calls had usage and cost.
-- **Confirmation:** 0 generation failures, 0 transport failures, 300/300 calls with usage and cost, 17 judge format failures resolved or exhausted, 2 final judge failures after 3 attempts (`sin-judicial-15`, `presupuesto-05`), 20 retries across 16 cases. Complete cost USD 0,3156; p50/p95 7.161,2 ms / 43.975,3 ms.
+- **First run:** 5 generations truncated at `max_tokens = 2000` with `finish_reason = length` (active reasoning; the API surfaced HTTP 502) + 11 invalid or misaligned judge audits (9 schema/JSON failures and 2 claim/citation misalignments, all marked as error in `auditor[]`), with 0 judge retries. 275/275 calls had usage and cost; `fallos_proveedor=16` (5 generation + 11 audit).
+- **Confirmation:** 0 generation failures, 0 transport failures, 300/300 calls with usage and cost, 22 judge format/misalignment failures resolved or exhausted (17 schema/JSON + 5 misaligned, marked as error), 2 final judge failures after 3 attempts (`sin-judicial-15`, `presupuesto-05`), 20 retries across 16 cases. Complete cost USD 0,3156; p50/p95 7.161,2 ms / 43.975,3 ms.
 - The two settings changed at once (DeepSeek reasoning disabled and bounded judge retries), so the improvement is not attributable to a single factor. Detailed reports: [first degraded run](docs/evaluacion-limpia-v4-sin.md) · [confirmation run](docs/evaluacion-limpia-confirmacion-v4-sin.md).
 
 ### MCP tool-use evaluation (`rag-sin-mcp`, bank `mcp-v1`, N = 26)
@@ -86,8 +86,8 @@ The `limpio` profile runs the open 140-case dev/regression bank (80 historical r
 
 ## How it is evaluated (and what it does NOT prove)
 
-- **Dataset and pre-registration.** The blind holdout has 60 new cases, disjoint from v1–v3, dev and historical banks, written against the closed snapshot and kept outside the public repo. The pre-registration fixes SHA-256, strata, commit, index revision, models, prompt hashes, metric plan and a blindness declaration; the evaluator aborts on hash, strata, clean-tree or commit mismatch. There is one single run, no answer retries, errors count in N, and the result is immutable. The bank is published **after** the run as an open benchmark.
-- **Independent judge with bounded retries.** `claude-haiku-5-5` (Anthropic family) audits `deepseek-v4.1-flash` (DeepSeek family) with its own v4 rubric and prompt; model, family, provider, prompt hash, tokens and latency are logged per judgment. Up to 2 retries are allowed only when judge output is invalid or misaligned, with a correction note in the `user` message; the evaluated answer is never regenerated and every attempt is recorded. A final failure after exhausting attempts is a case error and marks the run degraded. A second judge is optional and was not run. Deterministic checks (passage provenance and exact citation-to-Qdrant-record equality) are reported separately from the semantic judge.
+- **Dataset and pre-registration.** The blind holdout has 60 new cases, disjoint from v1–v3, dev and historical banks, written against the closed snapshot and kept outside the public repo. The pre-registration fixes SHA-256, strata, commit, index revision, models, prompt hashes, effective rates, metric plan and a blindness declaration; the evaluator aborts on hash, strata, clean-tree, commit, rate or retry mismatch. There is one single run, no answer retries, errors count in N, and the result is immutable. The bank is published **after** the run as an open benchmark. **Protocol amendment (2026-12-21):** the original spec fixed 0 judge retries for the holdout; before the single run the orchestrator set `reintentos_juez: 2` in the pre-registration (commit `387291c`) for invalid/misaligned judge output only (never regenerating the evaluated answer). This amendment is **pending formal owner ratification** (ADR 0010).
+- **Independent judge with bounded retries.** `claude-haiku-5-5` (Anthropic family) audits `deepseek-v4.1-flash` (DeepSeek family) with its own v4 rubric and prompt; model, family, provider, prompt hash, tokens and latency are logged per judgment. Up to 2 retries are allowed only when judge output is invalid or misaligned, with a correction note in the `user` message; the evaluated answer is never regenerated and every attempt is recorded. Transport/HTTP errors, timeouts, missing keys and `finish_reason != stop` are not retried; misaligned attempts are marked as error in the provider CallRecord. A final failure after exhausting attempts is a case error and marks the run degraded. A second judge is optional and was not run. Deterministic checks (passage provenance and exact citation-to-Qdrant-record equality) are reported separately from the semantic judge.
 - **Human calibration is pending (#23).** A stratified, shuffled blind sample of 40 holdout answers (`H-01`…`H-40`, seed `20261221`, rubric and instructions in [docs/calibracion-humana-v4/](docs/calibracion-humana-v4/)) is ready for a human to score. Raw agreement, Cohen's κ, confusion matrix, per-dimension agreement, disagreements and adjudication are **not yet available**. **What this does NOT prove:** that the judge's labels match a human standard; that is exactly what #23 will measure.
 - **Clean runs.** Both clean-profile runs ended degraded (16 and 2 errors), so **there are no published normal-condition figures**. Latency and cost are complete (`usage.opencode.list_cost`) but come from degraded runs with small N and are not comparable 1:1 with the degraded v3 run (different provider, models, judge and retry policy). The v3 degraded run is kept as a separate [historical robustness annex](docs/evaluacion-final-v3-sin.md).
 - **Tool-use evaluation.** 26 frozen single-turn tasks, one run per model, deterministic checks of tool selection, argument validity, structured results and missing-evidence/abstention terms. It does not test multi-turn memory or replace a semantic judgment of answer quality; the bank is open after the run.
@@ -132,17 +132,18 @@ docker compose logs -f index
 **Cited answers with a key:** put `SIN_PROVIDER=opencode_go` and `OPENCODE_API_KEY=...` in the ignored local `.env` (or export them), then run `docker compose up --build -d`. Open [http://localhost:8080](http://localhost:8080). The first launch reconstructs the verified index and downloads the embedding model; later launches reuse volumes. The inventory works without a provider key.
 
 ```sh
-pip install -c deploy/constraints.txt '.[hybrid,test,quality]'
+pip install -c deploy/constraints.txt '.[hybrid,mcp,otel,test,quality]'
 ruff check . && mypy && python -m pytest -q --cov=rag_sin --cov-fail-under=80
 ```
 
 ### Reproducible evaluation and static results page (offline, no keys)
 
 ```sh
-make eval        # verify banks v1-v3, v4 pre-registration, published reports; regenerate site/
+make eval        # verify banks v1-v3 and v4 pre-registration (hashes, rates, retries); regenerate/verify the 4 Markdown reports and site/ from JSON; offline
 make page        # regenerate site/index.html, site/style.css and site/datos.json from docs/datos/
-make eval-fake   # full fake-provider holdout v4 dry run on a synthetic bank in a temp/ignored folder
+make eval-fake   # full fake-provider holdout v4 dry run on a synthetic bank in a temp/ignored folder (no network, no keys)
 make mcp-eval    # verify the published mcp-v1 bank and its manifest offline
+make eval-run ARGS="..."  # real OpenCode Go run (needs OPENCODE_API_KEY); never writes docs/datos
 make trace       # start the Compose observability profile and send the sanitized example trace
 make test        # ruff + mypy + pytest with the 80 % coverage floor
 ```
@@ -190,6 +191,8 @@ uvx --from "rag-sin[mcp] @ git+https://github.com/JuanAresse/rag-sin" rag-sin-mc
 docker build -f deploy/mcp.Dockerfile -t rag-sin-mcp:local .
 ```
 
+The operative `uvx` command today is the one with the `[mcp]` extra shown above. The literal `uvx --from git+https://github.com/JuanAresse/rag-sin rag-sin-mcp` (without the extra) requires P5 to publish `rag-sin-mcp` with `mcp` as a base dependency and is **not verified yet**.
+
 See the [MCP server guide](docs/mcp.md) for tools, client configuration, environment variables, examples and limits, and [ADR 0009](docs/adr/0009-servidor-mcp-rag-sin.md). Publishing the package on PyPI/GHCR remains a pending handoff (P5, owner approval).
 
 ## Tests, CI and observability
@@ -223,6 +226,7 @@ See the [observability guide](docs/observabilidad.md), the [sanitized example tr
 - **Domain-specific rules:** query patterns and legal/budget vocabulary in `rag_sin/domain_rules.py` are explicit rules for this bounded 61-PDF corpus, not learned parameters; generalizing requires new measurement.
 - **Local-first delivery:** the first launch prepares the index locally and needs Docker, network access and a provider key for generated answers (or the fake provider for deterministic behaviour).
 - **Next steps:** complete the blind human calibration (#23) and wire its numbers into the report, READMEs and page; record and edit the 2-minute v4 video (owner step); approve and publish the v4.0.0 release/tag (owner step); decide activation of the static page and read-only demo (owner step); hand off `rag-sin-mcp` packaging to P5; any improvement needs a new unseen holdout and pre-registration.
+- **Process limitations (Phase B):** the human checkpoint for #19 had no separate signature (agentic drafting under owner approval «dale»), and the <10 min cold start of `docker compose up` was not re-measured in Phase B; CI covers the 61-document inventory smoke. Both remain explicit pending items.
 
 ## Documentation
 

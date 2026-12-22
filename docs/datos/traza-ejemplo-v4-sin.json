@@ -12,7 +12,7 @@
   },
   "recurso": {
     "service.name": "rag-sin",
-    "service.version": "0.1.0"
+    "service.version": "de062332947f410efcce402549667df3e66b76b9"
   },
   "spans": [
     {
@@ -21,7 +21,7 @@
       "traza": "consulta",
       "nombre": "invoke_agent rag-sin",
       "clase": "INTERNAL",
-      "duracion_ms": 22.493,
+      "duracion_ms": 17.332,
       "estado": "UNSET",
       "atributos": {
         "gen_ai.agent.name": "rag-sin",
@@ -38,7 +38,7 @@
       "traza": "consulta",
       "nombre": "gen_ai.retrieval",
       "clase": "INTERNAL",
-      "duracion_ms": 21.038,
+      "duracion_ms": 16.159,
       "estado": "UNSET",
       "atributos": {
         "gen_ai.operation.name": "retrieval",
@@ -52,7 +52,7 @@
       "traza": "consulta",
       "nombre": "rag_sin.retrieval.lexical",
       "clase": "INTERNAL",
-      "duracion_ms": 2.656,
+      "duracion_ms": 1.788,
       "estado": "UNSET",
       "atributos": {
         "rag_sin.retrieval.candidatos": 4,
@@ -65,7 +65,7 @@
       "traza": "consulta",
       "nombre": "rag_sin.retrieval.dense",
       "clase": "INTERNAL",
-      "duracion_ms": 0.895,
+      "duracion_ms": 0.665,
       "estado": "UNSET",
       "atributos": {
         "rag_sin.retrieval.limite": 20,
@@ -78,7 +78,7 @@
       "traza": "consulta",
       "nombre": "rag_sin.retrieval.fusion",
       "clase": "INTERNAL",
-      "duracion_ms": 0.056,
+      "duracion_ms": 0.049,
       "estado": "UNSET",
       "atributos": {
         "rag_sin.retrieval.candidatos_densos": 4,
@@ -94,7 +94,7 @@
       "traza": "consulta",
       "nombre": "rag_sin.retrieval.rerank",
       "clase": "INTERNAL",
-      "duracion_ms": 0.836,
+      "duracion_ms": 0.775,
       "estado": "UNSET",
       "atributos": {
         "rag_sin.retrieval.candidatos": 4,
@@ -108,7 +108,7 @@
       "traza": "consulta",
       "nombre": "chat deepseek-v4.1-flash",
       "clase": "CLIENT",
-      "duracion_ms": 0.281,
+      "duracion_ms": 0.217,
       "estado": "UNSET",
       "atributos": {
         "gen_ai.operation.name": "chat",
@@ -131,7 +131,7 @@
       "traza": "consulta",
       "nombre": "rag_sin.validation",
       "clase": "INTERNAL",
-      "duracion_ms": 0.129,
+      "duracion_ms": 0.072,
       "estado": "UNSET",
       "atributos": {
         "rag_sin.validation.afirmaciones_aceptadas": 1,
@@ -149,7 +149,7 @@
       "traza": "auditoria",
       "nombre": "chat claude-haiku-5-5",
       "clase": "CLIENT",
-      "duracion_ms": 0.285,
+      "duracion_ms": 0.22,
       "estado": "UNSET",
       "atributos": {
         "gen_ai.operation.name": "chat",

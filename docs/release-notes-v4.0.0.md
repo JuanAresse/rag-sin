@@ -15,7 +15,7 @@ Esta release cierra la Fase B del workstream P1: convierte el RAG del SIN en un 
 - **Observabilidad OTel GenAI:** spans opt-in (`extra [otel]`) para retrieval léxico/denso/fusión/rerank, generación, validación y juez, con atributos `gen_ai.*` según OpenTelemetry GenAI semantic conventions v0.1.0 y extensión local `rag_sin.*`; sin contenido por defecto; traza de ejemplo sanitizada; perfil Compose `observability` con colector OTLP + Jaeger (ADR 0010).
 - **Empaquetado visible:** `make eval`, `make page`, `make eval-fake`, `make trace`, `make mcp-eval`, `make test` y equivalentes Windows con `python -X utf8 scripts\eval_sin.py reproducir|page|fake|verify`; página estática `site/` generada solo desde los JSON publicados; demo read-only con tope de consultas, tope de tokens de salida y HTTP 429, overlay `compose.public.yaml` y runbook (deploy-ready, sin activar).
 - **Documentación v4:** README EN/ES reescritos con resultados primero, informe final consolidado, resumen EN, guion de video actualizado, índices, glosario, write-up ES + resumen EN, estas notas de release y test reproducible de consistencia entre JSON, README y página.
-- **Correcciones de robustez:** razonamiento desactivado en modelos DeepSeek por OpenCode Go (`thinking: disabled`) para evitar truncamientos; reintentos acotados del juez; mensajes `role=tool` sin `name` para compatibilidad con la traducción Anthropic de OpenCode Go (`dcd4880`); hash de `_clave.json` normalizado a LF para checkouts Windows con `core.autocrlf=true`.
+- **Correcciones de robustez:** razonamiento desactivado en modelos DeepSeek por OpenCode Go (`thinking: disabled`) para evitar truncamientos; reintentos acotados del juez solo ante salida inválida o desalineada (los errores de transporte/HTTP/timeout/clave/`finish_reason != stop` no se reintentan); mensajes `role=tool` sin `name` para compatibilidad con la traducción Anthropic de OpenCode Go (`dcd4880`); paquete HITL sin archivo de clave en la carpeta pública (mapeo y veredicto reconstruidos determinísticamente desde el reporte y la semilla).
 
 ## Qué se midió (números reales)
 
@@ -24,12 +24,13 @@ Todas las cifras provienen de los JSON publicados en `docs/datos/` y de las tabl
 | Corrida | Estado | N | Métrica primaria | Otras cifras | Costo | Informe |
 | --- | --- | ---: | --- | --- | ---: | --- |
 | Holdout ciego v4 (corrida única pre-registrada, commit `387291c`) | **degradada** (`errores=2`: dos fallos finales del juez, `v4-04` y `v4-18`) | 60 | 53/60 = 88,3 % (77,8 %–94,2 %) | respondibles completa y respaldada 26/30 = 86,7 %; top-5 28/30 = 93,3 %; insuficiencias 17/20 = 85,0 %; fuera de alcance 10/10 = 100 %; discrepancias deterministas de citas 0; p50/p95 6.675,8 ms / 42.050,8 ms; 126 llamadas, 10 reintentos del juez | USD 0,1451 (completo) | [evaluacion-final-v4-sin.md](evaluacion-final-v4-sin.md) |
-| Primera corrida limpia v4 (dev/regresión expuesto, commit `bf9c5d9`) | **degradada** (`errores=16`, `fallos_proveedor=14`: 5 generaciones truncadas + 11 auditorías inválidas o desalineadas) | 140 | 119/140 = 85,0 % (78,2 %–90,0 %) | respondibles 95/120 = 79,2 %; top-5 110/120 = 91,7 %; insuficiencias 17/20 = 85,0 %; p50/p95 14.560,6 ms / 49.532,7 ms; 275/275 llamadas con uso y costo | USD 0,2640 (completo) | [evaluacion-limpia-v4-sin.md](evaluacion-limpia-v4-sin.md) |
+| Primera corrida limpia v4 (dev/regresión expuesto, commit `bf9c5d9`) | **degradada** (`errores=16`, `fallos_proveedor=16`: 5 generaciones truncadas + 11 auditorías inválidas o desalineadas) | 140 | 119/140 = 85,0 % (78,2 %–90,0 %) | respondibles 95/120 = 79,2 %; top-5 110/120 = 91,7 %; insuficiencias 17/20 = 85,0 %; p50/p95 14.560,6 ms / 49.532,7 ms; 275/275 llamadas con uso y costo | USD 0,2640 (completo) | [evaluacion-limpia-v4-sin.md](evaluacion-limpia-v4-sin.md) |
 | Corrida limpia de confirmación v4 (dev/regresión expuesto, commit `387291c`) | **degradada** (`errores=2`: dos fallos finales de formato del juez; 0 fallos de generación y de transporte) | 140 | 132/140 = 94,3 % (89,1 %–97,1 %) | respondibles 108/120 = 90,0 %; top-5 114/120 = 95,0 %; insuficiencias 20/20 = 100 %; p50/p95 7.161,2 ms / 43.975,3 ms; 300/300 llamadas con uso y costo; 20 reintentos del juez | USD 0,3156 (completo) | [evaluacion-limpia-confirmacion-v4-sin.md](evaluacion-limpia-confirmacion-v4-sin.md) |
 | Tool-use de `rag-sin-mcp` (banco `mcp-v1`, commit `dcd4880`, 2 modelos) | completa (1 corrida por modelo) | 26 tareas | éxito de tarea 22/26 = 84,6 % (66,5 %–93,8 %) en ambos modelos | `deepseek-v4.1-flash`: selección 23/26 = 88,5 %, argumentos 24/26 = 92,3 %, p50/p95 13.162,5/40.793,5 ms, costo combinado USD 0,053249 · `claude-haiku-5-5`: selección/argumentos/éxito 22/26 = 84,6 %, p50/p95 9.314,4/26.228,8 ms, costo combinado USD 0,032873. Insuficiencias 2/4 vs 0/4; recuperación de error 1/3 vs 3/3. La preliminar (bug del arnés, 3/26 = 11,5 % en Claude) queda como anexo | USD 0,086122 combinado | [evaluacion-mcp-sin.md](evaluacion-mcp-sin.md) |
 | Calibración humana ciega del juez | **pendiente (#23)** | 40 respuestas | Acuerdo crudo y κ de Cohen: pendiente (#23) | Paquete HITL listo en `docs/calibracion-humana-v4/` (semilla 20261221, `n=40`); sin resultados inventados | — | [calibracion-humana.md](calibracion-humana.md) |
 
-- **Ninguna corrida v4 cumple 0 errores:** el holdout es de corrida única y no se repite; las dos corridas limpias no cumplen el criterio de validez y se publican como degradadas, sin presentarlas como condiciones normales. La brecha entre la confirmación (94,3 %) y el holdout ciego (88,3 %) se documenta en el [write-up](writeups/lo-que-aprendi-rompiendo-mi-eval.md).
+- **Ninguna corrida v4 cumple 0 errores:** el holdout es de corrida única y no se repite; las dos corridas limpias no cumplen el criterio de validez y se publican como degradadas, sin presentarlas como condiciones normales. La brecha entre la confirmación (94,3 %) y el holdout ciego (88,3 %) se documenta en el [write-up](writeups/lo-que-aprendi-rompiendo-mi-eval.md). Los fallos de auditoría reclasificados como error en la revisión del 22/12/2026 quedan en `fallos_proveedor`/`fallos_auditoria_formato`: holdout 12, confirmación 22 y primera limpia 16 (5 de generación + 11 de auditoría).
+- **Enmienda de protocolo del holdout:** la especificación original fijaba 0 reintentos del juez en el holdout; antes de la corrida única el orquestador registró `reintentos_juez: 2` en el pre-registro (commit `387291c`) solo ante salida inválida o desalineada del juez, sin regenerar nunca la respuesta evaluada. Queda **pendiente de ratificación formal del owner** (ADR 0010).
 - **Anexo histórico v3:** la corrida v3 degradada (commit `c7e21c8`, `deepseek-flash` directo con auto-juicio, 140 casos, 424 llamadas, 144 intentos fallidos, 142 llamadas sin uso, p50/p95 5,634/11,934 s, USD 0,147073 como cota inferior, 80/80 regresiones, 34/40 respondibles v2, 20/20 insuficiencias) queda separada en [evaluacion-final-v3-sin.md](evaluacion-final-v3-sin.md) y no se compara 1:1 con v4.
 - **Gasto de lista de la Fase B:** USD 0,8839 de un tope de USD 3,00 (ledger de presupuesto del programa al 2026-12-22; incluye sondas de contrato, holdout, las dos corridas limpias, evaluación MCP vigente y su preliminar), todo con `usage.opencode.list_cost` de OpenCode Go. Sin gasto en efectivo ni claves pagas nuevas.
 
@@ -69,21 +70,25 @@ Todas las cifras provienen de los JSON publicados en `docs/datos/` y de las tabl
 
 - Mensajes `role=tool` sin campo `name` para compatibilidad con la traducción Anthropic de OpenCode Go (`dcd4880`).
 - Truncamientos de generación por razonamiento activo en DeepSeek mediante `thinking: disabled`.
-- Verificación del hash de `_clave.json` normalizando CRLF a LF, para que la calibración humana (#23) funcione en checkouts Windows con `core.autocrlf=true`.
+- El juez solo reintenta salidas inválidas o desalineadas; HTTP, timeout, conexión, clave faltante y `finish_reason != stop` no se reintentan. Las desalineaciones quedan marcadas como error en el `CallRecord` de auditoría.
+- El paquete HITL ya no escribe `_clave.json`: el análisis reconstruye la clave desde el reporte y la semilla y valida los hashes de muestra/planilla/rúbrica/instructivo. La tarifa efectiva verificada se registra en lugar de `tarifas_usd_millon`.
+- `make eval` regenera y verifica los cuatro informes Markdown publicados y la página desde los JSON; el pre-registro verifica tarifas efectivas, reintentos y que el archivo sea el versionado en Git.
+- nginx declara `server_name _;` para que las zonas globales y de concurrencia basadas en `$server_name` estén activas; imágenes de observabilidad fijadas por digest.
 
 ### No incluido / pendiente
 
 - **Calibración humana real (#23):** el paquete está listo; faltan la planilla completada y el análisis de acuerdo/κ. Hasta entonces el acuerdo juez–humano figura como «pendiente de calibración humana (#23)» en README, informe y página.
 - **Publicación:** tag/release de GitHub, activación de la página o de la demo pública, publicación del paquete `rag-sin-mcp` (handoff a P5) y publicación del write-up requieren aprobación del owner.
 - **Video v4:** el guion de 2 minutos está actualizado; la grabación y edición son paso humano del owner. El video existente `docs/demo-sin.webm` sigue siendo la demo de producto v3.
+- **Limitaciones de proceso de la Fase B:** el checkpoint humano de #19 no tuvo firma separada (redacción agéntica bajo aprobación del owner «dale») y el arranque en frío <10 min de `docker compose up` no se volvió a medir en la Fase B; el CI existente verifica el smoke de inventario de 61 documentos. Quedan documentados como pendientes explícitos.
 
 ## Verificación local antes de la release
 
 ```powershell
-C:\Users\juana\rag\.venv\Scripts\python.exe -X utf8 scripts\eval_sin.py verify
-C:\Users\juana\rag\.venv\Scripts\python.exe -m pytest -q --cov=rag_sin --cov-fail-under=80
-C:\Users\juana\rag\.venv\Scripts\python.exe -m ruff check .
-C:\Users\juana\rag\.venv\Scripts\python.exe -m mypy
+python -X utf8 scripts\eval_sin.py verify
+python -m pytest -q --cov=rag_sin --cov-fail-under=80
+python -m ruff check .
+python -m mypy
 ```
 
 ## Pasos para el owner cuando apruebe la release (no ejecutados)

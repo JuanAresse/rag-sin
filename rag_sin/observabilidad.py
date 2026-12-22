@@ -230,6 +230,15 @@ def configurar_otel(
         _estado = _Estado(inicializado=True, config=config)
         return False
     try:
+        if exporter is None and not (config.endpoint or config.traces_endpoint):
+            if config.enabled or forzar:
+                logger.warning(
+                    "SIN_OTEL_ENABLED está activo pero no hay endpoint OTLP configurado; "
+                    "observabilidad no-op"
+                )
+            _apagar_proveedor()
+            _estado = _Estado(inicializado=True, config=config)
+            return False
         from opentelemetry.sdk.resources import Resource
         from opentelemetry.sdk.trace import TracerProvider
         from opentelemetry.sdk.trace.export import BatchSpanProcessor, SimpleSpanProcessor

@@ -2,7 +2,7 @@
 
 `rag-sin` instrumenta el pipeline de consulta, la generación, la validación de citas y la auditoría del juez con **OpenTelemetry GenAI semantic conventions v0.1.0** (release 21/11/2026, commit `d0e74ba`, dependiente de `semantic-conventions` v1.45.0). El schema URL fijado en el tracer es `https://opentelemetry.io/schemas/semconv-genai-dev/0.1.0-dev`. La decisión y los huecos del estándar están en el [ADR 0010](adr/0010-juez-independiente-y-otel-genai.md).
 
-La instrumentación es **opt-in y no-op por defecto**: sin endpoint OTLP y sin `SIN_OTEL_ENABLED=1` no se importa el SDK, no se crean exportadores y la API, el servicio, el evaluador y los tests funcionan igual que sin el extra instalado. Cuando está activa, el exportador OTLP real usa un procesador por lotes: si el colector no responde, la consulta no se bloquea y el fallo de exportación queda registrado por el SDK.
+La instrumentación es **opt-in y no-op por defecto**: sin endpoint OTLP no se importa el SDK, no se crean exportadores y la API, el servicio, el evaluador y los tests funcionan igual que sin el extra instalado; si `SIN_OTEL_ENABLED=1` está activo pero no hay endpoint configurado, se registra un aviso y también queda en no-op (no se crea un exportador con endpoint por defecto del SDK). Cuando está activa, el exportador OTLP real usa un procesador por lotes: si el colector no responde, la consulta no se bloquea y el fallo de exportación queda registrado por el SDK.
 
 ## Instalación
 
@@ -16,13 +16,13 @@ Versiones fijadas en `deploy/constraints.txt` (compatibles con `opentelemetry-ap
 
 | Variable | Valor / comportamiento |
 | --- | --- |
-| `SIN_OTEL_ENABLED` | `1` activa la instrumentación aunque no haya endpoint; `0` la desactiva explícitamente aunque haya endpoint. Vacía: activa solo si hay endpoint OTLP. |
+| `SIN_OTEL_ENABLED` | `1` pide activar la instrumentación, pero si no hay endpoint OTLP configurado registra un aviso y queda en no-op real (no crea exportador); `0` la desactiva explícitamente aunque haya endpoint. Vacía: activa solo si hay endpoint OTLP. |
 | `OTEL_EXPORTER_OTLP_ENDPOINT` | Endpoint OTLP base. Con `http/protobuf` se envía a `<endpoint>/v1/traces`; con `grpc`, al host/puerto indicado. |
 | `OTEL_EXPORTER_OTLP_TRACES_ENDPOINT` | Endpoint específico de trazas; tiene prioridad sobre `OTEL_EXPORTER_OTLP_ENDPOINT` y se usa tal cual (URL completa en HTTP). |
 | `OTEL_EXPORTER_OTLP_PROTOCOL` | `http/protobuf` (por defecto) o `grpc` (`OTEL_EXPORTER_OTLP_TRACES_PROTOCOL` tiene prioridad). |
 | `OTEL_EXPORTER_OTLP_HEADERS` | Cabeceras OTLP `clave=valor` separadas por coma, con valores URL-encoded (`OTEL_EXPORTER_OTLP_TRACES_HEADERS` tiene prioridad). No commitear secretos. |
 | `OTEL_SERVICE_NAME` | `service.name` del recurso; por defecto `rag-sin`. |
-| `SIN_SERVICE_VERSION` | `service.version` del recurso; si falta se usa `SIN_EVAL_COMMIT` y, si tampoco está, la versión del paquete (`0.1.0`). En corridas reales conviene pasar el commit. |
+| `SIN_SERVICE_VERSION` | `service.version` del recurso; si falta se usa `SIN_EVAL_COMMIT` y, si tampoco está, la versión del paquete (`0.1.0`). En corridas reales conviene pasar el commit (Compose lo toma de `SIN_EVAL_COMMIT` si está definido); el script de la traza de ejemplo usa por defecto `SIN_SERVICE_VERSION` o el commit actual de Git (`git rev-parse HEAD`). |
 | `SIN_OTEL_CAPTURE_CONTENT` | `1` habilita la captura explícita de contenido (apagada por defecto; ver [Privacidad](#privacidad)). |
 
 El protocolo desconocido produce `ValueError` al configurar explícitamente; en la configuración automática por entorno se registra una advertencia y la instrumentación queda deshabilitada. El adaptador OTLP elegido es el estándar de OpenTelemetry: HTTP/protobuf por defecto y gRPC si se selecciona.
@@ -79,7 +79,7 @@ Produce:
 
 ![Traza OTel GenAI de ejemplo sanitizada](traza-ejemplo-v4-sin.png)
 
-La traza de ejemplo contiene dos trazas correlacionadas: `consulta` (`responder_con_citas`) y `auditoria` (juez). El script fuerza `SIN_OTEL_CAPTURE_CONTENT=0`, verifica antes de escribir que no aparezcan la pregunta, los pasajes ni la respuesta, y usa tokens simulados por el proveedor falso.
+La traza de ejemplo contiene dos trazas correlacionadas: `consulta` (`responder_con_citas`) y `auditoria` (juez). El script fuerza `SIN_OTEL_CAPTURE_CONTENT=0`, verifica antes de escribir que no aparezcan la pregunta, los pasajes ni la respuesta, y usa tokens simulados por el proveedor falso. Su `service.version` es el commit actual de Git al generarla (o `SIN_SERVICE_VERSION` si está definido; el JSON y el PNG versionados se regeneraron con el commit de la rama); el PNG incluye ese valor en la cabecera.
 
 ## Ver la traza en un colector local y Jaeger
 
@@ -94,7 +94,7 @@ docker compose --profile observability down
 
 El colector recibe OTLP gRPC en `127.0.0.1:4317` y OTLP HTTP en `127.0.0.1:4318` con la configuración [deploy/otel-collector.yaml](../deploy/otel-collector.yaml), y reenvía las trazas a Jaeger por OTLP gRPC. El comando `make trace` (o, en Windows sin `make`, los dos comandos anteriores) reutiliza este script y el perfil.
 
-Para exportar también las trazas de la API en Compose, definir en el `.env` local `OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4318` (y opcionalmente `SIN_SERVICE_VERSION=<commit>`), levantar el perfil y consultar la API; sin endpoint configurado la API sigue siendo no-op. La exportación usa `BatchSpanProcessor`: un colector caído no bloquea las consultas.
+Para exportar también las trazas de la API en Compose, definir en el `.env` local `OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4318` (y opcionalmente `SIN_SERVICE_VERSION=<commit>` o `SIN_EVAL_COMMIT=<commit>`, que Compose pasa a la API), levantar el perfil y consultar la API; sin endpoint configurado la API sigue siendo no-op (aunque `SIN_OTEL_ENABLED=1`, que solo produce un aviso). La exportación usa `BatchSpanProcessor`: un colector caído no bloquea las consultas.
 
 ## Huecos del estándar (candidatos a contribución de P5)
 
@@ -114,7 +114,7 @@ OpenTelemetry GenAI semantic conventions v0.1.0 cubre `gen_ai.retrieval` y la in
 
 `tests/test_observabilidad.py` cubre con `InMemorySpanExporter` y proveedor falso, sin red:
 
-- activación por entorno estándar y no-op sin endpoint/flag;
+- activación por entorno estándar y no-op sin endpoint/flag (incluido `SIN_OTEL_ENABLED=1` sin endpoint, que avisa y no crea exportador);
 - árbol completo con jerarquía padre-hijo, `gen_ai.*`, `top_k=5`, tokens, validación y spans de recuperación;
 - mapeo de `gen_ai.provider.name` (`deepseek`, `anthropic`, `fake`), incluyendo el juez;
 - `error.type` en fallo de proveedor, salida de juez inválida y citas inválidas;

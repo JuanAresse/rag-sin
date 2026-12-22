@@ -6,7 +6,7 @@ Calificar 40 respuestas de la muestra ciega en unos 45 minutos, usando solo la m
 
 ## Regla de ceguera
 
-- No abras `_clave.json` ni el reporte JSON de resultados con juicios antes de terminar de llenar la planilla. Esos archivos contienen el veredicto automático y el orden original; mirarlos antes invalida la calibración.
+- No abras el reporte JSON de resultados con juicios antes de terminar de llenar la planilla. Ese archivo contiene el veredicto automático y el orden original; mirarlo antes invalida la calibración. El paquete no incluye archivo de clave ni veredictos automáticos.
 - No busques el veredicto automático en otros archivos del repositorio mientras calificás.
 - Calificá en el orden H-01 a H-40; si necesitás pausar, anotá en `notas` dónde quedaste.
 - Si tenés dudas sobre un caso, resolvelas con la rúbrica y dejá constancia en `notas`; no consultes la evaluación automática para decidir.
@@ -18,7 +18,6 @@ Calificar 40 respuestas de la muestra ciega en unos 45 minutos, usando solo la m
 - `rubrica.md`: definiciones de veredicto y dimensiones, ejemplos y reglas de desempate.
 - `planilla.csv`: una fila por caso (`H-01` a `H-40`) para completar.
 - `manifiesto.json`: metadatos y hashes del paquete; no contiene el veredicto automático ni el orden original.
-- `_clave.json`: archivo reservado para el análisis posterior. No lo abras hasta haber terminado.
 
 ## Pasos
 

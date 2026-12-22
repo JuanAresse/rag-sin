@@ -218,9 +218,71 @@ def test_listas_desalineadas_de_afirmaciones_o_citas_fallan(auditoria):
     with pytest.raises(ErrorJuez, match="omitió") as excinfo:
         juez.auditar(CASO, RESULTADO, grupo="final")
     assert excinfo.value.intentos == 1
-    assert provider.calls[0].resultado == "ok"
+    assert provider.calls[0].resultado == "error"
+    assert (provider.calls[0].error or "").startswith("Auditoría desalineada:")
     assert juez.ultimo_registro is not None
     assert juez.ultimo_registro.exito is False
+
+
+def test_desalineacion_se_reintenta_y_marca_el_callrecord_como_error():
+    desalineada = {
+        "correccion": "correcta", "faltante_correcto": False, "falsa_abstencion": False,
+        "afirmaciones": [], "motivo": "omite la afirmación",
+    }
+
+    class FakeDesalineaPrimero(FakeProvider):
+        def __init__(self, **kwargs):
+            super().__init__(**kwargs)
+            self.auditorias = 0
+
+        def _request(self, etapa, model, messages, limit):
+            if etapa == "auditoria":
+                self.auditorias += 1
+                if self.auditorias == 1:
+                    from rag_sin.providers import _Completion
+
+                    return _Completion(data=desalineada, model=model, finish_reason="stop")
+            return super()._request(etapa, model, messages, limit)
+
+    provider = FakeDesalineaPrimero()
+    juez = Juez(provider, reintentos_permitidos=2)
+    audit = juez.auditar(CASO, RESULTADO, grupo="final")
+    assert audit["correccion"] == "correcta"
+    assert len(provider.calls) == 2
+    assert provider.calls[0].resultado == "error"
+    assert "Auditoría desalineada" in (provider.calls[0].error or "")
+    assert provider.calls[1].resultado == "ok"
+    assert provider.calls[1].error is None
+    registro = juez.ultimo_registro
+    assert registro is not None and registro.intentos == 2 and registro.exito is True
+
+
+def test_error_http_del_proveedor_no_se_reintenta_en_auditoria(monkeypatch):
+    monkeypatch.setenv("OPENCODE_API_KEY", "secreto-http-502")
+    payload = fixture_json("opencode_go/error_502.json")
+    llamadas = 0
+
+    def respond(request: httpx.Request) -> httpx.Response:
+        nonlocal llamadas
+        llamadas += 1
+        return httpx.Response(502, json=payload)
+
+    with httpx.Client(transport=httpx.MockTransport(respond)) as client:
+        provider = create_provider(client, env={
+            "SIN_PROVIDER": "opencode_go", "SIN_OPENCODE_SESSION": "sesion-502",
+        })
+        juez = Juez(provider, reintentos_permitidos=2)
+        with pytest.raises(Exception, match="502") as excinfo:
+            juez.auditar(CASO, RESULTADO, grupo="final")
+    assert llamadas == 1
+    assert len(provider.calls) == 1
+    assert provider.calls[0].resultado == "error"
+    assert "502" in (provider.calls[0].error or "")
+    from rag_sin.juez import ErrorJuez
+
+    assert not isinstance(excinfo.value, ErrorJuez)
+    registro = juez.ultimo_registro
+    assert registro is not None and registro.intentos == 1 and registro.exito is False
 
 
 def test_caso_fuera_de_alcance_usa_rubrica_v4_y_respeta_abstencion():

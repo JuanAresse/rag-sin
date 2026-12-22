@@ -29,14 +29,23 @@
   "reintentos_juez": 0,
   "workers": 2,
   "tarifas": {
-    "fuente": null,
-    "fecha": null
+    "fuente": "usage.opencode.list_cost verificado 2026-12-21",
+    "fecha": "2026-12-21",
+    "modelos": {
+      "claude-haiku-5-5": {
+        "input_usd_per_million": 0.1,
+        "output_usd_per_million": 0.5,
+        "source": "usage.opencode.list_cost verificado 2026-12-21",
+        "date": "2026-12-21"
+      },
+      "deepseek-v4.1-flash": {
+        "input_usd_per_million": 0.15,
+        "output_usd_per_million": 0.6,
+        "source": "usage.opencode.list_cost verificado 2026-12-21",
+        "date": "2026-12-21"
+      }
+    }
   },
-  "tarifas_usd_millon": [
-    0.003,
-    0.15,
-    0.6
-  ],
   "configuracion": {
     "presupuesto_pasajes": 5,
     "max_busquedas": 4,
@@ -75,7 +84,7 @@
   "degradada": true,
   "motivos_degradada": [
     "errores=16",
-    "fallos_proveedor=14"
+    "fallos_proveedor=16"
   ],
   "completa": true,
   "condiciones": {
@@ -95,8 +104,8 @@
     "Workers": 2,
     "Reanudaciones": 0,
     "Estado": "degradada",
-    "Motivos de degradación": "errores=16; fallos_proveedor=14",
-    "Tarifas": "fecha=—, fuente=—",
+    "Motivos de degradación": "errores=16; fallos_proveedor=16",
+    "Tarifas": "usage.opencode.list_cost verificado 2026-12-21 (2026-12-21)",
     "Dependencias": "fastapi=0.167.0, fastembed=0.10.0, httpx=0.29.0, pydantic=2.14.4, qdrant-client=1.20.0",
     "Configuración": "busqueda_adicional=sí, descomposicion=sí, embedding=sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2, hibrida=sí, max_busquedas=4, presupuesto_pasajes=5, relaciones=sí"
   },
@@ -213,10 +222,10 @@
       "tokens_total": 0
     },
     "fallos_proveedor": {
-      "total": 14,
+      "total": 16,
       "por_etapa": {
         "generacion": 5,
-        "auditoria": 9
+        "auditoria": 11
       }
     },
     "llamadas": {
@@ -236,13 +245,21 @@
           "llamadas": 135,
           "con_usage": 135,
           "sin_usage": 0,
-          "fallos": 9
+          "fallos": 11
         }
       },
       "juez_intentos": 135,
       "juez_reintentos": 0,
       "juez_fallos": 11
-    }
+    },
+    "fallos_transporte": {
+      "total": 0,
+      "por_etapa": {
+        "generacion": 0,
+        "auditoria": 0
+      }
+    },
+    "fallos_auditoria_formato": 11
   },
   "errores": [
     {
@@ -453,10 +470,10 @@
         "tokens_total": 0
       },
       "fallos_proveedor": {
-        "total": 2,
+        "total": 3,
         "por_etapa": {
           "generacion": 2,
-          "auditoria": 0
+          "auditoria": 1
         }
       },
       "llamadas": {
@@ -476,13 +493,21 @@
             "llamadas": 38,
             "con_usage": 38,
             "sin_usage": 0,
-            "fallos": 0
+            "fallos": 1
           }
         },
         "juez_intentos": 38,
         "juez_reintentos": 0,
         "juez_fallos": 1
-      }
+      },
+      "fallos_transporte": {
+        "total": 0,
+        "por_etapa": {
+          "generacion": 0,
+          "auditoria": 0
+        }
+      },
+      "fallos_auditoria_formato": 1
     },
     "regresion": {
       "casos": 80,
@@ -591,10 +616,10 @@
         "tokens_total": 0
       },
       "fallos_proveedor": {
-        "total": 11,
+        "total": 12,
         "por_etapa": {
           "generacion": 2,
-          "auditoria": 9
+          "auditoria": 10
         }
       },
       "llamadas": {
@@ -614,13 +639,21 @@
             "llamadas": 78,
             "con_usage": 78,
             "sin_usage": 0,
-            "fallos": 9
+            "fallos": 10
           }
         },
         "juez_intentos": 78,
         "juez_reintentos": 0,
         "juez_fallos": 10
-      }
+      },
+      "fallos_transporte": {
+        "total": 0,
+        "por_etapa": {
+          "generacion": 0,
+          "auditoria": 0
+        }
+      },
+      "fallos_auditoria_formato": 10
     },
     "dev (insuficiencia)": {
       "casos": 20,
@@ -756,7 +789,15 @@
         "juez_intentos": 19,
         "juez_reintentos": 0,
         "juez_fallos": 0
-      }
+      },
+      "fallos_transporte": {
+        "total": 0,
+        "por_etapa": {
+          "generacion": 0,
+          "auditoria": 0
+        }
+      },
+      "fallos_auditoria_formato": 0
     }
   },
   "por_categoria": {
@@ -901,7 +942,15 @@
         "juez_intentos": 11,
         "juez_reintentos": 0,
         "juez_fallos": 0
-      }
+      },
+      "fallos_transporte": {
+        "total": 0,
+        "por_etapa": {
+          "generacion": 0,
+          "auditoria": 0
+        }
+      },
+      "fallos_auditoria_formato": 0
     },
     "decreto": {
       "casos": 12,
@@ -1043,7 +1092,15 @@
         "juez_intentos": 12,
         "juez_reintentos": 0,
         "juez_fallos": 0
-      }
+      },
+      "fallos_transporte": {
+        "total": 0,
+        "por_etapa": {
+          "generacion": 0,
+          "auditoria": 0
+        }
+      },
+      "fallos_auditoria_formato": 0
     },
     "resolución": {
       "casos": 12,
@@ -1186,7 +1243,15 @@
         "juez_intentos": 12,
         "juez_reintentos": 0,
         "juez_fallos": 0
-      }
+      },
+      "fallos_transporte": {
+        "total": 0,
+        "por_etapa": {
+          "generacion": 0,
+          "auditoria": 0
+        }
+      },
+      "fallos_auditoria_formato": 0
     },
     "disposición": {
       "casos": 12,
@@ -1330,7 +1395,15 @@
         "juez_intentos": 11,
         "juez_reintentos": 0,
         "juez_fallos": 0
-      }
+      },
+      "fallos_transporte": {
+        "total": 0,
+        "por_etapa": {
+          "generacion": 0,
+          "auditoria": 0
+        }
+      },
+      "fallos_auditoria_formato": 0
     },
     "dictamen": {
       "casos": 12,
@@ -1444,10 +1517,10 @@
         "tokens_total": 0
       },
       "fallos_proveedor": {
-        "total": 1,
+        "total": 2,
         "por_etapa": {
           "generacion": 1,
-          "auditoria": 0
+          "auditoria": 1
         }
       },
       "llamadas": {
@@ -1467,13 +1540,21 @@
             "llamadas": 11,
             "con_usage": 11,
             "sin_usage": 0,
-            "fallos": 0
+            "fallos": 1
           }
         },
         "juez_intentos": 11,
         "juez_reintentos": 0,
         "juez_fallos": 1
-      }
+      },
+      "fallos_transporte": {
+        "total": 0,
+        "por_etapa": {
+          "generacion": 0,
+          "auditoria": 0
+        }
+      },
+      "fallos_auditoria_formato": 1
     }
   },
   "por_resultado_esperado": {
@@ -1587,10 +1668,10 @@
         "tokens_total": 0
       },
       "fallos_proveedor": {
-        "total": 13,
+        "total": 15,
         "por_etapa": {
           "generacion": 4,
-          "auditoria": 9
+          "auditoria": 11
         }
       },
       "llamadas": {
@@ -1610,13 +1691,21 @@
             "llamadas": 116,
             "con_usage": 116,
             "sin_usage": 0,
-            "fallos": 9
+            "fallos": 11
           }
         },
         "juez_intentos": 116,
         "juez_reintentos": 0,
         "juez_fallos": 11
-      }
+      },
+      "fallos_transporte": {
+        "total": 0,
+        "por_etapa": {
+          "generacion": 0,
+          "auditoria": 0
+        }
+      },
+      "fallos_auditoria_formato": 11
     },
     "evidencia_insuficiente": {
       "casos": 20,
@@ -1752,7 +1841,15 @@
         "juez_intentos": 19,
         "juez_reintentos": 0,
         "juez_fallos": 0
-      }
+      },
+      "fallos_transporte": {
+        "total": 0,
+        "por_etapa": {
+          "generacion": 0,
+          "auditoria": 0
+        }
+      },
+      "fallos_auditoria_formato": 0
     }
   },
   "por_habilidad": {
@@ -1892,7 +1989,15 @@
         "juez_intentos": 1,
         "juez_reintentos": 0,
         "juez_fallos": 0
-      }
+      },
+      "fallos_transporte": {
+        "total": 0,
+        "por_etapa": {
+          "generacion": 0,
+          "auditoria": 0
+        }
+      },
+      "fallos_auditoria_formato": 0
     },
     "comparación multinorma": {
       "casos": 2,
@@ -2030,7 +2135,15 @@
         "juez_intentos": 2,
         "juez_reintentos": 0,
         "juez_fallos": 0
-      }
+      },
+      "fallos_transporte": {
+        "total": 0,
+        "por_etapa": {
+          "generacion": 0,
+          "auditoria": 0
+        }
+      },
+      "fallos_auditoria_formato": 0
     },
     "dos hechos": {
       "casos": 1,
@@ -2137,10 +2250,10 @@
         "tokens_total": 0
       },
       "fallos_proveedor": {
-        "total": 0,
+        "total": 1,
         "por_etapa": {
           "generacion": 0,
-          "auditoria": 0
+          "auditoria": 1
         }
       },
       "llamadas": {
@@ -2160,13 +2273,21 @@
             "llamadas": 1,
             "con_usage": 1,
             "sin_usage": 0,
-            "fallos": 0
+            "fallos": 1
           }
         },
         "juez_intentos": 1,
         "juez_reintentos": 0,
         "juez_fallos": 1
-      }
+      },
+      "fallos_transporte": {
+        "total": 0,
+        "por_etapa": {
+          "generacion": 0,
+          "auditoria": 0
+        }
+      },
+      "fallos_auditoria_formato": 1
     },
     "ejecución efectiva": {
       "casos": 17,
@@ -2302,7 +2423,15 @@
         "juez_intentos": 17,
         "juez_reintentos": 0,
         "juez_fallos": 0
-      }
+      },
+      "fallos_transporte": {
+        "total": 0,
+        "por_etapa": {
+          "generacion": 0,
+          "auditoria": 0
+        }
+      },
+      "fallos_auditoria_formato": 0
     },
     "identificación de regla": {
       "casos": 1,
@@ -2436,7 +2565,15 @@
         "juez_intentos": 0,
         "juez_reintentos": 0,
         "juez_fallos": 0
-      }
+      },
+      "fallos_transporte": {
+        "total": 0,
+        "por_etapa": {
+          "generacion": 0,
+          "auditoria": 0
+        }
+      },
+      "fallos_auditoria_formato": 0
     },
     "identificación exacta": {
       "casos": 25,
@@ -2575,7 +2712,15 @@
         "juez_intentos": 24,
         "juez_reintentos": 0,
         "juez_fallos": 0
-      }
+      },
+      "fallos_transporte": {
+        "total": 0,
+        "por_etapa": {
+          "generacion": 0,
+          "auditoria": 0
+        }
+      },
+      "fallos_auditoria_formato": 0
     },
     "insuficiencia": {
       "casos": 20,
@@ -2711,7 +2856,15 @@
         "juez_intentos": 19,
         "juez_reintentos": 0,
         "juez_fallos": 0
-      }
+      },
+      "fallos_transporte": {
+        "total": 0,
+        "por_etapa": {
+          "generacion": 0,
+          "auditoria": 0
+        }
+      },
+      "fallos_auditoria_formato": 0
     },
     "paráfrasis": {
       "casos": 20,
@@ -2822,10 +2975,10 @@
         "tokens_total": 0
       },
       "fallos_proveedor": {
-        "total": 1,
+        "total": 2,
         "por_etapa": {
           "generacion": 1,
-          "auditoria": 0
+          "auditoria": 1
         }
       },
       "llamadas": {
@@ -2845,13 +2998,21 @@
             "llamadas": 19,
             "con_usage": 19,
             "sin_usage": 0,
-            "fallos": 0
+            "fallos": 1
           }
         },
         "juez_intentos": 19,
         "juez_reintentos": 0,
         "juez_fallos": 1
-      }
+      },
+      "fallos_transporte": {
+        "total": 0,
+        "por_etapa": {
+          "generacion": 0,
+          "auditoria": 0
+        }
+      },
+      "fallos_auditoria_formato": 1
     },
     "relaciones entre piezas": {
       "casos": 5,
@@ -2991,7 +3152,15 @@
         "juez_intentos": 5,
         "juez_reintentos": 0,
         "juez_fallos": 0
-      }
+      },
+      "fallos_transporte": {
+        "total": 0,
+        "por_etapa": {
+          "generacion": 0,
+          "auditoria": 0
+        }
+      },
+      "fallos_auditoria_formato": 0
     },
     "relación entre artículos": {
       "casos": 2,
@@ -3129,7 +3298,15 @@
         "juez_intentos": 2,
         "juez_reintentos": 0,
         "juez_fallos": 0
-      }
+      },
+      "fallos_transporte": {
+        "total": 0,
+        "por_etapa": {
+          "generacion": 0,
+          "auditoria": 0
+        }
+      },
+      "fallos_auditoria_formato": 0
     },
     "relación entre normas": {
       "casos": 1,
@@ -3267,7 +3444,15 @@
         "juez_intentos": 1,
         "juez_reintentos": 0,
         "juez_fallos": 0
-      }
+      },
+      "fallos_transporte": {
+        "total": 0,
+        "por_etapa": {
+          "generacion": 0,
+          "auditoria": 0
+        }
+      },
+      "fallos_auditoria_formato": 0
     },
     "relación entre piezas": {
       "casos": 1,
@@ -3405,7 +3590,15 @@
         "juez_intentos": 1,
         "juez_reintentos": 0,
         "juez_fallos": 0
-      }
+      },
+      "fallos_transporte": {
+        "total": 0,
+        "por_etapa": {
+          "generacion": 0,
+          "auditoria": 0
+        }
+      },
+      "fallos_auditoria_formato": 0
     },
     "relación entre supuestos": {
       "casos": 1,
@@ -3543,7 +3736,15 @@
         "juez_intentos": 1,
         "juez_reintentos": 0,
         "juez_fallos": 0
-      }
+      },
+      "fallos_transporte": {
+        "total": 0,
+        "por_etapa": {
+          "generacion": 0,
+          "auditoria": 0
+        }
+      },
+      "fallos_auditoria_formato": 0
     },
     "supuesto individual incompleto": {
       "casos": 1,
@@ -3678,7 +3879,15 @@
         "juez_intentos": 1,
         "juez_reintentos": 0,
         "juez_fallos": 0
-      }
+      },
+      "fallos_transporte": {
+        "total": 0,
+        "por_etapa": {
+          "generacion": 0,
+          "auditoria": 0
+        }
+      },
+      "fallos_auditoria_formato": 0
     },
     "supuesto tributario incompleto": {
       "casos": 2,
@@ -3813,7 +4022,15 @@
         "juez_intentos": 1,
         "juez_reintentos": 0,
         "juez_fallos": 0
-      }
+      },
+      "fallos_transporte": {
+        "total": 0,
+        "por_etapa": {
+          "generacion": 0,
+          "auditoria": 0
+        }
+      },
+      "fallos_auditoria_formato": 0
     },
     "tabla cotejada": {
       "casos": 2,
@@ -3951,7 +4168,15 @@
         "juez_intentos": 2,
         "juez_reintentos": 0,
         "juez_fallos": 0
-      }
+      },
+      "fallos_transporte": {
+        "total": 0,
+        "por_etapa": {
+          "generacion": 0,
+          "auditoria": 0
+        }
+      },
+      "fallos_auditoria_formato": 0
     },
     "temporalidad": {
       "casos": 7,
@@ -4090,7 +4315,15 @@
         "juez_intentos": 7,
         "juez_reintentos": 0,
         "juez_fallos": 0
-      }
+      },
+      "fallos_transporte": {
+        "total": 0,
+        "por_etapa": {
+          "generacion": 0,
+          "auditoria": 0
+        }
+      },
+      "fallos_auditoria_formato": 0
     }
   },
   "casos": [
@@ -23869,8 +24102,8 @@
           "tokens_salida": 965,
           "tokens_total": 6739,
           "latencia_ms": 4156.909,
-          "resultado": "ok",
-          "error": null,
+          "resultado": "error",
+          "error": "Auditoría desalineada: la auditoría omitió o desalineó afirmaciones o citas",
           "usage": {
             "prompt_tokens": 5774,
             "completion_tokens": 965,
@@ -34368,8 +34601,8 @@
           "tokens_salida": 1347,
           "tokens_total": 10035,
           "latencia_ms": 5877.747,
-          "resultado": "ok",
-          "error": null,
+          "resultado": "error",
+          "error": "Auditoría desalineada: la auditoría omitió o desalineó afirmaciones o citas",
           "usage": {
             "prompt_tokens": 8688,
             "completion_tokens": 1347,
@@ -38680,5 +38913,6 @@
         }
       ]
     }
-  ]
+  ],
+  "nota_revision": "22/12/2026: se reclasificaron como error los intentos de auditoría desalineados (antes quedaban como ok); métricas y totales recalculados."
 }

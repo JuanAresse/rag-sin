@@ -29,7 +29,7 @@ jobs:
       - name: Offline evaluation reproduction and static page check
         run: |
           make eval
-          git diff --exit-code site/
+          git diff --exit-code site/ docs/evaluacion-final-v4-sin.md docs/evaluacion-limpia-v4-sin.md docs/evaluacion-limpia-confirmacion-v4-sin.md docs/evaluacion-mcp-sin.md
       - name: Fake-provider holdout v4 dry run
         run: make eval-fake
       - name: Build non-root MCP server image
@@ -39,6 +39,10 @@ jobs:
       - name: Verify local-only port bindings
         run: |
           docker compose config --format json | python -c "import json,sys; s=json.load(sys.stdin)['services']; ports=s['web']['ports']; assert len(ports) == 1 and ports[0]['host_ip'] == '127.0.0.1'; assert not any(service.get('ports') for name,service in s.items() if name != 'web')"
+      - name: Build API image and verify evaluation reports are excluded
+        run: |
+          docker build -t rag-sin-api:ci .
+          docker run --rm --entrypoint sh rag-sin-api:ci -c "test ! -e docs/datos/evaluacion-final-v4-sin.json && test ! -e docs/datos/evaluacion-limpia-v4-sin.json && test ! -e docs/datos/evaluacion-mcp-sin.json && test ! -e docs/datos/traza-ejemplo-v4-sin.json && test -e docs/datos/corpus-cierre-sin.json.gz"
       - name: Start local Compose stack
         run: docker compose up --build -d
       - name: Verify local routes and indexed inventory

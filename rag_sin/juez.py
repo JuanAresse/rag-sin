@@ -15,14 +15,14 @@ from __future__ import annotations
 
 import json
 from collections.abc import Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from hashlib import sha256
 from typing import Any
 
 from pydantic import ValidationError
 
 from .contracts import Audit
-from .providers import BudgetExceeded, CallRecord, ModelProvider, ProviderError
+from .providers import BudgetExceeded, CallRecord, ErrorFormatoSalida, ModelProvider, ProviderError
 
 RUBRICA_VERSION = "v4"
 REINTENTOS_V4 = 2
@@ -297,6 +297,23 @@ class Juez:
             costo_usd=_suma_usd(llamadas),
         )
 
+    def _marcar_desalineacion(self, inicio: int, exc: ErrorSalidaJuez) -> None:
+        """Marca el CallRecord de auditoría desalineado como error del proveedor."""
+        llamadas = self.proveedor_modelos.calls
+        if len(llamadas) <= inicio:
+            return
+        ultimo = llamadas[-1]
+        if (
+            ultimo.etapa == "auditoria"
+            and ultimo.resultado == "ok"
+            and ultimo.error is None
+        ):
+            llamadas[-1] = replace(
+                ultimo,
+                resultado="error",
+                error=f"Auditoría desalineada: {exc}",
+            )
+
     def auditar(
         self,
         caso: Mapping[str, Any],
@@ -337,7 +354,8 @@ class Juez:
                 except BudgetExceeded as exc:
                     error_final = str(exc)
                     raise
-                except (ProviderError, ErrorSalidaJuez) as exc:
+                except ErrorSalidaJuez as exc:
+                    self._marcar_desalineacion(inicio, exc)
                     errores.append(f"intento {intentos}: {exc}")
                     error_final = str(exc)
                     error_previo = str(exc)
@@ -349,6 +367,24 @@ class Juez:
                         error_final = mensaje
                         raise ErrorJuez(mensaje, intentos=intentos, errores=errores) from exc
                     continue
+                except ErrorFormatoSalida as exc:
+                    errores.append(f"intento {intentos}: {exc}")
+                    error_final = str(exc)
+                    error_previo = str(exc)
+                    if intentos >= max_intentos:
+                        mensaje = (
+                            f"El juez no produjo una auditoría válida tras {intentos} intento(s): "
+                            + "; ".join(errores)
+                        )
+                        error_final = mensaje
+                        raise ErrorJuez(mensaje, intentos=intentos, errores=errores) from exc
+                    continue
+                except ProviderError as exc:
+                    # Errores de transporte, HTTP, timeout, conexión, clave o finish_reason
+                    # no son salidas inválidas del juez: no se reintentan (un solo intento).
+                    errores.append(f"intento {intentos}: {exc}")
+                    error_final = str(exc)
+                    raise
                 else:
                     error_final = None
                     break

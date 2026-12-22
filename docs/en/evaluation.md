@@ -9,7 +9,7 @@ This is the English summary of the rag-sin v4 evaluation. The consolidated Spani
 | Measurement | Status | N | Primary metric | Cost (`usage.opencode.list_cost`) |
 | --- | --- | ---: | --- | ---: |
 | Blind holdout v4 (single pre-registered run) | **degraded** (errores=2) | 60 | 53/60 = 88,3 % (95 % Wilson CI 77,8 %–94,2 %) | USD 0.145099 |
-| First clean run v4 (dev/regression, commit `bf9c5d9`) | **degraded** (errores=16; fallos_proveedor=14) | 140 | 119/140 = 85,0 % (95 % Wilson CI 78,2 %–90,0 %) | USD 0.264028 |
+| First clean run v4 (dev/regression, commit `bf9c5d9`) | **degraded** (errores=16; fallos_proveedor=16) | 140 | 119/140 = 85,0 % (95 % Wilson CI 78,2 %–90,0 %) | USD 0.264028 |
 | Clean confirmation run v4 (dev/regression, commit `387291c`) | **degraded** (errores=2) | 140 | 132/140 = 94,3 % (95 % Wilson CI 89,1 %–97,1 %) | USD 0.315635 |
 | MCP tool-use (`rag-sin-mcp`, bank `mcp-v1`, 2 models) | complete (one run per model) | 26 tasks | Task success 22/26 = 84,6 % for both models (95 % Wilson CI 66,5 %–93,8 %) | deepseek USD 0.053249 · claude USD 0.032873 (combined) |
 | Blind human calibration of the judge (40 answers) | **pending (#23)** | 40 | Raw agreement and Cohen's κ: pending (#23) | — |
@@ -17,6 +17,8 @@ This is the English summary of the rag-sin v4 evaluation. The consolidated Spani
 ## Blind holdout v4 (single pre-registered run — degraded)
 
 A 60-case blind holdout (30 answerable, 20 insufficiency, 10 out-of-scope) was written against the closed documentary snapshot without querying the retriever or the generator and kept outside any public repository. Before the run, a pre-registration was published with the bank SHA-256 (LF-normalized `7008a43d1911663cb62c5d3a7dbd3c0268ebee31c084ed9309cd6860fb134346`), strata, configuration commit `50d047196eb3b15249a8c3b7aa8d40b68311c2e3`, index revision, models, prompt hashes, metric plan and blindness declaration. The single run executed on `2026-12-22T00:49:10.321728+00:00` at commit `387291c1a1c83b8566724604e318bed393374a01` (direct child adding only the pre-registration), with `deepseek-v4.1-flash` as generator (thinking disabled, the v3 "DeepSeek Flash without reasoning" condition) and `claude-haiku-5-5` (Anthropic family, rubric v4) as independent judge through OpenCode Go, 1 worker, up to 2 judge retries only on invalid/misaligned judge output (recorded; the evaluated answer is never regenerated), and a USD 0.6 safety cap (not reached). After the run the bank was published as an **open benchmark** in [docs/evaluacion-bancos](../evaluacion-bancos/README.md).
+
+**Protocol amendment (2026-12-21):** the original spec fixed 0 judge retries for the holdout; before the single run the orchestrator set `reintentos_juez: 2` in the pre-registration (commit `387291c`) so judge format errors are not confused with system errors, without ever regenerating the evaluated answer. The amendment is **pending formal owner ratification** (ADR 0010).
 
 Run status: **degraded** (2 case errors: `v4-04` and `v4-18`, both answerable, had no final judge verdict after 3 attempts; errors count in N as non-correct). Per-case JSON: [holdout](../datos/evaluacion-final-v4-sin.json).
 
@@ -43,7 +45,7 @@ The clean profile runs the 140-case open dev/regression benchmark (80 historical
 | Figure | First run, degraded (commit `bf9c5d9`) | Confirmation (commit `387291c`) |
 | --- | --- | --- |
 | Judge retries / workers | 0 / 2 | 2 / 2 |
-| Status | degraded (errores=16; fallos_proveedor=14) | degraded (errores=2) |
+| Status | degraded (errores=16; fallos_proveedor=16) | degraded (errores=2) |
 | Case errors | 16/140 (11,4 %, 95 % CI 7,2 %–17,8 %) | 2/140 (1,4 %, 95 % CI 0,4 %–5,1 %) |
 | Primary (judge correct) | 119/140 (85,0 %, 78,2 %–90,0 %) | 132/140 (94,3 %, 89,1 %–97,1 %) |
 | Answerables complete and supported | 95/120 (79,2 %, 71,1 %–85,5 %) | 108/120 (90,0 %, 83,3 %–94,2 %) |
@@ -57,8 +59,8 @@ The clean profile runs the 140-case open dev/regression benchmark (80 historical
 | Cost (`usage.opencode.list_cost`) | USD 0.2640282 (complete) | USD 0.31563518 (complete) |
 | Deterministic citation discrepancies | 0 provenance; 0 index | 0 provenance; 0 index |
 
-- **First run (`bf9c5d9`):** no `thinking: disabled` (active reasoning consumed `max_tokens = 2000` and truncated 5 generations with `finish_reason = length`, surfaced as HTTP 502) and 0 judge retries: 11 invalid or misaligned judge audits (9 schema/JSON failures + 2 claim/citation misalignments). Not repeated blindly: the 11,4 % error rate was systematic of that configuration.
-- **Confirmation (`387291c`):** after disabling DeepSeek reasoning and allowing up to 2 judge retries only on invalid/misaligned judge output (answer never regenerated). Two final judge failures after 3 attempts (`sin-judicial-15`, `presupuesto-05`), 0 generation failures, 0 transport failures, 300/300 calls with usage and cost, 17 judge format failures resolved or exhausted. The 6 remaining cases judged `parcial` were `ampliada-07`, `v2-16`, `v2-30`, `v2-49`, `v2-52` and `v2-53`.
+- **First run (`bf9c5d9`):** no `thinking: disabled` (active reasoning consumed `max_tokens = 2000` and truncated 5 generations with `finish_reason = length`, surfaced as HTTP 502) and 0 judge retries: 11 invalid or misaligned judge audits (9 schema/JSON failures + 2 claim/citation misalignments, all marked as error), so `fallos_proveedor=16` (5 generation + 11 audit). Not repeated blindly: the 11,4 % error rate was systematic of that configuration.
+- **Confirmation (`387291c`):** after disabling DeepSeek reasoning and allowing up to 2 judge retries only on invalid/misaligned judge output (answer never regenerated). Two final judge failures after 3 attempts (`sin-judicial-15`, `presupuesto-05`), 0 generation failures, 0 transport failures, 300/300 calls with usage and cost, 22 judge format/misalignment failures resolved or exhausted (17 schema/JSON + 5 misaligned, marked as error). The 6 remaining cases judged `parcial` were `ampliada-07`, `v2-16`, `v2-30`, `v2-49`, `v2-52` and `v2-53`.
 - **Honest reading:** the confirmation reduces case errors from 16 to 2 and the error rate from 11,4 % to 1,4 %, with 0 generation/transport failures and complete cost, but it does not meet the zero-error rule and stays degraded. The change combines two settings (reasoning disabled and bounded judge retries), so their individual contributions cannot be separated. Neither run is mixed with the holdout or with v3.
 
 ## MCP tool-use evaluation (`rag-sin-mcp`, bank `mcp-v1`, N = 26)
@@ -77,7 +79,7 @@ The `mcp-v1` bank freezes 26 tasks (6 filtered searches, 5 passage lookups, 5 ci
 
 ## Human calibration (pending #23)
 
-The blind calibration of 40 holdout answers is **pending Juan completing the spreadsheet** (#23). The real HITL package is already generated in [`docs/calibracion-humana-v4/`](../calibracion-humana-v4/) (`muestra.md`, `planilla.csv` with `H-01`…`H-40`, `rubrica.md`, `instructivo.md`, `manifiesto.json` and reserved `_clave.json`; manifest `n = 40`, seed `20261221`, UTC `2026-12-22T01:46:14Z`). Until then there are **no real calibration numbers**: raw agreement, Cohen's κ (3 classes), confusion matrix, per-dimension agreement, disagreements and adjudication are all pending (#23). The Spanish [calibration guide](../calibracion-humana.md) documents the method and the analysis command (`python -X utf8 scripts/calibracion_humana_sin.py analizar --paquete docs/calibracion-humana-v4 --reporte docs/datos/evaluacion-final-v4-sin.json --planilla docs/calibracion-humana-v4/planilla.csv --salida-json docs/datos/calibracion-humana-v4-sin.json --salida-md docs/calibracion-humana-v4-sin.md`), with optional adjudication.
+The blind calibration of 40 holdout answers is **pending Juan completing the spreadsheet** (#23). The real HITL package is already generated in [`docs/calibracion-humana-v4/`](../calibracion-humana-v4/) (`muestra.md`, `planilla.csv` with `H-01`…`H-40`, `rubrica.md`, `instructivo.md` and `manifiesto.json`; manifest `n = 40`, seed `20261221`, UTC `2026-12-22T01:46:14Z`). The package contains **no key file and no judge verdicts**: the analysis reconstructs the `id_ciego`→`id_original` mapping and the judge verdict deterministically from the published report and the manifest seed, validating the hashes of `muestra.md`, `planilla.csv`, `rubrica.md` and `instructivo.md` against the manifest. Until then there are **no real calibration numbers**: raw agreement, Cohen's κ (3 classes), confusion matrix, per-dimension agreement, disagreements and adjudication are all pending (#23). The Spanish [calibration guide](../calibracion-humana.md) documents the method and the analysis command (`python -X utf8 scripts/calibracion_humana_sin.py analizar --paquete docs/calibracion-humana-v4 --reporte docs/datos/evaluacion-final-v4-sin.json --planilla docs/calibracion-humana-v4/planilla.csv --salida-json docs/datos/calibracion-humana-v4-sin.json --salida-md docs/calibracion-humana-v4-sin.md`), with optional adjudication. Process limitations kept explicit: the human checkpoint for #19 had no separate signature (agentic drafting under owner approval «dale»), and the <10 min cold start of `docker compose up` was not re-measured in Phase B (CI checks the 61-document inventory smoke).
 
 ## What was evaluated in v3 (historical dev/regression)
 

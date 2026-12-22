@@ -39,37 +39,6 @@ def _leer_json(path: Path, descripcion: str) -> Any:
         raise ValueError(f"{descripcion} no es JSON válido ({path}): {exc}") from exc
 
 
-def _validar_reporte_contra_clave(reporte_path: Path, clave_path: Path) -> None:
-    """Verifica que el reporte v4 sea el mismo que originó la clave ciega."""
-
-    reporte = _leer_json(reporte_path, "el reporte")
-    if not isinstance(reporte, Mapping) or not isinstance(reporte.get("casos"), list):
-        raise ValueError("El reporte no contiene una lista 'casos'")
-    clave = _leer_json(clave_path, "el archivo de clave")
-    items = clave.get("items") if isinstance(clave, Mapping) else None
-    if not isinstance(items, Mapping):
-        raise ValueError("La clave no contiene un objeto 'items'")
-    por_id: dict[str, Mapping[str, Any]] = {}
-    for caso in reporte["casos"]:
-        if isinstance(caso, Mapping) and isinstance(caso.get("id"), str):
-            por_id[caso["id"]] = caso
-    for id_ciego in sorted(items):
-        info = items[id_ciego]
-        if not isinstance(info, Mapping):
-            raise ValueError(f"La entrada {id_ciego} de la clave no es un objeto JSON")
-        id_original = info.get("id_original")
-        caso = por_id.get(str(id_original))
-        if caso is None:
-            raise ValueError(f"El reporte no contiene el caso {id_original} referenciado por {id_ciego}")
-        auditoria = caso.get("auditoria")
-        correccion = auditoria.get("correccion") if isinstance(auditoria, Mapping) else None
-        if correccion != info.get("veredicto_juez"):
-            raise ValueError(
-                f"El veredicto del reporte para {id_original} ({correccion!r}) "
-                f"no coincide con la clave ({info.get('veredicto_juez')!r})"
-            )
-
-
 def _comando_generar(args: argparse.Namespace) -> None:
     reporte = _leer_json(args.reporte, "el reporte")
     banco = _leer_json(args.banco, "el banco") if args.banco is not None else None
@@ -87,8 +56,8 @@ def _comando_generar(args: argparse.Namespace) -> None:
         f"elegibles: {manifiesto['elegibles']}; "
         f"excluidos sin respuesta: {manifiesto['excluidos_sin_respuesta']}"
     )
-    print("Archivos: muestra.md, planilla.csv, rubrica.md, instructivo.md, manifiesto.json, _clave.json")
-    print("Ceguera: no abrir _clave.json ni el reporte con juicios hasta completar planilla.csv.")
+    print("Archivos: muestra.md, planilla.csv, rubrica.md, instructivo.md, manifiesto.json")
+    print("Ceguera: no abrir el reporte JSON con juicios hasta completar planilla.csv.")
 
 
 def _comando_analizar(args: argparse.Namespace) -> None:
@@ -97,13 +66,12 @@ def _comando_analizar(args: argparse.Namespace) -> None:
     manifiesto = _leer_json(manifiesto_path, "el manifiesto")
     if not isinstance(manifiesto, Mapping):
         raise ValueError("El manifiesto debe ser un objeto JSON")
-    clave_rel = manifiesto.get("clave")
-    clave_path = paquete / (str(clave_rel) if isinstance(clave_rel, str) and clave_rel.strip() else "_clave.json")
-    _validar_reporte_contra_clave(Path(args.reporte), clave_path)
+    reporte = _leer_json(args.reporte, "el reporte")
 
     analisis = analizar_calibracion(
         args.planilla,
         manifiesto_path,
+        reporte=reporte,
         adjudicacion_path=args.adjudicacion,
     )
     salida_json = Path(args.salida_json)
@@ -160,7 +128,7 @@ def _construir_parser() -> argparse.ArgumentParser:
 
     generar = subcomandos.add_parser(
         "generar",
-        help="Genera muestra, planilla, rúbrica, instructivo, manifiesto y clave a partir del reporte v4",
+        help="Genera muestra, planilla, rúbrica, instructivo y manifiesto a partir del reporte v4",
     )
     generar.add_argument("--reporte", required=True, type=Path, help="JSON de resultados v4 del holdout")
     generar.add_argument("--salida", required=True, type=Path, help="Carpeta de salida del paquete")

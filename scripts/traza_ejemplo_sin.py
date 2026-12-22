@@ -20,6 +20,8 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
+import subprocess
 import sys
 from contextlib import closing
 from pathlib import Path
@@ -315,12 +317,30 @@ def _dibujar_png(registro: dict[str, Any], ruta: Path) -> None:
     imagen.save(ruta, format="PNG")
 
 
+def version_servicio(env: dict[str, str] | None = None) -> str:
+    """service.version: SIN_SERVICE_VERSION, commit Git actual o versión del paquete."""
+    source = os.environ if env is None else env
+    explicita = source.get("SIN_SERVICE_VERSION", "").strip()
+    if explicita:
+        return explicita
+    try:
+        commit = subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True, stderr=subprocess.DEVNULL,
+        ).strip()
+    except (OSError, subprocess.CalledProcessError):
+        commit = ""
+    if re.fullmatch(r"[0-9a-fA-F]{40}", commit):
+        return commit
+    return observabilidad.version_paquete()
+
+
 def generar_salida(
     ruta_json: Path | str = DEFAULT_JSON,
     ruta_png: Path | str = DEFAULT_PNG,
     *,
     exportar_otlp: bool = False,
     otlp_endpoint: str | None = None,
+    service_version: str | None = None,
 ) -> dict[str, Any]:
     """Ejecuta la consulta y la auditoría de ejemplo, y guarda JSON y PNG."""
     from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
@@ -330,7 +350,7 @@ def generar_salida(
     entorno: dict[str, str] = {
         "SIN_OTEL_ENABLED": "1",
         "OTEL_SERVICE_NAME": observabilidad.SERVICE_NAME_DEFAULT,
-        "SIN_SERVICE_VERSION": observabilidad.version_paquete(),
+        "SIN_SERVICE_VERSION": service_version or version_servicio(),
         "SIN_OTEL_CAPTURE_CONTENT": "0",
     }
     for nombre in (
@@ -382,12 +402,17 @@ def main(argv: list[str] | None = None) -> int:
         "--otlp-endpoint", default=None,
         help="Endpoint OTLP (p. ej. http://127.0.0.1:4318); implica --exportar-otlp",
     )
+    parser.add_argument(
+        "--service-version", default=None,
+        help="service.version de la traza (por defecto SIN_SERVICE_VERSION o el commit Git actual)",
+    )
     argumentos = parser.parse_args(argv)
     registro = generar_salida(
         ruta_json=argumentos.json,
         ruta_png=argumentos.png,
         exportar_otlp=argumentos.exportar_otlp,
         otlp_endpoint=argumentos.otlp_endpoint,
+        service_version=argumentos.service_version,
     )
     trazas = sorted({span["traza"] for span in registro["spans"]})
     print(f"Traza de ejemplo generada: {len(registro['spans'])} spans ({', '.join(trazas)})")

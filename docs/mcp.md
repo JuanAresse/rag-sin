@@ -234,7 +234,7 @@ El extra `[mcp]` declara `mcp>=2.3,<3` y `deploy/constraints.txt` fija `mcp==2.4
 uvx --from "rag-sin[mcp] @ git+https://github.com/JuanAresse/rag-sin" rag-sin-mcp
 ```
 
-Verificado con `uv` 0.14.0 contra el checkout local usando la misma sintaxis PEP 508 (`rag-sin[mcp] @ file:///…`). El comando objetivo `uvx --from git+https://github.com/JuanAresse/rag-sin rag-sin-mcp` no instala extras: hoy falla al importar `mcp` porque el paquete declara `mcp` solo en `[mcp]`. Quedará operativo cuando P5 publique la distribución `rag-sin-mcp` con `mcp` como dependencia base (handoff del [ADR 0009](adr/0009-servidor-mcp-rag-sin.md)).
+El comando `uvx` operativo hoy es `uvx --from "rag-sin[mcp] @ git+https://github.com/JuanAresse/rag-sin" rag-sin-mcp` (verificado con `uv` 0.14.0 contra el checkout local usando la misma sintaxis PEP 508 `rag-sin[mcp] @ file:///…`). El literal `uvx --from git+https://github.com/JuanAresse/rag-sin rag-sin-mcp` sin extra no está verificado y hoy falla al importar `mcp` porque el paquete declara `mcp` solo en `[mcp]`; requiere que P5 publique `rag-sin-mcp` con `mcp` como dependencia base (handoff del [ADR 0009](adr/0009-servidor-mcp-rag-sin.md)).
 
 ## Docker
 
@@ -303,7 +303,7 @@ El arnés `rag_sin.mcp_eval` y el CLI `scripts/evaluar_mcp_tool_use_sin.py` eval
 - **Validez de argumentos**: al menos una llamada por herramienta requerida con argumentos JSON objeto que cumplan el esquema MCP (`consulta`/`pregunta` no vacía y ≤ 2000, filtros `norma`/`tipo`/`anio`/`articulo` válidos, `top_k` 1…10, `id` no vacío) y los `argumentos_minimos` de la tarea. La comparación de `norma` acepta la forma canónica (`ley:14500` ≡ `Ley 14.500`), y la de `articulo` normaliza `Art. 1º` ↔ `1`.
 - **Éxito de tarea**: requiere selección correcta y la regla de la categoría: pasaje esperado (documento/artículo/página/términos) en `buscar_normativa`; id, norma, página y términos del fragmento en `obtener_pasaje`; estado `completa`, citas validadas contra `pasajes_recuperados` y documento citado en `responder_con_citas`; estado `parcial`/`abstencion` con faltante pertinente en `insuficiencia`; abstención sin herramientas de búsqueda en `fuera_de_alcance`; error de herramienta observado y recuperación o informe en `recuperacion_error`. Los términos se comparan normalizados (minúsculas sin acentos, puntos entre dígitos unidos, subcadena).
 - **Errores clasificados**: `proveedor` (HTTP, red, timeout del proveedor), `protocolo` (MCP o respuesta de proveedor mal formada), `herramienta` (resultado MCP `isError=true`), `modelo` (argumentos inválidos, herramienta desconocida, respuesta vacía o truncada) y `tope` (máximo de llamadas a herramientas, presupuesto o tiempo por tarea).
-- **Límites del bucle**: máximo de llamadas a herramientas por tarea (6 por defecto), `max_tokens` por respuesta (1000), timeout por tarea (120 s), una conversación independiente por tarea y sin reintentos de tareas. Un modelo se corta si acumula 3 tareas consecutivas con error de proveedor sin respuesta (o ante HTTP 401/403 o clave ausente).
+- **Límites del bucle**: máximo de llamadas a herramientas por tarea (6 por defecto), `max_tokens` por respuesta (1000), timeout por tarea (120 s por defecto; la corrida real publicada usó 150 s, registrado en el JSON), una conversación independiente por tarea y sin reintentos de tareas. Un modelo se corta si acumula 3 tareas consecutivas con error de proveedor sin respuesta (o ante HTTP 401/403 o clave ausente).
 - **Métricas**: por modelo y por categoría, con N, aciertos, proporción e IC 95 % de Wilson (`rag_sin.estadistica`): selección de herramienta, validez de argumentos, éxito de tarea, tasa de error por clase, llamadas promedio, tokens de entrada/salida promedio, latencia por tarea p50/p95 y costo total/promedio. El costo del agente usa `usage.opencode.list_cost`; las llamadas al proveedor dentro de `responder_con_citas` se capturan aparte de los logs `stderr` del servidor MCP (sin claves) y se informan por separado y combinadas.
 - **Modelo guionado**: `ModeloGuionado` permite guiones por tarea (secuencia de `tool_calls` y respuesta final, con `usage` opcional y errores simulados) para tests/CI sin red.
 - **Compatibilidad de tool calling**: los mensajes `role: tool` enviados al modelo llevan solo `role`, `tool_call_id` y `content`; no incluyen `name`, porque la traducción Anthropic de OpenCode Go rechaza el historial con HTTP 400 si está presente. El arnés manda `tools`, `tool_choice: "auto"` y `max_tokens`; para modelos `deepseek` agrega `"thinking": {"type": "disabled"}` y para otros no.
@@ -340,10 +340,10 @@ python -X utf8 scripts/evaluar_mcp_tool_use_sin.py \
   --tope-usd 0.6
 ```
 
-El CLI lanza `python -X utf8 -m rag_sin.mcp_server` por stdio con `SIN_PROVIDER=opencode_go` (o `fake` en modo guionado), `SIN_GENERATION_MODEL`, `SIN_JUDGE_MODEL`, el alias y el modo híbrido indicados; reenvía `OPENCODE_API_KEY` y `OPENCODE_GO_BASE_URL` del entorno solo al proceso hijo y usa un `x-opencode-session` estable por corrida. `SIN_BUDGET_MAX_USD` (o `--tope-usd`) limita el gasto del agente y se pasa también como tope del proveedor del servidor MCP. En PowerShell, exportar la clave sin imprimirla:
+El CLI lanza `python -X utf8 -m rag_sin.mcp_server` por stdio con `SIN_PROVIDER=opencode_go` (o `fake` en modo guionado), `SIN_GENERATION_MODEL`, `SIN_JUDGE_MODEL`, el alias y el modo híbrido indicados; reenvía `OPENCODE_API_KEY` y `OPENCODE_GO_BASE_URL` del entorno solo al proceso hijo y usa un `x-opencode-session` estable por corrida. `SIN_BUDGET_MAX_USD` (o `--tope-usd`) limita el gasto del agente y se pasa también como tope del proveedor del servidor MCP. En PowerShell, exportar la clave desde el `.env.local` del hub sin imprimirla:
 
 ```powershell
-Get-Content C:\Users\juana\Documents\portafolio-ai\.env.local | ForEach-Object {
+Get-Content .env.local | ForEach-Object {
   if ($_ -match '^\s*(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)$') {
     [Environment]::SetEnvironmentVariable($matches[1], $matches[2].Trim().Trim('"').Trim("'"), 'Process')
   }

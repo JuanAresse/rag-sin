@@ -12,6 +12,7 @@ from rag_sin.providers import (
     BudgetExceeded,
     BudgetLimits,
     CallRecord,
+    ErrorFormatoSalida,
     FakeProvider,
     ProviderConfig,
     ProviderError,
@@ -436,6 +437,41 @@ def test_opencode_go_json_de_contenido_invalido(monkeypatch, content):
     assert record.resultado == "error"
     assert record.tokens_total == 1380
     assert record.costo_usd == 0.000288
+
+
+def test_opencode_go_clasifica_formato_de_salida_y_no_errores_de_transporte(monkeypatch):
+    monkeypatch.setenv("OPENCODE_API_KEY", "secreto-go")
+    payload = fixture_json("opencode_go/chat_completions.json")
+    payload["choices"][0]["message"]["content"] = "esto no es json"
+
+    def respond_invalido(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(200, json=payload)
+
+    with httpx.Client(transport=httpx.MockTransport(respond_invalido)) as client:
+        provider = create_provider(client, env=go_env())
+        with pytest.raises(ErrorFormatoSalida, match="formato inesperado"):
+            provider.answer("¿Se autoriza?", EVIDENCIA)
+
+    truncado = fixture_json("opencode_go/chat_completions.json")
+    truncado["choices"][0]["finish_reason"] = "length"
+
+    def respond_truncado(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(200, json=truncado)
+
+    with httpx.Client(transport=httpx.MockTransport(respond_truncado)) as client:
+        provider = create_provider(client, env=go_env())
+        with pytest.raises(ProviderError, match="incompleta") as excinfo:
+            provider.answer("¿Se autoriza?", EVIDENCIA)
+    assert not isinstance(excinfo.value, ErrorFormatoSalida)
+
+    def respond_502(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(502, json=fixture_json("opencode_go/error_502.json"))
+
+    with httpx.Client(transport=httpx.MockTransport(respond_502)) as client:
+        provider = create_provider(client, env=go_env())
+        with pytest.raises(ProviderError, match="502") as excinfo:
+            provider.answer("¿Se autoriza?", EVIDENCIA)
+    assert not isinstance(excinfo.value, ErrorFormatoSalida)
 
 
 def test_opencode_go_cuerpo_http_json_invalido(monkeypatch):

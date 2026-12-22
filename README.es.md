@@ -55,7 +55,7 @@ Todas las tablas se generan desde los JSON de `docs/datos/`; los porcentajes usa
 
 - Por grupo (primaria): respondible 26/30 = 86,7 % (70,3 %–94,7 %); insuficiencia 17/20 = 85,0 % (64,0 %–94,8 %); fuera de alcance 10/10 = 100,0 % (72,2 %–100,0 %); tasa de error 2/60 = 3,3 % (0,9 %–11,4 %).
 - Habilidades más flojas (estratos chicos): comparación entre normas 1/3 (33,3 %) y cifras tabulares cotejadas 2/3 (66,7 %); categorías ley, decreto y resolución 8/10 cada una, disposición 9/10, dictamen 10/10.
-- Llamadas: 56 de generación (4 casos fuera de alcance resueltos por enrutamiento de alcance) + 70 intentos del juez = 126; intentos del juez 70, reintentos 10 en 7 casos, fallos finales 2. Tokens: generación 159.026, auditoría 593.798. Costo **USD 0,1451** completo (`usage.opencode.list_cost`). Latencia API (HTTP 200): p50 6.675,8 ms, p95 42.050,8 ms. Discrepancias deterministas de citas: 0 de procedencia, 0 contra el índice.
+- Llamadas: 56 de generación (4 casos fuera de alcance resueltos por enrutamiento de alcance) + 70 intentos del juez = 126; intentos del juez 70, reintentos 10 en 7 casos, fallos finales 2. Fallos de auditoría registrados: 12 (10 de formato/JSON y 2 desalineaciones marcadas como error). Tokens: generación 159.026, auditoría 593.798. Costo **USD 0,1451** completo (`usage.opencode.list_cost`). Latencia API (HTTP 200): p50 6.675,8 ms, p95 42.050,8 ms. Discrepancias deterministas de citas: 0 de procedencia, 0 contra el índice.
 - Detalle, tablas por categoría/habilidad y lista de errores: [informe v4 consolidado](docs/evaluacion-final-v4-sin.md) · JSON por caso: [docs/datos/evaluacion-final-v4-sin.json](docs/datos/evaluacion-final-v4-sin.json) · banco publicado: [docs/evaluacion-bancos/banco-final-v4.json](docs/evaluacion-bancos/banco-final-v4.json).
 
 ### Corridas limpias sobre el banco dev/regresión expuesto (N = 140, ambas degradadas)
@@ -64,11 +64,11 @@ El perfil `limpio` corre el banco abierto de dev/regresión de 140 casos (80 reg
 
 | Corrida (commit) | Estado | Primaria (juez correcta) | Respondibles completa y respaldada | Top-5 | Insuficiencias | Errores por caso | API p50 / p95 | Costo |
 | --- | --- | --- | --- | --- | --- | --- | --- | ---: |
-| Primera corrida (`bf9c5d9`, 0 reintentos del juez, razonamiento activo) | **degradada** (16 errores; 14 fallos de proveedor) | 119/140 = 85,0 % (78,2 %–90,0 %) | 95/120 = 79,2 % (71,1 %–85,5 %) | 110/120 = 91,7 % (85,3 %–95,4 %) | 17/20 = 85,0 % (64,0 %–94,8 %) | 16/140 = 11,4 % (7,2 %–17,8 %) | 14.560,6 ms / 49.532,7 ms | USD 0,2640 |
+| Primera corrida (`bf9c5d9`, 0 reintentos del juez, razonamiento activo) | **degradada** (16 errores; 16 fallos de proveedor) | 119/140 = 85,0 % (78,2 %–90,0 %) | 95/120 = 79,2 % (71,1 %–85,5 %) | 110/120 = 91,7 % (85,3 %–95,4 %) | 17/20 = 85,0 % (64,0 %–94,8 %) | 16/140 = 11,4 % (7,2 %–17,8 %) | 14.560,6 ms / 49.532,7 ms | USD 0,2640 |
 | Confirmación (`387291c`, hasta 2 reintentos del juez, razonamiento desactivado) | **degradada** (2 errores; 0 de generación, 0 de transporte) | 132/140 = 94,3 % (89,1 %–97,1 %) | 108/120 = 90,0 % (83,3 %–94,2 %) | 114/120 = 95,0 % (89,5 %–97,7 %) | 20/20 = 100,0 % (83,9 %–100,0 %) | 2/140 = 1,4 % (0,4 %–5,1 %) | 7.161,2 ms / 43.975,3 ms | USD 0,3156 |
 
-- **Primera corrida:** 5 generaciones truncadas en `max_tokens = 2000` con `finish_reason = length` (razonamiento activo; la API lo expuso como HTTP 502) + 11 auditorías inválidas o desalineadas del juez (9 fallos de esquema/JSON y 2 listas de afirmaciones/citas desalineadas), con 0 reintentos del juez. 275/275 llamadas con uso y costo.
-- **Confirmación:** 0 fallos de generación, 0 fallos de transporte, 300/300 llamadas con uso y costo, 17 fallos de formato del juez resueltos o agotados, 2 fallos finales del juez tras 3 intentos (`sin-judicial-15`, `presupuesto-05`), 20 reintentos en 16 casos. Costo completo USD 0,3156; p50/p95 7.161,2 ms / 43.975,3 ms.
+- **Primera corrida:** 5 generaciones truncadas en `max_tokens = 2000` con `finish_reason = length` (razonamiento activo; la API lo expuso como HTTP 502) + 11 auditorías inválidas o desalineadas del juez (9 fallos de esquema/JSON y 2 listas de afirmaciones/citas desalineadas, todas marcadas como error en `auditor[]`), con 0 reintentos del juez. 275/275 llamadas con uso y costo; `fallos_proveedor=16` (5 de generación + 11 de auditoría).
+- **Confirmación:** 0 fallos de generación, 0 fallos de transporte, 300/300 llamadas con uso y costo, 22 fallos de formato/desalineación del juez resueltos o agotados (17 de esquema/JSON + 5 desalineaciones, marcados como error), 2 fallos finales del juez tras 3 intentos (`sin-judicial-15`, `presupuesto-05`), 20 reintentos en 16 casos. Costo completo USD 0,3156; p50/p95 7.161,2 ms / 43.975,3 ms.
 - Se cambiaron dos condiciones a la vez (razonamiento desactivado en DeepSeek y reintentos acotados del juez), así que la mejora no se atribuye a un solo factor. Informes detallados: [primera corrida degradada](docs/evaluacion-limpia-v4-sin.md) · [corrida de confirmación](docs/evaluacion-limpia-confirmacion-v4-sin.md).
 
 ### Evaluación de tool-use del MCP (`rag-sin-mcp`, banco `mcp-v1`, N = 26)
@@ -86,8 +86,8 @@ El perfil `limpio` corre el banco abierto de dev/regresión de 140 casos (80 reg
 
 ## Cómo se evalúa (y qué NO prueba)
 
-- **Dataset y pre-registro.** El holdout ciego tiene 60 casos nuevos, disjuntos de v1–v3, desarrollo e históricos, redactados contra la instantánea cerrada y guardados fuera del repo público. El pre-registro fija SHA-256, estratos, commit, revisión del índice, modelos, hashes de prompts, plan de métricas y declaración de ceguera; el evaluador aborta si no coinciden el hash, los estratos, el árbol limpio o el commit. Hay una sola corrida, sin reintentos de la respuesta, los errores cuentan en N y el resultado es inmutable. El banco se publica **después** de la corrida como benchmark abierto.
-- **Juez independiente con reintentos acotados.** `claude-haiku-5-5` (familia Anthropic) audita a `deepseek-v4.1-flash` (familia DeepSeek) con rúbrica v4 y prompt propios; se registran modelo, familia, proveedor, hash del prompt, tokens y latencia por juicio. Se permiten hasta 2 reintentos solo si la salida del juez es inválida o está desalineada, con nota de corrección en el mensaje `user`; la respuesta evaluada nunca se regenera y todos los intentos quedan registrados. Un fallo final tras agotar los intentos es un error del caso y marca la corrida como degradada. El segundo juez es opcional y no se corrió. Los controles deterministas (procedencia de pasajes e igualdad exacta de cada cita con el registro físico de Qdrant) se informan separados del juez semántico.
+- **Dataset y pre-registro.** El holdout ciego tiene 60 casos nuevos, disjuntos de v1–v3, desarrollo e históricos, redactados contra la instantánea cerrada y guardados fuera del repo público. El pre-registro fija SHA-256, estratos, commit, revisión del índice, modelos, hashes de prompts, tarifas efectivas, plan de métricas y declaración de ceguera; el evaluador aborta si no coinciden el hash, los estratos, el árbol limpio, el commit, las tarifas o los reintentos. Hay una sola corrida, sin reintentos de la respuesta, los errores cuentan en N y el resultado es inmutable. El banco se publica **después** de la corrida como benchmark abierto. **Enmienda de protocolo (21/12/2026):** la especificación original fijaba 0 reintentos del juez en el holdout; antes de la corrida única el orquestador registró `reintentos_juez: 2` en el pre-registro (commit `387291c`) solo ante salida inválida o desalineada del juez (sin regenerar nunca la respuesta evaluada). La enmienda queda **pendiente de ratificación formal del owner** (ADR 0010).
+- **Juez independiente con reintentos acotados.** `claude-haiku-5-5` (familia Anthropic) audita a `deepseek-v4.1-flash` (familia DeepSeek) con rúbrica v4 y prompt propios; se registran modelo, familia, proveedor, hash del prompt, tokens y latencia por juicio. Se permiten hasta 2 reintentos solo si la salida del juez es inválida o está desalineada, con nota de corrección en el mensaje `user`; la respuesta evaluada nunca se regenera y todos los intentos quedan registrados. Errores HTTP/transporte, timeout, clave faltante y `finish_reason != stop` no se reintentan; los intentos desalineados se marcan como error en el `CallRecord` del proveedor. Un fallo final tras agotar los intentos es un error del caso y marca la corrida como degradada. El segundo juez es opcional y no se corrió. Los controles deterministas (procedencia de pasajes e igualdad exacta de cada cita con el registro físico de Qdrant) se informan separados del juez semántico.
 - **La calibración humana está pendiente (#23).** Una muestra ciega, estratificada y barajada de 40 respuestas del holdout (`H-01`…`H-40`, semilla `20261221`, rúbrica e instructivo en [docs/calibracion-humana-v4/](docs/calibracion-humana-v4/)) está lista para que una persona la califique. El acuerdo crudo, el κ de Cohen, la matriz de confusión, el acuerdo por dimensión, los desacuerdos y la adjudicación **todavía no están disponibles**. **Qué NO prueba:** que las etiquetas del juez coincidan con un estándar humano; eso es exactamente lo que medirá #23.
 - **Corridas limpias.** Las dos corridas del perfil limpio terminaron degradadas (16 y 2 errores), así que **no hay cifras publicadas de condiciones normales**. La latencia y el costo son completos (`usage.opencode.list_cost`) pero provienen de corridas degradadas con N pequeña y no son comparables 1:1 con la corrida v3 degradada (distinto proveedor, modelos, juez y política de reintentos). La corrida v3 degradada se conserva como [anexo histórico de robustez](docs/evaluacion-final-v3-sin.md) separado.
 - **Evaluación de tool-use.** 26 tareas congeladas de un solo turno, una corrida por modelo, controles deterministas de selección de herramienta, validez de argumentos, resultados estructurados y términos de faltante/abstención. No evalúa memoria multiturno ni reemplaza un juicio semántico de la calidad de la respuesta; el banco queda abierto tras la corrida.
@@ -132,17 +132,18 @@ docker compose logs -f index
 **Respuestas citadas con clave:** poner `SIN_PROVIDER=opencode_go` y `OPENCODE_API_KEY=...` en el `.env` local ignorado (o exportarlas) y correr `docker compose up --build -d`. Abrir [http://localhost:8080](http://localhost:8080). El primer arranque reconstruye el índice verificado y descarga el modelo de embeddings; los siguientes reutilizan los volúmenes. El inventario funciona sin clave de proveedor.
 
 ```sh
-pip install -c deploy/constraints.txt '.[hybrid,test,quality]'
+pip install -c deploy/constraints.txt '.[hybrid,mcp,otel,test,quality]'
 ruff check . && mypy && python -m pytest -q --cov=rag_sin --cov-fail-under=80
 ```
 
 ### Evaluación reproducible y página estática de resultados (offline, sin claves)
 
 ```sh
-make eval        # verifica bancos v1-v3, pre-registro v4 y reportes publicados; regenera site/
+make eval        # verifica bancos v1-v3 y pre-registro v4 (hashes, tarifas, reintentos); regenera/verifica los 4 informes Markdown y site/ desde JSON; offline
 make page        # regenera site/index.html, site/style.css y site/datos.json desde docs/datos/
-make eval-fake   # dry-run completo del holdout v4 con proveedor falso sobre banco sintético en carpeta temporal/ignorada
+make eval-fake   # dry-run completo del holdout v4 con proveedor falso sobre banco sintético en carpeta temporal/ignorada (sin red ni claves)
 make mcp-eval    # verifica offline el banco mcp-v1 publicado y su manifiesto
+make eval-run ARGS="..."  # corrida real con OpenCode Go (requiere OPENCODE_API_KEY); nunca escribe docs/datos
 make trace       # levanta el perfil observability de Compose y envía la traza de ejemplo sanitizada
 make test        # ruff + mypy + pytest con piso de cobertura del 80 %
 ```
@@ -190,6 +191,8 @@ uvx --from "rag-sin[mcp] @ git+https://github.com/JuanAresse/rag-sin" rag-sin-mc
 docker build -f deploy/mcp.Dockerfile -t rag-sin-mcp:local .
 ```
 
+El comando `uvx` operativo hoy es el que incluye el extra `[mcp]` (arriba). El literal `uvx --from git+https://github.com/JuanAresse/rag-sin rag-sin-mcp` sin extra requiere que P5 publique `rag-sin-mcp` con `mcp` como dependencia base y **todavía no está verificado**.
+
 Ver la [guía del servidor MCP](docs/mcp.md) para herramientas, configuración del cliente, variables de entorno, ejemplos y límites, y el [ADR 0009](docs/adr/0009-servidor-mcp-rag-sin.md). La publicación del paquete en PyPI/GHCR queda como handoff pendiente (P5, con OK del owner).
 
 ## Tests, CI y observabilidad
@@ -223,6 +226,7 @@ Ver la [guía de observabilidad](docs/observabilidad.md), la [traza de ejemplo s
 - **Reglas específicas del dominio:** los patrones de consulta y el vocabulario legal/presupuestario de `rag_sin/domain_rules.py` son reglas explícitas para este corpus acotado de 61 PDFs, no parámetros aprendidos; generalizar requiere nueva medición.
 - **Entrega local primero:** el primer arranque prepara el índice localmente y requiere Docker, acceso a red y una clave de proveedor para respuestas generadas (o el proveedor falso para comportamiento determinista).
 - **Próximos pasos:** completar la calibración humana ciega (#23) y llevar sus números al informe, los README y la página; grabar y editar el video v4 de 2 minutos (paso del owner); aprobar y publicar la release/tag v4.0.0 (paso del owner); decidir la activación de la página estática y la demo read-only (paso del owner); handoff del empaquetado de `rag-sin-mcp` a P5; cualquier mejora necesita un holdout nuevo no visto y un pre-registro nuevo.
+- **Limitaciones de proceso (Fase B):** el checkpoint humano de #19 no tuvo firma separada (redacción agéntica bajo aprobación del owner «dale») y el arranque en frío <10 min de `docker compose up` no se volvió a medir en la Fase B; el CI cubre el smoke del inventario de 61 documentos. Ambas quedan como pendientes explícitos.
 
 ## Documentación
 

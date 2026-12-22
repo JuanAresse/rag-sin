@@ -54,7 +54,7 @@ Conjunto versionado de reglas con el que el juez independiente califica una resp
 
 ### Calibración humana
 
-Medición del acuerdo entre el **juez independiente** y una persona que califica una **muestra ciega** de respuestas del holdout (40 respuestas en v4) sin ver el veredicto automático, la identidad del modelo ni el orden original. El paquete HITL incluye muestra legible, planilla CSV, rúbrica, instructivo, manifiesto con hashes y un archivo reservado `_clave.json` con el mapeo y el veredicto del juez. El análisis reporta acuerdo crudo con IC de Wilson, κ de Cohen, matriz de confusión, acuerdo por dimensión, desacuerdos y adjudicación registrada aparte; el veredicto del juez no se modifica a posteriori.
+Medición del acuerdo entre el **juez independiente** y una persona que califica una **muestra ciega** de respuestas del holdout (40 respuestas en v4) sin ver el veredicto automático, la identidad del modelo ni el orden original. El paquete HITL incluye muestra legible, planilla CSV, rúbrica, instructivo y manifiesto con hashes; no incluye archivo de clave ni veredictos. El análisis valida los hashes del paquete y reconstruye determinísticamente el mapeo y el veredicto del juez desde el reporte y la semilla del manifiesto; reporta acuerdo crudo con IC de Wilson, κ de Cohen, matriz de confusión, acuerdo por dimensión, desacuerdos y adjudicación registrada aparte. El veredicto del juez no se modifica a posteriori.
 
 ### Acuerdo entre jueces y κ de Cohen
 
@@ -62,7 +62,7 @@ El acuerdo crudo es la proporción de coincidencias entre dos series de veredict
 
 ### Muestra ciega
 
-Subconjunto estratificado y determinista de respuestas del holdout (estratos resultado esperado × categoría, semilla fija, IDs `H-01`…`H-40` asignados tras barajar) que se presenta a la persona calibradora con pregunta, anotación esperada, pasajes recuperados y respuesta citada. No incluye veredicto del juez, identidad del modelo, costos, tokens ni orden original; el mapeo a los IDs originales y los veredictos del juez viven aparte en `_clave.json`, referenciado por el manifiesto con su SHA-256.
+Subconjunto estratificado y determinista de respuestas del holdout (estratos resultado esperado × categoría, semilla fija, IDs `H-01`…`H-40` asignados tras barajar) que se presenta a la persona calibradora con pregunta, anotación esperada, pasajes recuperados y respuesta citada. No incluye veredicto del juez, identidad del modelo, costos, tokens ni orden original; el mapeo a los IDs originales y los veredictos del juez se reconstruyen al analizar desde el reporte y la semilla del manifiesto, sin escribirse en la carpeta pública.
 
 ### Traza
 

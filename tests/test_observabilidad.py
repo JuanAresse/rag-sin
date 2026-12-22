@@ -203,6 +203,23 @@ def test_sin_endpoint_ni_flag_la_instrumentacion_es_noop():
     assert resultado.estado == "completa"
 
 
+def test_flag_otel_sin_endpoint_es_noop_real_con_aviso(monkeypatch, caplog):
+    llamadas = []
+    monkeypatch.setattr(
+        observabilidad, "crear_exportador_otlp",
+        lambda config: llamadas.append(config) or pytest.fail("no debe crear exportador por defecto"),
+    )
+    with caplog.at_level("WARNING", logger="rag_sin.observabilidad"):
+        assert observabilidad.configurar_otel(
+            env={"SIN_OTEL_ENABLED": "1"}, exportar_otlp=True,
+        ) is False
+    assert llamadas == []
+    assert observabilidad.observabilidad_activa() is False
+    assert "no-op" in caplog.text
+    with observabilidad.trazar("prueba") as span:
+        assert span is None
+
+
 def test_recurso_usa_service_name_y_service_version_configurables():
     memoria = InMemorySpanExporter()
     assert observabilidad.configurar_otel(
@@ -525,7 +542,7 @@ def test_auditoria_invalida_marca_error_type_en_el_span_del_juez(exportador):
     with pytest.raises(Exception, match="auditoría"):
         juez.auditar(CASO_JUEZ, RESULTADO_JUEZ, grupo="final")
     span = next(s for s in exportador.get_finished_spans() if s.name.startswith("chat "))
-    assert atributos(span)["error.type"] == "ProviderError"
+    assert atributos(span)["error.type"] == "ErrorFormatoSalida"
     assert span.status.status_code.name == "ERROR"
 
 
@@ -548,6 +565,14 @@ def test_script_de_traza_ejemplo_es_reproducible_y_sanitizado(tmp_path):
     assert datos["semconv_genai"]["version"] == "0.1.0"
     assert datos["semconv_genai"]["schema_url"] == observabilidad.SCHEMA_URL
     assert datos["recurso"]["service.name"] == "rag-sin"
+    version = datos["recurso"]["service.version"]
+    assert version and len(version) == 40 and all(c in "0123456789abcdef" for c in version)
+    datos_version = traza_ejemplo_sin.generar_salida(
+        ruta_json=tmp_path / "traza-version.json",
+        ruta_png=tmp_path / "traza-version.png",
+        service_version="commit-fijo",
+    )
+    assert datos_version["recurso"]["service.version"] == "commit-fijo"
     for span in datos["spans"]:
         assert {"id", "padre", "traza", "nombre", "clase", "duracion_ms", "estado", "atributos"} <= set(span)
         assert span["duracion_ms"] >= 0

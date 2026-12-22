@@ -29,14 +29,23 @@
   "reintentos_juez": 2,
   "workers": 2,
   "tarifas": {
-    "fuente": null,
-    "fecha": null
+    "fuente": "usage.opencode.list_cost verificado 2026-12-21",
+    "fecha": "2026-12-21",
+    "modelos": {
+      "claude-haiku-5-5": {
+        "input_usd_per_million": 0.1,
+        "output_usd_per_million": 0.5,
+        "source": "usage.opencode.list_cost verificado 2026-12-21",
+        "date": "2026-12-21"
+      },
+      "deepseek-v4.1-flash": {
+        "input_usd_per_million": 0.15,
+        "output_usd_per_million": 0.6,
+        "source": "usage.opencode.list_cost verificado 2026-12-21",
+        "date": "2026-12-21"
+      }
+    }
   },
-  "tarifas_usd_millon": [
-    0.003,
-    0.15,
-    0.6
-  ],
   "configuracion": {
     "presupuesto_pasajes": 5,
     "max_busquedas": 4,
@@ -95,7 +104,7 @@
     "Reanudaciones": 0,
     "Estado": "degradada",
     "Motivos de degradación": "errores=2",
-    "Tarifas": "fecha=—, fuente=—",
+    "Tarifas": "usage.opencode.list_cost verificado 2026-12-21 (2026-12-21)",
     "Dependencias": "fastapi=0.167.0, fastembed=0.10.0, httpx=0.29.0, pydantic=2.14.4, qdrant-client=1.20.0",
     "Configuración": "busqueda_adicional=sí, descomposicion=sí, embedding=sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2, hibrida=sí, max_busquedas=4, presupuesto_pasajes=5, relaciones=sí"
   },
@@ -212,10 +221,10 @@
       "tokens_total": 0
     },
     "fallos_proveedor": {
-      "total": 17,
+      "total": 22,
       "por_etapa": {
         "generacion": 0,
-        "auditoria": 17
+        "auditoria": 22
       }
     },
     "fallos_transporte": {
@@ -225,7 +234,7 @@
         "auditoria": 0
       }
     },
-    "fallos_auditoria_formato": 17,
+    "fallos_auditoria_formato": 22,
     "llamadas": {
       "totales": 300,
       "con_usage": 300,
@@ -243,7 +252,7 @@
           "llamadas": 160,
           "con_usage": 160,
           "sin_usage": 0,
-          "fallos": 17
+          "fallos": 22
         }
       },
       "juez_intentos": 160,
@@ -376,10 +385,10 @@
         "tokens_total": 0
       },
       "fallos_proveedor": {
-        "total": 3,
+        "total": 4,
         "por_etapa": {
           "generacion": 0,
-          "auditoria": 3
+          "auditoria": 4
         }
       },
       "fallos_transporte": {
@@ -389,7 +398,7 @@
           "auditoria": 0
         }
       },
-      "fallos_auditoria_formato": 3,
+      "fallos_auditoria_formato": 4,
       "llamadas": {
         "totales": 84,
         "con_usage": 84,
@@ -407,7 +416,7 @@
             "llamadas": 44,
             "con_usage": 44,
             "sin_usage": 0,
-            "fallos": 3
+            "fallos": 4
           }
         },
         "juez_intentos": 44,
@@ -524,10 +533,10 @@
         "tokens_total": 0
       },
       "fallos_proveedor": {
-        "total": 14,
+        "total": 18,
         "por_etapa": {
           "generacion": 0,
-          "auditoria": 14
+          "auditoria": 18
         }
       },
       "fallos_transporte": {
@@ -537,7 +546,7 @@
           "auditoria": 0
         }
       },
-      "fallos_auditoria_formato": 14,
+      "fallos_auditoria_formato": 18,
       "llamadas": {
         "totales": 176,
         "con_usage": 176,
@@ -555,7 +564,7 @@
             "llamadas": 96,
             "con_usage": 96,
             "sin_usage": 0,
-            "fallos": 14
+            "fallos": 18
           }
         },
         "juez_intentos": 96,
@@ -1122,10 +1131,10 @@
         "tokens_total": 0
       },
       "fallos_proveedor": {
-        "total": 1,
+        "total": 2,
         "por_etapa": {
           "generacion": 0,
-          "auditoria": 1
+          "auditoria": 2
         }
       },
       "fallos_transporte": {
@@ -1135,7 +1144,7 @@
           "auditoria": 0
         }
       },
-      "fallos_auditoria_formato": 1,
+      "fallos_auditoria_formato": 2,
       "llamadas": {
         "totales": 26,
         "con_usage": 26,
@@ -1153,7 +1162,7 @@
             "llamadas": 14,
             "con_usage": 14,
             "sin_usage": 0,
-            "fallos": 1
+            "fallos": 2
           }
         },
         "juez_intentos": 14,
@@ -1576,10 +1585,10 @@
         "tokens_total": 0
       },
       "fallos_proveedor": {
-        "total": 17,
+        "total": 22,
         "por_etapa": {
           "generacion": 0,
-          "auditoria": 17
+          "auditoria": 22
         }
       },
       "fallos_transporte": {
@@ -1589,7 +1598,7 @@
           "auditoria": 0
         }
       },
-      "fallos_auditoria_formato": 17,
+      "fallos_auditoria_formato": 22,
       "llamadas": {
         "totales": 260,
         "con_usage": 260,
@@ -1607,7 +1616,7 @@
             "llamadas": 140,
             "con_usage": 140,
             "sin_usage": 0,
-            "fallos": 17
+            "fallos": 22
           }
         },
         "juez_intentos": 140,
@@ -2596,10 +2605,10 @@
         "tokens_total": 0
       },
       "fallos_proveedor": {
-        "total": 1,
+        "total": 2,
         "por_etapa": {
           "generacion": 0,
-          "auditoria": 1
+          "auditoria": 2
         }
       },
       "fallos_transporte": {
@@ -2609,7 +2618,7 @@
           "auditoria": 0
         }
       },
-      "fallos_auditoria_formato": 1,
+      "fallos_auditoria_formato": 2,
       "llamadas": {
         "totales": 52,
         "con_usage": 52,
@@ -2627,7 +2636,7 @@
             "llamadas": 27,
             "con_usage": 27,
             "sin_usage": 0,
-            "fallos": 1
+            "fallos": 2
           }
         },
         "juez_intentos": 27,
@@ -2888,10 +2897,10 @@
         "tokens_total": 0
       },
       "fallos_proveedor": {
-        "total": 2,
+        "total": 3,
         "por_etapa": {
           "generacion": 0,
-          "auditoria": 2
+          "auditoria": 3
         }
       },
       "fallos_transporte": {
@@ -2901,7 +2910,7 @@
           "auditoria": 0
         }
       },
-      "fallos_auditoria_formato": 2,
+      "fallos_auditoria_formato": 3,
       "llamadas": {
         "totales": 43,
         "con_usage": 43,
@@ -2919,7 +2928,7 @@
             "llamadas": 23,
             "con_usage": 23,
             "sin_usage": 0,
-            "fallos": 2
+            "fallos": 3
           }
         },
         "juez_intentos": 23,
@@ -5698,8 +5707,8 @@
           "tokens_salida": 1307,
           "tokens_total": 7123,
           "latencia_ms": 5929.461,
-          "resultado": "ok",
-          "error": null,
+          "resultado": "error",
+          "error": "Auditoría desalineada: la auditoría omitió o desalineó afirmaciones o citas",
           "usage": {
             "prompt_tokens": 5816,
             "completion_tokens": 1307,
@@ -8152,8 +8161,8 @@
           "tokens_salida": 1365,
           "tokens_total": 11668,
           "latencia_ms": 6154.765,
-          "resultado": "ok",
-          "error": null,
+          "resultado": "error",
+          "error": "Auditoría desalineada: la auditoría omitió o desalineó afirmaciones o citas",
           "usage": {
             "prompt_tokens": 10303,
             "completion_tokens": 1365,
@@ -8210,8 +8219,8 @@
           "tokens_salida": 1584,
           "tokens_total": 11997,
           "latencia_ms": 7204.789,
-          "resultado": "ok",
-          "error": null,
+          "resultado": "error",
+          "error": "Auditoría desalineada: la auditoría omitió o desalineó afirmaciones o citas",
           "usage": {
             "prompt_tokens": 10413,
             "completion_tokens": 1584,
@@ -15263,8 +15272,8 @@
           "tokens_salida": 1452,
           "tokens_total": 11911,
           "latencia_ms": 6486.558,
-          "resultado": "ok",
-          "error": null,
+          "resultado": "error",
+          "error": "Auditoría desalineada: la auditoría omitió o desalineó afirmaciones o citas",
           "usage": {
             "prompt_tokens": 10459,
             "completion_tokens": 1452,
@@ -31949,8 +31958,8 @@
           "tokens_salida": 2115,
           "tokens_total": 9910,
           "latencia_ms": 9637.88,
-          "resultado": "ok",
-          "error": null,
+          "resultado": "error",
+          "error": "Auditoría desalineada: la auditoría omitió o desalineó afirmaciones o citas",
           "usage": {
             "prompt_tokens": 7795,
             "completion_tokens": 2115,
@@ -41707,5 +41716,6 @@
         }
       ]
     }
-  ]
+  ],
+  "nota_revision": "22/12/2026: se reclasificaron como error los intentos de auditoría desalineados (antes quedaban como ok); métricas y totales recalculados."
 }

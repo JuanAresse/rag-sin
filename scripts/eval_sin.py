@@ -2,8 +2,10 @@
 
 Subcomandos:
     reproducir     verificación offline de bancos v1-v3, pre-registro v4,
-                   consistencia de reportes publicados y regeneración de site/
-    verify         las mismas verificaciones sin escribir site/
+                   consistencia de los JSON publicados, regeneración/verificación
+                   de los 4 informes Markdown y de site/ desde los JSON
+    verify         las mismas verificaciones sin escribir archivos; falla con
+                   diff claro si un informe Markdown o site/ difiere de lo generado
     fake           dry-run completo con proveedor falso sobre un banco holdout
                    v4 sintético en una carpeta temporal o ignorada (.data/)
     run            corrida real con OpenCode Go (requiere OPENCODE_API_KEY)
@@ -18,6 +20,7 @@ uso o verificación salen por stderr con código 2.
 from __future__ import annotations
 
 import argparse
+import difflib
 import gzip
 import hashlib
 import json
@@ -38,12 +41,19 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from rag_sin import pagina  # noqa: E402
+from rag_sin import informes, pagina  # noqa: E402
 from rag_sin.evaluacion_v4 import (  # noqa: E402
+    TARIFAS_VERIFICADAS,
     hashes_bancos_previos,
     sha256_normalizado,
 )
-from rag_sin.juez import HASH_PROMPT, MAX_REINTENTOS_JUEZ, RUBRICA_VERSION, hash_prompt  # noqa: E402
+from rag_sin.juez import (  # noqa: E402
+    HASH_PROMPT,
+    MAX_REINTENTOS_JUEZ,
+    REINTENTOS_V4,
+    RUBRICA_VERSION,
+    hash_prompt,
+)
 from rag_sin.providers import (  # noqa: E402
     ANSWER_PROMPT,
     DEFAULT_GO_GENERATION_MODEL,
@@ -244,11 +254,25 @@ def verificar_preregistro_publicado(root: Path | str = ROOT) -> dict[str, Any]:
         raise ErrorEval(f"{contexto}: la configuración congelada no coincide con el evaluador")
     if configuracion.get("hibrida") is not True:
         raise ErrorEval(f"{contexto}: 'configuracion.hibrida' debe ser true")
+    if "reintentos_juez" in configuracion and configuracion.get("reintentos_juez") != REINTENTOS_V4:
+        raise ErrorEval(
+            f"{contexto}: 'configuracion.reintentos_juez' debe coincidir con el evaluador ({REINTENTOS_V4})"
+        )
     tarifas = preregistro.get("tarifas")
     if not isinstance(tarifas, Mapping) or not isinstance(tarifas.get("fuente"), str) or not tarifas["fuente"].strip():
         raise ErrorEval(f"{contexto}: 'tarifas' requiere fuente")
     if not isinstance(tarifas.get("fecha"), str) or not tarifas["fecha"].strip():
         raise ErrorEval(f"{contexto}: 'tarifas' requiere fecha")
+    modelos_tarifas = tarifas.get("modelos")
+    if not isinstance(modelos_tarifas, Mapping) or set(modelos_tarifas) != set(TARIFAS_VERIFICADAS):
+        raise ErrorEval(f"{contexto}: 'tarifas.modelos' debe declarar las tarifas efectivas")
+    for modelo, esperada in TARIFAS_VERIFICADAS.items():
+        declarada = modelos_tarifas.get(modelo)
+        if not isinstance(declarada, Mapping):
+            raise ErrorEval(f"{contexto}: tarifa inválida para {modelo}")
+        for campo, valor in esperada.items():
+            if declarada.get(campo) != valor:
+                raise ErrorEval(f"{contexto}: tarifa de {modelo} no coincide con la verificada")
     metricas = preregistro.get("metricas")
     if not isinstance(metricas, Mapping):
         raise ErrorEval(f"{contexto}: falta 'metricas'")
@@ -443,12 +467,106 @@ def verificar_reportes_publicados(root: Path | str = ROOT) -> list[str]:
                 )
             mensajes.append(f"{nombre}: reporte y Markdown consistentes.")
         else:
-            mensajes.append(f"{nombre}: consistente (sin Markdown hermano).")
+            mensajes.append(f"{nombre}: reporte consistente.")
     legacy_path = datos_dir / pagina.LEGACY_V3
     if legacy_path.is_file():
         datos_legacy = _leer_json(legacy_path, "el reporte histórico v3")
         verificar_reporte_legacy_v3(datos_legacy, legacy_path.relative_to(raiz).as_posix())
         mensajes.append(f"{legacy_path.relative_to(raiz).as_posix()}: reporte histórico v3 consistente.")
+    mcp_path = datos_dir / "evaluacion-mcp-sin.json"
+    if mcp_path.is_file():
+        verificar_consistencia_reporte_mcp(_leer_json(mcp_path, "el reporte MCP"), mcp_path.relative_to(raiz).as_posix())
+        mensajes.append(f"{mcp_path.relative_to(raiz).as_posix()}: reporte MCP consistente.")
+    return mensajes
+
+
+def verificar_consistencia_reporte_mcp(datos: Any, nombre: str) -> None:
+    """Comprueba invariantes básicas del JSON de evaluación MCP publicado."""
+
+    if not isinstance(datos, Mapping):
+        raise ErrorEval(f"{nombre}: el reporte MCP debe ser un objeto JSON")
+    modelos = datos.get("modelos")
+    por_modelo = datos.get("por_modelo")
+    if not isinstance(modelos, Mapping) or not modelos:
+        raise ErrorEval(f"{nombre}: falta el objeto 'modelos'")
+    if not isinstance(por_modelo, Mapping) or set(por_modelo) != set(modelos):
+        raise ErrorEval(f"{nombre}: 'por_modelo' debe cubrir exactamente los modelos de 'modelos'")
+    for modelo, fila in por_modelo.items():
+        if not isinstance(fila, Mapping):
+            raise ErrorEval(f"{nombre}: fila MCP inválida para {modelo}")
+        for clave in ("seleccion_herramienta", "validez_argumentos", "primaria", "errores"):
+            _verificar_proporcion_v4(fila.get(clave), f"{nombre}.por_modelo.{modelo}.{clave}")
+        entrada = modelos.get(modelo)
+        if not isinstance(entrada, Mapping) or not isinstance(entrada.get("resumen"), Mapping):
+            raise ErrorEval(f"{nombre}: falta el resumen del modelo {modelo}")
+        resumen = entrada["resumen"]
+        for campo in ("costo", "costo_combinado", "latencia_ms"):
+            if not isinstance(resumen.get(campo), Mapping):
+                raise ErrorEval(f"{nombre}: falta {campo} en el resumen de {modelo}")
+    if not isinstance(datos.get("banco"), Mapping) or not datos["banco"].get("n"):
+        raise ErrorEval(f"{nombre}: falta el bloque 'banco' con n")
+
+
+def _diff_informe(esperado: str, actual: str, nombre: str) -> str:
+    lineas = list(difflib.unified_diff(
+        actual.splitlines(), esperado.splitlines(),
+        fromfile=f"{nombre} (commiteado)", tofile=f"{nombre} (generado)", lineterm="",
+    ))
+    return "\n".join(lineas[:30])
+
+
+def _informes_generados(raiz: Path) -> dict[str, str]:
+    try:
+        return informes.generar_informes(
+            datos_dir=raiz / "docs" / "datos",
+            calibracion_dir=raiz / "docs" / "calibracion-humana-v4",
+        )
+    except (OSError, ValueError, KeyError) as exc:
+        raise ErrorEval(f"No se pudieron generar los informes v4 desde los JSON: {exc}") from exc
+
+
+def verificar_informes_publicados(root: Path | str = ROOT) -> list[str]:
+    """Falla si alguno de los cuatro informes Markdown difiere del generado."""
+
+    raiz = Path(root)
+    problemas: list[str] = []
+    mensajes: list[str] = []
+    for relativa, contenido in _informes_generados(raiz).items():
+        ruta = raiz / relativa
+        if not ruta.is_file():
+            problemas.append(f"falta {relativa}")
+            continue
+        actual = ruta.read_bytes().replace(b"\r\n", b"\n")
+        esperado = contenido.encode("utf-8")
+        if actual != esperado:
+            problemas.append(
+                f"{relativa} difiere del generado:\n"
+                + _diff_informe(contenido, actual.decode("utf-8", errors="replace"), relativa)
+            )
+            continue
+        mensajes.append(f"{relativa}: informe generado verificado.")
+    if problemas:
+        raise ErrorEval(
+            "Los informes Markdown publicados no están al día; regeneralos con "
+            "`python -X utf8 scripts/generar_informes_v4_sin.py`:\n" + "\n".join(problemas)
+        )
+    return mensajes
+
+
+def regenerar_informes_publicados(root: Path | str = ROOT) -> list[str]:
+    """Regenera solo los informes cuyo contenido difiere del generado."""
+
+    raiz = Path(root)
+    mensajes: list[str] = []
+    for relativa, contenido in _informes_generados(raiz).items():
+        ruta = raiz / relativa
+        esperado = contenido.encode("utf-8")
+        if ruta.is_file() and ruta.read_bytes().replace(b"\r\n", b"\n") == esperado:
+            mensajes.append(f"{relativa}: sin cambios.")
+            continue
+        ruta.parent.mkdir(parents=True, exist_ok=True)
+        ruta.write_bytes(esperado)
+        mensajes.append(f"{relativa}: regenerado.")
     return mensajes
 
 
@@ -573,6 +691,8 @@ def reproducir(
     )
     pasos.append(verificar_banco_v4_publicado_si_existe(raiz))
     pasos.extend(verificar_reportes_publicados(raiz) or ["Sin reportes v4 publicados todavía."])
+    pasos.extend(regenerar_informes_publicados(raiz))
+    pasos.extend(verificar_informes_publicados(raiz))
     sitio = regenerar_pagina(
         raiz, datos_dir=datos_dir, salida_dir=salida_dir,
         calibracion_path=calibracion_path, mcp_path=mcp_path,
@@ -608,6 +728,7 @@ def verificar(
     pasos.append(f"Pre-registro v4 verificado (n={resumen['n']}, commit={resumen['commit']}).")
     pasos.append(verificar_banco_v4_publicado_si_existe(raiz))
     pasos.extend(verificar_reportes_publicados(raiz) or ["Sin reportes v4 publicados todavía."])
+    pasos.extend(verificar_informes_publicados(raiz))
     pasos.extend(
         verificar_pagina_al_dia(
             raiz, datos_dir=datos_dir, salida_dir=salida_dir,
@@ -768,8 +889,22 @@ def construir_preregistro_sintetico(
             "juez_sha256": HASH_PROMPT,
             "juez_rubrica_version": RUBRICA_VERSION,
         },
-        "configuracion": {"presupuesto_pasajes": 5, "max_busquedas": 4, "hibrida": True},
-        "tarifas": {"fuente": "prueba sintética", "fecha": "2026-12-21"},
+        "configuracion": {
+            "presupuesto_pasajes": 5, "max_busquedas": 4, "hibrida": True,
+            "reintentos_juez": 2,
+        },
+        "tarifas": {
+            "fuente": "prueba sintética",
+            "fecha": "2026-12-21",
+            "modelos": {
+                "deepseek-v4.1-flash": {
+                    "input_usd_per_million": 0.15, "output_usd_per_million": 0.6,
+                },
+                "claude-haiku-5-5": {
+                    "input_usd_per_million": 0.1, "output_usd_per_million": 0.5,
+                },
+            },
+        },
         "metricas": {
             "primaria": "proporción de casos con juez correcta sobre N",
             "secundarias": [

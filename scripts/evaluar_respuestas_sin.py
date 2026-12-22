@@ -6,6 +6,7 @@ import re
 import subprocess
 import sys
 from collections import Counter, defaultdict
+from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from contextlib import closing
 from copy import deepcopy
@@ -27,6 +28,9 @@ from rag_sin.contracts import Audit, ClaimAudit  # noqa: F401 (reexportados)
 from rag_sin.corpus import read_json, write_atomic
 from rag_sin.dense import MODEL, DenseIndex
 from rag_sin.evaluacion_v4 import (
+    TARIFAS_FECHA_VERIFICADA,
+    TARIFAS_FUENTE_VERIFICADA,
+    TARIFAS_VERIFICADAS,
     ErrorCorrida,
     abstencion_correcta,
     construir_reporte_v4,
@@ -54,7 +58,7 @@ from rag_sin.juez import (
     hash_prompt,
     validar_independencia,
 )
-from rag_sin.providers import ANSWER_PROMPT, Budget, ProviderConfig, create_provider
+from rag_sin.providers import ANSWER_PROMPT, Budget, ProviderConfig, create_provider, timeout_proveedor
 from rag_sin.reporte import etiqueta_grupo, generar_markdown_v4
 from scripts.evaluar_recuperacion_sin import (
     ALIAS,
@@ -334,15 +338,77 @@ def datos_git_preregistro(preregistro_commit):
 
 
 def _tarifas_desde_config(config):
-    if not config.rates:
-        return {'fuente': None, 'fecha': None}
-    fuentes = sorted({rate.source for rate in config.rates.values() if rate.source})
-    fechas = sorted({rate.date for rate in config.rates.values() if rate.date})
-    return {
-        'fuente': ', '.join(fuentes) if fuentes else 'SIN_MODEL_RATES',
-        'fecha': ', '.join(fechas) if fechas else None,
-        'modelos': {modelo: tarifa.model_dump() for modelo, tarifa in sorted(config.rates.items())},
-    }
+    """Tarifas efectivas del evaluador: SIN_MODEL_RATES o la tabla verificada por defecto."""
+    fuente = TARIFAS_FUENTE_VERIFICADA
+    fecha = TARIFAS_FECHA_VERIFICADA
+    modelos: dict[str, dict[str, object]] = {}
+    for modelo in (config.generation_model, config.judge_model):
+        if modelo in modelos:
+            continue
+        rate = config.rates.get(modelo)
+        if rate is not None:
+            modelos[modelo] = {
+                "input_usd_per_million": rate.input_usd_per_million,
+                "output_usd_per_million": rate.output_usd_per_million,
+                "source": rate.source or "SIN_MODEL_RATES",
+                "date": rate.date or fecha,
+            }
+        elif modelo in TARIFAS_VERIFICADAS:
+            base = TARIFAS_VERIFICADAS[modelo]
+            modelos[modelo] = {
+                "input_usd_per_million": base["input_usd_per_million"],
+                "output_usd_per_million": base["output_usd_per_million"],
+                "source": fuente,
+                "date": fecha,
+            }
+    if config.rates:
+        rate_fuentes = sorted({rate.source for rate in config.rates.values() if rate.source})
+        rate_fechas = sorted({rate.date for rate in config.rates.values() if rate.date})
+        fuente = ", ".join(rate_fuentes) if rate_fuentes else "SIN_MODEL_RATES"
+        fecha = ", ".join(rate_fechas) if rate_fechas else fecha
+    return {"fuente": fuente, "fecha": fecha, "modelos": dict(sorted(modelos.items()))}
+
+
+def _tarifas_efectivas_desde_config(config):
+    return _tarifas_desde_config(config)["modelos"]
+
+
+def validar_preregistro_versionado(
+    path: Path | str,
+    *,
+    root: Path | str | None = None,
+    runner: Callable[..., object] = subprocess.run,
+) -> str:
+    """Exige que el pre-registro sea el archivo versionado dentro del repositorio."""
+
+    raiz = (Path(root) if root is not None else Path.cwd()).resolve()
+    resuelta = Path(path).expanduser()
+    if not resuelta.is_absolute():
+        resuelta = (raiz / resuelta).resolve()
+    else:
+        resuelta = resuelta.resolve()
+    try:
+        relativa = resuelta.relative_to(raiz)
+    except ValueError:
+        raise ValueError(
+            f"El pre-registro debe estar dentro del repositorio y versionado en Git: {path}"
+        ) from None
+    rel_posix = relativa.as_posix()
+    try:
+        resultado = runner(
+            ["git", "ls-files", "--error-unmatch", "--", rel_posix],
+            cwd=raiz,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+    except OSError as exc:
+        raise ValueError(
+            f"No se pudo verificar que el pre-registro {rel_posix} esté versionado en Git: {exc}"
+        ) from None
+    if getattr(resultado, "returncode", 1) != 0:
+        raise ValueError(f"El pre-registro {rel_posix} no es el archivo versionado en Git")
+    return rel_posix
 
 
 def _evaluar_caso_v4(index, database, physical, entry, rates, catalog, *, config, budget,
@@ -352,7 +418,7 @@ def _evaluar_caso_v4(index, database, physical, entry, rates, catalog, *, config
     if config.provider == 'fake':
         return evaluate(index, database, physical, None, entry, rates, catalog,
                         config=config, budget=budget, reintentos_juez=reintentos_juez)
-    with httpx.Client(timeout=120) as client:
+    with httpx.Client(timeout=timeout_proveedor()) as client:
         return evaluate(index, database, physical, client, entry, rates, catalog,
                         config=config, budget=budget, reintentos_juez=reintentos_juez)
 
@@ -369,7 +435,8 @@ def _escribir_reporte_v4(output, reporte, *, markdown=True):
 def ejecutar_holdout_v4(*, index, database, physical, banco_path, preregistro_path, output,
                         rates, config, budget, commit_actual, limpio, workers=1,
                         nueva_version=False, alias=ALIAS, padre_actual=None,
-                        archivos_cambiados=None, reintentos_juez=REINTENTOS_V4):
+                        archivos_cambiados=None, reintentos_juez=REINTENTOS_V4,
+                        validador_versionado: Callable[[Path], object] | None = None):
     """Corrida holdout v4: pre-registro, reintentos acotados del juez, checkpoint y reanudación."""
 
     from scripts.verificar_bancos_evaluacion_sin import verificar_banco_v4
@@ -379,6 +446,8 @@ def ejecutar_holdout_v4(*, index, database, physical, banco_path, preregistro_pa
     if (isinstance(reintentos_juez, bool) or not isinstance(reintentos_juez, int)
             or not 0 <= reintentos_juez <= MAX_REINTENTOS_JUEZ):
         raise ValueError(f'reintentos_juez debe estar entre 0 y {MAX_REINTENTOS_JUEZ}')
+    if validador_versionado is not None:
+        validador_versionado(Path(preregistro_path))
     preregistro = read_json(Path(preregistro_path))
     banco, resumen_banco = verificar_banco_v4(banco_path)
     banco_sha = sha256_normalizado(banco_path)
@@ -398,10 +467,12 @@ def ejecutar_holdout_v4(*, index, database, physical, banco_path, preregistro_pa
             padre_actual, archivos_cambiados = datos_git_preregistro(commit_config)
         except (FileNotFoundError, subprocess.CalledProcessError):
             padre_actual, archivos_cambiados = None, None
+    tarifas = _tarifas_desde_config(config)
     verificar_preregistro(
         preregistro, banco, banco_sha256=banco_sha, commit_actual=commit_actual, limpio=limpio,
         coleccion_fisica=physical, proveedor=config.provider, modelos=modelos, prompts=prompts,
         padre_actual=padre_actual, archivos_cambiados=archivos_cambiados,
+        reintentos_juez=reintentos_juez, tarifas_efectivas=tarifas['modelos'],
     )
     validar_independencia(config.generation_model, config.judge_model, proveedor=config.provider)
     entries = entradas_banco_v4(banco)
@@ -425,8 +496,7 @@ def ejecutar_holdout_v4(*, index, database, physical, banco_path, preregistro_pa
         **metadatos_modelos(config),
         'reintentos_juez': reintentos_juez,
         'workers': workers,
-        'tarifas': preregistro['tarifas'],
-        'tarifas_usd_millon': list(rates),
+        'tarifas': tarifas,
         'configuracion': preregistro['configuracion'],
         'dependencias': dependencias_entorno(),
         'banco_sha256': banco_sha,
@@ -535,7 +605,6 @@ def ejecutar_perfil_limpio(*, index, database, physical, output, rates, config, 
         'reintentos_juez': reintentos_juez,
         'workers': workers,
         'tarifas': _tarifas_desde_config(config),
-        'tarifas_usd_millon': list(rates),
         'configuracion': {
             'presupuesto_pasajes': 5, 'max_busquedas': 4, 'hibrida': True,
             'descomposicion': True, 'relaciones': True, 'busqueda_adicional': True,
@@ -658,12 +727,17 @@ def main():
             index = Index(db, physical, dense)
             index.search_multistage('Normativa de Santa Fe')
             if args.holdout_v4:
+                try:
+                    validar_preregistro_versionado(args.preregistro)
+                except ValueError as exc:
+                    parser.error(str(exc))
                 reporte = ejecutar_holdout_v4(
                     index=index, database=db, physical=physical, banco_path=args.holdout_v4,
                     preregistro_path=args.preregistro, output=args.output, rates=args.rates,
                     config=config, budget=budget, commit_actual=commit_actual, limpio=limpio,
                     workers=workers, nueva_version=args.nueva_version, alias=args.alias,
                     reintentos_juez=reintentos_juez,
+                    validador_versionado=lambda _path: None,
                 )
             else:
                 reporte = ejecutar_perfil_limpio(
@@ -702,7 +776,7 @@ def main():
     expected_count = (20 if args.final else 13) if args.solo_insuficiencias else (140 if args.final else 134)
     if len(entries) != expected_count or len({case['id'] for _, case, _ in entries}) != expected_count:
         raise ValueError('El banco de desarrollo cambió')
-    with closing(QdrantClient(url=args.url, timeout=120) if args.url else QdrantClient(path=str(args.database))) as db, httpx.Client(timeout=120) as session:
+    with closing(QdrantClient(url=args.url, timeout=120) if args.url else QdrantClient(path=str(args.database))) as db, httpx.Client(timeout=timeout_proveedor()) as session:
         physical = published_collection(db, args.alias)
         dense = DenseIndex.local(db)
         if not dense.is_prepared(db, physical):

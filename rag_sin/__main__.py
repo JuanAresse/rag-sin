@@ -11,7 +11,7 @@ from .api import qdrant_client
 from .corpus import document_catalog, ingest, manifest, passages, write_atomic
 from .dense import DenseIndex, DenseUnavailable
 from .index import ALIAS, DEMO_ALIAS, Index
-from .providers import ProviderError, Providers
+from .providers import ProviderError, Providers, timeout_proveedor
 
 
 def parse_pages(value: str) -> set[int]:
@@ -52,7 +52,7 @@ def main() -> int:
         return 0
     try:
         docs = manifest(args.manifiesto, args.documento)
-        with httpx.Client(timeout=120) as client:
+        with httpx.Client(timeout=timeout_proveedor()) as client:
             providers = Providers(client)
             if args.accion == "extraer":
                 result = ingest(docs, Path.cwd(), args.cache, client, providers.extract, pages=args.paginas)

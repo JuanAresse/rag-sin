@@ -5,8 +5,9 @@ Módulo puro (sin red, sin proveedores y sin claves) que:
 - muestrea de forma estratificada y determinista respuestas de un reporte v4
   (estratos resultado esperado × categoría, semilla fija, IDs ciegos H-01…);
 - genera el paquete para una persona calibradora: muestra legible, planilla
-  CSV vacía, rúbrica, instructivo, manifiesto con hashes y archivo reservado
-  ``_clave.json`` con el mapeo a los IDs originales y el veredicto del juez;
+  CSV vacía, rúbrica, instructivo y manifiesto con hashes; no escribe ningún
+  archivo con el veredicto del juez dentro de la carpeta pública (la clave se
+  reconstruye de forma determinista desde el reporte y la semilla al analizar);
 - parsea la planilla completada de forma tolerante (BOM, comillas, acentos,
   espacios y mayúsculas);
 - cruza la planilla con el veredicto del juez y reporta acuerdo crudo, κ de
@@ -387,6 +388,7 @@ def seleccionar_muestra_calibracion(
     semilla: int = SEMILLA_POR_DEFECTO,
     *,
     banco: Mapping[str, Any] | None = None,
+    requerir_anotacion: bool = True,
 ) -> dict[str, Any]:
     """Muestrea ``n`` respuestas del reporte v4 para calibración humana ciega.
 
@@ -451,12 +453,14 @@ def seleccionar_muestra_calibracion(
             raise ValueError(f"El caso {id_original} no tiene 'pregunta'")
         fuente = _buscar_anotacion(fila, id_original, indice_reporte, indice_banco)
         if fuente is None:
-            raise ValueError(
-                f"Falta la anotación esperada para el caso {id_original}; "
-                "incluila en la fila, en reporte['anotaciones'] o pasá banco=..."
-            )
+            if requerir_anotacion:
+                raise ValueError(
+                    f"Falta la anotación esperada para el caso {id_original}; "
+                    "incluila en la fila, en reporte['anotaciones'] o pasá banco=..."
+                )
+            fuente = {}
         anotacion = _anotacion_legible(fuente)
-        if not any(anotacion.values()):
+        if requerir_anotacion and not any(anotacion.values()):
             raise ValueError(f"La anotación esperada del caso {id_original} está vacía")
         habilidades_crudas = fila.get("habilidades")
         habilidades = (
@@ -705,7 +709,7 @@ def _render_muestra(items: Sequence[Mapping[str, Any]]) -> str:
     ]
     for item in items:
         lineas.extend(_render_item(item))
-    return "\n".join(lineas).rstrip() + "\n"
+    return "\n".join(linea.rstrip() for linea in lineas).rstrip() + "\n"
 
 
 def _render_planilla(items: Sequence[Mapping[str, Any]]) -> str:
@@ -794,7 +798,7 @@ Calificar {{N}} respuestas de la muestra ciega en unos 45 minutos, usando solo l
 
 ## Regla de ceguera
 
-- No abras `_clave.json` ni el reporte JSON de resultados con juicios antes de terminar de llenar la planilla. Esos archivos contienen el veredicto automático y el orden original; mirarlos antes invalida la calibración.
+- No abras el reporte JSON de resultados con juicios antes de terminar de llenar la planilla. Ese archivo contiene el veredicto automático y el orden original; mirarlo antes invalida la calibración. El paquete no incluye archivo de clave ni veredictos automáticos.
 - No busques el veredicto automático en otros archivos del repositorio mientras calificás.
 - Calificá en el orden H-01 a {{ULTIMO}}; si necesitás pausar, anotá en `notas` dónde quedaste.
 - Si tenés dudas sobre un caso, resolvelas con la rúbrica y dejá constancia en `notas`; no consultes la evaluación automática para decidir.
@@ -806,7 +810,6 @@ Calificar {{N}} respuestas de la muestra ciega en unos 45 minutos, usando solo l
 - `rubrica.md`: definiciones de veredicto y dimensiones, ejemplos y reglas de desempate.
 - `planilla.csv`: una fila por caso (`H-01` a `{{ULTIMO}}`) para completar.
 - `manifiesto.json`: metadatos y hashes del paquete; no contiene el veredicto automático ni el orden original.
-- `_clave.json`: archivo reservado para el análisis posterior. No lo abras hasta haber terminado.
 
 ## Pasos
 
@@ -867,10 +870,11 @@ def generar_paquete_calibracion(
     """Genera el paquete HITL de calibración en ``salida_dir``.
 
     Escribe ``muestra.md``, ``planilla.csv`` (UTF-8, 40 filas vacías),
-    ``rubrica.md``, ``instructivo.md``, ``_clave.json`` (mapeo y veredicto del
-    juez, reservado para el análisis) y ``manifiesto.json`` (semilla, n,
-    fecha UTC, hashes SHA-256, referencia y hash de la clave). Con la misma
-    semilla, el mismo reporte y la misma ``fecha_utc`` los bytes son idénticos.
+    ``rubrica.md``, ``instructivo.md`` y ``manifiesto.json`` (semilla, n,
+    fecha UTC, hashes SHA-256 de los cuatro archivos visibles). No escribe
+    ningún archivo con veredictos del juez: la clave se reconstruye al
+    analizar desde el reporte y la semilla. Con la misma semilla, el mismo
+    reporte y la misma ``fecha_utc`` los bytes son idénticos.
     Devuelve el manifiesto escrito.
     """
 
@@ -879,19 +883,14 @@ def generar_paquete_calibracion(
 
     salida = Path(salida_dir)
     salida.mkdir(parents=True, exist_ok=True)
+    stale_clave = salida / "_clave.json"
+    if stale_clave.exists():
+        stale_clave.unlink()
     contenidos = {
         "muestra.md": _render_muestra(muestra["items"]),
         "planilla.csv": _render_planilla(muestra["items"]),
         "rubrica.md": RUBRICA_CALIBRACION,
         "instructivo.md": _render_instructivo(n),
-        "_clave.json": _json_texto({
-            "version": 1,
-            "semilla": semilla,
-            "n": n,
-            "items": muestra["clave"],
-            "mapeo": muestra["mapeo"],
-            "excluidos": muestra["excluidos"],
-        }),
     }
     hashes: dict[str, str] = {}
     for nombre, texto in contenidos.items():
@@ -910,8 +909,6 @@ def generar_paquete_calibracion(
         "estratos": muestra["estratos"],
         "columnas_planilla": list(COLUMNAS_PLANILLA),
         "hashes": hashes,
-        "clave": "_clave.json",
-        "clave_sha256": hashes["_clave.json"],
     }
     (salida / "manifiesto.json").write_bytes(_json_texto(manifiesto).encode("utf-8"))
     return manifiesto
@@ -1220,30 +1217,100 @@ def _cargar_adjudicacion(
     return decisiones
 
 
+def _sha256_lf(path: Path) -> str:
+    return sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
+def _validar_hashes_paquete(
+    manifiesto_file: Path,
+    manifiesto: Mapping[str, Any],
+    planilla_path: Path,
+) -> None:
+    """Valida los hashes del manifiesto contra los archivos del paquete."""
+    hashes = manifiesto.get("hashes")
+    if not isinstance(hashes, Mapping):
+        raise ValueError("El manifiesto no contiene un objeto 'hashes'")
+    carpeta = manifiesto_file.parent
+    planilla_resuelta = Path(planilla_path).resolve()
+    for nombre in ("muestra.md", "planilla.csv", "rubrica.md", "instructivo.md"):
+        declarado = hashes.get(nombre)
+        if not isinstance(declarado, str) or not HEX64_CALIBRACION.fullmatch(declarado):
+            raise ValueError(f"El manifiesto no declara un hash SHA-256 válido para {nombre}")
+        ruta = carpeta / nombre
+        if not ruta.is_file():
+            raise ValueError(f"Falta el archivo del paquete: {ruta}")
+        actual = _sha256_lf(ruta)
+        if actual == declarado:
+            continue
+        # La planilla del paquete puede completarse en el lugar: si es la planilla
+        # analizada, su contenido ya no coincide con la plantilla vacía del manifiesto.
+        if nombre == "planilla.csv" and planilla_resuelta == ruta.resolve():
+            continue
+        raise ValueError(f"El hash de {nombre} no coincide con el manifiesto")
+
+
+HEX64_CALIBRACION = re.compile(r"^[0-9a-f]{64}$")
+
+
+def reconstruir_clave_calibracion(
+    reporte: Mapping[str, Any],
+    manifiesto: Mapping[str, Any],
+) -> dict[str, dict[str, Any]]:
+    """Reconstruye determinísticamente id_ciego→id_original y veredicto del juez."""
+
+    n = manifiesto.get("n")
+    if isinstance(n, bool) or not isinstance(n, int) or n <= 0:
+        raise ValueError("El manifiesto no tiene un 'n' entero positivo")
+    semilla = manifiesto.get("semilla")
+    if isinstance(semilla, bool) or not isinstance(semilla, int):
+        raise ValueError("El manifiesto no tiene una semilla entera")
+    muestra = seleccionar_muestra_calibracion(
+        reporte, n=n, semilla=semilla, requerir_anotacion=False,
+    )
+    for campo in ("total_casos", "elegibles", "excluidos_sin_respuesta"):
+        if campo in manifiesto and manifiesto[campo] != muestra[campo]:
+            raise ValueError(
+                f"El reporte no coincide con el manifiesto del paquete en {campo}: "
+                f"{muestra[campo]} != {manifiesto[campo]}"
+            )
+    if "estratos" in manifiesto and manifiesto["estratos"] != muestra["estratos"]:
+        raise ValueError("El reporte no coincide con el manifiesto del paquete en estratos")
+    clave = muestra["clave"]
+    if not isinstance(clave, dict) or set(clave) != {f"H-{indice:02d}" for indice in range(1, n + 1)}:
+        raise ValueError("No se pudo reconstruir la clave ciega completa desde el reporte")
+    return clave
+
+
 def analizar_calibracion(
     planilla_path: Path | str,
     manifiesto_path: Path | str,
     *,
+    reporte: Mapping[str, Any] | Path | str | None = None,
     adjudicacion_path: Path | str | None = None,
     etiquetas: Sequence[str] = ETIQUETAS_VEREDICTO,
 ) -> dict[str, Any]:
     """Cruza la planilla humana con el veredicto del juez y calcula el acuerdo.
 
-    Lee la planilla con :func:`cargar_planilla` y el manifiesto del paquete,
-    que referencia a ``_clave.json`` (o contiene ``items``) con el mapeo y el
-    veredicto del juez. Verifica el hash de la clave si el manifiesto lo
-    declara. Calcula acuerdo crudo con IC 95 % de Wilson, κ de Cohen no
-    ponderado de 3 clases, matriz de confusión humano × juez, acuerdo simple
-    por dimensión (``respaldo_afirmaciones`` contra el peor respaldo de las
-    afirmaciones del juez, ``faltante_correcto`` y ``falsa_abstencion``),
-    desacuerdos, casos sin veredicto del juez y adjudicación opcional (CSV con
-    ``id_ciego,veredicto_final,nota`` que reemplaza el veredicto humano en el
-    resumen adjudicado y se informa junto al resumen previo).
+    Lee la planilla con :func:`cargar_planilla`, el manifiesto del paquete y el
+    reporte v4 original (``reporte=`` mapping o ruta). Verifica los hashes de
+    ``muestra.md``, ``planilla.csv``, ``rubrica.md`` e ``instructivo.md``
+    contra el manifiesto y reconstruye la clave (mapeo id_ciego→id_original y
+    veredicto del juez) de forma determinista con la semilla del manifiesto,
+    sin archivo de clave en el paquete. Calcula acuerdo crudo con IC 95 % de
+    Wilson, κ de Cohen no ponderado de 3 clases, matriz de confusión
+    humano × juez, acuerdo simple por dimensión (``respaldo_afirmaciones``
+    contra el peor respaldo de las afirmaciones del juez, ``faltante_correcto``
+    y ``falsa_abstencion``), desacuerdos, casos sin veredicto del juez y
+    adjudicación opcional (CSV con ``id_ciego,veredicto_final,nota`` que
+    reemplaza el veredicto humano en el resumen adjudicado y se informa junto
+    al resumen previo).
     """
 
     etiquetas_lista = tuple(str(etiqueta) for etiqueta in etiquetas)
     if not etiquetas_lista:
         raise ValueError("etiquetas no puede estar vacío")
+    if reporte is None:
+        raise ValueError("analizar_calibracion requiere el reporte v4 (reporte=...) para reconstruir la clave")
     manifiesto_file = Path(manifiesto_path)
     manifiesto = _leer_json(manifiesto_file, "el manifiesto")
     if not isinstance(manifiesto, Mapping):
@@ -1251,37 +1318,15 @@ def analizar_calibracion(
     n_manifiesto = manifiesto.get("n")
     if isinstance(n_manifiesto, bool) or not isinstance(n_manifiesto, int) or n_manifiesto <= 0:
         raise ValueError("El manifiesto no tiene un 'n' entero positivo")
-    planilla = cargar_planilla(planilla_path, n=n_manifiesto)
-
-    clave_rel = manifiesto.get("clave")
-    clave_doc: Any
-    if isinstance(clave_rel, str) and clave_rel.strip():
-        clave_path = manifiesto_file.parent / clave_rel.strip()
-        if not clave_path.is_file():
-            raise ValueError(f"No se encontró el archivo de clave referenciado por el manifiesto: {clave_rel}")
-        clave_doc = _leer_json(clave_path, "el archivo de clave")
-        hashes = manifiesto.get("hashes")
-        hash_declarado: Any = None
-        if isinstance(hashes, Mapping):
-            hash_declarado = (
-                hashes.get(clave_rel.strip())
-                or hashes.get(Path(clave_rel.strip()).name)
-                or hashes.get("_clave.json")
-            )
-        if hash_declarado is None:
-            hash_declarado = manifiesto.get("clave_sha256")
-        if isinstance(hash_declarado, str):
-            # El manifiesto guarda hashes de bytes LF; un checkout con autocrlf
-            # (p. ej. Windows) puede convertir la clave a CRLF sin cambiar su contenido.
-            bytes_clave = clave_path.read_bytes().replace(b"\r\n", b"\n")
-            hash_actual = sha256(bytes_clave).hexdigest()
-            if hash_actual != hash_declarado:
-                raise ValueError(f"El hash de {clave_rel} no coincide con el manifiesto")
+    if isinstance(reporte, Mapping):
+        reporte_doc: Any = reporte
     else:
-        clave_doc = manifiesto
-    if not isinstance(clave_doc, Mapping) or not isinstance(clave_doc.get("items"), Mapping):
-        raise ValueError("La clave no contiene un objeto 'items'")
-    items_crudos: Mapping[str, Any] = clave_doc["items"]
+        reporte_doc = _leer_json(Path(reporte), "el reporte")
+        if not isinstance(reporte_doc, Mapping) or not isinstance(reporte_doc.get("casos"), list):
+            raise ValueError("El reporte no contiene una lista 'casos'")
+    _validar_hashes_paquete(manifiesto_file, manifiesto, Path(planilla_path))
+    planilla = cargar_planilla(planilla_path, n=n_manifiesto)
+    items_crudos: Mapping[str, Any] = reconstruir_clave_calibracion(reporte_doc, manifiesto)
     ids_clave = set(items_crudos)
     ids_planilla = set(planilla)
     if ids_planilla != ids_clave:
@@ -1292,7 +1337,7 @@ def analizar_calibracion(
             detalle.append("faltan " + ", ".join(faltan))
         if sobran:
             detalle.append("sobran " + ", ".join(sobran))
-        raise ValueError("La planilla no coincide con la clave: " + "; ".join(detalle))
+        raise ValueError("La planilla no coincide con la clave reconstruida: " + "; ".join(detalle))
 
     filas: list[dict[str, Any]] = []
     for id_ciego in sorted(planilla):

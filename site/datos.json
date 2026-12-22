@@ -464,7 +464,7 @@
         "version_banco": null,
         "banco_expuesto": null,
         "respondibles_expuestos": null,
-        "tarifas_fuente": "usage.opencode.list_cost (OpenCode Go)",
+        "tarifas_fuente": "usage.opencode.list_cost verificado 2026-12-21",
         "tarifas_fecha": "2026-12-21",
         "configuracion": {
           "hibrida": true,
@@ -933,8 +933,8 @@
         "version_banco": 3,
         "banco_expuesto": true,
         "respondibles_expuestos": true,
-        "tarifas_fuente": null,
-        "tarifas_fecha": null,
+        "tarifas_fuente": "usage.opencode.list_cost verificado 2026-12-21",
+        "tarifas_fecha": "2026-12-21",
         "configuracion": {
           "busqueda_adicional": true,
           "descomposicion": true,

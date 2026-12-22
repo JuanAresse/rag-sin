@@ -1,6 +1,4 @@
 {
-  "clave": "_clave.json",
-  "clave_sha256": "3f66a6dd387188d14f0220e311dcc999f859b5e7021637c9665ac144d843b58a",
   "columnas_planilla": [
     "id_ciego",
     "veredicto",
@@ -70,9 +68,8 @@
   "excluidos_sin_respuesta": 0,
   "fecha_utc": "2026-12-22T01:46:14Z",
   "hashes": {
-    "_clave.json": "3f66a6dd387188d14f0220e311dcc999f859b5e7021637c9665ac144d843b58a",
-    "instructivo.md": "29c6e5a29ba2aeda87684559b6c28fa0b2cfda57f53873a1fe95a20c6fbbc92e",
-    "muestra.md": "21fda820c5df9de479ef044d28945a435daf2135d94a37ddcdd55b472ecfcc35",
+    "instructivo.md": "ff10830839e7d7fe46e628c7663f4d18bce63a739d10835f6caf75416911ab44",
+    "muestra.md": "569a6f94fe2f2a06bb6c58796163086f6a7fd9d8cb902f3996f26cb3dbae8cd2",
     "planilla.csv": "24bb9f15c0560baf9701a45a851d75110eed77be6794b22db88a90ddc0705572",
     "rubrica.md": "ab04de31e7eabcbe0ea48771ea9cb1da7610a19db07549abf54b4e96531fd599"
   },

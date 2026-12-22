@@ -1,5 +1,6 @@
 import asyncio
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -733,6 +734,9 @@ def test_cli_fake_guionado_contra_mcp_real_por_stdio(tmp_path):
     salida_md = tmp_path / "salida" / "resultado.md"
     ruta_banco.write_text(json.dumps(banco, ensure_ascii=False), encoding="utf-8")
     ruta_guion.write_text(json.dumps(guiones, ensure_ascii=False), encoding="utf-8")
+    secreto = "sk-secreto-mcp-eval-no-filtrar"
+    entorno = dict(os.environ)
+    entorno["OPENCODE_API_KEY"] = secreto
     proceso = subprocess.run(
         [
             sys.executable, "-X", "utf8", "scripts/evaluar_mcp_tool_use_sin.py",
@@ -741,7 +745,7 @@ def test_cli_fake_guionado_contra_mcp_real_por_stdio(tmp_path):
             "--qdrant-path", str(ruta_qdrant), "--index-alias", alias, "--hibrida", "0",
             "--max-llamadas", "4", "--timeout", "90",
         ],
-        cwd=str(REPO), capture_output=True, text=True, encoding="utf-8", timeout=120,
+        cwd=str(REPO), capture_output=True, text=True, encoding="utf-8", timeout=120, env=entorno,
     )
     assert proceso.returncode == 0, proceso.stderr
     reporte = json.loads(salida_json.read_text(encoding="utf-8"))
@@ -759,7 +763,10 @@ def test_cli_fake_guionado_contra_mcp_real_por_stdio(tmp_path):
     markdown = salida_md.read_text(encoding="utf-8")
     assert "modelo guionado/falso" in markdown
     assert "## English summary" in markdown
-    assert "OpenCode" not in proceso.stdout or "clave" not in proceso.stdout.lower()
+    assert secreto not in proceso.stdout
+    assert secreto not in proceso.stderr
+    assert secreto not in salida_json.read_text(encoding="utf-8")
+    assert secreto not in markdown
 
 
 def test_cli_sin_clave_queda_pendiente_y_verificar_banco(tmp_path, monkeypatch, capsys):

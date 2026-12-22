@@ -274,3 +274,26 @@ def test_herramientas_no_incluyen_trazas_en_errores_de_argumentos(servidor):
     assert "id" in mensaje
     assert "Traceback" not in mensaje
     json.dumps(mensaje)
+
+
+def test_main_usa_timeout_proveedor_configurable(monkeypatch):
+    import rag_sin.mcp_server as mcp_server
+
+    capturado: dict[str, float] = {}
+
+    class ClienteFalso:
+        def __init__(self, *, timeout: float):
+            capturado["timeout"] = timeout
+
+        def close(self) -> None:
+            return None
+
+    monkeypatch.setenv("SIN_MODEL_TIMEOUT_SEGUNDOS", "7")
+    monkeypatch.setattr(mcp_server.httpx, "Client", ClienteFalso)
+
+    def qdrant_roto():
+        raise RuntimeError("detener después de crear la sesión")
+
+    monkeypatch.setattr(mcp_server, "qdrant_client", qdrant_roto)
+    assert mcp_server.main([]) == 1
+    assert capturado == {"timeout": 7.0}

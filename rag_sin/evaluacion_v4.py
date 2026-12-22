@@ -19,6 +19,7 @@ from statistics import median, quantiles
 from typing import Any
 
 from .estadistica import Proporcion, agregar_proporcion, wilson_interval
+from .juez import REINTENTOS_V4
 from .reporte import etiqueta_grupo
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -27,6 +28,12 @@ BANKS = ROOT / "docs" / "evaluacion-bancos"
 
 PRESUPUESTO_PASAJES = 5
 MAX_BUSQUEDAS = 4
+TARIFAS_FUENTE_VERIFICADA = "usage.opencode.list_cost verificado 2026-12-21"
+TARIFAS_FECHA_VERIFICADA = "2026-12-21"
+TARIFAS_VERIFICADAS: dict[str, dict[str, float]] = {
+    "deepseek-v4.1-flash": {"input_usd_per_million": 0.15, "output_usd_per_million": 0.6},
+    "claude-haiku-5-5": {"input_usd_per_million": 0.1, "output_usd_per_million": 0.5},
+}
 RESULTADOS_ESPERADOS = ("respuesta_con_evidencia", "evidencia_insuficiente", "fuera_de_alcance")
 GRUPOS_POR_RESULTADO = {
     "respuesta_con_evidencia": "respondible",
@@ -127,6 +134,27 @@ def _entero(valor: Any, campo: str, minimo: int = 0) -> int:
     return valor
 
 
+def _tasas_normalizadas(tarifas: Any, campo: str) -> dict[str, tuple[float, float]]:
+    if not isinstance(tarifas, Mapping):
+        raise ErrorPreregistro(f"{campo} debe ser un objeto JSON")
+    normalizadas: dict[str, tuple[float, float]] = {}
+    for modelo, tasa in tarifas.items():
+        if not isinstance(modelo, str) or not modelo.strip() or not isinstance(tasa, Mapping):
+            raise ErrorPreregistro(f"{campo} tiene una entrada inválida")
+        entrada = tasa.get("input_usd_per_million")
+        salida = tasa.get("output_usd_per_million")
+        if (
+            isinstance(entrada, bool) or not isinstance(entrada, (int, float))
+            or isinstance(salida, bool) or not isinstance(salida, (int, float))
+            or entrada < 0 or salida < 0
+        ):
+            raise ErrorPreregistro(f"{campo} requiere input_usd_per_million y output_usd_per_million numéricos")
+        normalizadas[modelo] = (float(entrada), float(salida))
+    if not normalizadas:
+        raise ErrorPreregistro(f"{campo} no puede estar vacío")
+    return normalizadas
+
+
 def _ruta_banco_previo(name: str, root: Path) -> Path:
     if Path(name).name != name:
         raise ErrorPreregistro(f"Nombre de banco previo inválido: {name}")
@@ -165,6 +193,8 @@ def verificar_preregistro(
     padre_actual: str | None = None,
     archivos_cambiados: Sequence[str] | None = None,
     root: Path | None = None,
+    reintentos_juez: int = REINTENTOS_V4,
+    tarifas_efectivas: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Verifica el pre-registro antes de correr el holdout.
 
@@ -280,14 +310,34 @@ def verificar_preregistro(
         )
     if configuracion.get("hibrida") is not True:
         raise ErrorPreregistro("configuracion.hibrida debe ser true para coincidir con el evaluador")
+    if "reintentos_juez" in configuracion:
+        declarados = _entero(configuracion.get("reintentos_juez"), "configuracion.reintentos_juez", 0)
+        if declarados != reintentos_juez:
+            raise ErrorPreregistro(
+                "configuracion.reintentos_juez del pre-registro no coincide con los reintentos "
+                f"efectivos de la corrida ({declarados} != {reintentos_juez})"
+            )
 
     tarifas = preregistro.get("tarifas")
     if not isinstance(tarifas, Mapping):
         raise ErrorPreregistro("El pre-registro requiere 'tarifas' con fuente y fecha")
     _texto(tarifas.get("fuente"), "tarifas.fuente")
     _texto(tarifas.get("fecha"), "tarifas.fecha")
-    if "modelos" in tarifas and not isinstance(tarifas["modelos"], Mapping):
-        raise ErrorPreregistro("tarifas.modelos debe ser un objeto JSON")
+    if "modelos" not in tarifas or not isinstance(tarifas["modelos"], Mapping):
+        raise ErrorPreregistro("tarifas.modelos debe ser un objeto JSON con tasas por modelo")
+    tasas_prereg = _tasas_normalizadas(tarifas["modelos"], "tarifas.modelos")
+    if tarifas_efectivas is None:
+        modelos_run = (modelos_prereg.get("generador"), modelos_prereg.get("juez"))
+        tarifas_efectivas = {
+            modelo: TARIFAS_VERIFICADAS[modelo]
+            for modelo in modelos_run
+            if isinstance(modelo, str) and modelo in TARIFAS_VERIFICADAS
+        }
+    tasas_efectivas = _tasas_normalizadas(tarifas_efectivas, "tarifas efectivas")
+    if tasas_prereg != tasas_efectivas:
+        raise ErrorPreregistro(
+            "Las tarifas del pre-registro no coinciden con las tarifas efectivas del evaluador"
+        )
 
     metricas = preregistro.get("metricas")
     if not isinstance(metricas, Mapping):

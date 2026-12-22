@@ -115,6 +115,9 @@ def test_verificar_preregistro_publicado_detecta_manipulaciones(tmp_path):
         ("coleccion", lambda p: p.__setitem__("coleccion", "otra"), "coleccion"),
         ("commit", lambda p: p.__setitem__("commit", "xyz"), "commit"),
         ("fecha", lambda p: p.__setitem__("fecha_utc", "2026-12-21T00:00:00"), "zona horaria"),
+        ("tarifa", lambda p: p["tarifas"]["modelos"]["deepseek-v4.1-flash"].__setitem__(
+            "output_usd_per_million", 0.99), "tarifa"),
+        ("reintentos", lambda p: p["configuracion"].__setitem__("reintentos_juez", 1), "reintentos_juez"),
     ]
     for _nombre, mutar, patron in manipulaciones:
         datos = json.loads(json.dumps(original))
@@ -135,7 +138,7 @@ def test_verificar_reportes_publicados_json_y_markdown_consistentes(tmp_path):
     ruta_json = datos / "evaluacion-final-v4-sin.json"
     _escribir(ruta_json, reporte)
     assert eval_sin.verificar_reportes_publicados(raiz) == [
-        "docs/datos/evaluacion-final-v4-sin.json: consistente (sin Markdown hermano)."
+        "docs/datos/evaluacion-final-v4-sin.json: reporte consistente."
     ]
     ruta_json.with_suffix(".md").write_text(generar_markdown_v4(reporte), encoding="utf-8")
     assert "reporte y Markdown consistentes" in eval_sin.verificar_reportes_publicados(raiz)[0]
@@ -219,6 +222,55 @@ def test_verificar_pagina_al_dia_detecta_faltantes(tmp_path):
     (raiz / "site" / "datos.json").unlink()
     with pytest.raises(eval_sin.ErrorEval, match="falta datos.json"):
         eval_sin.verificar_pagina_al_dia(raiz)
+
+
+def _raiz_informes(tmp_path: Path) -> Path:
+    raiz = tmp_path / "repo"
+    for rel in (
+        "docs/datos/evaluacion-final-v4-sin.json",
+        "docs/datos/evaluacion-limpia-v4-sin.json",
+        "docs/datos/evaluacion-limpia-confirmacion-v4-sin.json",
+        "docs/datos/evaluacion-mcp-sin.json",
+        "docs/datos/evaluacion-mcp-sin-preliminar.json",
+        "docs/datos/evaluacion-final-v3-sin.json",
+        "docs/calibracion-humana-v4/manifiesto.json",
+        "docs/evaluacion-final-v4-sin.md",
+        "docs/evaluacion-limpia-v4-sin.md",
+        "docs/evaluacion-limpia-confirmacion-v4-sin.md",
+        "docs/evaluacion-mcp-sin.md",
+    ):
+        destino = raiz / rel
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(ROOT / rel, destino)
+    return raiz
+
+
+def test_informes_v4_generados_coinciden_con_archivos_commiteados(tmp_path):
+    from rag_sin import informes
+
+    mensajes = eval_sin.verificar_informes_publicados(ROOT)
+    assert len(mensajes) == 4
+    assert any("evaluacion-final-v4-sin.md" in m for m in mensajes)
+    generados = informes.generar_informes()
+    assert set(generados) == {
+        "docs/evaluacion-final-v4-sin.md",
+        "docs/evaluacion-limpia-v4-sin.md",
+        "docs/evaluacion-limpia-confirmacion-v4-sin.md",
+        "docs/evaluacion-mcp-sin.md",
+    }
+    for relativa, texto in generados.items():
+        assert texto.encode("utf-8") == (ROOT / relativa).read_bytes().replace(b"\r\n", b"\n")
+    # Un cambio manual en un número rompe la verificación con diff claro.
+    raiz = _raiz_informes(tmp_path)
+    ruta = raiz / "docs" / "evaluacion-limpia-v4-sin.md"
+    original = ruta.read_text(encoding="utf-8")
+    ruta.write_text(original.replace("119/140", "999/140", 1), encoding="utf-8")
+    with pytest.raises(eval_sin.ErrorEval, match="difiere del generado"):
+        eval_sin.verificar_informes_publicados(raiz)
+    # El comando de regeneración repara el archivo.
+    assert eval_sin.regenerar_informes_publicados(raiz)
+    assert eval_sin.verificar_informes_publicados(raiz)
+    assert "999/140" not in ruta.read_text(encoding="utf-8")
 
 
 # ---------------------------------------------------------------------------

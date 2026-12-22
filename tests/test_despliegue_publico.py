@@ -49,6 +49,60 @@ def test_nginx_publico_tiene_limites_estrictos_y_cabeceras_de_seguridad():
     for ruta in ("location = /consultas", "location = / {", "location /web/", "location = /salud", "return 404;"):
         assert ruta in texto
     assert "proxy_pass http://api:8000;" in texto
+    assert "server_name _;" in texto
+
+
+def _zonas_con_clave_no_vacia(texto: str) -> None:
+    lineas = texto.splitlines()
+    assert any(linea.strip().startswith("server_name ") and linea.strip().endswith(";") for linea in lineas)
+    for linea in lineas:
+        if "limit_req_zone" in linea or "limit_conn_zone" in linea:
+            clave = linea.split()[1]
+            assert clave != "$server_name" or any(
+                "server_name " in linea and not linea.strip().startswith("#") for linea in lineas
+            )
+            assert clave.startswith("$")
+
+
+def test_nginx_local_y_publico_declaran_server_name_y_zonas_con_clave_no_vacia():
+    for nombre in ("nginx.public.conf", "nginx.conf"):
+        texto = (RAIZ / "deploy" / nombre).read_text(encoding="utf-8")
+        assert "limit_req_zone $binary_remote_addr zone=per_ip:10m" in texto
+        assert "limit_req_zone $server_name zone=queries:" in texto
+        assert "limit_conn_zone $server_name zone=concurrent:" in texto
+        assert "server_name _;" in texto
+        _zonas_con_clave_no_vacia(texto)
+
+
+def test_dockerignore_excluye_reportes_y_trazas_de_evaluacion():
+    lineas = {
+        linea.strip()
+        for linea in (RAIZ / ".dockerignore").read_text(encoding="utf-8").splitlines()
+        if linea.strip() and not linea.startswith("#")
+    }
+    for patron in (
+        "docs/datos/evaluacion-*-v4-sin.json",
+        "docs/datos/evaluacion-mcp-*.json",
+        "docs/datos/traza-ejemplo-v4-sin.json",
+        "docs/datos/calibracion*",
+    ):
+        assert patron in lineas
+    assert "docs/evaluacion-bancos" in lineas
+    # Lo que necesita el inicializador sigue incluido.
+    for necesario in (
+        "docs/datos/corpus-cierre-sin.json.gz",
+        "docs/datos/registro-evaluacion-desarrollo-sin.json",
+    ):
+        assert necesario not in lineas
+    assert "docs/datos" not in lineas
+
+
+def test_compose_fija_todas_las_imagenes_por_digest():
+    for linea in (RAIZ / "compose.yaml").read_text(encoding="utf-8").splitlines():
+        limpia = linea.strip()
+        if limpia.startswith("image:"):
+            assert "@sha256:" in limpia, limpia
+            assert len(limpia.split("@sha256:", 1)[1]) == 64, limpia
 
 
 def test_web_actual_es_compatible_con_csp_sin_inline():

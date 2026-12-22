@@ -12,7 +12,7 @@ help: ## Muestra esta ayuda
 	@echo "Targets de rag-sin:"
 	@awk 'BEGIN {FS = ":.*## "}; /^[a-zA-Z0-9_-]+:.*## / {printf "  %-24s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
 
-eval: ## Verificación offline de bancos, pre-registro y reportes + regenera site/ (sin red ni claves)
+eval: ## Verificación offline de bancos, pre-registro y reportes + regenera/verifica informes Markdown y site/ (sin red ni claves)
 	$(PYTHON) -X utf8 scripts/eval_sin.py reproducir
 
 eval-fake: ## Dry-run completo con proveedor falso y banco holdout v4 sintético (sin red ni claves)

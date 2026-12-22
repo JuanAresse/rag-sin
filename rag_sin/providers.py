@@ -60,14 +60,25 @@ class ProviderError(RuntimeError):
     """An upstream provider failed or produced an unusable contract."""
 
 
+class ErrorFormatoSalida(ProviderError):
+    """El proveedor respondió, pero la salida del modelo no es un JSON válido del contrato."""
+
+
 class BudgetExceeded(ProviderError):
     """The configured run budget was exhausted."""
 
 
 class _InvalidResponse(Exception):
-    def __init__(self, message: str, completion: _Completion | None = None):
+    def __init__(
+        self,
+        message: str,
+        completion: _Completion | None = None,
+        *,
+        formato: bool = False,
+    ):
         super().__init__(message)
         self.completion = completion
+        self.formato = formato
 
 
 class ModelRate(BaseModel):
@@ -430,6 +441,7 @@ class ModelProvider:
             completion: _Completion | None = None
             data: dict[str, Any] | None = None
             error: str | None = None
+            error_formato = False
             try:
                 completion = self._request(etapa, model, messages, limit)
                 data = completion.data
@@ -438,11 +450,14 @@ class ModelProvider:
                         data = Audit.model_validate(data).model_dump()
                     except (ValidationError, TypeError):
                         raise _InvalidResponse(
-                            f"{self.label} devolvió una auditoría con formato inesperado", completion,
+                            f"{self.label} devolvió una auditoría con formato inesperado",
+                            completion,
+                            formato=True,
                         ) from None
             except _InvalidResponse as exc:
                 completion = exc.completion
                 error = str(exc)
+                error_formato = exc.formato
             except ProviderError as exc:
                 error = str(exc)
             latency_ms = round((perf_counter() - started) * 1000, 3)
@@ -497,6 +512,8 @@ class ModelProvider:
                 "gen_ai.response.finish_reasons": [record.finish_reason] if record.finish_reason else None,
             })
             if error:
+                if error_formato:
+                    raise ErrorFormatoSalida(error) from None
                 raise ProviderError(error) from None
             if exceeded is not None:
                 raise BudgetExceeded(self.budget.message(exceeded))
@@ -752,15 +769,17 @@ class _OpenAICompatibleProvider(ModelProvider):
             ajuste=ajuste,
         )
         if first is None or not isinstance(content, str):
-            raise _InvalidResponse(f"{self.label} devolvió un formato inesperado", completion)
+            raise _InvalidResponse(f"{self.label} devolvió un formato inesperado", completion, formato=True)
         if finish_reason != "stop":
             raise _InvalidResponse(f"{self.label} devolvió una respuesta incompleta", completion)
         try:
             data = json.loads(content)
         except (TypeError, ValueError):
-            raise _InvalidResponse(f"{self.label} devolvió un formato inesperado", completion) from None
+            raise _InvalidResponse(
+                f"{self.label} devolvió un formato inesperado", completion, formato=True
+            ) from None
         if not isinstance(data, dict):
-            raise _InvalidResponse(f"{self.label} devolvió un formato inesperado", completion)
+            raise _InvalidResponse(f"{self.label} devolvió un formato inesperado", completion, formato=True)
         completion.data = data
         return completion
 

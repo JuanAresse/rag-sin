@@ -344,8 +344,17 @@ def _escribir_planilla(
     return path
 
 
-def _leer_clave(paquete: Path) -> dict:
-    return json.loads((paquete / "_clave.json").read_text(encoding="utf-8"))
+def _clave(reporte: dict, *, n: int = 40, semilla: int = 20261221) -> dict:
+    return {
+        "items": seleccionar_muestra_calibracion(
+            reporte, n=n, semilla=semilla, requerir_anotacion=False,
+        )["clave"]
+    }
+
+
+def _leer_clave(paquete: Path, reporte: dict, *, semilla: int = 20261221) -> dict:
+    manifiesto = json.loads((paquete / "manifiesto.json").read_text(encoding="utf-8"))
+    return _clave(reporte, n=manifiesto["n"], semilla=semilla)
 
 
 def _sha256(path: Path) -> str:
@@ -620,19 +629,19 @@ def test_generar_paquete_archivos_columnas_hashes_y_ceguera(tmp_path):
     manifiesto = generar_paquete_calibracion(
         reporte, salida, n=40, semilla=20261221, fecha_utc=FECHA_FIJA,
     )
-    nombres = {"muestra.md", "planilla.csv", "rubrica.md", "instructivo.md", "manifiesto.json", "_clave.json"}
+    nombres = {"muestra.md", "planilla.csv", "rubrica.md", "instructivo.md", "manifiesto.json"}
     assert {p.name for p in salida.iterdir()} == nombres
+    assert not (salida / "_clave.json").exists()
     assert manifiesto == json.loads((salida / "manifiesto.json").read_text(encoding="utf-8"))
     assert manifiesto["semilla"] == 20261221
     assert manifiesto["n"] == 40
     assert manifiesto["fecha_utc"] == FECHA_FIJA
-    assert manifiesto["clave"] == "_clave.json"
+    assert "clave" not in manifiesto and "clave_sha256" not in manifiesto
     assert set(manifiesto["hashes"]) == {
-        "muestra.md", "planilla.csv", "rubrica.md", "instructivo.md", "_clave.json",
+        "muestra.md", "planilla.csv", "rubrica.md", "instructivo.md",
     }
     for nombre, hash_declarado in manifiesto["hashes"].items():
         assert hash_declarado == _sha256(salida / nombre)
-    assert manifiesto["clave_sha256"] == manifiesto["hashes"]["_clave.json"]
     assert manifiesto["excluidos_sin_respuesta"] == 2
     assert manifiesto["elegibles"] == 60
 
@@ -665,8 +674,9 @@ def test_generar_paquete_archivos_columnas_hashes_y_ceguera(tmp_path):
     ):
         assert termino in rubrica
     instructivo = (salida / "instructivo.md").read_text(encoding="utf-8")
-    for termino in ("_clave.json", "45", "planilla.csv", "H-01", "calibracion_humana_sin.py", "notas"):
+    for termino in ("45", "planilla.csv", "H-01", "calibracion_humana_sin.py", "notas", "reporte JSON"):
         assert termino in instructivo
+    assert "_clave" not in instructivo
 
     # Ceguera estricta en los cuatro archivos visibles para la persona.
     for nombre in ("muestra.md", "planilla.csv", "rubrica.md", "instructivo.md"):
@@ -675,16 +685,16 @@ def test_generar_paquete_archivos_columnas_hashes_y_ceguera(tmp_path):
         assert "v4-" not in contenido
         assert "nombre-oculto" not in contenido
         assert "proveedor-oculto" not in contenido
-    # El manifiesto tampoco revela identidades ni juicios; la clave sí está separada.
+        assert "veredicto_juez" not in contenido and "correccion" not in contenido
+    # El manifiesto tampoco revela identidades ni juicios.
     texto_manifiesto = (salida / "manifiesto.json").read_text(encoding="utf-8")
     assert "v4-" not in texto_manifiesto
     assert _prohibidas_en(texto_manifiesto) == []
-    clave = _leer_clave(salida)
+    clave = _leer_clave(salida, reporte)
     assert set(clave["items"]) == {f"H-{i:02d}" for i in range(1, 41)}
-    assert clave["mapeo"] == {
-        id_ciego: info["id_original"] for id_ciego, info in clave["items"].items()
-    }
-    assert sorted(clave["excluidos"]["sin_respuesta"]) == ["v4-61", "v4-62"]
+    assert clave["items"] == seleccionar_muestra_calibracion(
+        reporte, n=40, semilla=20261221, requerir_anotacion=False,
+    )["clave"]
     originales = [info["id_original"] for info in clave["items"].values()]
     assert len(set(originales)) == 40
     assert all(info["veredicto_juez"] in ("correcta", "parcial", "incorrecta") for info in clave["items"].values())
@@ -698,9 +708,9 @@ def test_generar_paquete_es_determinista_con_fecha_inyectada(tmp_path):
     generar_paquete_calibracion(reporte, dir_a, n=40, semilla=42, fecha_utc=FECHA_FIJA)
     generar_paquete_calibracion(reporte, dir_b, n=40, semilla=42, fecha_utc=FECHA_FIJA)
     generar_paquete_calibracion(reporte, dir_c, n=40, semilla=42, fecha_utc="2026-12-22T00:00:00Z")
-    for nombre in ("muestra.md", "planilla.csv", "rubrica.md", "instructivo.md", "_clave.json", "manifiesto.json"):
+    for nombre in ("muestra.md", "planilla.csv", "rubrica.md", "instructivo.md", "manifiesto.json"):
         assert (dir_a / nombre).read_bytes() == (dir_b / nombre).read_bytes(), nombre
-    for nombre in ("muestra.md", "planilla.csv", "rubrica.md", "instructivo.md", "_clave.json"):
+    for nombre in ("muestra.md", "planilla.csv", "rubrica.md", "instructivo.md"):
         assert (dir_a / nombre).read_bytes() == (dir_c / nombre).read_bytes(), nombre
     assert (dir_a / "manifiesto.json").read_bytes() != (dir_c / "manifiesto.json").read_bytes()
 
@@ -720,7 +730,7 @@ def test_cargar_planilla_tolerante_a_bom_comillas_acentos_espacios_y_mayusculas(
     reporte = reporte_sintetico()
     salida = tmp_path / "paquete"
     generar_paquete_calibracion(reporte, salida, n=40, semilla=20261221, fecha_utc=FECHA_FIJA)
-    clave = _leer_clave(salida)["items"]
+    clave = _leer_clave(salida, reporte)["items"]
     ruta = tmp_path / "planilla.csv"
     buffer = io.StringIO()
     writer = csv.writer(buffer, lineterminator="\r\n")
@@ -834,14 +844,14 @@ def _paquete_base(tmp_path: Path, *, reporte: dict | None = None, n: int = 40) -
     salida = tmp_path / "paquete"
     generar_paquete_calibracion(reporte, salida, n=n, semilla=20261221, fecha_utc=FECHA_FIJA)
     manifiesto = json.loads((salida / "manifiesto.json").read_text(encoding="utf-8"))
-    clave = _leer_clave(salida)
+    clave = _clave(reporte, n=n, semilla=20261221)
     return salida, manifiesto, clave
 
 
 def test_analizar_acuerdo_total_y_dimensiones(tmp_path):
     salida, manifiesto, clave = _paquete_base(tmp_path)
     planilla = _escribir_planilla(tmp_path / "planilla.csv", clave["items"], notas={"H-01": "sin dudas"})
-    analisis = analizar_calibracion(planilla, salida / "manifiesto.json")
+    analisis = analizar_calibracion(planilla, salida / "manifiesto.json", reporte=reporte_sintetico())
     resumen = analisis["resumen"]
     assert resumen["n"] == 40
     assert resumen["n_pares"] == 40
@@ -895,7 +905,7 @@ def test_analizar_desacuerdos_kappa_matriz_y_wilson_con_valores_calculados_apart
     }
     notas = {id_ciego: f"nota de desacuerdo {id_ciego}" for id_ciego in cambios}
     planilla = _escribir_planilla(tmp_path / "planilla.csv", items, veredictos=cambios, notas=notas)
-    analisis = analizar_calibracion(planilla, salida / "manifiesto.json")
+    analisis = analizar_calibracion(planilla, salida / "manifiesto.json", reporte=reporte_sintetico())
     resumen = analisis["resumen"]
     assert resumen["acuerdo_crudo_coincidencias"] == 35
     assert resumen["acuerdo_crudo"] == pytest.approx(35 / 40)
@@ -970,7 +980,7 @@ def test_analizar_dimensiones_con_desacuerdos_y_exclusion_no_aplica(tmp_path):
     cambiar("H-01", "faltante_correcto", "no" if items["H-01"]["faltante_correcto"] != "no" else "si")
     cambiar("H-02", "falsa_abstencion", "si" if items["H-02"]["falsa_abstencion"] != "si" else "no")
     planilla = _escribir_planilla(tmp_path / "planilla.csv", items, dimensiones=dims)
-    analisis = analizar_calibracion(planilla, salida / "manifiesto.json")
+    analisis = analizar_calibracion(planilla, salida / "manifiesto.json", reporte=reporte_sintetico())
     dimensiones = analisis["dimensiones"]
 
     respaldo = dimensiones["respaldo_afirmaciones"]
@@ -1022,7 +1032,7 @@ def test_analizar_adjudicacion_reemplaza_veredicto_y_reporta_previo(tmp_path):
         por_veredicto["parcial"][0]: "correcta",
     }
     planilla = _escribir_planilla(tmp_path / "planilla.csv", items, veredictos=cambios)
-    previo = analizar_calibracion(planilla, salida / "manifiesto.json")
+    previo = analizar_calibracion(planilla, salida / "manifiesto.json", reporte=reporte_sintetico())
     assert len(previo["desacuerdos"]) == 3
 
     texto_adjudicacion = generar_planilla_adjudicacion(previo)
@@ -1047,7 +1057,7 @@ def test_analizar_adjudicacion_reemplaza_veredicto_y_reporta_previo(tmp_path):
                 id_ciego, fila["veredicto_humano"], fila["veredicto_juez"],
                 finales.get(id_ciego, ""), f"decisión {id_ciego}" if id_ciego in finales else "",
             ])
-    analisis = analizar_calibracion(planilla, salida / "manifiesto.json", adjudicacion_path=adjudicacion)
+    analisis = analizar_calibracion(planilla, salida / "manifiesto.json", reporte=reporte_sintetico(), adjudicacion_path=adjudicacion)
     # El resumen previo no se altera por la adjudicación.
     assert analisis["resumen"]["acuerdo_crudo"] == previo["resumen"]["acuerdo_crudo"]
     assert analisis["resumen"]["kappa"] == previo["resumen"]["kappa"]
@@ -1107,7 +1117,7 @@ def test_analizar_adjudicacion_rechaza_id_o_veredicto_invalido(tmp_path):
         ruta = tmp_path / "adj.csv"
         ruta.write_text(contenido, encoding="utf-8")
         with pytest.raises(ValueError, match=patron):
-            analizar_calibracion(planilla, salida / "manifiesto.json", adjudicacion_path=ruta)
+            analizar_calibracion(planilla, salida / "manifiesto.json", reporte=reporte_sintetico(), adjudicacion_path=ruta)
 
 
 def test_analizar_kappa_indefinido_con_una_sola_clase(tmp_path):
@@ -1122,7 +1132,7 @@ def test_analizar_kappa_indefinido_con_una_sola_clase(tmp_path):
     salida, manifiesto, clave = _paquete_base(tmp_path, reporte=reporte, n=6)
     assert manifiesto["n"] == 6
     planilla = _escribir_planilla(tmp_path / "planilla.csv", clave["items"])
-    analisis = analizar_calibracion(planilla, salida / "manifiesto.json")
+    analisis = analizar_calibracion(planilla, salida / "manifiesto.json", reporte=reporte)
     resumen = analisis["resumen"]
     assert resumen["n"] == 6
     assert resumen["acuerdo_crudo"] == 1.0
@@ -1149,7 +1159,7 @@ def test_analizar_excluye_del_acuerdo_los_casos_sin_juicio_del_juez(tmp_path):
         tmp_path / "planilla.csv", clave["items"], veredictos={sin_juicio: "correcta"},
         notas={sin_juicio: "nota"},
     )
-    analisis = analizar_calibracion(planilla, salida / "manifiesto.json")
+    analisis = analizar_calibracion(planilla, salida / "manifiesto.json", reporte=reporte)
     resumen = analisis["resumen"]
     assert resumen["n"] == 7
     assert resumen["n_pares"] == 6
@@ -1163,46 +1173,58 @@ def test_analizar_excluye_del_acuerdo_los_casos_sin_juicio_del_juez(tmp_path):
     assert analisis["desacuerdos"] == []
 
 
-def test_analizar_valida_manifiesto_clave_planilla_y_hash(tmp_path):
+def test_analizar_valida_manifiesto_planilla_hash_y_ceguera(tmp_path):
     salida, _, clave = _paquete_base(tmp_path)
+    reporte = reporte_sintetico()
     planilla = _escribir_planilla(tmp_path / "planilla.csv", clave["items"])
     # Planilla a la que le falta una fila.
     lineas = planilla.read_text(encoding="utf-8").splitlines()
     incompleta = tmp_path / "incompleta.csv"
     incompleta.write_text("\n".join(lineas[:-1]) + "\n", encoding="utf-8")
     with pytest.raises(ValueError, match="fila|H-40|faltan"):
-        analizar_calibracion(incompleta, salida / "manifiesto.json")
-    # Clave manipulada: no coincide con el hash del manifiesto.
-    clave_path = salida / "_clave.json"
-    alterada = json.loads(clave_path.read_text(encoding="utf-8"))
-    primero = sorted(alterada["items"])[0]
-    alterada["items"][primero]["veredicto_juez"] = (
-        "incorrecta" if alterada["items"][primero]["veredicto_juez"] != "incorrecta" else "correcta"
-    )
-    clave_path.write_text(json.dumps(alterada, ensure_ascii=False), encoding="utf-8")
-    with pytest.raises(ValueError, match="hash"):
+        analizar_calibracion(incompleta, salida / "manifiesto.json", reporte=reporte)
+    # Hash de muestra manipulado: no coincide con el manifiesto.
+    muestra_path = salida / "muestra.md"
+    original = muestra_path.read_text(encoding="utf-8")
+    muestra_path.write_text(original + "\nalterado\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="hash de muestra.md"):
+        analizar_calibracion(planilla, salida / "manifiesto.json", reporte=reporte)
+    muestra_path.write_text(original, encoding="utf-8")
+    # Hash de rúbrica manipulado.
+    rubrica_path = salida / "rubrica.md"
+    rubrica_original = rubrica_path.read_text(encoding="utf-8")
+    rubrica_path.write_text(rubrica_original + "\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="hash de rubrica.md"):
+        analizar_calibracion(planilla, salida / "manifiesto.json", reporte=reporte)
+    rubrica_path.write_text(rubrica_original, encoding="utf-8")
+    # Sin archivo de clave en el paquete y sin reporte no se puede reconstruir.
+    assert not (salida / "_clave.json").exists()
+    with pytest.raises(ValueError, match="reporte"):
         analizar_calibracion(planilla, salida / "manifiesto.json")
+    # Planilla completada en el lugar del paquete: se acepta aunque difiera de la plantilla.
+    planilla_en_paquete = salida / "planilla.csv"
+    planilla_en_paquete.write_bytes(planilla.read_bytes())
+    analisis = analizar_calibracion(planilla_en_paquete, salida / "manifiesto.json", reporte=reporte)
+    assert analisis["resumen"]["n"] == 40
 
 
-def test_analizar_acepta_clave_con_crlf_si_el_hash_lf_coincide(tmp_path):
+def test_analizar_acepta_muestra_con_crlf_si_el_hash_lf_coincide(tmp_path):
     salida, _, _ = _paquete_base(tmp_path)
-    items = _leer_clave(salida)["items"]
+    reporte = reporte_sintetico()
+    items = _clave(reporte)["items"]
     planilla = _escribir_planilla(tmp_path / "planilla.csv", items)
-    clave_path = salida / "_clave.json"
+    muestra_path = salida / "muestra.md"
     # El manifiesto guarda hashes de bytes LF; un checkout Windows con autocrlf
-    # puede convertir _clave.json a CRLF sin cambiar su contenido.
-    bytes_lf = clave_path.read_bytes().replace(b"\r\n", b"\n")
-    clave_path.write_bytes(bytes_lf.replace(b"\n", b"\r\n"))
-    assert b"\r\n" in clave_path.read_bytes()
-    analisis = analizar_calibracion(planilla, salida / "manifiesto.json")
+    # puede convertir muestra.md a CRLF sin cambiar su contenido.
+    bytes_lf = muestra_path.read_bytes().replace(b"\r\n", b"\n")
+    muestra_path.write_bytes(bytes_lf.replace(b"\n", b"\r\n"))
+    assert b"\r\n" in muestra_path.read_bytes()
+    analisis = analizar_calibracion(planilla, salida / "manifiesto.json", reporte=reporte)
     assert analisis["resumen"]["n"] == 40
     # Una alteración real del contenido sigue fallando tras normalizar CRLF.
-    alterada = _leer_clave(salida)
-    primero = sorted(alterada["items"])[0]
-    alterada["items"][primero]["veredicto_juez"] = "incorrecta"
-    clave_path.write_text(json.dumps(alterada, ensure_ascii=False), encoding="utf-8")
-    with pytest.raises(ValueError, match="hash"):
-        analizar_calibracion(planilla, salida / "manifiesto.json")
+    muestra_path.write_bytes(bytes_lf + b"\n")
+    with pytest.raises(ValueError, match="hash de muestra.md"):
+        analizar_calibracion(planilla, salida / "manifiesto.json", reporte=reporte)
 
 
 # ---------------------------------------------------------------------------
@@ -1224,7 +1246,7 @@ def test_generar_markdown_calibracion_incluye_secciones_y_limites(tmp_path):
         tmp_path / "planilla.csv", items, veredictos=cambios,
         notas={sorted(cambios)[0]: "nota con | barra y salto\nde línea"},
     )
-    analisis = analizar_calibracion(planilla, salida / "manifiesto.json")
+    analisis = analizar_calibracion(planilla, salida / "manifiesto.json", reporte=reporte_sintetico())
     metadatos = {
         "fecha_utc": "2026-12-21T12:00:00Z",
         "semilla": 20261221,
@@ -1260,7 +1282,7 @@ def test_generar_markdown_calibracion_incluye_secciones_y_limites(tmp_path):
         ) + "\n",
         encoding="utf-8",
     )
-    analisis_adj = analizar_calibracion(planilla, salida / "manifiesto.json", adjudicacion_path=adjudicacion)
+    analisis_adj = analizar_calibracion(planilla, salida / "manifiesto.json", reporte=reporte_sintetico(), adjudicacion_path=adjudicacion)
     markdown_adj = generar_markdown_calibracion(analisis_adj, metadatos)
     assert "No se registró adjudicación" not in markdown_adj
     assert "Resumen adjudicado" in markdown_adj
@@ -1276,7 +1298,7 @@ def test_generar_planilla_adjudicacion_escapa_comas_y_solo_incluye_desacuerdos(t
         tmp_path / "planilla.csv", items, veredictos={objetivo: "incorrecta"},
         notas={objetivo: "texto con coma, y acento"},
     )
-    analisis = analizar_calibracion(planilla, salida / "manifiesto.json")
+    analisis = analizar_calibracion(planilla, salida / "manifiesto.json", reporte=reporte_sintetico())
     texto = generar_planilla_adjudicacion(analisis)
     assert "\r" not in texto
     filas = list(csv.DictReader(io.StringIO(texto)))
@@ -1328,11 +1350,11 @@ def test_cli_generar_y_analizar_smoke(tmp_path):
     assert (paquete / "rubrica.md").is_file()
     assert (paquete / "instructivo.md").is_file()
     assert (paquete / "manifiesto.json").is_file()
-    assert (paquete / "_clave.json").is_file()
+    assert not (paquete / "_clave.json").exists()
     # La salida estándar no imprime veredictos ni identidades.
     assert _prohibidas_en(generacion.stdout) == []
 
-    clave = _leer_clave(paquete)
+    clave = _leer_clave(paquete, reporte_sintetico())
     items = clave["items"]
     # Planilla sintética con dos desacuerdos.
     correctas = [h for h in sorted(items) if items[h]["veredicto_juez"] == "correcta"]
@@ -1384,7 +1406,7 @@ def test_cli_generar_y_analizar_smoke(tmp_path):
     assert "Resumen adjudicado" in salida_md_2.read_text(encoding="utf-8")
 
 
-def test_cli_analizar_falla_si_el_reporte_no_coincide_con_la_clave(tmp_path):
+def test_cli_analizar_falla_si_el_reporte_no_coincide_con_el_paquete(tmp_path):
     reporte = reporte_sintetico()
     reporte_path = tmp_path / "reporte-v4.json"
     reporte_path.write_text(json.dumps(reporte, ensure_ascii=False), encoding="utf-8")
@@ -1394,15 +1416,11 @@ def test_cli_analizar_falla_si_el_reporte_no_coincide_con_la_clave(tmp_path):
         "--fecha-utc", FECHA_FIJA,
     )
     assert generacion.returncode == 0, generacion.stderr
-    clave = _leer_clave(paquete)
+    clave = _leer_clave(paquete, reporte)
     planilla = _escribir_planilla(tmp_path / "planilla.csv", clave["items"])
-    # Otro reporte con el mismo tamaño pero distinto veredicto para un caso muestreado.
+    # Otro reporte con un caso menos: la muestra reconstruida no coincide con el manifiesto.
     otro = reporte_sintetico()
-    id_original = sorted(clave["items"].values(), key=lambda info: info["id_original"])[0]["id_original"]
-    caso = next(fila for fila in otro["casos"] if fila["id"] == id_original)
-    caso["auditoria"]["correccion"] = (
-        "incorrecta" if caso["auditoria"]["correccion"] != "incorrecta" else "correcta"
-    )
+    otro["casos"] = otro["casos"][:-1]
     otro_path = tmp_path / "otro.json"
     otro_path.write_text(json.dumps(otro, ensure_ascii=False), encoding="utf-8")
     resultado = _ejecutar_cli(
@@ -1418,3 +1436,46 @@ def test_cli_muestra_ayuda():
     ayuda = _ejecutar_cli("--help")
     assert ayuda.returncode == 0
     assert "generar" in ayuda.stdout and "analizar" in ayuda.stdout
+
+
+def test_paquete_real_esta_completo_es_ciego_y_analizable(tmp_path):
+    paquete = ROOT / "docs" / "calibracion-humana-v4"
+    assert {p.name for p in paquete.iterdir()} == {
+        "muestra.md", "planilla.csv", "rubrica.md", "instructivo.md", "manifiesto.json",
+    }
+    assert not (paquete / "_clave.json").exists()
+    manifiesto = json.loads((paquete / "manifiesto.json").read_text(encoding="utf-8"))
+    assert manifiesto["n"] == 40 and manifiesto["semilla"] == 20261221
+    assert "clave" not in manifiesto and "clave_sha256" not in manifiesto
+    for nombre in ("muestra.md", "planilla.csv", "rubrica.md", "instructivo.md"):
+        contenido = (paquete / nombre).read_text(encoding="utf-8")
+        assert _sha256(paquete / nombre) == manifiesto["hashes"][nombre]
+        for marcador in (
+            "veredicto_juez", "id_original", "juez_modelo", "juez_error",
+            "deepseek-v4.1-flash", "claude-haiku-5-5", "opencode_go", "_clave.json",
+        ):
+            assert marcador not in contenido, (nombre, marcador)
+    reporte = json.loads(
+        (ROOT / "docs" / "datos" / "evaluacion-final-v4-sin.json").read_text(encoding="utf-8")
+    )
+    clave = _clave(reporte, n=40, semilla=manifiesto["semilla"])
+    items_planilla = {
+        id_ciego: (
+            {**info, "veredicto_juez": "correcta"} if info["veredicto_juez"] is None else info
+        )
+        for id_ciego, info in clave["items"].items()
+    }
+    planilla = _escribir_planilla(tmp_path / "planilla.csv", items_planilla)
+    analisis = analizar_calibracion(planilla, paquete / "manifiesto.json", reporte=reporte)
+    assert analisis["resumen"]["n"] == 40
+    assert analisis["resumen"]["n_pares"] == 39
+    assert analisis["resumen"]["sin_juicio_juez"] == 1
+    assert analisis["resumen"]["acuerdo_crudo"] == 1.0
+    # Copia temporal con la planilla completada en el lugar del paquete.
+    copia = tmp_path / "paquete"
+    copia.mkdir()
+    for nombre in ("muestra.md", "rubrica.md", "instructivo.md", "manifiesto.json"):
+        (copia / nombre).write_bytes((paquete / nombre).read_bytes())
+    (copia / "planilla.csv").write_bytes(planilla.read_bytes())
+    analisis_copia = analizar_calibracion(copia / "planilla.csv", copia / "manifiesto.json", reporte=reporte)
+    assert analisis_copia["resumen"]["acuerdo_crudo"] == 1.0

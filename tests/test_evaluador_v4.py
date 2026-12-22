@@ -195,8 +195,21 @@ def base_preregistro(bank_path: Path, bank=None, **overrides):
             "juez_sha256": HASH_PROMPT,
             "juez_rubrica_version": RUBRICA_VERSION,
         },
-        "configuracion": {"presupuesto_pasajes": 5, "max_busquedas": 4, "hibrida": True},
-        "tarifas": {"fuente": "prueba sintética", "fecha": "2026-12-21"},
+        "configuracion": {
+            "presupuesto_pasajes": 5, "max_busquedas": 4, "hibrida": True, "reintentos_juez": 2,
+        },
+        "tarifas": {
+            "fuente": "prueba sintética",
+            "fecha": "2026-12-21",
+            "modelos": {
+                "deepseek-v4.1-flash": {
+                    "input_usd_per_million": 0.15, "output_usd_per_million": 0.6,
+                },
+                "claude-haiku-5-5": {
+                    "input_usd_per_million": 0.1, "output_usd_per_million": 0.5,
+                },
+            },
+        },
         "metricas": {
             "primaria": "proporción de casos con juez correcta sobre N",
             "secundarias": [
@@ -352,6 +365,19 @@ def test_verificador_v4_rechaza_ids_preguntas_y_anclas_repetidas(tmp_path):
     with pytest.raises(ValueError, match="Ancla repetida de bancos previos"):
         verifier.verificar_banco_v4(_write_copy(tmp_path, "ancla-previa.json", bank))
 
+    bank = synthetic_bank()
+    repetida = copy.deepcopy(bank["casos"][0]["evidencia_requerida"][0])
+    repetida["ancla_de_control"] = "  " + repetida["ancla_de_control"].upper() + " "
+    bank["casos"][1]["evidencia_requerida"].append(repetida)
+    with pytest.raises(ValueError, match="Ancla duplicada dentro del banco v4"):
+        verifier.verificar_banco_v4(_write_copy(tmp_path, "ancla-duplicada.json", bank))
+
+    bank = synthetic_bank()
+    otro = copy.deepcopy(bank["casos"][0]["evidencia_requerida"][0])
+    bank["casos"][0]["evidencia_requerida"].append(otro)
+    with pytest.raises(ValueError, match="Ancla duplicada dentro del banco v4"):
+        verifier.verificar_banco_v4(_write_copy(tmp_path, "ancla-mismo-caso.json", bank))
+
 
 @pytest.mark.parametrize("mutacion, patron", [
     ("id_formato", "Id de caso v4 inválido"),
@@ -464,6 +490,38 @@ def test_verificar_preregistro_valido(tmp_path):
     con_reintentos["configuracion"]["reintentos_juez"] = 2
     verificado = verificar_preregistro(con_reintentos, bank, **verify_kwargs(path))
     assert verificado["configuracion"]["reintentos_juez"] == 2
+
+
+def test_verificar_preregistro_valida_reintentos_y_tarifas_efectivas(tmp_path):
+    bank = synthetic_bank()
+    path = tmp_path / "banco.json"
+    write_bank(path, bank)
+    preregistro = base_preregistro(path, bank)
+    with pytest.raises(ErrorPreregistro, match="reintentos_juez"):
+        verificar_preregistro(
+            preregistro, bank, **verify_kwargs(path, reintentos_juez=1),
+        )
+    otro = base_preregistro(path, bank)
+    otro["configuracion"]["reintentos_juez"] = 1
+    with pytest.raises(ErrorPreregistro, match="reintentos_juez"):
+        verificar_preregistro(otro, bank, **verify_kwargs(path, reintentos_juez=2))
+    distinto = base_preregistro(path, bank)
+    distinto["tarifas"]["modelos"]["deepseek-v4.1-flash"]["output_usd_per_million"] = 0.99
+    with pytest.raises(ErrorPreregistro, match="tarifas"):
+        verificar_preregistro(distinto, bank, **verify_kwargs(path))
+    ausente = base_preregistro(path, bank)
+    del ausente["tarifas"]["modelos"]
+    with pytest.raises(ErrorPreregistro, match="tarifas.modelos"):
+        verificar_preregistro(ausente, bank, **verify_kwargs(path))
+    rates = {
+        "deepseek-v4.1-flash": {
+            "input_usd_per_million": 0.15, "output_usd_per_million": 0.6,
+        },
+        "claude-haiku-5-5": {"input_usd_per_million": 0.1, "output_usd_per_million": 0.5},
+    }
+    assert verificar_preregistro(
+        preregistro, bank, **verify_kwargs(path, tarifas_efectivas=rates),
+    ) == preregistro
 
 
 @pytest.mark.parametrize("mutacion, patron", [
@@ -626,6 +684,66 @@ def test_preregistro_rechaza_commit_hijo_con_cambios_ajenos(tmp_path, padre, arc
         )
 
 
+def test_validar_preregistro_versionado_usa_git_e_inyeccion(tmp_path):
+    raiz = tmp_path / "repo"
+    (raiz / "docs" / "evaluacion-bancos").mkdir(parents=True)
+    prereg = raiz / "docs" / "evaluacion-bancos" / "preregistro-v4.json"
+    prereg.write_text("{}", encoding="utf-8")
+    llamadas = []
+
+    class Resultado:
+        def __init__(self, returncode):
+            self.returncode = returncode
+
+    def runner(comando, **kwargs):
+        llamadas.append((comando, kwargs))
+        return Resultado(0)
+
+    assert evaluator.validar_preregistro_versionado(prereg, root=raiz, runner=runner) == (
+        "docs/evaluacion-bancos/preregistro-v4.json"
+    )
+    assert llamadas[0][0][:3] == ["git", "ls-files", "--error-unmatch"]
+    assert llamadas[0][0][-1] == "docs/evaluacion-bancos/preregistro-v4.json"
+    assert llamadas[0][1]["cwd"] == raiz.resolve()
+
+    externo = tmp_path / "fuera.json"
+    externo.write_text("{}", encoding="utf-8")
+    with pytest.raises(ValueError, match="dentro del repositorio"):
+        evaluator.validar_preregistro_versionado(externo, root=raiz, runner=runner)
+    with pytest.raises(ValueError, match="no es el archivo versionado"):
+        evaluator.validar_preregistro_versionado(
+            prereg, root=raiz, runner=lambda *a, **k: Resultado(1),
+        )
+
+
+def test_evaluador_usa_timeout_configurable_en_cliente_http(tmp_path, monkeypatch):
+    monkeypatch.setenv("SIN_MODEL_TIMEOUT_SEGUNDOS", "7")
+    capturado = {}
+
+    class ClienteFalso:
+        def __init__(self, *, timeout):
+            capturado["timeout"] = timeout
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+    monkeypatch.setattr(evaluator.httpx, "Client", ClienteFalso)
+    monkeypatch.setattr(evaluator, "evaluate", lambda *a, **k: {"id": "v4-01"})
+    config = _config_fake(monkeypatch)
+    config = type(config)(
+        provider="opencode_go", opencode_base_url=config.opencode_base_url,
+        generation_model=config.generation_model, judge_model=config.judge_model,
+        opencode_session="s", rates={}, budget=config.budget,
+    )
+    evaluator._evaluar_caso_v4(
+        None, None, "col", ("respondible", {"id": "v4-01"}, {}), RATES, {}, config=config, budget=None,
+    )
+    assert capturado == {"timeout": 7.0}
+
+
 # ---------------------------------------------------------------------------
 # Holdout: abortos, corrida única, reanudación y fuera de alcance
 # ---------------------------------------------------------------------------
@@ -717,7 +835,9 @@ def test_holdout_corrida_unica_reanudacion_y_nueva_version(tmp_path, monkeypatch
         assert reporte["juez"]["familia"] == "anthropic"
         assert reporte["juez"]["prompt_sha256"] == HASH_PROMPT
         assert reporte["juez"]["rubrica_version"] == RUBRICA_VERSION
-        assert reporte["tarifas"] == preregistro["tarifas"]
+        assert reporte["tarifas"]["fuente"] == "usage.opencode.list_cost verificado 2026-12-21"
+        assert reporte["tarifas"]["modelos"]["deepseek-v4.1-flash"]["input_usd_per_million"] == 0.15
+        assert "tarifas_usd_millon" not in reporte
         assert "httpx" in reporte["dependencias"]
         assert reporte["revision_corpus"] == bank["revision_corpus"]
         assert reporte["sha256_instantanea"] == bank["sha256_instantanea"]
@@ -907,9 +1027,14 @@ class FakeJuezReintentaUnaVez(FakeProvider):
     def _request(self, etapa, model, messages, limit):
         if etapa == "auditoria" and self._fallo_auditoria_pendiente:
             self._fallo_auditoria_pendiente = False
-            from rag_sin.providers import ProviderError
+            from rag_sin.providers import _Completion
 
-            raise ProviderError("Proveedor falso devolvió una auditoría con formato inesperado")
+            return _Completion(
+                data={"correccion": "dudosa"},
+                model=model,
+                finish_reason="stop",
+                usage=copy.deepcopy(self._usage),
+            )
         return super()._request(etapa, model, messages, limit)
 
 
@@ -954,6 +1079,78 @@ def test_holdout_con_reintento_de_formato_del_juez_no_queda_degradada(tmp_path, 
         [call["resultado"] for call in row["auditor"]] == ["error", "ok"]
         for row in reporte["casos"]
     )
+
+
+class FakeJuezDesalineaUnaVez(FakeProvider):
+    """Devuelve una auditoría desalineada una vez y acierta en el reintento."""
+
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+        self._desalineada_pendiente = True
+
+    def _request(self, etapa, model, messages, limit):
+        if etapa == "auditoria" and self._desalineada_pendiente:
+            self._desalineada_pendiente = False
+            from rag_sin.providers import _Completion
+
+            return _Completion(
+                data={
+                    "correccion": "correcta",
+                    "faltante_correcto": False,
+                    "falsa_abstencion": False,
+                    "afirmaciones": [{
+                        "respaldo": "exacto", "citas": [], "error_temporal": False,
+                        "error_cifra": False, "motivo": "Desalineada a propósito.",
+                    }],
+                    "motivo": "Afirmación ausente en citas.",
+                },
+                model=model,
+                finish_reason="stop",
+                usage=copy.deepcopy(self._usage),
+            )
+        return super()._request(etapa, model, messages, limit)
+
+
+def test_holdout_con_desalineacion_del_juez_cuenta_fallos_y_no_degrada(tmp_path, monkeypatch):
+    monkeypatch.chdir(ROOT)
+    config = _config_fake(monkeypatch)
+    monkeypatch.setattr(
+        evaluator, "create_provider",
+        lambda session=None, *, config=None, budget=None, env=None: FakeJuezDesalineaUnaVez(
+            generation_model=config.generation_model, judge_model=config.judge_model,
+            budget=budget,
+        ),
+    )
+    bank = synthetic_bank()
+    bank_path = tmp_path / "banco.json"
+    write_bank(bank_path, bank)
+    with closing(QdrantClient(":memory:")) as db:
+        index, physical = _index_en_memoria(db)
+        preregistro = base_preregistro(bank_path, bank, coleccion=physical)
+        pre_path = write_preregistro(tmp_path / "pre.json", preregistro)
+        reporte = evaluator.ejecutar_holdout_v4(
+            index=index, database=db, physical=physical, banco_path=bank_path,
+            preregistro_path=pre_path, output=tmp_path / "holdout.json", rates=RATES,
+            config=config, budget=Budget(config.budget), commit_actual=COMMIT, limpio=True,
+            workers=1, alias=index.alias,
+        )
+    assert reporte["degradada"] is False
+    assert reporte["motivos_degradada"] == []
+    assert reporte["resumen"]["errores"] == 0
+    assert reporte["resumen"]["fallos_proveedor"] == {
+        "total": 56, "por_etapa": {"generacion": 0, "auditoria": 56},
+    }
+    assert reporte["resumen"]["fallos_auditoria_formato"] == 56
+    assert reporte["resumen"]["fallos_transporte"] == {
+        "total": 0, "por_etapa": {"generacion": 0, "auditoria": 0},
+    }
+    assert reporte["resumen"]["llamadas"]["juez_intentos"] == 112
+    assert reporte["resumen"]["llamadas"]["juez_reintentos"] == 56
+    row = reporte["casos"][0]
+    assert row["auditor"][0]["resultado"] == "error"
+    assert "Auditoría desalineada" in (row["auditor"][0]["error"] or "")
+    assert row["auditor"][1]["resultado"] == "ok"
+    assert row["auditoria"]["correccion"] == "correcta"
 
 
 def test_fuera_de_alcance_correcto_e_incorrecto(tmp_path, monkeypatch):

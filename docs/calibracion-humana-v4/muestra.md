@@ -1069,20 +1069,20 @@ Según la Ley 14.229, ¿cuántos Jueces Comunitarios de las Pequeñas Causas cor
    > ------En cuanto a la modalidad de descartables en piso y terapia intermedia (UCE) (43.10.01), y modalidad de descartables en UTI/UCO (43.10.02), corresponde a aquellos descartables de uso inherente a su consumo de pensión. Los únicos insumos descartables que se podrán facturar por concepto individual son los enumerados en el siguiente detalle y a los precios del acta en vigencia. El resto de los insumos (descriptos en acta de fecha 09/05/19) NO podrán facturarse, ya que se encuentran contenidos en los módulos de material descartables establecidos en los códigos descriptos con antelación (43.10.01 y 43.10.02). Estos valores de Materiales Descartables, se reevaluarán y se modificarán
 2. **Disposición 0822/2026 — anexo**, página 2, documento `360901-1707747`, id `cef834b1-9906-5bee-bdcb-562203d1fa5d`
    - Enlace: https://www.santafe.gov.ar/normativa/getFile.php?id=1707747&item=360901&cod=1c937037e7f59dba1de2f9159dd488e7#page=2
-   > e cotejo]  |  
-   >  FILTROS PARA DIALISIS Y TUB. ART. Y VEN.  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |  
-   >  CLIP TITANIO  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |  
-   >  LT[cifra pendiente de cotejo]/[cifra pendiente de cotejo]  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |  
-   >  LT [cifra pendiente de cotejo]  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |  
-   >  LT[cifra pendiente de cotejo]  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |  
-   >  LIGACLIPS  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |  
-   >  SURGICLIPS  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |  
-   >  BOLSA UROSTOMIA  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |  
-   >  BERIPLAST (una unidad por neurocirugía)  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |  
-   >  SPONGOSTAN X[cifra pendiente de cotejo] (una unidad por neurocirugía)  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |  
-   >  MATERIALES DESCARTABLES EN PISO ([cifra pendiente de cotejo]) x DIA  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |  
-   >  MATERIALES DESCARTABLES EN UTI/UCO ([cifra pendiente de cotejo]) X DIA  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |  
-   >  ALAMBRE [cifra pendiente de cotejo] MM HASTA [cifra pendiente de cotejo] KISCHNNER  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |  
+   > e cotejo]  |
+   >  FILTROS PARA DIALISIS Y TUB. ART. Y VEN.  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |
+   >  CLIP TITANIO  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |
+   >  LT[cifra pendiente de cotejo]/[cifra pendiente de cotejo]  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |
+   >  LT [cifra pendiente de cotejo]  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |
+   >  LT[cifra pendiente de cotejo]  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |
+   >  LIGACLIPS  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |
+   >  SURGICLIPS  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |
+   >  BOLSA UROSTOMIA  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |
+   >  BERIPLAST (una unidad por neurocirugía)  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |
+   >  SPONGOSTAN X[cifra pendiente de cotejo] (una unidad por neurocirugía)  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |
+   >  MATERIALES DESCARTABLES EN PISO ([cifra pendiente de cotejo]) x DIA  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |
+   >  MATERIALES DESCARTABLES EN UTI/UCO ([cifra pendiente de cotejo]) X DIA  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |
+   >  ALAMBRE [cifra pendiente de cotejo] MM HASTA [cifra pendiente de cotejo] KISCHNNER  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |
    >  ALAMBRE [cifra pendiente de cotejo] MM HASTA [cifra pendiente de cotejo] MM KISCHNNER  |  $ [cifra
 3. **Disposición 0822/2026 — anexo**, página 2, documento `360901-1707747`, id `c1a2859c-632d-53f7-86c7-240f65e8f191`
    - Enlace: https://www.santafe.gov.ar/normativa/getFile.php?id=1707747&item=360901&cod=1c937037e7f59dba1de2f9159dd488e7#page=2
@@ -1641,28 +1641,28 @@ No se recuperaron pasajes para este caso.
    > 0, Finalidad 3 (Servicios Sociales), Función 30 (Seguridad Social).-
 2. **Disposición 0822/2026 — anexo**, página 3, documento `360901-1707747`, id `2e7ada49-dbd9-593f-83be-95f8de2c8475`
    - Enlace: https://www.santafe.gov.ar/normativa/getFile.php?id=1707747&item=360901&cod=1c937037e7f59dba1de2f9159dd488e7#page=3
-   > OSCOPICA DIGESTIVA  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |  
-   >  SET LIGADURAS VARICEAL ENDOSCOPICA (BANDAS X[cifra pendiente de cotejo])  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |  
-   >  CATERER PORTAL IMPLANTABLE  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |  
+   > OSCOPICA DIGESTIVA  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |
+   >  SET LIGADURAS VARICEAL ENDOSCOPICA (BANDAS X[cifra pendiente de cotejo])  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |
+   >  CATERER PORTAL IMPLANTABLE  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |
    >  SET DE DRENAJE BILIAR EXTERNO  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO
 3. **Disposición 0822/2026 — anexo**, página 3, documento `360901-1707747`, id `3d8ba1ad-30f3-5459-953f-3d07ee02db74`
    - Enlace: https://www.santafe.gov.ar/normativa/getFile.php?id=1707747&item=360901&cod=1c937037e7f59dba1de2f9159dd488e7#page=3
-   > ANEXO II  |  
-   >  FACTURACION FUERA DE CONVENIO  |  
-   >  CATERER EPICUTANEO CAVA [cifra pendiente de cotejo]-[cifra pendiente de cotejo] [cifra pendiente de cotejo] FR neonatología (PICC)  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |  
-   >  CATERER EPICUTANEO CAVA [cifra pendiente de cotejo]-[cifra pendiente de cotejo] [cifra pendiente de cotejo] FR neonatología (PICC)  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |  
-   >  CATERER DOBLE J  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |  
-   >  CATERER DOBLE JOTA NEONATAL // PEDIATRICO [cifra pendiente de cotejo] FR  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |  
-   >  CATERER SWAN GANZ [cifra pendiente de cotejo]/[cifra pendiente de cotejo]  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |  
-   >  SONDA DE MEDICION DE PIC  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |  
-   >  CATERER SIDEWINDER  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |  
-   >  BALON DE CONTRAPULSACIÓN AORTICO ENTERO  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |  
-   >  ELEMENTOS DE REPOSICIÓN QUE SE INCORPORAN AL CIRCUITO DE FACTURACIÓN FUERA DE CONVENIO AGOTADA LA VÍA DE REPOSICIÓN  |  
-   >  SET NEFROSTOMIA PERCUTANEA  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |  
-   >  SET GASTROSTOMIA ENDOSCOPICA  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |  
-   >  SET TRAQUEOSTOMIA PERCUTANEA  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |  
-   >  CLIPS PARA LIGADURA ENDOSCOPICA DIGESTIVA  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |  
-   >  SET LIGADURAS VARICEAL ENDOSCOPICA (BANDAS X[cifra pendiente de cotejo])  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |  
+   > ANEXO II  |
+   >  FACTURACION FUERA DE CONVENIO  |
+   >  CATERER EPICUTANEO CAVA [cifra pendiente de cotejo]-[cifra pendiente de cotejo] [cifra pendiente de cotejo] FR neonatología (PICC)  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |
+   >  CATERER EPICUTANEO CAVA [cifra pendiente de cotejo]-[cifra pendiente de cotejo] [cifra pendiente de cotejo] FR neonatología (PICC)  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |
+   >  CATERER DOBLE J  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |
+   >  CATERER DOBLE JOTA NEONATAL // PEDIATRICO [cifra pendiente de cotejo] FR  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |
+   >  CATERER SWAN GANZ [cifra pendiente de cotejo]/[cifra pendiente de cotejo]  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |
+   >  SONDA DE MEDICION DE PIC  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |
+   >  CATERER SIDEWINDER  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |
+   >  BALON DE CONTRAPULSACIÓN AORTICO ENTERO  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |
+   >  ELEMENTOS DE REPOSICIÓN QUE SE INCORPORAN AL CIRCUITO DE FACTURACIÓN FUERA DE CONVENIO AGOTADA LA VÍA DE REPOSICIÓN  |
+   >  SET NEFROSTOMIA PERCUTANEA  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |
+   >  SET GASTROSTOMIA ENDOSCOPICA  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |
+   >  SET TRAQUEOSTOMIA PERCUTANEA  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |
+   >  CLIPS PARA LIGADURA ENDOSCOPICA DIGESTIVA  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |
+   >  SET LIGADURAS VARICEAL ENDOSCOPICA (BANDAS X[cifra pendiente de cotejo])  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |
    >  CATERER PORTAL IMPLANTABLE  |  VALOR PRESUPUESTO  |  VALOR
 4. **Disposición 0822/2026**, página 2, documento `360901-1707727`, id `b44d5163-166c-59e0-810b-41197dc9b207`
    - Enlace: https://www.santafe.gov.ar/normativa/getFile.php?id=1707727&item=360901&cod=de735345a379e44d17f24e59ef5ac834#page=2
@@ -1890,20 +1890,20 @@ En el Acta de Descartables incorporada por la Disposición 0822/2026, ¿qué ins
 
 1. **Disposición 0822/2026 — anexo**, página 2, documento `360901-1707747`, id `cef834b1-9906-5bee-bdcb-562203d1fa5d`
    - Enlace: https://www.santafe.gov.ar/normativa/getFile.php?id=1707747&item=360901&cod=1c937037e7f59dba1de2f9159dd488e7#page=2
-   > e cotejo]  |  
-   >  FILTROS PARA DIALISIS Y TUB. ART. Y VEN.  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |  
-   >  CLIP TITANIO  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |  
-   >  LT[cifra pendiente de cotejo]/[cifra pendiente de cotejo]  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |  
-   >  LT [cifra pendiente de cotejo]  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |  
-   >  LT[cifra pendiente de cotejo]  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |  
-   >  LIGACLIPS  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |  
-   >  SURGICLIPS  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |  
-   >  BOLSA UROSTOMIA  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |  
-   >  BERIPLAST (una unidad por neurocirugía)  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |  
-   >  SPONGOSTAN X[cifra pendiente de cotejo] (una unidad por neurocirugía)  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |  
-   >  MATERIALES DESCARTABLES EN PISO ([cifra pendiente de cotejo]) x DIA  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |  
-   >  MATERIALES DESCARTABLES EN UTI/UCO ([cifra pendiente de cotejo]) X DIA  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |  
-   >  ALAMBRE [cifra pendiente de cotejo] MM HASTA [cifra pendiente de cotejo] KISCHNNER  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |  
+   > e cotejo]  |
+   >  FILTROS PARA DIALISIS Y TUB. ART. Y VEN.  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |
+   >  CLIP TITANIO  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |
+   >  LT[cifra pendiente de cotejo]/[cifra pendiente de cotejo]  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |
+   >  LT [cifra pendiente de cotejo]  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |
+   >  LT[cifra pendiente de cotejo]  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |
+   >  LIGACLIPS  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |
+   >  SURGICLIPS  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |
+   >  BOLSA UROSTOMIA  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |
+   >  BERIPLAST (una unidad por neurocirugía)  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |
+   >  SPONGOSTAN X[cifra pendiente de cotejo] (una unidad por neurocirugía)  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |
+   >  MATERIALES DESCARTABLES EN PISO ([cifra pendiente de cotejo]) x DIA  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |
+   >  MATERIALES DESCARTABLES EN UTI/UCO ([cifra pendiente de cotejo]) X DIA  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |
+   >  ALAMBRE [cifra pendiente de cotejo] MM HASTA [cifra pendiente de cotejo] KISCHNNER  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |
    >  ALAMBRE [cifra pendiente de cotejo] MM HASTA [cifra pendiente de cotejo] MM KISCHNNER  |  $ [cifra
 2. **Disposición 0822/2026 — anexo**, página 2, documento `360901-1707747`, id `c1a2859c-632d-53f7-86c7-240f65e8f191`
    - Enlace: https://www.santafe.gov.ar/normativa/getFile.php?id=1707747&item=360901&cod=1c937037e7f59dba1de2f9159dd488e7#page=2
@@ -1967,20 +1967,20 @@ En el Acta de Descartables incorporada por la Disposición 0822/2026, ¿qué ins
   1. En el listado del acta incorporada, se indican como “una unidad por neurocirugía” BERIPLAST y SPONGOSTAN X[cifra pendiente de cotejo].
      - Cita: **Disposición 0822/2026 — anexo**, página 2, documento `360901-1707747`, id `cef834b1-9906-5bee-bdcb-562203d1fa5d`
        - Enlace: https://www.santafe.gov.ar/normativa/getFile.php?id=1707747&item=360901&cod=1c937037e7f59dba1de2f9159dd488e7#page=2
-       > e cotejo]  |  
-       >  FILTROS PARA DIALISIS Y TUB. ART. Y VEN.  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |  
-       >  CLIP TITANIO  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |  
-       >  LT[cifra pendiente de cotejo]/[cifra pendiente de cotejo]  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |  
-       >  LT [cifra pendiente de cotejo]  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |  
-       >  LT[cifra pendiente de cotejo]  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |  
-       >  LIGACLIPS  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |  
-       >  SURGICLIPS  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |  
-       >  BOLSA UROSTOMIA  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |  
-       >  BERIPLAST (una unidad por neurocirugía)  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |  
-       >  SPONGOSTAN X[cifra pendiente de cotejo] (una unidad por neurocirugía)  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |  
-       >  MATERIALES DESCARTABLES EN PISO ([cifra pendiente de cotejo]) x DIA  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |  
-       >  MATERIALES DESCARTABLES EN UTI/UCO ([cifra pendiente de cotejo]) X DIA  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |  
-       >  ALAMBRE [cifra pendiente de cotejo] MM HASTA [cifra pendiente de cotejo] KISCHNNER  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |  
+       > e cotejo]  |
+       >  FILTROS PARA DIALISIS Y TUB. ART. Y VEN.  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |
+       >  CLIP TITANIO  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |
+       >  LT[cifra pendiente de cotejo]/[cifra pendiente de cotejo]  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |
+       >  LT [cifra pendiente de cotejo]  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |
+       >  LT[cifra pendiente de cotejo]  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |
+       >  LIGACLIPS  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |
+       >  SURGICLIPS  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |
+       >  BOLSA UROSTOMIA  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |
+       >  BERIPLAST (una unidad por neurocirugía)  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |
+       >  SPONGOSTAN X[cifra pendiente de cotejo] (una unidad por neurocirugía)  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |
+       >  MATERIALES DESCARTABLES EN PISO ([cifra pendiente de cotejo]) x DIA  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |
+       >  MATERIALES DESCARTABLES EN UTI/UCO ([cifra pendiente de cotejo]) X DIA  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |
+       >  ALAMBRE [cifra pendiente de cotejo] MM HASTA [cifra pendiente de cotejo] KISCHNNER  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |
        >  ALAMBRE [cifra pendiente de cotejo] MM HASTA [cifra pendiente de cotejo] MM KISCHNNER  |  $ [cifra
      - Cita: **Disposición 0822/2026 — anexo**, página 2, documento `360901-1707747`, id `c1a2859c-632d-53f7-86c7-240f65e8f191`
        - Enlace: https://www.santafe.gov.ar/normativa/getFile.php?id=1707747&item=360901&cod=1c937037e7f59dba1de2f9159dd488e7#page=2
@@ -2042,22 +2042,22 @@ En el Acta de Descartables incorporada por la Disposición 0822/2026, ¿qué ins
    > Escaneado con CamScanner
 2. **Disposición 0822/2026 — anexo**, página 3, documento `360901-1707747`, id `3d8ba1ad-30f3-5459-953f-3d07ee02db74`
    - Enlace: https://www.santafe.gov.ar/normativa/getFile.php?id=1707747&item=360901&cod=1c937037e7f59dba1de2f9159dd488e7#page=3
-   > ANEXO II  |  
-   >  FACTURACION FUERA DE CONVENIO  |  
-   >  CATERER EPICUTANEO CAVA [cifra pendiente de cotejo]-[cifra pendiente de cotejo] [cifra pendiente de cotejo] FR neonatología (PICC)  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |  
-   >  CATERER EPICUTANEO CAVA [cifra pendiente de cotejo]-[cifra pendiente de cotejo] [cifra pendiente de cotejo] FR neonatología (PICC)  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |  
-   >  CATERER DOBLE J  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |  
-   >  CATERER DOBLE JOTA NEONATAL // PEDIATRICO [cifra pendiente de cotejo] FR  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |  
-   >  CATERER SWAN GANZ [cifra pendiente de cotejo]/[cifra pendiente de cotejo]  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |  
-   >  SONDA DE MEDICION DE PIC  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |  
-   >  CATERER SIDEWINDER  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |  
-   >  BALON DE CONTRAPULSACIÓN AORTICO ENTERO  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |  
-   >  ELEMENTOS DE REPOSICIÓN QUE SE INCORPORAN AL CIRCUITO DE FACTURACIÓN FUERA DE CONVENIO AGOTADA LA VÍA DE REPOSICIÓN  |  
-   >  SET NEFROSTOMIA PERCUTANEA  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |  
-   >  SET GASTROSTOMIA ENDOSCOPICA  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |  
-   >  SET TRAQUEOSTOMIA PERCUTANEA  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |  
-   >  CLIPS PARA LIGADURA ENDOSCOPICA DIGESTIVA  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |  
-   >  SET LIGADURAS VARICEAL ENDOSCOPICA (BANDAS X[cifra pendiente de cotejo])  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |  
+   > ANEXO II  |
+   >  FACTURACION FUERA DE CONVENIO  |
+   >  CATERER EPICUTANEO CAVA [cifra pendiente de cotejo]-[cifra pendiente de cotejo] [cifra pendiente de cotejo] FR neonatología (PICC)  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |
+   >  CATERER EPICUTANEO CAVA [cifra pendiente de cotejo]-[cifra pendiente de cotejo] [cifra pendiente de cotejo] FR neonatología (PICC)  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |
+   >  CATERER DOBLE J  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |
+   >  CATERER DOBLE JOTA NEONATAL // PEDIATRICO [cifra pendiente de cotejo] FR  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |
+   >  CATERER SWAN GANZ [cifra pendiente de cotejo]/[cifra pendiente de cotejo]  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |
+   >  SONDA DE MEDICION DE PIC  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |
+   >  CATERER SIDEWINDER  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |
+   >  BALON DE CONTRAPULSACIÓN AORTICO ENTERO  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |
+   >  ELEMENTOS DE REPOSICIÓN QUE SE INCORPORAN AL CIRCUITO DE FACTURACIÓN FUERA DE CONVENIO AGOTADA LA VÍA DE REPOSICIÓN  |
+   >  SET NEFROSTOMIA PERCUTANEA  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |
+   >  SET GASTROSTOMIA ENDOSCOPICA  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |
+   >  SET TRAQUEOSTOMIA PERCUTANEA  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |
+   >  CLIPS PARA LIGADURA ENDOSCOPICA DIGESTIVA  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |
+   >  SET LIGADURAS VARICEAL ENDOSCOPICA (BANDAS X[cifra pendiente de cotejo])  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |
    >  CATERER PORTAL IMPLANTABLE  |  VALOR PRESUPUESTO  |  VALOR
 3. **Disposición 0822/2026 — anexo**, página 1, documento `360901-1707747`, id `138b6290-abe9-5de4-ba03-5a182db5f62b`
    - Enlace: https://www.santafe.gov.ar/normativa/getFile.php?id=1707747&item=360901&cod=1c937037e7f59dba1de2f9159dd488e7#page=1
@@ -2109,22 +2109,22 @@ En el Acta de Descartables incorporada por la Disposición 0822/2026, ¿qué ins
        > Escaneado con CamScanner
      - Cita: **Disposición 0822/2026 — anexo**, página 3, documento `360901-1707747`, id `3d8ba1ad-30f3-5459-953f-3d07ee02db74`
        - Enlace: https://www.santafe.gov.ar/normativa/getFile.php?id=1707747&item=360901&cod=1c937037e7f59dba1de2f9159dd488e7#page=3
-       > ANEXO II  |  
-       >  FACTURACION FUERA DE CONVENIO  |  
-       >  CATERER EPICUTANEO CAVA [cifra pendiente de cotejo]-[cifra pendiente de cotejo] [cifra pendiente de cotejo] FR neonatología (PICC)  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |  
-       >  CATERER EPICUTANEO CAVA [cifra pendiente de cotejo]-[cifra pendiente de cotejo] [cifra pendiente de cotejo] FR neonatología (PICC)  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |  
-       >  CATERER DOBLE J  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |  
-       >  CATERER DOBLE JOTA NEONATAL // PEDIATRICO [cifra pendiente de cotejo] FR  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |  
-       >  CATERER SWAN GANZ [cifra pendiente de cotejo]/[cifra pendiente de cotejo]  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |  
-       >  SONDA DE MEDICION DE PIC  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |  
-       >  CATERER SIDEWINDER  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |  
-       >  BALON DE CONTRAPULSACIÓN AORTICO ENTERO  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |  
-       >  ELEMENTOS DE REPOSICIÓN QUE SE INCORPORAN AL CIRCUITO DE FACTURACIÓN FUERA DE CONVENIO AGOTADA LA VÍA DE REPOSICIÓN  |  
-       >  SET NEFROSTOMIA PERCUTANEA  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |  
-       >  SET GASTROSTOMIA ENDOSCOPICA  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |  
-       >  SET TRAQUEOSTOMIA PERCUTANEA  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |  
-       >  CLIPS PARA LIGADURA ENDOSCOPICA DIGESTIVA  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |  
-       >  SET LIGADURAS VARICEAL ENDOSCOPICA (BANDAS X[cifra pendiente de cotejo])  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |  
+       > ANEXO II  |
+       >  FACTURACION FUERA DE CONVENIO  |
+       >  CATERER EPICUTANEO CAVA [cifra pendiente de cotejo]-[cifra pendiente de cotejo] [cifra pendiente de cotejo] FR neonatología (PICC)  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |
+       >  CATERER EPICUTANEO CAVA [cifra pendiente de cotejo]-[cifra pendiente de cotejo] [cifra pendiente de cotejo] FR neonatología (PICC)  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |
+       >  CATERER DOBLE J  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |
+       >  CATERER DOBLE JOTA NEONATAL // PEDIATRICO [cifra pendiente de cotejo] FR  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |
+       >  CATERER SWAN GANZ [cifra pendiente de cotejo]/[cifra pendiente de cotejo]  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |
+       >  SONDA DE MEDICION DE PIC  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |
+       >  CATERER SIDEWINDER  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |
+       >  BALON DE CONTRAPULSACIÓN AORTICO ENTERO  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |
+       >  ELEMENTOS DE REPOSICIÓN QUE SE INCORPORAN AL CIRCUITO DE FACTURACIÓN FUERA DE CONVENIO AGOTADA LA VÍA DE REPOSICIÓN  |
+       >  SET NEFROSTOMIA PERCUTANEA  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |
+       >  SET GASTROSTOMIA ENDOSCOPICA  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |
+       >  SET TRAQUEOSTOMIA PERCUTANEA  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |
+       >  CLIPS PARA LIGADURA ENDOSCOPICA DIGESTIVA  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |
+       >  SET LIGADURAS VARICEAL ENDOSCOPICA (BANDAS X[cifra pendiente de cotejo])  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |
        >  CATERER PORTAL IMPLANTABLE  |  VALOR PRESUPUESTO  |  VALOR
 - **Evidencia faltante declarada:** ninguna
 
@@ -2163,9 +2163,9 @@ En el Acta de Descartables incorporada por la Disposición 0822/2026, ¿qué ins
    > 0, Finalidad 3 (Servicios Sociales), Función 30 (Seguridad Social).-
 2. **Disposición 0822/2026 — anexo**, página 3, documento `360901-1707747`, id `2e7ada49-dbd9-593f-83be-95f8de2c8475`
    - Enlace: https://www.santafe.gov.ar/normativa/getFile.php?id=1707747&item=360901&cod=1c937037e7f59dba1de2f9159dd488e7#page=3
-   > OSCOPICA DIGESTIVA  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |  
-   >  SET LIGADURAS VARICEAL ENDOSCOPICA (BANDAS X[cifra pendiente de cotejo])  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |  
-   >  CATERER PORTAL IMPLANTABLE  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |  
+   > OSCOPICA DIGESTIVA  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |
+   >  SET LIGADURAS VARICEAL ENDOSCOPICA (BANDAS X[cifra pendiente de cotejo])  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |
+   >  CATERER PORTAL IMPLANTABLE  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |
    >  SET DE DRENAJE BILIAR EXTERNO  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO
 3. **Disposición 0822/2026**, página 4, documento `360901-1707727`, id `5a68f950-18fb-533f-b015-79c41dacad90`
    - Enlace: https://www.santafe.gov.ar/normativa/getFile.php?id=1707727&item=360901&cod=de735345a379e44d17f24e59ef5ac834#page=4
@@ -2181,22 +2181,22 @@ En el Acta de Descartables incorporada por la Disposición 0822/2026, ¿qué ins
    > Razón: Gestión de trámites - Timbó
 4. **Disposición 0822/2026 — anexo**, página 3, documento `360901-1707747`, id `3d8ba1ad-30f3-5459-953f-3d07ee02db74`
    - Enlace: https://www.santafe.gov.ar/normativa/getFile.php?id=1707747&item=360901&cod=1c937037e7f59dba1de2f9159dd488e7#page=3
-   > ANEXO II  |  
-   >  FACTURACION FUERA DE CONVENIO  |  
-   >  CATERER EPICUTANEO CAVA [cifra pendiente de cotejo]-[cifra pendiente de cotejo] [cifra pendiente de cotejo] FR neonatología (PICC)  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |  
-   >  CATERER EPICUTANEO CAVA [cifra pendiente de cotejo]-[cifra pendiente de cotejo] [cifra pendiente de cotejo] FR neonatología (PICC)  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |  
-   >  CATERER DOBLE J  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |  
-   >  CATERER DOBLE JOTA NEONATAL // PEDIATRICO [cifra pendiente de cotejo] FR  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |  
-   >  CATERER SWAN GANZ [cifra pendiente de cotejo]/[cifra pendiente de cotejo]  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |  
-   >  SONDA DE MEDICION DE PIC  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |  
-   >  CATERER SIDEWINDER  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |  
-   >  BALON DE CONTRAPULSACIÓN AORTICO ENTERO  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |  
-   >  ELEMENTOS DE REPOSICIÓN QUE SE INCORPORAN AL CIRCUITO DE FACTURACIÓN FUERA DE CONVENIO AGOTADA LA VÍA DE REPOSICIÓN  |  
-   >  SET NEFROSTOMIA PERCUTANEA  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |  
-   >  SET GASTROSTOMIA ENDOSCOPICA  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |  
-   >  SET TRAQUEOSTOMIA PERCUTANEA  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |  
-   >  CLIPS PARA LIGADURA ENDOSCOPICA DIGESTIVA  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |  
-   >  SET LIGADURAS VARICEAL ENDOSCOPICA (BANDAS X[cifra pendiente de cotejo])  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |  
+   > ANEXO II  |
+   >  FACTURACION FUERA DE CONVENIO  |
+   >  CATERER EPICUTANEO CAVA [cifra pendiente de cotejo]-[cifra pendiente de cotejo] [cifra pendiente de cotejo] FR neonatología (PICC)  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |
+   >  CATERER EPICUTANEO CAVA [cifra pendiente de cotejo]-[cifra pendiente de cotejo] [cifra pendiente de cotejo] FR neonatología (PICC)  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |
+   >  CATERER DOBLE J  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |
+   >  CATERER DOBLE JOTA NEONATAL // PEDIATRICO [cifra pendiente de cotejo] FR  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |
+   >  CATERER SWAN GANZ [cifra pendiente de cotejo]/[cifra pendiente de cotejo]  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |
+   >  SONDA DE MEDICION DE PIC  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |
+   >  CATERER SIDEWINDER  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |
+   >  BALON DE CONTRAPULSACIÓN AORTICO ENTERO  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |
+   >  ELEMENTOS DE REPOSICIÓN QUE SE INCORPORAN AL CIRCUITO DE FACTURACIÓN FUERA DE CONVENIO AGOTADA LA VÍA DE REPOSICIÓN  |
+   >  SET NEFROSTOMIA PERCUTANEA  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |
+   >  SET GASTROSTOMIA ENDOSCOPICA  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |
+   >  SET TRAQUEOSTOMIA PERCUTANEA  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |
+   >  CLIPS PARA LIGADURA ENDOSCOPICA DIGESTIVA  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |
+   >  SET LIGADURAS VARICEAL ENDOSCOPICA (BANDAS X[cifra pendiente de cotejo])  |  VALOR PRESUPUESTO  |  VALOR PRESUPUESTO  |
    >  CATERER PORTAL IMPLANTABLE  |  VALOR PRESUPUESTO  |  VALOR
 5. **Disposición 0822/2026**, artículo 4, página 3, documento `360901-1707727`, id `d865e4b1-880c-57be-ad17-35cc045df3b3`
    - Enlace: https://www.santafe.gov.ar/normativa/getFile.php?id=1707727&item=360901&cod=de735345a379e44d17f24e59ef5ac834#page=3
@@ -3203,18 +3203,18 @@ Según la Resolución 0036/2026, ¿desde cuándo surte efecto la renuncia al Ré
 
 1. **Disposición 0822/2026 — anexo**, página 2, documento `360901-1707747`, id `3ce9822c-3c6a-5314-8a46-d3a04eb4c8d3`
    - Enlace: https://www.santafe.gov.ar/normativa/getFile.php?id=1707747&item=360901&cod=1c937037e7f59dba1de2f9159dd488e7#page=2
-   > ACTA DESCARTABLES  |  
-   >   |  [cifra pendiente de cotejo]/[cifra pendiente de cotejo]/[cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]/[cifra pendiente de cotejo]/[cifra pendiente de cotejo]  |  
-   >  CATETER UMBILICAL [cifra pendiente de cotejo] LUMEN TODAS LAS MEDIDAS  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |  
-   >  CATETER VENOSO CENTRAL [cifra pendiente de cotejo] LUMEN [cifra pendiente de cotejo] VIA  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |  
-   >  CATETER VENOSO CENTRAL [cifra pendiente de cotejo] LUMEN [cifra pendiente de cotejo] VIAS  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |  
-   >  CATETER VENOSO CENTRAL [cifra pendiente de cotejo] LUMEN [cifra pendiente de cotejo] VIAS  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |  
-   >  TRAQUEOSTOMO S/BALON  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |  
-   >  KIT DE DRENAJE VENTRICULAR EXTERNO  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |  
-   >  HIDROCATH [cifra pendiente de cotejo] LUMEN PRES. VEN. OHM ( PICC ADULTO/PEDIATRICO)  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |  
-   >  HIDROCATH [cifra pendiente de cotejo] LUMEN PRES. VEN. OHM ( PICC ADULTO)  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |  
-   >  SONDA FOLEY [cifra pendiente de cotejo] VIAS N° [cifra pendiente de cotejo]  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |  
-   >  SONDA FOLEY RUSCH HEMAT  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |  
+   > ACTA DESCARTABLES  |
+   >   |  [cifra pendiente de cotejo]/[cifra pendiente de cotejo]/[cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]/[cifra pendiente de cotejo]/[cifra pendiente de cotejo]  |
+   >  CATETER UMBILICAL [cifra pendiente de cotejo] LUMEN TODAS LAS MEDIDAS  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |
+   >  CATETER VENOSO CENTRAL [cifra pendiente de cotejo] LUMEN [cifra pendiente de cotejo] VIA  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |
+   >  CATETER VENOSO CENTRAL [cifra pendiente de cotejo] LUMEN [cifra pendiente de cotejo] VIAS  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |
+   >  CATETER VENOSO CENTRAL [cifra pendiente de cotejo] LUMEN [cifra pendiente de cotejo] VIAS  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |
+   >  TRAQUEOSTOMO S/BALON  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |
+   >  KIT DE DRENAJE VENTRICULAR EXTERNO  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |
+   >  HIDROCATH [cifra pendiente de cotejo] LUMEN PRES. VEN. OHM ( PICC ADULTO/PEDIATRICO)  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |
+   >  HIDROCATH [cifra pendiente de cotejo] LUMEN PRES. VEN. OHM ( PICC ADULTO)  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |
+   >  SONDA FOLEY [cifra pendiente de cotejo] VIAS N° [cifra pendiente de cotejo]  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |
+   >  SONDA FOLEY RUSCH HEMAT  |  $ [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |
    >  VIAS PUNTA
 2. **Disposición 0822/2026 — anexo**, página 2, documento `360901-1707747`, id `1c968021-c314-5fa7-b1af-95fc4a8ffbb3`
    - Enlace: https://www.santafe.gov.ar/normativa/getFile.php?id=1707747&item=360901&cod=1c937037e7f59dba1de2f9159dd488e7#page=2
@@ -4096,15 +4096,15 @@ Respecto de los productores y comerciantes de lubricantes, ¿sobre qué importe 
 
 1. **Ley 14.385, presupuesto provincial 2025**, página 201, documento `14385`, id `c393e5d8-5ead-5999-ac99-85306d120333`
    - Enlace: https://www.santafe.gov.ar/normativa/getFile.php?cod=53a7956d286203332bb3d9609add8f88&id=1525152&item=288059#page=201
-   > Programa o categoría equivalente  |  GASTOS CORRIENTES  |  GASTOS DE CAPITAL  |  APLICACIONES FINANCIERAS  |  Total  |  
-   >  LABORTERAPIA  |  [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |   |  [cifra pendiente de cotejo]  |  
+   > Programa o categoría equivalente  |  GASTOS CORRIENTES  |  GASTOS DE CAPITAL  |  APLICACIONES FINANCIERAS  |  Total  |
+   >  LABORTERAPIA  |  [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |   |  [cifra pendiente de cotejo]  |
    >  Totales  |  [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |   |  [cifra pendiente de cotejo]
 2. **Ley 14.385, presupuesto provincial 2025**, página 112, documento `14385`, id `9de45e15-56c3-5ebd-ab70-eac20e1d0eca`
    - Enlace: https://www.santafe.gov.ar/normativa/getFile.php?cod=53a7956d286203332bb3d9609add8f88&id=1525152&item=288059#page=112
-   > Programa o categoría equivalente  |  GASTOS CORRIENTES  |  GASTOS DE CAPITAL  |  APLICACIONES FINANCIERAS  |  Total  |  
-   >  CONDUCCION EJECUTIVA  |  [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |   |  [cifra pendiente de cotejo]  |  
-   >  PROGRAMA DE EMERGENCIA PENITENCIARIA  |   |  [cifra pendiente de cotejo]  |   |  [cifra pendiente de cotejo]  |  
-   >  PROGRAMA DE EMERGENCIA DE SEGURIDAD PUBLICA  |   |  [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |  
+   > Programa o categoría equivalente  |  GASTOS CORRIENTES  |  GASTOS DE CAPITAL  |  APLICACIONES FINANCIERAS  |  Total  |
+   >  CONDUCCION EJECUTIVA  |  [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |   |  [cifra pendiente de cotejo]  |
+   >  PROGRAMA DE EMERGENCIA PENITENCIARIA  |   |  [cifra pendiente de cotejo]  |   |  [cifra pendiente de cotejo]  |
+   >  PROGRAMA DE EMERGENCIA DE SEGURIDAD PUBLICA  |   |  [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |
    >  Totales  |  [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]  |  [cifra pendiente de cotejo]
 3. **Ley 12.510**, artículo 80, página 23, documento `110050-229608`, id `86a52403-f1db-5b9a-b2e1-8c006d881694`
    - Enlace: https://www.santafe.gov.ar/normativa/getFile.php?id=229608&item=110050&cod=0a6dceeabc26e6e3fdbb0027765cfa85#page=23

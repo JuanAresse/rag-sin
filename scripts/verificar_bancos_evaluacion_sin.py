@@ -232,6 +232,8 @@ def _validate_v4_refs(refs, case_id, pages, documents, previous_anchors, anchors
             text = normalize(anchor)
             if text in previous_anchors:
                 raise ValueError(f"Ancla repetida de bancos previos en {case_id}")
+            if text in anchors_v4:
+                raise ValueError(f"Ancla duplicada dentro del banco v4 en {case_id}")
             anchors_v4.add(text)
         try:
             check_reference(reference, pages, documents)

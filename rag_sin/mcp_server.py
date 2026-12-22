@@ -16,7 +16,7 @@ from pydantic import Field
 
 from .dense import DenseUnavailable
 from .index import IndexEmpty, IndexUnavailable
-from .providers import ProviderError
+from .providers import ProviderError, timeout_proveedor
 from .servicio import (
     EXTRACTO_MAX,
     TOP_K_DEFAULT,
@@ -244,7 +244,7 @@ def main(argv: list[str] | None = None) -> int:
     client = None
     session = None
     try:
-        session = httpx.Client(timeout=120)
+        session = httpx.Client(timeout=timeout_proveedor())
         client = qdrant_client()
         index_adapter, hibrida = crear_indice(client)
         logger.info("Arranque rag-sin-mcp: transporte=%s alias=%s hibrida=%s",

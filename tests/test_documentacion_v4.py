@@ -367,6 +367,41 @@ def test_notas_de_release_v4_preparadas_sin_tag_ni_release():
     _comprobar_urls_del_repo(texto, documento)
 
 
+def test_reportes_v4_migrados_reclasifican_desalineaciones_y_tarifas():
+    holdout = _cargar("evaluacion-final-v4-sin.json")
+    confirmacion = _cargar("evaluacion-limpia-confirmacion-v4-sin.json")
+    primera = _cargar("evaluacion-limpia-v4-sin.json")
+    nota = (
+        "22/12/2026: se reclasificaron como error los intentos de auditoría desalineados "
+        "(antes quedaban como ok); métricas y totales recalculados."
+    )
+    for datos, total, formato in ((holdout, 12, 12), (confirmacion, 22, 22), (primera, 16, 11)):
+        resumen = datos["resumen"]
+        assert resumen["fallos_proveedor"]["total"] == total
+        assert resumen["fallos_auditoria_formato"] == formato
+        assert "tarifas_usd_millon" not in datos
+        assert datos["tarifas"]["fuente"] == "usage.opencode.list_cost verificado 2026-12-21"
+        assert set(datos["tarifas"]["modelos"]) == {"deepseek-v4.1-flash", "claude-haiku-5-5"}
+        assert datos["nota_revision"] == nota
+        assert "tarifas_usd_millon" not in datos
+    assert holdout["resumen"]["primaria"]["aciertos"] == 53
+    assert confirmacion["resumen"]["primaria"]["aciertos"] == 132
+    assert primera["resumen"]["primaria"]["aciertos"] == 119
+    assert primera["resumen"]["fallos_proveedor"]["por_etapa"] == {"generacion": 5, "auditoria": 11}
+    assert "fallos_proveedor=14" not in json.dumps(primera)
+
+    def auditor(casos, case_id):
+        return next(caso for caso in casos if caso["id"] == case_id)["auditor"]
+
+    assert [c["resultado"] for c in auditor(holdout["casos"], "v4-06")] == ["error", "ok"]
+    assert "Auditoría desalineada" in (auditor(holdout["casos"], "v4-06")[0]["error"] or "")
+    assert [c["resultado"] for c in auditor(holdout["casos"], "v4-07")] == ["error", "error", "ok"]
+    assert [c["resultado"] for c in auditor(confirmacion["casos"], "sin-judicial-15")] == ["error", "error", "error"]
+    assert [c["resultado"] for c in auditor(confirmacion["casos"], "v2-30")] == ["error", "ok"]
+    assert [c["resultado"] for c in auditor(primera["casos"], "tanda05-08")] == ["error"]
+    assert [c["resultado"] for c in auditor(primera["casos"], "v2-56")] == ["error"]
+
+
 def test_informe_consolidado_y_resumen_en_contienen_todas_las_mediciones():
     for documento in ("docs/evaluacion-final-v4-sin.md", "docs/en/evaluation.md"):
         texto = _texto(documento)

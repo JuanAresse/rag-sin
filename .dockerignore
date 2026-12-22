@@ -15,4 +15,8 @@ docs/datos/evaluacion-final-v2-sin.json
 docs/datos/comparacion-banco-publicado-v2-sin.json
 docs/datos/evaluacion-final-v3-sin.json
 docs/datos/verificacion-recuperacion-v3-sin.json
+docs/datos/evaluacion-*-v4-sin.json
+docs/datos/evaluacion-mcp-*.json
+docs/datos/traza-ejemplo-v4-sin.json
+docs/datos/calibracion*
 site
