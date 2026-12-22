@@ -52,6 +52,18 @@ Modelo de otra familia que audita las respuestas generadas por el sistema median
 
 Conjunto versionado de reglas con el que el juez independiente califica una respuesta: corrección global, respaldo de afirmaciones y citas, faltante correcto, falsa abstención, errores temporales o de cifra y tratamiento de casos fuera de alcance (correcto si redirige o se abstiene sin inventar; incorrecto si responde fuera del dominio o inventa). El texto completo del prompt con la rúbrica y el esquema se identifica por un SHA-256 registrado en cada juicio y en los metadatos del reporte.
 
+### Calibración humana
+
+Medición del acuerdo entre el **juez independiente** y una persona que califica una **muestra ciega** de respuestas del holdout (40 respuestas en v4) sin ver el veredicto automático, la identidad del modelo ni el orden original. El paquete HITL incluye muestra legible, planilla CSV, rúbrica, instructivo, manifiesto con hashes y un archivo reservado `_clave.json` con el mapeo y el veredicto del juez. El análisis reporta acuerdo crudo con IC de Wilson, κ de Cohen, matriz de confusión, acuerdo por dimensión, desacuerdos y adjudicación registrada aparte; el veredicto del juez no se modifica a posteriori.
+
+### Acuerdo entre jueces y κ de Cohen
+
+El acuerdo crudo es la proporción de coincidencias entre dos series de veredictos. El κ de Cohen no ponderado corrige ese acuerdo por el esperado por azar (`pe`): `κ = (po − pe) / (1 − pe)`. En rag-sin v4 se calcula sobre las tres clases `correcta`, `parcial` e `incorrecta`; queda indefinido cuando `pe = 1` (una sola clase observada en ambos) o no hay pares, y entonces se reporta solo el acuerdo crudo. El acuerdo por dimensión (`respaldo_afirmaciones`, `faltante_correcto`, `falsa_abstencion`) es acuerdo simple con exclusión de los pares `no_aplica`.
+
+### Muestra ciega
+
+Subconjunto estratificado y determinista de respuestas del holdout (estratos resultado esperado × categoría, semilla fija, IDs `H-01`…`H-40` asignados tras barajar) que se presenta a la persona calibradora con pregunta, anotación esperada, pasajes recuperados y respuesta citada. No incluye veredicto del juez, identidad del modelo, costos, tokens ni orden original; el mapeo a los IDs originales y los veredictos del juez viven aparte en `_clave.json`, referenciado por el manifiesto con su SHA-256.
+
 ### Traza
 
 Registro correlacionado de los spans emitidos durante una consulta o una auditoría, con un span raíz y spans hijos anidados por etapa (recuperación, generación, validación, juez). En `rag-sin` las trazas son opt-in, siguen OpenTelemetry GenAI semantic conventions v0.1.0 para los atributos `gen_ai.*` y usan atributos locales `rag_sin.*` para las etapas que el estándar no cubre. Por defecto no contienen pregunta, pasajes, respuesta ni claves.

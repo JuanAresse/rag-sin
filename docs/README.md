@@ -38,6 +38,7 @@ Esta guía ordena la documentación vigente del proyecto. El [README principal](
 - [Perfil limpio v4 sobre dev/regresión](evaluacion-limpia-v4-sin.md): corrida real del perfil limpio con OpenCode Go (`deepseek-v4.1-flash` generando, `claude-haiku-5-5` auditando); resultado degradado documentado con honestidad (no se presenta como condiciones normales), tablas con IC de Wilson, latencia, tokens, costo, límites y anexo separado de robustez de la corrida v3 degradada. El ticket #27 consolidará este contenido en el informe v4 final.
 - [Evaluación final v1](evaluacion-final-sin.md) y [evaluación v2](evaluacion-final-v2-sin.md): historial de métricas y fallos (dev/regresión, benchmark abierto).
 - [Bancos de evaluación abiertos](evaluacion-bancos/README.md): distribución, protocolo, manifiestos, reetiquetado dev/regresión y comandos de verificación.
+- [Calibración humana ciega](calibracion-humana.md): muestreo estratificado determinista, paquete HITL (muestra, planilla, rúbrica, instructivo, manifiesto), ceguera, analizador de acuerdo juez-humano (acuerdo crudo, κ de Cohen, matriz de confusión, dimensiones, desacuerdos y adjudicación) y límites.
 - [Evaluación de respuestas, citas y abstenciones](evaluacion-respuestas-sin.md).
 - [Recuperación semántica](recuperacion-semantica-sin.md), [multietapa](recuperacion-multietapa-sin.md) y [comparación complementaria v2](recuperacion-complementaria-v2-sin.md).
 - [Abstención v3](abstencion-v3-sin.md).
