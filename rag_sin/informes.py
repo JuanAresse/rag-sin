@@ -985,12 +985,30 @@ def _es_agente_externo(calibracion: Mapping[str, Any] | None) -> bool:
 
 def _pendientes_calibracion(calibracion: Mapping[str, Any] | None) -> int:
     desacuerdos = calibracion.get("desacuerdos") if isinstance(calibracion, Mapping) else None
-    n_desacuerdos = len(desacuerdos) if isinstance(desacuerdos, list) else 0
+    ids_desacuerdos = [
+        str(item.get("id_ciego"))
+        for item in (desacuerdos if isinstance(desacuerdos, list) else [])
+        if isinstance(item, Mapping) and item.get("id_ciego") is not None
+    ]
     adjudicacion = calibracion.get("adjudicacion") if isinstance(calibracion, Mapping) else None
     if not isinstance(adjudicacion, Mapping):
-        return n_desacuerdos
-    pendientes = adjudicacion.get("pendientes")
-    return len(pendientes) if isinstance(pendientes, list) else 0
+        return len(ids_desacuerdos)
+    resueltos: set[str] = set()
+    cambios = adjudicacion.get("cambios")
+    if isinstance(cambios, list):
+        for cambio in cambios:
+            if not isinstance(cambio, Mapping):
+                continue
+            final = cambio.get("veredicto_final")
+            if isinstance(final, str) and final.strip():
+                resueltos.add(str(cambio.get("id_ciego")))
+    pendientes = {
+        id_ciego for id_ciego in ids_desacuerdos if id_ciego not in resueltos
+    }
+    explicitos = adjudicacion.get("pendientes")
+    if isinstance(explicitos, list):
+        pendientes.update(str(item) for item in explicitos)
+    return len(pendientes)
 
 
 def _frase_calibracion_es(calibracion: Mapping[str, Any] | None) -> str:
@@ -1020,14 +1038,22 @@ def _bullet_calibracion(calibracion: Mapping[str, Any] | None) -> str:
     n_desacuerdos = len(desacuerdos) if isinstance(desacuerdos, list) else 0
     evaluador = _evaluador_calibracion(calibracion)
     externo = _es_agente_externo(calibracion)
-    etiqueta = "#23 (cerrada con agente externo, no humana)" if externo else "#23 (calibración ciega)"
+    pendientes = _pendientes_calibracion(calibracion)
+    if externo:
+        etiqueta = (
+            "#23 (cerrada con agente externo, no humana)"
+            if pendientes == 0
+            else "#23 (agente externo, no humana; adjudicación pendiente)"
+        )
+    else:
+        etiqueta = "#23 (calibración ciega)" if pendientes == 0 else "#23 (calibración ciega; adjudicación pendiente)"
     nota = " No es calibración humana ni valida al juez contra un estándar humano." if externo else ""
     return (
         f"- **{etiqueta}:** planilla ciega completada por **{evaluador}**; acuerdo juez–evaluador "
         f"{_pct(resumen.get('acuerdo_crudo'))} crudo "
         f"({resumen.get('acuerdo_crudo_coincidencias')}/{resumen.get('n_pares')}), "
         f"κ de Cohen {_kappa_texto(resumen)} y {n_desacuerdos} desacuerdos "
-        f"({_pendientes_calibracion(calibracion)} pendientes).{nota}"
+        f"({pendientes} pendientes).{nota}"
     )
 
 
