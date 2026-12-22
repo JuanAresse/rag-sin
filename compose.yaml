@@ -99,7 +99,7 @@ services:
       OTEL_SERVICE_NAME: ${OTEL_SERVICE_NAME:-}
       SIN_SERVICE_VERSION: ${SIN_SERVICE_VERSION:-}
     volumes:
-      - .:/repo
+      - ./:/repo:ro
       - model-cache:/repo/.data/fastembed
       - ./.data/cierre-sin:/eval-out
     depends_on:

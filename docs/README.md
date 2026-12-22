@@ -35,6 +35,7 @@ Esta guía ordena la documentación vigente del proyecto. El [README principal](
 - [Evaluación final v4 — holdout ciego](evaluacion-final-v4-sin.md): pre-registro, corrida única, resultados, errores, límites y calibración pendiente (#23).
 - [Corrida limpia de confirmación v4 (dev/regresión)](evaluacion-limpia-confirmacion-v4-sin.md): perfil limpio tras el fix de robustez, comparación con la primera corrida degradada y anexo de robustez v3.
 - [Evaluación final v3 (dev/regresión)](evaluacion-final-v3-sin.md): configuración congelada, resultados, costos y límites.
+- [Perfil limpio v4 sobre dev/regresión](evaluacion-limpia-v4-sin.md): corrida real del perfil limpio con OpenCode Go (`deepseek-v4.1-flash` generando, `claude-haiku-5-5` auditando); resultado degradado documentado con honestidad (no se presenta como condiciones normales), tablas con IC de Wilson, latencia, tokens, costo, límites y anexo separado de robustez de la corrida v3 degradada. El ticket #27 consolidará este contenido en el informe v4 final.
 - [Evaluación final v1](evaluacion-final-sin.md) y [evaluación v2](evaluacion-final-v2-sin.md): historial de métricas y fallos (dev/regresión, benchmark abierto).
 - [Bancos de evaluación abiertos](evaluacion-bancos/README.md): distribución, protocolo, manifiestos, reetiquetado dev/regresión y comandos de verificación.
 - [Evaluación de respuestas, citas y abstenciones](evaluacion-respuestas-sin.md).
