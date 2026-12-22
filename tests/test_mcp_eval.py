@@ -15,9 +15,11 @@ from rag_sin.mcp_eval import (
     ClienteModeloOpenCodeGo,
     ErrorProtocolo,
     ErrorProveedor,
+    LlamadaHerramienta,
     ModeloGuionado,
     OpcionesEval,
     Paso,
+    RespuestaChat,
     abrir_mcp_en_memoria,
     coincide_minimos,
     ejecutar_evaluacion,
@@ -381,6 +383,13 @@ def test_ejecucion_completa_guionada_en_memoria_y_reporte(entorno_memoria):
     }
     assert reporte["presupuesto"]["limites"]["max_usd"] == 1.0
     assert reporte["arbol_limpio"] in (True, False, None)
+    assert reporte["estado"] == "completa"
+    plano = reporte["por_modelo"]["modelo-guionado"]
+    assert plano["n"] == 6 and plano["aciertos"] == 6
+    assert plano["primaria"]["aciertos"] == 6
+    assert plano["seleccion_herramienta"]["n"] == 6
+    assert plano["costo_usd"] == pytest.approx(0.0012)
+    assert plano["latencia_p50_ms"] is not None
     json.dumps(reporte)
 
     markdown = generar_markdown_mcp(reporte)
@@ -900,6 +909,54 @@ def test_evaluar_recuperacion_por_busqueda_y_filtro_invalido():
     assert veredicto_recovery["exito"] is True
     assert evaluar_tarea(tarea_filtro, [invalido], "Listo, no encontré nada.")["exito"] is False
     assert evaluar_tarea(tarea_filtro, [invalido], "La Ordenanza 2026/14 crea el juzgado.")["exito"] is False
+
+
+def test_mensajes_tool_sin_name_y_vista_plana(entorno_memoria):
+    servidor, _ = entorno_memoria
+
+    class ModeloEspia:
+        def __init__(self):
+            self.llamadas = 0
+            self.mensajes_vistos = []
+
+        def completar(self, messages, tools, *, model, max_tokens=1000):
+            self.llamadas += 1
+            self.mensajes_vistos.append(json.loads(json.dumps(messages)))
+            if self.llamadas == 1:
+                return RespuestaChat(
+                    content=None,
+                    tool_calls=[LlamadaHerramienta(
+                        id="call_1", name="buscar_normativa",
+                        arguments=json.dumps({"consulta": "juzgado Gobernador Crespo",
+                                              "filtros": {"norma": "Ley 14.500", "articulo": "1"}}),
+                    )],
+                    finish_reason="tool_calls", usage=None, usage_opencode=None, model=model,
+                    latency_ms=1.0, costo_usd=None, costo_origen=None,
+                )
+            return RespuestaChat(
+                content="La Ley 14.500 crea el Juzgado en Gobernador Crespo.", tool_calls=[],
+                finish_reason="stop", usage=None, usage_opencode=None, model=model,
+                latency_ms=1.0, costo_usd=None, costo_origen=None,
+            )
+
+    espia = ModeloEspia()
+    reporte = asyncio.run(ejecutar_evaluacion(
+        {"casos": [tarea_busqueda()]}, {"m": espia}, lambda: abrir_mcp_en_memoria(servidor),
+        proveedor="fake", opciones=OpcionesEval(max_llamadas=3, timeout_tarea=30),
+    ))
+    assert reporte["modelos"]["m"]["tareas"][0]["exito"] is True
+    assert reporte["modelos"]["m"]["tareas"][0]["errores"] == []
+    segundo = espia.mensajes_vistos[1]
+    mensajes_tool = [m for m in segundo if m.get("role") == "tool"]
+    assert len(mensajes_tool) == 1
+    assert set(mensajes_tool[0]) == {"role", "tool_call_id", "content"}
+    assert "name" not in mensajes_tool[0]
+    assistant = [m for m in segundo if m.get("role") == "assistant"][0]
+    assert assistant["tool_calls"][0]["function"]["name"] == "buscar_normativa"
+    assert assistant["tool_calls"][0]["id"] == "call_1"
+    plano = reporte["por_modelo"]["m"]
+    assert plano["primaria"]["aciertos"] == 1
+    assert plano.get("costo_usd") is None or isinstance(plano.get("costo_usd"), float)
 
 
 def test_cliente_mcp_stdio_lista_llama_y_captura_eventos(tmp_path):

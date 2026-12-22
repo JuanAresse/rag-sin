@@ -1405,7 +1405,7 @@ async def _correr_tarea(
                 agregar_error("modelo", "Argumentos de herramienta no son un objeto JSON válido",
                               herramienta=tc.name, momento="modelo")
                 mensajes.append({
-                    "role": "tool", "tool_call_id": tc.id, "name": tc.name,
+                    "role": "tool", "tool_call_id": tc.id,
                     "content": json.dumps({"error": "Argumentos inválidos: se esperaba un objeto JSON."}, ensure_ascii=False),
                 })
                 continue
@@ -1418,7 +1418,7 @@ async def _correr_tarea(
                 ))
                 agregar_error("modelo", f"Herramienta desconocida: {tc.name}", herramienta=tc.name, momento="modelo")
                 mensajes.append({
-                    "role": "tool", "tool_call_id": tc.id, "name": tc.name,
+                    "role": "tool", "tool_call_id": tc.id,
                     "content": json.dumps({"error": f"Herramienta desconocida: {tc.name}"}, ensure_ascii=False),
                 })
                 continue
@@ -1475,8 +1475,11 @@ async def _correr_tarea(
                 ))
                 agregar_error("protocolo", f"{type(exc).__name__}: {exc}", herramienta=tc.name, momento="herramienta")
                 contenido_tool = json.dumps({"error": "Fallo de protocolo al llamar a la herramienta."}, ensure_ascii=False)
+            # El mensaje tool de OpenAI solo necesita role, tool_call_id y content; incluir "name"
+            # hace que la traducción Anthropic de OpenCode Go rechace el historial con HTTP 400
+            # ("anthropic-messages cannot preserve named conversation participants").
             mensajes.append({
-                "role": "tool", "tool_call_id": tc.id, "name": tc.name, "content": contenido_tool,
+                "role": "tool", "tool_call_id": tc.id, "content": contenido_tool,
             })
         if tope_alcanzado:
             break
@@ -1812,6 +1815,42 @@ def _metricas_modelo(tareas: Sequence[Mapping[str, Any]], modelo: str, presupues
     }
 
 
+def vista_plana_modelo(datos: Mapping[str, Any]) -> dict[str, Any]:
+    """Vista plana derivada de un resultado de modelo para la página estática."""
+    r = datos.get("resumen") or {}
+    errores = r.get("errores_por_clase") or {}
+    ll = r.get("llamadas_herramientas") or {}
+    tok = r.get("tokens") or {}
+    lat = r.get("latencia_ms") or {}
+    costo = r.get("costo") or {}
+    exito = r.get("exito") or {}
+    plano: dict[str, Any] = {
+        "n": r.get("tareas", 0),
+        "aciertos": exito.get("aciertos"),
+        "primaria": exito,
+        "seleccion_herramienta": r.get("seleccion_herramienta"),
+        "validez_argumentos": r.get("validez_argumentos"),
+        "errores": r.get("tasa_error"),
+        "errores_proveedor": (errores.get("proveedor") or {}).get("eventos", 0),
+        "errores_protocolo": (errores.get("protocolo") or {}).get("eventos", 0),
+        "errores_herramienta": (errores.get("herramienta") or {}).get("eventos", 0),
+        "errores_modelo": (errores.get("modelo") or {}).get("eventos", 0),
+        "llamadas": ll.get("total"),
+        "llamadas_promedio": ll.get("promedio_por_tarea"),
+        "latencia_p50_ms": lat.get("p50"),
+        "latencia_p95_ms": lat.get("p95"),
+        "costo_usd": costo.get("usd_total"),
+    }
+    for clave in ("tokens_entrada", "tokens_salida", "tokens_total"):
+        if tok.get(clave) is not None:
+            plano[clave] = tok[clave]
+    for clave in ("n", "aciertos", "primaria", "seleccion_herramienta", "validez_argumentos", "errores",
+                  "llamadas", "llamadas_promedio", "latencia_p50_ms", "latencia_p95_ms", "costo_usd"):
+        if plano.get(clave) is None:
+            plano.pop(clave, None)
+    return plano
+
+
 # ---------------------------------------------------------------------------
 # Orquestación
 # ---------------------------------------------------------------------------
@@ -1899,17 +1938,21 @@ async def ejecutar_evaluacion(
     }
     if condiciones_extra:
         condiciones.update(dict(condiciones_extra))
+    estados = [datos.get("estado") for datos in resultados_modelos.values()]
+    estado_global = "completa" if estados and all(e == "completa" for e in estados) else "incompleta"
     return {
         "version": "mcp-eval-v1",
         "fecha_utc": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "commit": git["commit"],
         "arbol_limpio": git["arbol_limpio"],
         "proveedor": proveedor,
+        "estado": estado_global,
         "modelos_solicitados": list(modelos),
         "banco": _banco_info(banco, banco_sha256),
         "condiciones": condiciones,
         "presupuesto": presupuesto.snapshot(),
         "modelos": resultados_modelos,
+        "por_modelo": {nombre: vista_plana_modelo(datos) for nombre, datos in resultados_modelos.items()},
     }
 
 
@@ -2330,4 +2373,5 @@ __all__ = [
     "sha256_archivo_normalizado",
     "validar_argumentos_herramienta",
     "validar_banco_mcp",
+    "vista_plana_modelo",
 ]
