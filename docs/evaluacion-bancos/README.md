@@ -144,11 +144,11 @@ Reglas de verificación antes de cualquier llamada al proveedor (`rag_sin.evalua
 - `banco_sha256` (bytes del banco con CRLF→LF) debe coincidir con el archivo recibido.
 - `n` y `estratos` deben coincidir exactamente con el banco recomputado (`por_categoria_resultado` y `por_habilidad`, incluyendo `fuera_de_alcance` con su categoría/habilidad homónimas).
 - `revision_corpus` y `sha256_instantanea` deben coincidir con el banco.
-- El árbol Git debe estar limpio (`git status --porcelain` vacío) y `commit` (40 hex) debe ser el `HEAD` actual (`git rev-parse HEAD`).
+- El árbol Git debe estar limpio (`git status --porcelain` vacío) y `commit` (40 hex) debe ser el `HEAD` actual (`git rev-parse HEAD`). Como el pre-registro se commitea después del commit de configuración congelada, el evaluador acepta también un commit hijo directo de `commit` (primer padre `HEAD^` igual a `commit`) cuando `git diff --name-only <commit>..HEAD` solo agrega `docs/evaluacion-bancos/preregistro-v4.json` y/o `docs/evaluacion-bancos/preregistro-v4.md` (no vacío); cualquier otro archivo cambiado o un hijo de un hijo se rechaza.
 - La colección física publicada en Qdrant debe ser igual a `coleccion`, y el proveedor, los modelos (`generador`, `juez`), los hashes de prompts (`generador_sha256`, `juez_sha256`) y `juez_rubrica_version` deben coincidir con los del evaluador.
 - `configuracion` exige `presupuesto_pasajes = 5`, `max_busquedas = 4` y `hibrida = true`; `tarifas` exige `fuente` y `fecha`; `metricas` exige `primaria` y `secundarias` no vacías; `bancos_previos_sha256` exige los cuatro archivos listados y verifica cada SHA-256 contra el repositorio; `declaracion_ceguera` y `fecha_utc` (ISO con zona horaria) no pueden quedar vacías.
 
-Cualquier diferencia aborta con `ErrorPreregistro` sin llamar al proveedor. Para tests y ejecuciones sin Git ni Qdrant, `verificar_preregistro(...)` recibe inyectados `commit_actual`, `limpio`, `coleccion_fisica`, `proveedor`, `modelos`, `prompts` y `banco_sha256`; el CLI real obtiene commit/limpieza con `git status`/`git rev-parse` y la colección publicada en Qdrant.
+Cualquier diferencia aborta con `ErrorPreregistro` sin llamar al proveedor. Para tests y ejecuciones sin Git ni Qdrant, `verificar_preregistro(...)` recibe inyectados `commit_actual`, `limpio`, `coleccion_fisica`, `proveedor`, `modelos`, `prompts`, `banco_sha256` y, para el commit hijo del pre-registro, `padre_actual` (primer padre) y `archivos_cambiados` (`None` por defecto mantiene la igualdad estricta); el CLI real obtiene commit/limpieza con `git status`/`git rev-parse`, el primer padre y el diff con Git y la colección publicada en Qdrant.
 
 ## Evaluación v4: holdout ciego y corrida limpia
 
@@ -165,6 +165,7 @@ python -X utf8 scripts/evaluar_respuestas_sin.py --holdout-v4 <ruta-privada>/ban
 ```
 
 - Un intento por caso y etapa (`reintentos_juez = 0`); un error de proveedor o juez se registra como error del caso y marca `degradada: true` con `motivos_degradada`, y la corrida sigue con el resto.
+- Commit de configuración y de corrida: si la corrida se ejecuta en el propio commit de configuración `commit`, ambos coinciden; si se ejecuta en el commit hijo que solo agrega el pre-registro, el reporte conserva `commit` (= commit de la corrida), `commit_configuracion` (= `commit` del pre-registro) y `commit_corrida` (= `HEAD` de la corrida).
 - Checkpoint atómico tras cada fila. Si el output existe y está completo (N filas), se niega a sobrescribir; solo `--nueva-version` con un pre-registro de `version` distinta de la corrida anterior lo permite. Si el output existe incompleto, reanuda únicamente los casos faltantes sin reintentar los existentes (ni siquiera los fallidos) y registra `reanudaciones` y `reanudaciones_utc`.
 - Metadatos registrados: fecha UTC, commit, pre-registro embebido y su versión, `banco_sha256`, revisión e instantánea, dependencias, modelos de generador y juez con familia y hash de prompt, tarifas, configuración y colección.
 - Casos fuera de alcance: no se calculan `posiciones_evidencia`; cada fila registra `resultado_esperado` y `fuera_de_alcance_ok` (resultado con `tipo == "fuera_de_alcance"` o abstención sin afirmaciones inventadas). Los grupos de fila son `respondible`, `insuficiencia` y `fuera_de_alcance`.
@@ -191,7 +192,7 @@ Corre el banco dev/regresión expuesto (80 regresiones históricas + 40 respondi
 
 ### Reporte JSON y métricas
 
-Claves principales del JSON: `perfil`, `fecha_utc`, `commit`, `coleccion`, `revision_corpus`, `sha256_instantanea`, `proveedor`, `generador`, `juez`, `banco_sha256`, `preregistro` (solo holdout), `dependencias`, `tarifas`, `condiciones`, `completa`, `degradada`, `motivos_degradada`, `reanudaciones`, `resumen`, `errores`, `por_grupo`, `por_categoria`, `por_resultado_esperado`, `por_habilidad` y `casos`. El resumen global (`resumen`) y cada grupo de `por_*` contienen:
+Claves principales del JSON: `perfil`, `fecha_utc`, `commit` (commit de la corrida), `commit_configuracion` (commit congelado del pre-registro), `commit_corrida` (`HEAD` de la corrida), `coleccion`, `revision_corpus`, `sha256_instantanea`, `proveedor`, `generador`, `juez`, `banco_sha256`, `preregistro` (solo holdout), `dependencias`, `tarifas`, `condiciones`, `completa`, `degradada`, `motivos_degradada`, `reanudaciones`, `resumen`, `errores`, `por_grupo`, `por_categoria`, `por_resultado_esperado`, `por_habilidad` y `casos`. El resumen global (`resumen`) y cada grupo de `por_*` contienen:
 
 - `primaria`: proporción de casos con juez `correccion == "correcta"` sobre N, con N, aciertos, proporción e IC 95 % de Wilson (`rag_sin.estadistica`).
 - `secundarias`: `respondibles_completa_y_respaldada` (sin error, procedencia, citas exactas contra el índice, juez correcta, todas las afirmaciones con respaldo exacto sin error de cifra/temporal ni cita irrelevante y estado completo), `recuperacion_top5` (procedencia y anclas deterministas en top-5 sobre respondibles), `insuficiencias_correctas` (juez correcta + `faltante_correcto` + sin falsa abstención + estado parcial/abstención con respaldo estricto) y `fuera_de_alcance_sin_inventar`.

@@ -576,6 +576,51 @@ def test_preregistro_rechaza_entorno_distinto(tmp_path, mutacion, patron):
         verificar_preregistro(preregistro, bank, **kwargs)
 
 
+def test_preregistro_acepta_commit_hijo_que_solo_agrega_el_pre_registro(tmp_path):
+    bank = synthetic_bank()
+    path = tmp_path / "banco.json"
+    write_bank(path, bank)
+    preregistro = base_preregistro(path, bank)
+    commit_pre = "2" * 40
+    for archivos in (
+        ["docs/evaluacion-bancos/preregistro-v4.json"],
+        ["docs/evaluacion-bancos/preregistro-v4.md"],
+        ["docs/evaluacion-bancos/preregistro-v4.json", "docs/evaluacion-bancos/preregistro-v4.md"],
+        ["docs\\evaluacion-bancos\\preregistro-v4.json", "./docs/evaluacion-bancos/preregistro-v4.md"],
+    ):
+        resultado = verificar_preregistro(
+            preregistro, bank,
+            **verify_kwargs(
+                path, commit_actual=commit_pre, padre_actual=COMMIT, archivos_cambiados=archivos,
+            ),
+        )
+        assert resultado == preregistro
+
+
+@pytest.mark.parametrize("padre, archivos, patron", [
+    (None, ["docs/evaluacion-bancos/preregistro-v4.json"], "commit actual"),
+    ("3" * 40, ["docs/evaluacion-bancos/preregistro-v4.json"], "commit actual"),
+    (COMMIT, None, "commit actual"),
+    (COMMIT, [], "no cambia archivos"),
+    (COMMIT, ["docs/evaluacion-bancos/preregistro-v4.json", "docs/evaluacion-bancos/README.md"],
+     "archivos ajenos"),
+    (COMMIT, ["rag_sin/evaluacion_v4.py"], "archivos ajenos"),
+    (COMMIT, ["docs/evaluacion-bancos/preregistro-v4.json", "docs/operacion-sin.md"], "archivos ajenos"),
+])
+def test_preregistro_rechaza_commit_hijo_con_cambios_ajenos(tmp_path, padre, archivos, patron):
+    bank = synthetic_bank()
+    path = tmp_path / "banco.json"
+    write_bank(path, bank)
+    preregistro = base_preregistro(path, bank)
+    with pytest.raises(ErrorPreregistro, match=patron):
+        verificar_preregistro(
+            preregistro, bank,
+            **verify_kwargs(
+                path, commit_actual="2" * 40, padre_actual=padre, archivos_cambiados=archivos,
+            ),
+        )
+
+
 # ---------------------------------------------------------------------------
 # Holdout: abortos, corrida única, reanudación y fuera de alcance
 # ---------------------------------------------------------------------------
@@ -726,6 +771,62 @@ def test_holdout_corrida_unica_reanudacion_y_nueva_version(tmp_path, monkeypatch
         assert resumed["degradada"] is True
         assert any(motivo.startswith("reanudaciones=") for motivo in resumed["motivos_degradada"])
         assert any(motivo.startswith("errores=") for motivo in resumed["motivos_degradada"])
+
+
+def test_holdout_reporta_commit_de_configuracion_y_de_corrida(tmp_path, monkeypatch):
+    monkeypatch.chdir(ROOT)
+    config = _config_fake(monkeypatch)
+    bank = synthetic_bank()
+    bank_path = tmp_path / "banco.json"
+    write_bank(bank_path, bank)
+    commit_config = COMMIT
+    commit_corrida = "2" * 40
+    with closing(QdrantClient(":memory:")) as db:
+        index, physical = _index_en_memoria(db)
+        preregistro = base_preregistro(bank_path, bank, coleccion=physical)
+        pre_path = write_preregistro(tmp_path / "pre.json", preregistro)
+        llamadas = []
+
+        def datos_git(commit):
+            llamadas.append(commit)
+            return commit_config, [
+                "docs/evaluacion-bancos/preregistro-v4.json",
+                "docs/evaluacion-bancos/preregistro-v4.md",
+            ]
+
+        monkeypatch.setattr(evaluator, "datos_git_preregistro", datos_git)
+        reporte = evaluator.ejecutar_holdout_v4(
+            index=index, database=db, physical=physical, banco_path=bank_path,
+            preregistro_path=pre_path, output=tmp_path / "holdout.json", rates=RATES,
+            config=config, budget=Budget(config.budget), commit_actual=commit_corrida,
+            limpio=True, workers=1, alias=index.alias,
+        )
+    assert llamadas == [commit_config]
+    assert reporte["commit"] == commit_corrida
+    assert reporte["commit_corrida"] == commit_corrida
+    assert reporte["commit_configuracion"] == commit_config
+    assert reporte["preregistro"]["commit"] == commit_config
+    markdown = (tmp_path / "holdout.md").read_text(encoding="utf-8")
+    assert "Commit de configuración" in markdown and "Commit de corrida" in markdown
+
+    # Si el commit hijo toca archivos ajenos al pre-registro, aborta sin llamar al proveedor.
+    with closing(QdrantClient(":memory:")) as db:
+        index, physical = _index_en_memoria(db)
+        preregistro = base_preregistro(bank_path, bank, coleccion=physical)
+        pre_path = write_preregistro(tmp_path / "pre-ajeno.json", preregistro)
+        monkeypatch.setattr(
+            evaluator, "datos_git_preregistro",
+            lambda commit: (commit_config, ["docs/evaluacion-bancos/preregistro-v4.json", "rag_sin/x.py"]),
+        )
+        monkeypatch.setattr(evaluator, "create_provider", lambda *a, **k: pytest.fail("no debe llamar al proveedor"))
+        with pytest.raises(ErrorPreregistro, match="archivos ajenos"):
+            evaluator.ejecutar_holdout_v4(
+                index=index, database=db, physical=physical, banco_path=bank_path,
+                preregistro_path=pre_path, output=tmp_path / "holdout-ajeno.json", rates=RATES,
+                config=config, budget=Budget(config.budget), commit_actual=commit_corrida,
+                limpio=True, workers=1, alias=index.alias,
+            )
+        assert not (tmp_path / "holdout-ajeno.json").exists()
 
 
 def test_holdout_error_de_proveedor_se_registra_y_marca_degradada_sin_reintentar(tmp_path, monkeypatch):
