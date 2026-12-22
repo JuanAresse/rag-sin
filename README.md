@@ -184,13 +184,15 @@ Model access lives behind `rag_sin.providers` with two domain operations (genera
 
 `rag-sin-mcp` exposes the shared read-only query service over MCP (stdio by default; optional internal streamable HTTP) with three tools: `buscar_normativa`, `obtener_pasaje` and `responder_con_citas`. Search and passage lookup work without a provider key; `SIN_PROVIDER=fake` serves deterministic demo and tests.
 
+With the `mcp-v0.1.0` release published (owner-run tag workflow):
+
 ```sh
-uvx rag-sin-mcp --help                                  # PyPI package rag-sin-mcp (published by tag mcp-v*)
+uvx rag-sin-mcp --help
 pip install rag-sin-mcp
 docker run -i --rm ghcr.io/juanaresse/rag-sin-mcp:0.1.0 --help
 ```
 
-The standalone PyPI package [`rag-sin-mcp`](packages/rag-sin-mcp/README.md) depends on `rag-sin==0.1.0` and `mcp>=2.3,<3` and provides the `rag-sin-mcp` console script. The GHCR image `ghcr.io/juanaresse/rag-sin-mcp` is built from `deploy/mcp.Dockerfile` (non-root, stdio, label `io.modelcontextprotocol.server.name`). Both packages and the image are published by the `mcp-v*` tag workflows (`publish-mcp-pypi.yaml`, `release-mcp-image.yaml`). From a checkout without PyPI:
+The PyPI package [`rag-sin-mcp`](packages/rag-sin-mcp/README.md) is a metapackage that depends on `rag-sin==0.1.0` and `mcp>=2.3,<3`; installing it provides the `rag-sin-mcp` console script from `rag-sin`. The GHCR image `ghcr.io/juanaresse/rag-sin-mcp` is built from `deploy/mcp.Dockerfile` (non-root, stdio, label `io.modelcontextprotocol.server.name`). Both packages and the image are published by the `mcp-v*` tag workflows (`publish-mcp-pypi.yaml`, `release-mcp-image.yaml`), which check that the tag matches the package version. From a checkout without PyPI:
 
 ```sh
 pip install -c deploy/constraints.txt '.[mcp]'
@@ -199,7 +201,7 @@ uvx --from "rag-sin[mcp] @ git+https://github.com/JuanAresse/rag-sin" rag-sin-mc
 docker build -f deploy/mcp.Dockerfile -t rag-sin-mcp:local .
 ```
 
-The literal `uvx --from git+https://github.com/JuanAresse/rag-sin rag-sin-mcp` (without the extra) still fails to import `mcp` because the root project declares it only in `[mcp]`; the published `rag-sin-mcp` distribution declares `mcp` as a base dependency so `uvx rag-sin-mcp` works without extras.
+`mcp` is a base dependency of `rag-sin` (so `pip install rag-sin` never leaves a broken `rag-sin-mcp` script) and of the `rag-sin-mcp` metapackage; the `[mcp]` extra remains as a compatibility alias for existing install commands.
 
 See the [MCP server guide](docs/mcp.md) for tools, client configuration, environment variables, examples and limits, [ADR 0009](docs/adr/0009-servidor-mcp-rag-sin.md) and [ADR 0011](docs/adr/0011-publicacion-paquetes-pypi-ghcr.md) for the packaging and publication decision.
 

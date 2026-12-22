@@ -88,6 +88,12 @@
           "isSecret": false
         },
         {
+          "name": "SIN_QDRANT_PATH",
+          "description": "Local Qdrant storage path inside the container when no Qdrant URL is used.",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
           "name": "SIN_QDRANT_API_KEY",
           "description": "Optional API key for a remote Qdrant instance.",
           "isRequired": false,
@@ -122,6 +128,12 @@
           "description": "DeepSeek API key when SIN_PROVIDER is deepseek.",
           "isRequired": false,
           "isSecret": true
+        },
+        {
+          "name": "SIN_GENERATION_MODEL",
+          "description": "Generation model for responder_con_citas (default deepseek-v4.1-flash on OpenCode Go or fake).",
+          "isRequired": false,
+          "isSecret": false
         }
       ]
     }

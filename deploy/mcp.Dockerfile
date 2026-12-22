@@ -6,7 +6,7 @@ WORKDIR /app
 RUN groupadd --gid 10001 app \
     && useradd --uid 10001 --gid app --create-home --home-dir /home/app --shell /usr/sbin/nologin app
 
-COPY --chown=app:app pyproject.toml ./
+COPY --chown=app:app pyproject.toml README.md LICENSE ./
 COPY --chown=app:app rag_sin ./rag_sin
 COPY --chown=app:app deploy/constraints.txt ./constraints.txt
 RUN pip install --no-cache-dir -c constraints.txt '.[mcp]'

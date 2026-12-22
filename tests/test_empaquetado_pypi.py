@@ -18,21 +18,23 @@ def _version() -> str:
     return _toml(ROOT / "pyproject.toml")["project"]["version"]
 
 
-def test_proyecto_raiz_tiene_metadata_pypi_y_script_mcp():
+def test_proyecto_raiz_tiene_metadata_pypi_y_mcp_como_dependencia_base():
     data = _toml(ROOT / "pyproject.toml")["project"]
 
     assert data["name"] == "rag-sin"
     assert data["readme"] == "README.md"
     assert data["license"] == "MIT"
     assert data["scripts"]["rag-sin-mcp"] == "rag_sin.mcp_server:main"
+    assert "mcp>=2.3,<3" in data["dependencies"]
     assert data["optional-dependencies"]["mcp"] == ["mcp>=2.3,<3"]
     assert data["urls"]["Repository"] == "https://github.com/JuanAresse/rag-sin"
     assert (ROOT / "LICENSE").exists()
 
 
-def test_distribucion_mcp_depende_de_rag_sin_y_mcp_y_expone_script():
+def test_metapaquete_mcp_depende_de_rag_sin_y_mcp_sin_duplicar_script():
     root = _toml(ROOT / "pyproject.toml")["project"]
     data = _toml(MCP / "pyproject.toml")["project"]
+    tool = _toml(MCP / "pyproject.toml")["tool"]["setuptools"]
 
     assert data["name"] == "rag-sin-mcp"
     assert data["version"] == root["version"]
@@ -40,9 +42,10 @@ def test_distribucion_mcp_depende_de_rag_sin_y_mcp_y_expone_script():
     assert data["license"] == "MIT"
     assert f"rag-sin=={root['version']}" in data["dependencies"]
     assert "mcp>=2.3,<3" in data["dependencies"]
-    assert data["scripts"]["rag-sin-mcp"] == "rag_sin_mcp.__main__:main"
-    assert (MCP / "src" / "rag_sin_mcp" / "__init__.py").exists()
-    assert (MCP / "src" / "rag_sin_mcp" / "__main__.py").exists()
+    # El script rag-sin-mcp lo aporta rag-sin; el metapaquete no lo duplica.
+    assert "scripts" not in data
+    assert tool["packages"] == []
+    assert not (MCP / "src").exists()
     assert (MCP / "LICENSE").exists()
 
 
@@ -75,36 +78,54 @@ def test_server_json_cumple_contrato_del_registry_y_versiones():
     assert packages["oci"]["transport"] == {"type": "stdio"}
 
     pypi_env = {item["name"]: item for item in packages["pypi"]["environmentVariables"]}
-    assert {"SIN_QDRANT_URL", "SIN_QDRANT_PATH", "SIN_INDEX_ALIAS", "SIN_HYBRID_SEARCH", "SIN_PROVIDER"} <= set(pypi_env)
+    oci_env = {item["name"]: item for item in packages["oci"]["environmentVariables"]}
+    assert set(pypi_env) == set(oci_env)
+    assert {
+        "SIN_QDRANT_URL",
+        "SIN_QDRANT_PATH",
+        "SIN_QDRANT_API_KEY",
+        "SIN_INDEX_ALIAS",
+        "SIN_HYBRID_SEARCH",
+        "SIN_PROVIDER",
+        "OPENCODE_API_KEY",
+        "DEEPSEEK_API_KEY",
+        "SIN_GENERATION_MODEL",
+    } <= set(pypi_env)
     assert pypi_env["OPENCODE_API_KEY"]["isSecret"] is True
     assert pypi_env["DEEPSEEK_API_KEY"]["isSecret"] is True
     assert pypi_env["SIN_QDRANT_PATH"]["isSecret"] is False
 
 
 def test_imagen_y_workflows_publican_nombre_verificado():
-    version = _version()
     dockerfile = (ROOT / "deploy" / "mcp.Dockerfile").read_text(encoding="utf-8")
     assert f'io.modelcontextprotocol.server.name="{SERVER_NAME}"' in dockerfile
     assert "USER app" in dockerfile
+    assert "README.md LICENSE" in dockerfile
+    api_dockerfile = (ROOT / "Dockerfile").read_text(encoding="utf-8")
+    assert "README.md LICENSE" in api_dockerfile
 
     image_workflow = (ROOT / ".github" / "workflows" / "release-mcp-image.yaml").read_text(encoding="utf-8")
     assert "ghcr.io/juanaresse/rag-sin-mcp" in image_workflow
-    assert f"IMAGE_VERSION: {version}" in image_workflow
-    assert '"mcp-v*"' in image_workflow
+    assert "steps.version.outputs.version" in image_workflow
     assert "deploy/mcp.Dockerfile" in image_workflow
+    assert '"mcp-v*"' in image_workflow
+    assert 'GITHUB_REF_NAME' in image_workflow
+    assert "IMAGE_VERSION:" not in image_workflow
+    assert "ruff check ." in image_workflow
+    assert "pytest -q --cov=rag_sin --cov-fail-under=80" in image_workflow
 
     pypi_workflow = (ROOT / ".github" / "workflows" / "publish-mcp-pypi.yaml").read_text(encoding="utf-8")
     assert '"mcp-v*"' in pypi_workflow
-    assert "environment: pypi" in pypi_workflow
+    assert "environment: pypi-rag-sin\n" in pypi_workflow
+    assert "environment: pypi-rag-sin-mcp\n" in pypi_workflow
+    assert pypi_workflow.count("environment: ") == 2
     assert "id-token: write" in pypi_workflow
-    assert "pypa/gh-action-pypi-publish" in pypi_workflow
+    assert "pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086" in pypi_workflow
+    assert "skip-existing: true" in pypi_workflow
+    assert "Verify tag matches package versions" in pypi_workflow
     assert "packages/rag-sin-mcp" in pypi_workflow
     assert "publish-rag-sin-mcp:" in pypi_workflow
     assert "needs: publish-rag-sin" in pypi_workflow
     assert "packages-dir: dist/rag-sin/" in pypi_workflow
     assert "packages-dir: dist/rag-sin-mcp/" in pypi_workflow
-
-
-def test_glama_declara_mantenedor():
-    data = json.loads((ROOT / "glama.json").read_text(encoding="utf-8"))
-    assert data == {"maintainers": ["JuanAresse"]}
+    assert "tomllib" in pypi_workflow

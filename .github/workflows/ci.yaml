@@ -38,6 +38,14 @@ jobs:
         run: docker run --rm rag-sin-mcp:ci --help
       - name: Verify MCP image label
         run: docker image inspect --format '{{ index .Config.Labels "io.modelcontextprotocol.server.name" }}' rag-sin-mcp:ci | grep -qx 'io.github.JuanAresse/rag-sin-mcp'
+      - name: Build and smoke-test PyPI distributions
+        run: |
+          python -m pip install "build==1.6.1"
+          python -m build --outdir dist/rag-sin .
+          python -m build --outdir dist/rag-sin-mcp packages/rag-sin-mcp
+          python -m venv /tmp/venv-pkg
+          /tmp/venv-pkg/bin/pip install --disable-pip-version-check --find-links dist/rag-sin --find-links dist/rag-sin-mcp rag-sin-mcp==0.1.0
+          /tmp/venv-pkg/bin/rag-sin-mcp --help
       - name: Verify local-only port bindings
         run: |
           docker compose config --format json | python -c "import json,sys; s=json.load(sys.stdin)['services']; ports=s['web']['ports']; assert len(ports) == 1 and ports[0]['host_ip'] == '127.0.0.1'; assert not any(service.get('ports') for name,service in s.items() if name != 'web')"

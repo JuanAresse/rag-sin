@@ -184,13 +184,15 @@ El acceso a modelos se concentra en `rag_sin.providers` con dos operaciones de d
 
 `rag-sin-mcp` expone el servicio de consulta compartido de solo lectura mediante MCP (stdio por defecto; HTTP interno opcional con streamable HTTP) con tres herramientas: `buscar_normativa`, `obtener_pasaje` y `responder_con_citas`. La búsqueda y la obtención de pasajes funcionan sin clave de proveedor; `SIN_PROVIDER=fake` sirve para demo y tests de forma determinista.
 
+Con el release `mcp-v0.1.0` publicado (workflow del tag, ejecutado por el owner):
+
 ```sh
-uvx rag-sin-mcp --help                                  # paquete PyPI rag-sin-mcp (publicado por el tag mcp-v*)
+uvx rag-sin-mcp --help
 pip install rag-sin-mcp
 docker run -i --rm ghcr.io/juanaresse/rag-sin-mcp:0.1.0 --help
 ```
 
-El paquete PyPI independiente [`rag-sin-mcp`](packages/rag-sin-mcp/README.md) depende de `rag-sin==0.1.0` y `mcp>=2.3,<3` y provee el script de consola `rag-sin-mcp`. La imagen GHCR `ghcr.io/juanaresse/rag-sin-mcp` se construye desde `deploy/mcp.Dockerfile` (no root, stdio, label `io.modelcontextprotocol.server.name`). Ambos paquetes y la imagen se publican con los workflows del tag `mcp-v*` (`publish-mcp-pypi.yaml`, `release-mcp-image.yaml`). Desde un checkout sin PyPI:
+El paquete PyPI [`rag-sin-mcp`](packages/rag-sin-mcp/README.md) es un metapaquete que depende de `rag-sin==0.1.0` y `mcp>=2.3,<3`; al instalarlo se obtiene el script de consola `rag-sin-mcp` que aporta `rag-sin`. La imagen GHCR `ghcr.io/juanaresse/rag-sin-mcp` se construye desde `deploy/mcp.Dockerfile` (no root, stdio, label `io.modelcontextprotocol.server.name`). Ambos paquetes y la imagen se publican con los workflows del tag `mcp-v*` (`publish-mcp-pypi.yaml`, `release-mcp-image.yaml`), que verifican que el tag coincida con la versión de los paquetes. Desde un checkout sin PyPI:
 
 ```sh
 pip install -c deploy/constraints.txt '.[mcp]'
@@ -199,7 +201,7 @@ uvx --from "rag-sin[mcp] @ git+https://github.com/JuanAresse/rag-sin" rag-sin-mc
 docker build -f deploy/mcp.Dockerfile -t rag-sin-mcp:local .
 ```
 
-El literal `uvx --from git+https://github.com/JuanAresse/rag-sin rag-sin-mcp` sin extra sigue fallando al importar `mcp` porque el proyecto raíz lo declara solo en `[mcp]`; la distribución publicada `rag-sin-mcp` declara `mcp` como dependencia base para que `uvx rag-sin-mcp` funcione sin extras.
+`mcp` es dependencia base de `rag-sin` (así `pip install rag-sin` no deja un script `rag-sin-mcp` roto) y del metapaquete `rag-sin-mcp`; el extra `[mcp]` se mantiene como alias de compatibilidad para los comandos de instalación existentes.
 
 Ver la [guía del servidor MCP](docs/mcp.md) para herramientas, configuración del cliente, variables de entorno, ejemplos y límites, el [ADR 0009](docs/adr/0009-servidor-mcp-rag-sin.md) y el [ADR 0011](docs/adr/0011-publicacion-paquetes-pypi-ghcr.md) para la decisión de empaquetado y publicación.
 

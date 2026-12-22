@@ -28,7 +28,7 @@ Las herramientas son de solo lectura (`readOnlyHint=true`). Con `SIN_PROVIDER=fa
 
 ## Instalación
 
-`rag-sin-mcp` depende de `rag-sin==0.1.0` (donde vive el servidor, `rag_sin.mcp_server`) y de `mcp>=2.3,<3`; este paquete aporta el entry point `rag-sin-mcp` y el README que se publica en PyPI.
+`rag-sin-mcp` es un metapaquete: depende de `rag-sin==0.1.0` (que aporta el servidor `rag_sin.mcp_server` y el script `rag-sin-mcp`) y de `mcp>=2.3,<3`; este paquete fija esas dependencias base para que `uvx rag-sin-mcp` funcione sin extras y aporta el README que se publica en PyPI.
 
 ### PyPI (`uvx` o `pip`)
 
@@ -51,6 +51,8 @@ docker run -i --rm \
 ```
 
 La imagen es no root (uid 10001), habla `stdio` por defecto y lleva el label `io.modelcontextprotocol.server.name=io.github.JuanAresse/rag-sin-mcp`. Para HTTP interno opcional: `-e SIN_MCP_TRANSPORT=streamable-http -e SIN_MCP_HOST=0.0.0.0 -p 127.0.0.1:8000:8000`. No tiene autenticación: no exponer el transporte HTTP a redes públicas.
+
+El `docker compose` del repo de rag-sin mantiene Qdrant en la red interna sin publicar el puerto 6333 al host. Para usar esta imagen contra ese índice, apuntar `SIN_QDRANT_URL` a un Qdrant accesible (remoto o un servicio en la misma red de Compose) o montar un almacenamiento local de Qdrant con `-v <ruta>:/data/qdrant -e SIN_QDRANT_PATH=/data/qdrant` (el proceso corre como uid 10001).
 
 ### Desde un checkout, sin PyPI
 

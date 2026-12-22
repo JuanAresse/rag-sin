@@ -230,9 +230,9 @@ Los flags `--transport`, `--host` y `--port` sobrescriben las variables correspo
 
 La publicación se hace desde este repo con dos distribuciones PyPI y una imagen GHCR propia ([ADR 0011](adr/0011-publicacion-paquetes-pypi-ghcr.md)):
 
-- `rag-sin` (proyecto raíz): librería, API y servidor MCP; única fuente de verdad de `rag_sin`.
-- `rag-sin-mcp` (`packages/rag-sin-mcp/`): envoltorio con el script `rag-sin-mcp`, `README.md` con `mcp-name: io.github.JuanAresse/rag-sin-mcp` y dependencias base `rag-sin==0.1.0` y `mcp>=2.3,<3`, para que `uvx rag-sin-mcp` funcione sin extras.
-- El tag `mcp-v*` (p. ej. `mcp-v0.1.0`) dispara `.github/workflows/publish-mcp-pypi.yaml` (Trusted Publishing OIDC en el environment `pypi`, publica `rag-sin` y luego `rag-sin-mcp`) y `.github/workflows/release-mcp-image.yaml` (imagen `ghcr.io/juanaresse/rag-sin-mcp`, tags `0.1.0`, `<sha>` y `latest`).
+- `rag-sin` (proyecto raíz): librería, API y servidor MCP; única fuente de verdad de `rag_sin`. `mcp>=2.3,<3` es dependencia base (el extra `[mcp]` queda como alias de compatibilidad) y el script `rag-sin-mcp` se declara acá.
+- `rag-sin-mcp` (`packages/rag-sin-mcp/`): metapaquete que depende de `rag-sin==0.1.0` y `mcp>=2.3,<3` (el script `rag-sin-mcp` y el servidor vienen de `rag-sin`), con `README.md` que lleva `mcp-name: io.github.JuanAresse/rag-sin-mcp` y `server.json`, para que `uvx rag-sin-mcp` funcione sin extras.
+- El tag `mcp-v*` (p. ej. `mcp-v0.1.0`) dispara `.github/workflows/publish-mcp-pypi.yaml` (Trusted Publishing OIDC con environments separados `pypi-rag-sin` y `pypi-rag-sin-mcp`, publica `rag-sin` y luego `rag-sin-mcp`; valida que el tag coincida con la versión y usa `skip-existing` para reintentos) y `.github/workflows/release-mcp-image.yaml` (tests + imagen `ghcr.io/juanaresse/rag-sin-mcp`, tags `<version>`, `<sha>` y `latest`, con la versión derivada de `pyproject.toml`).
 
 Con el release publicado:
 
@@ -248,7 +248,7 @@ Desde un checkout limpio, sin PyPI, sigue funcionando el comando con extra (veri
 uvx --from "rag-sin[mcp] @ git+https://github.com/JuanAresse/rag-sin" rag-sin-mcp
 ```
 
-El literal `uvx --from git+https://github.com/JuanAresse/rag-sin rag-sin-mcp` sin extra sigue fallando al importar `mcp` porque el proyecto raíz declara `mcp` solo en `[mcp]`; el paquete `rag-sin-mcp` sí lo declara como dependencia base. `deploy/constraints.txt` fija `mcp==2.4.0` para desarrollo, CI e imágenes.
+`mcp` es dependencia base tanto de `rag-sin` como del metapaquete `rag-sin-mcp`; el extra `[mcp]` se mantiene como alias de compatibilidad para los comandos de instalación existentes. `deploy/constraints.txt` fija `mcp==2.4.0` para desarrollo, CI e imágenes.
 
 ## Docker
 
