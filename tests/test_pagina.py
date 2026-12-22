@@ -132,6 +132,7 @@ def _reporte_limpio(n=6, aciertos=5):
 
 def _calibracion():
     return {
+        "evaluador": "agente externo (modelo OpenAI)",
         "resumen": {
             "n": 40,
             "n_pares": 38,
@@ -301,7 +302,7 @@ def test_calibracion_y_mcp_disponibles_muestran_sus_metricas(tmp_path):
         calibracion=_calibracion(),
         mcp=_mcp(),
     )
-    assert "Calibración ciega (evaluador externo)" in html
+    assert "Calibración ciega con agente externo (no humana)" in html
     assert "aca" not in html  # sanity del texto escapado
     assert ">40<" in html and "38" in html
     assert "84,2 % (32/38)" in html
@@ -317,6 +318,15 @@ def test_calibracion_y_mcp_disponibles_muestran_sus_metricas(tmp_path):
     assert "Latencia p50 (ms)" in html and "123,4" in html
     assert "Costo (USD)" in html and "0,050" in html
     assert "Pendiente de evaluación MCP" not in html
+
+
+def test_calibracion_humana_no_se_presenta_como_agente_externo(tmp_path):
+    calibracion = _calibracion()
+    calibracion["evaluador"] = "persona"
+    _, html = _generar(tmp_path, calibracion=calibracion)
+    assert "Calibración ciega (persona)" in html
+    assert "Blind calibration (#23; evaluator: persona): raw agreement 84.2%" in html
+    assert "Calibración ciega con agente externo" not in html
 
 
 def test_calibracion_con_kappa_indefinido_lo_explica(tmp_path):
@@ -441,7 +451,7 @@ def test_resumen_ingles_usa_los_mismos_numeros(tmp_path):
     resumen = html.split('id="english-summary"', 1)[1]
     assert "31/37 correct" in resumen
     assert "83.8%" in resumen
-    assert "Blind calibration with an external agent (not human, #23): raw agreement 84.2%" in resumen
+    assert "Blind calibration with an external agent (not human, #23; evaluator: agente externo (modelo OpenAI)): raw agreement 84.2%" in resumen
     assert "Cohen&#x27;s κ = 0.710" in resumen or "Cohen's κ = 0.710" in resumen
     assert "N = 40" in resumen
 

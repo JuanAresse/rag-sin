@@ -362,6 +362,16 @@ def _normalizar_proporcion_simple(valor: Any) -> dict[str, Any] | None:
         return None
 
 
+def _evaluador_calibracion(calibracion: Mapping[str, Any]) -> str:
+    valor = calibracion.get("evaluador")
+    return valor.strip() if isinstance(valor, str) and valor.strip() else "no especificado"
+
+
+def _evaluador_externo(evaluador: str) -> bool:
+    texto = evaluador.lower()
+    return "agente" in texto or "externo" in texto
+
+
 def _normalizar_calibracion(datos: Any, archivo: str) -> dict[str, Any]:
     if not isinstance(datos, Mapping):
         raise ValueError(f"{archivo}: el análisis de calibración debe ser un objeto JSON")
@@ -402,6 +412,7 @@ def _normalizar_calibracion(datos: Any, archivo: str) -> dict[str, Any]:
     return {
         "estado": "disponible",
         "archivo": archivo,
+        "evaluador": _texto_opcional(datos.get("evaluador")),
         "n": _entero_opcional(resumen.get("n")),
         "n_pares": _entero_opcional(resumen.get("n_pares")),
         "sin_juicio_juez": _entero_opcional(resumen.get("sin_juicio_juez")),
@@ -734,10 +745,12 @@ def _construir_limites(
             "rendimiento real de modelos."
         )
     if calibracion.get("estado") == "disponible":
+        evaluador = _evaluador_calibracion(calibracion)
+        nota = " (no una persona)" if _evaluador_externo(evaluador) else ""
         limites.append(
-            "La calibración proviene de un evaluador ciego (en la corrida publicada, un agente "
-            "externo con modelo OpenAI; no una persona): la muestra es estratificada y no aleatoria "
-            "simple, y un solo evaluador no permite estimar variabilidad inter-evaluador."
+            f"La calibración proviene de un evaluador ciego registrado como «{evaluador}»{nota}: la muestra "
+            "es estratificada y no aleatoria simple, y un solo evaluador no permite estimar variabilidad "
+            "inter-evaluador."
         )
     else:
         limites.append(
@@ -1245,7 +1258,15 @@ def _render_reporte(reporte: Mapping[str, Any]) -> str:
 
 
 def _render_calibracion(calibracion: Mapping[str, Any]) -> str:
-    partes = ['<section id="calibracion-humana" class="reporte">', "<h2>Calibración ciega (evaluador externo)"]
+    if calibracion.get("estado") == "pendiente":
+        titulo = "Calibración ciega (evaluador externo)"
+    else:
+        evaluador = _evaluador_calibracion(calibracion)
+        if _evaluador_externo(evaluador):
+            titulo = "Calibración ciega con agente externo (no humana)"
+        else:
+            titulo = f"Calibración ciega ({evaluador})"
+    partes = ['<section id="calibracion-humana" class="reporte">', f"<h2>{_esc(titulo)}"]
     if calibracion.get("estado") == "pendiente":
         partes.append('<span class="badge badge-pendiente">pendiente</span></h2>')
         partes.append(
@@ -1500,10 +1521,15 @@ def _render_english_summary(datos: Mapping[str, Any]) -> str:
     if calibracion.get("estado") == "disponible":
         kappa = _numero_opcional(calibracion.get("kappa"))
         kappa_texto = "undefined" if calibracion.get("kappa_indefinido") or kappa is None else f"{kappa:.3f}"
+        evaluador = _evaluador_calibracion(calibracion)
+        if _evaluador_externo(evaluador):
+            etiqueta = f"Blind calibration with an external agent (not human, #23; evaluator: {evaluador})"
+        else:
+            etiqueta = f"Blind calibration (#23; evaluator: {evaluador})"
         items.append(
-            f"Blind calibration with an external agent (not human, #23): raw agreement "
-            f"{_en_pct(calibracion.get('acuerdo_crudo'))}, Cohen's κ = {kappa_texto}, "
-            f"N = {calibracion.get('n', '—')} ({calibracion.get('n_pares', '—')} paired judgments)."
+            f"{etiqueta}: raw agreement {_en_pct(calibracion.get('acuerdo_crudo'))}, "
+            f"Cohen's κ = {kappa_texto}, N = {calibracion.get('n', '—')} "
+            f"({calibracion.get('n_pares', '—')} paired judgments)."
         )
     else:
         items.append("Blind calibration with an external evaluator: pending (#23).")

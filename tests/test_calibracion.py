@@ -1367,7 +1367,7 @@ def test_cli_generar_y_analizar_smoke(tmp_path):
     analisis_proc = _ejecutar_cli(
         "analizar", "--paquete", str(paquete), "--reporte", str(reporte_path),
         "--planilla", str(planilla), "--salida-json", str(salida_json),
-        "--salida-md", str(salida_md),
+        "--salida-md", str(salida_md), "--evaluador", "persona",
     )
     assert analisis_proc.returncode == 0, analisis_proc.stderr
     analisis = json.loads(salida_json.read_text(encoding="utf-8"))
@@ -1398,6 +1398,7 @@ def test_cli_generar_y_analizar_smoke(tmp_path):
         "--planilla", str(planilla), "--adjudicacion", str(ruta_adj),
         "--salida-json", str(salida_json_2), "--salida-md", str(salida_md_2),
         "--salida-adjudicacion", str(tmp_path / "analisis" / "adjudicacion-regenerada.csv"),
+        "--evaluador", "persona",
     )
     assert adjudicada_proc.returncode == 0, adjudicada_proc.stderr
     analisis_2 = json.loads(salida_json_2.read_text(encoding="utf-8"))
@@ -1429,6 +1430,7 @@ def test_cli_analizar_falla_si_el_reporte_no_coincide_con_el_paquete(tmp_path):
         "analizar", "--paquete", str(paquete), "--reporte", str(otro_path),
         "--planilla", str(planilla),
         "--salida-json", str(tmp_path / "a.json"), "--salida-md", str(tmp_path / "a.md"),
+        "--evaluador", "persona",
     )
     assert resultado.returncode != 0
     assert "no coincide" in resultado.stderr.lower() or "no coincide" in resultado.stdout.lower()
@@ -1483,6 +1485,10 @@ def test_paquete_real_esta_completo_es_ciego_y_analizable(tmp_path):
     assert analisis["resumen"]["kappa"] == pytest.approx(0.11026615969581723)
     assert analisis["adjudicacion"]["adjudicados"] == 6
     assert analisis["adjudicacion"]["pendientes"] == []
+    publicado = json.loads((ROOT / "docs" / "datos" / "calibracion-humana-v4-sin.json").read_text(encoding="utf-8"))
+    assert publicado["evaluador"] == "agente externo (modelo OpenAI)"
+    assert publicado["resumen"]["acuerdo_crudo"] == pytest.approx(33 / 39)
+    assert publicado["resumen"]["kappa"] == pytest.approx(0.11026615969581723)
     # Una planilla sintética en una copia temporal del paquete también se analiza.
     copia = tmp_path / "paquete"
     copia.mkdir()

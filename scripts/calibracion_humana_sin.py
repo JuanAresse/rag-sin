@@ -73,6 +73,7 @@ def _comando_analizar(args: argparse.Namespace) -> None:
         manifiesto_path,
         reporte=reporte,
         adjudicacion_path=args.adjudicacion,
+        evaluador=args.evaluador,
     )
     salida_json = Path(args.salida_json)
     salida_md = Path(args.salida_md)
@@ -153,8 +154,8 @@ def _construir_parser() -> argparse.ArgumentParser:
     analizar.add_argument("--planilla", required=True, type=Path, help="Planilla CSV completada")
     analizar.add_argument("--adjudicacion", type=Path, default=None, help="CSV de adjudicación con veredicto_final")
     analizar.add_argument(
-        "--evaluador", default="persona",
-        help="Quién completó la planilla ciega (p. ej. 'persona' o 'agente externo (modelo OpenAI)')",
+        "--evaluador", required=True,
+        help="Quién completó la planilla ciega (obligatorio; p. ej. 'persona' o 'agente externo (modelo OpenAI)')",
     )
     analizar.add_argument("--salida-json", required=True, type=Path, help="Ruta del análisis JSON")
     analizar.add_argument("--salida-md", required=True, type=Path, help="Ruta del informe Markdown")

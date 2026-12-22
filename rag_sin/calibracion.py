@@ -1288,6 +1288,7 @@ def analizar_calibracion(
     reporte: Mapping[str, Any] | Path | str | None = None,
     adjudicacion_path: Path | str | None = None,
     etiquetas: Sequence[str] = ETIQUETAS_VEREDICTO,
+    evaluador: str | None = None,
 ) -> dict[str, Any]:
     """Cruza la planilla humana con el veredicto del juez y calcula el acuerdo.
 
@@ -1431,6 +1432,7 @@ def analizar_calibracion(
         }
 
     return {
+        "evaluador": evaluador,
         "resumen": resumen,
         "matriz": resumen["matriz"],
         "dimensiones": dimensiones,

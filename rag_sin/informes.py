@@ -969,19 +969,74 @@ def _kappa_texto(resumen: Mapping[str, Any]) -> str:
     return "indefinido" if kappa is None else _num(kappa, 3)
 
 
+def _evaluador_calibracion(calibracion: Mapping[str, Any] | None) -> str:
+    valor = calibracion.get("evaluador") if isinstance(calibracion, Mapping) else None
+    return valor.strip() if isinstance(valor, str) and valor.strip() else "no especificado"
+
+
+def _evaluador_externo(evaluador: str) -> bool:
+    texto = evaluador.lower()
+    return "agente" in texto or "externo" in texto
+
+
+def _pendientes_calibracion(calibracion: Mapping[str, Any] | None) -> int:
+    adjudicacion = calibracion.get("adjudicacion") if isinstance(calibracion, Mapping) else None
+    if not isinstance(adjudicacion, Mapping):
+        return 0
+    pendientes = adjudicacion.get("pendientes")
+    return len(pendientes) if isinstance(pendientes, list) else 0
+
+
+def _frase_calibracion_es(calibracion: Mapping[str, Any] | None) -> str:
+    resumen = _resumen_calibracion(calibracion)
+    if resumen is None:
+        return " La calibración #23 sigue pendiente."
+    evaluador = _evaluador_calibracion(calibracion)
+    quien = "un agente externo (no una persona)" if _evaluador_externo(evaluador) else f"el evaluador registrado ({evaluador})"
+    return (
+        f" La calibración #23 la hizo {quien}: acuerdo crudo "
+        f"{_pct(resumen.get('acuerdo_crudo'))} "
+        f"({resumen.get('acuerdo_crudo_coincidencias')}/{resumen.get('n_pares')}), "
+        f"κ de Cohen {_kappa_texto(resumen)}."
+    )
+
+
+def _bullet_calibracion(calibracion: Mapping[str, Any] | None) -> str:
+    resumen = _resumen_calibracion(calibracion)
+    if resumen is None:
+        return "- **#23:** calibración ciega con evaluador externo pendiente (acuerdo crudo, κ de Cohen, desacuerdos y adjudicación)."
+    desacuerdos = calibracion.get("desacuerdos") if isinstance(calibracion, Mapping) else None
+    n_desacuerdos = len(desacuerdos) if isinstance(desacuerdos, list) else 0
+    evaluador = _evaluador_calibracion(calibracion)
+    externo = _evaluador_externo(evaluador)
+    etiqueta = "#23 (cerrada con agente externo, no humana)" if externo else "#23 (calibración ciega)"
+    nota = " No es calibración humana ni valida al juez contra un estándar humano." if externo else ""
+    return (
+        f"- **{etiqueta}:** planilla ciega completada por **{evaluador}**; acuerdo juez–evaluador "
+        f"{_pct(resumen.get('acuerdo_crudo'))} crudo "
+        f"({resumen.get('acuerdo_crudo_coincidencias')}/{resumen.get('n_pares')}), "
+        f"κ de Cohen {_kappa_texto(resumen)} y {n_desacuerdos} desacuerdos "
+        f"({_pendientes_calibracion(calibracion)} pendientes).{nota}"
+    )
+
+
 def _fila_calibracion(calibracion: Mapping[str, Any] | None) -> str:
     resumen = _resumen_calibracion(calibracion)
     if resumen is None:
         return (
-            "| Calibración con agente externo (40 respuestas) | **pendiente (#23)** | 40 | "
+            "| Calibración ciega (40 respuestas) | **pendiente (#23)** | 40 | "
             "Acuerdo crudo y κ de Cohen: pendiente (#23) | — | "
             "[`calibracion-humana.md`](calibracion-humana.md) · paquete en `docs/calibracion-humana-v4/` |"
         )
     n = resumen.get("n")
     pares = resumen.get("n_pares")
     coincidencias = resumen.get("acuerdo_crudo_coincidencias")
+    evaluador = _evaluador_calibracion(calibracion)
+    externo = _evaluador_externo(evaluador)
+    etiqueta = "Calibración con agente externo" if externo else "Calibración ciega"
+    nota = "; no humana" if externo else ""
     return (
-        f"| Calibración con agente externo (40 respuestas, #23; no humana) | **completa** | {n} ({pares} pares) | "
+        f"| {etiqueta} ({n} respuestas, #23{nota}) | **completa** | {n} ({pares} pares) | "
         f"Acuerdo crudo {coincidencias}/{pares} = {_pct(resumen.get('acuerdo_crudo'))} "
         f"(IC 95 % {_itv_calibracion(resumen)}); κ de Cohen {_kappa_texto(resumen)} | — | "
         "[`calibracion-humana-v4-sin.md`](calibracion-humana-v4-sin.md) · "
@@ -1049,21 +1104,38 @@ def _seccion_calibracion(
             f"| Adjudicación | {adjudicacion.get('adjudicados')} decisiones finales; "
             f"{n_pendientes} pendientes{extra} |"
         )
+    evaluador = _evaluador_calibracion(calibracion)
+    externo = _evaluador_externo(evaluador)
+    if externo:
+        titulo = "## Calibración ciega con agente externo (acuerdo juez–agente, #23)"
+        alcance = (
+            f"> **No es calibración humana.** La planilla ciega de {n} respuestas la completó un "
+            f"**{evaluador}** que recibió solo el paquete ciego (muestra, rúbrica, instructivo y planilla) y no "
+            "accedió al repositorio ni a los veredictos automáticos. Los campos JSON conservan los nombres "
+            "`veredicto_humano` y `humano_correcta` por compatibilidad; aquí se leen como evaluador externo."
+        )
+        lectura_tipo = "acuerdo juez–evaluador externo, no calibración humana"
+        cierre_estandar = " y no demuestra que el juez coincida con un estándar humano"
+    else:
+        titulo = "## Calibración ciega (#23)"
+        alcance = (
+            f"> **Evaluador registrado:** {evaluador}. La planilla ciega de {n} respuestas la completó ese "
+            "evaluador; los campos JSON conservan los nombres `veredicto_humano` y `humano_correcta` por compatibilidad."
+        )
+        lectura_tipo = "acuerdo juez–evaluador"
+        cierre_estandar = ""
     return [
-        "## Calibración ciega con agente externo (acuerdo juez–agente, #23)",
-        "> **No es calibración humana.** Por decisión del owner (22/12/2026), la planilla ciega de 40 respuestas la "
-        "completó un **agente externo con modelo OpenAI** que recibió solo el paquete ciego (muestra, rúbrica, "
-        "instructivo y planilla) y no accedió al repositorio ni a los veredictos automáticos. Los campos JSON "
-        "conservan los nombres `veredicto_humano` y `humano_correcta` por compatibilidad; aquí se leen como evaluador externo.",
+        titulo,
+        alcance,
         f"El paquete HITL real está en [`docs/calibracion-humana-v4/`](calibracion-humana-v4/) "
         f"(manifiesto `n = {manifiesto.get('n', 40)}`, semilla `{manifiesto.get('semilla', 20261221)}`, "
         f"fecha UTC `{manifiesto.get('fecha_utc', '2026-12-22T01:46:14Z')}`). La planilla completada, la "
-        "adjudicación y el análisis están versionados; el resultado es acuerdo juez–agente externo, no validación "
-        "contra un estándar humano. Un κ de Cohen bajo indica que el acuerdo observado está cerca del esperado por azar.",
+        "adjudicación y el análisis están versionados; el resultado es acuerdo juez–evaluador y no es validación "
+        "concluyente.",
         "\n".join(filas),
-        "- **Lectura honesta:** el acuerdo crudo es alto, pero el κ de Cohen es bajo (0,110; acuerdo esperado por azar "
-        "82,7 %): el juez y el agente externo coinciden sobre todo en los casos fáciles y difieren en los límites; "
-        "esto no demuestra que el juez coincida con una persona.",
+        f"- **Lectura honesta:** acuerdo crudo {_pct(resumen.get('acuerdo_crudo'))} "
+        f"({coincidencias}/{pares}), κ de Cohen {_kappa_texto(resumen)} y acuerdo esperado por azar "
+        f"{_pct(resumen.get('esperado_por_azar'))}. Es {lectura_tipo}{cierre_estandar}.",
     ]
 
 
@@ -1080,15 +1152,25 @@ def _parrafo_calibracion_en(
         )
     desacuerdos = calibracion.get("desacuerdos") if isinstance(calibracion, Mapping) else None
     n_desacuerdos = len(desacuerdos) if isinstance(desacuerdos, list) else 0
+    adjudicacion = calibracion.get("adjudicacion") if isinstance(calibracion, Mapping) else None
+    if isinstance(adjudicacion, Mapping):
+        adjudicacion_texto = (
+            f"{n_desacuerdos} disagreements; {adjudicacion.get('adjudicados', 0)} adjudicated, "
+            f"{_pendientes_calibracion(calibracion)} pending"
+        )
+    else:
+        adjudicacion_texto = f"{n_desacuerdos} disagreements; no adjudication recorded"
+    evaluador = _evaluador_calibracion(calibracion)
+    externo = _evaluador_externo(evaluador)
+    etiqueta = "Calibration with an external agent (#23; not human calibration)." if externo else "Blind calibration (#23)."
+    nota = " This is judge–external-agent agreement, not human calibration." if externo else ""
     return (
-        "**Calibration with an external agent (#23; not human calibration).** By owner decision, an external "
-        "OpenAI-model agent (not a person) filled the blind 40-answer sheet without repository or judge access. "
+        f"**{etiqueta}** The blind sheet was completed by **{evaluador}**. "
         f"Across {resumen.get('n_pares')} pairs with a judge verdict: raw agreement "
         f"{resumen.get('acuerdo_crudo_coincidencias')}/{resumen.get('n_pares')} = "
         f"{_pct(resumen.get('acuerdo_crudo'))} "
         f"(95 % Wilson CI {_itv_calibracion(resumen)}), Cohen's κ = {_kappa_texto(resumen)}; "
-        f"{n_desacuerdos} disagreements adjudicated, 0 pending. This is judge–external-agent "
-        "agreement, not human calibration; the low κ indicates agreement close to chance."
+        f"expected agreement by chance {_pct(resumen.get('esperado_por_azar'))}; {adjudicacion_texto}.{nota}"
     )
 
 
@@ -1155,9 +1237,8 @@ def generar_informe_holdout(
         f"**Lectura en una frase:** con un holdout ciego pre-registrado, un juez de otra familia y errores contados en N, la métrica primaria quedó en "
         f"{_fraccion(primaria)} ({_pct(primaria.get('proporcion'))}) y la corrida terminó degradada por {resumen.get('errores')} fallos finales del juez; "
         f"la confirmación sobre el banco expuesto dio {_fraccion(r_conf['primaria'])} ({_pct(r_conf['primaria'].get('proporcion'))}), también degradada por "
-        f"{r_conf.get('errores')} fallos finales del juez; ninguna corrida cumplió el criterio de 0 errores. La calibración #23 la hizo un agente externo "
-        f"(no una persona): acuerdo crudo {_pct((_resumen_calibracion(calibracion) or {}).get('acuerdo_crudo'))}, "
-        f"κ de Cohen {_kappa_texto(_resumen_calibracion(calibracion) or {})}.",
+        f"{r_conf.get('errores')} fallos finales del juez; ninguna corrida cumplió el criterio de 0 errores."
+        + _frase_calibracion_es(calibracion),
         "## Holdout ciego v4 (corrida única)",
         f"> **Estado de esta corrida: degradada.** Motivos: {'; '.join(holdout.get('motivos_degradada') or [])}. La corrida se informa tal como ocurrió, "
         "sin repetirla ni editar juicios; los errores cuentan en N y no como aciertos.",
@@ -1348,7 +1429,7 @@ def generar_informe_holdout(
     partes.extend(_seccion_calibracion(calibracion, manifiesto))
     partes.extend([
         "## Próximos pasos",
-        "- **#23 (cerrada con agente externo, no humana):** planilla ciega completada por un agente externo con modelo OpenAI; acuerdo juez–agente 84,6 % crudo (33/39), κ de Cohen 0,110 y 6 desacuerdos adjudicados (0 pendientes). No es calibración humana ni valida al juez contra un estándar humano.",
+        _bullet_calibracion(calibracion),
         "- **Video de 2 minutos:** el guion actualizado está en [`demostracion-v4-sin.md`](demostracion-v4-sin.md); la grabación y edición son paso humano del owner (el video existente `docs/demo-sin.webm` sigue siendo la demo de producto v3).",
         "- **Release v4.0.0:** notas preparadas en [`release-notes-v4.0.0.md`](release-notes-v4.0.0.md); el tag y la release de GitHub quedan para aprobación del owner (no se crearon).",
         "- **Publicación:** `rag-sin` y `rag-sin-mcp` 0.1.0 están publicados en PyPI, la imagen `rag-sin-mcp` en GHCR, el servidor en el MCP Registry oficial y la ficha en Glama; los listados en Cline Marketplace y awesome-mcp-servers están en revisión. La página estática (`site/`) y la demo read-only (`compose.public.yaml`) siguen deploy-ready sin activar; el write-up ([ES](writeups/lo-que-aprendi-rompiendo-mi-eval.md) / [resumen EN](writeups/lo-que-aprendi-rompiendo-mi-eval-en.md)) queda sin publicar.",

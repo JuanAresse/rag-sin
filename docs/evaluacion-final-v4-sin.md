@@ -13,7 +13,7 @@
 
 | Calibración con agente externo (40 respuestas, #23; no humana) | **completa** | 40 (39 pares) | Acuerdo crudo 33/39 = 84,6 % (IC 95 % 70,3 %–92,8 %); κ de Cohen 0,110 | — | [`calibracion-humana-v4-sin.md`](calibracion-humana-v4-sin.md) · [`JSON`](datos/calibracion-humana-v4-sin.json) |
 
-**Lectura en una frase:** con un holdout ciego pre-registrado, un juez de otra familia y errores contados en N, la métrica primaria quedó en 53/60 (88,3 %) y la corrida terminó degradada por 2 fallos finales del juez; la confirmación sobre el banco expuesto dio 132/140 (94,3 %), también degradada por 2 fallos finales del juez; ninguna corrida cumplió el criterio de 0 errores. La calibración #23 la hizo un agente externo (no una persona): acuerdo crudo 84,6 %, κ de Cohen 0,110.
+**Lectura en una frase:** con un holdout ciego pre-registrado, un juez de otra familia y errores contados en N, la métrica primaria quedó en 53/60 (88,3 %) y la corrida terminó degradada por 2 fallos finales del juez; la confirmación sobre el banco expuesto dio 132/140 (94,3 %), también degradada por 2 fallos finales del juez; ninguna corrida cumplió el criterio de 0 errores. La calibración #23 la hizo un agente externo (no una persona): acuerdo crudo 84,6 % (33/39), κ de Cohen 0,110.
 
 ## Holdout ciego v4 (corrida única)
 
@@ -270,9 +270,9 @@ El banco `mcp-v1` contiene 26 tareas congeladas (6 búsquedas filtradas, 5 obten
 
 ## Calibración ciega con agente externo (acuerdo juez–agente, #23)
 
-> **No es calibración humana.** Por decisión del owner (22/12/2026), la planilla ciega de 40 respuestas la completó un **agente externo con modelo OpenAI** que recibió solo el paquete ciego (muestra, rúbrica, instructivo y planilla) y no accedió al repositorio ni a los veredictos automáticos. Los campos JSON conservan los nombres `veredicto_humano` y `humano_correcta` por compatibilidad; aquí se leen como evaluador externo.
+> **No es calibración humana.** La planilla ciega de 40 respuestas la completó un **agente externo (modelo OpenAI)** que recibió solo el paquete ciego (muestra, rúbrica, instructivo y planilla) y no accedió al repositorio ni a los veredictos automáticos. Los campos JSON conservan los nombres `veredicto_humano` y `humano_correcta` por compatibilidad; aquí se leen como evaluador externo.
 
-El paquete HITL real está en [`docs/calibracion-humana-v4/`](calibracion-humana-v4/) (manifiesto `n = 40`, semilla `20261221`, fecha UTC `2026-12-22T01:46:14Z`). La planilla completada, la adjudicación y el análisis están versionados; el resultado es acuerdo juez–agente externo, no validación contra un estándar humano. Un κ de Cohen bajo indica que el acuerdo observado está cerca del esperado por azar.
+El paquete HITL real está en [`docs/calibracion-humana-v4/`](calibracion-humana-v4/) (manifiesto `n = 40`, semilla `20261221`, fecha UTC `2026-12-22T01:46:14Z`). La planilla completada, la adjudicación y el análisis están versionados; el resultado es acuerdo juez–evaluador y no es validación concluyente.
 
 | Métrica de calibración juez–evaluador externo | Valor |
 | --- | --- |
@@ -290,11 +290,11 @@ El paquete HITL real está en [`docs/calibracion-humana-v4/`](calibracion-humana
 | Desacuerdos | 6 |
 | Adjudicación | 6 decisiones finales; 0 pendientes; resumen adjudicado: acuerdo crudo 84,6 %, κ de Cohen 0,110 |
 
-- **Lectura honesta:** el acuerdo crudo es alto, pero el κ de Cohen es bajo (0,110; acuerdo esperado por azar 82,7 %): el juez y el agente externo coinciden sobre todo en los casos fáciles y difieren en los límites; esto no demuestra que el juez coincida con una persona.
+- **Lectura honesta:** acuerdo crudo 84,6 % (33/39), κ de Cohen 0,110 y acuerdo esperado por azar 82,7 %. Es acuerdo juez–evaluador externo, no calibración humana y no demuestra que el juez coincida con un estándar humano.
 
 ## Próximos pasos
 
-- **#23 (cerrada con agente externo, no humana):** planilla ciega completada por un agente externo con modelo OpenAI; acuerdo juez–agente 84,6 % crudo (33/39), κ de Cohen 0,110 y 6 desacuerdos adjudicados (0 pendientes). No es calibración humana ni valida al juez contra un estándar humano.
+- **#23 (cerrada con agente externo, no humana):** planilla ciega completada por **agente externo (modelo OpenAI)**; acuerdo juez–evaluador 84,6 % crudo (33/39), κ de Cohen 0,110 y 6 desacuerdos (0 pendientes). No es calibración humana ni valida al juez contra un estándar humano.
 
 - **Video de 2 minutos:** el guion actualizado está en [`demostracion-v4-sin.md`](demostracion-v4-sin.md); la grabación y edición son paso humano del owner (el video existente `docs/demo-sin.webm` sigue siendo la demo de producto v3).
 
@@ -415,6 +415,6 @@ Resultado por caso (sin preguntas ni respuestas; el detalle completo está en el
 
 **MCP tool-use evaluation (`rag-sin-mcp`, bank `mcp-v1`, N = 26, commit `dcd4880`).** `deepseek-v4.1-flash`: tool selection 23/26 (88,5 %), argument validity 24/26 (92,3 %), task success 22/26 (84,6 %, 95 % Wilson CI 66,5 %–93,8 %), error rate 2/26 (7,7 %), latency p50/p95 13.162,5 ms/40.793,5 ms, combined cost USD 0,053249. `claude-haiku-5-5`: tool selection 22/26 (84,6 %), argument validity 22/26 (84,6 %), task success 22/26 (84,6 %, 95 % Wilson CI 66,5 %–93,8 %), error rate 2/26 (7,7 %), latency p50/p95 9.314,4 ms/26.228,8 ms, combined cost USD 0,032873. Insufficiencies: 2/4 vs 0/4; error recovery: 1/3 vs 3/3; all other categories 100 % for both. The preliminary run (commit `7c791bd`) had a harness bug (tool messages included `name`; Anthropic translation returned HTTP 400 in 23/26 `claude-haiku-5-5` tasks, giving 3/26 success) and is kept as an annex in [`evaluacion-mcp-sin-preliminar.md`](evaluacion-mcp-sin-preliminar.md). See [`evaluacion-mcp-sin.md`](evaluacion-mcp-sin.md) for the full report.
 
-**Calibration with an external agent (#23; not human calibration).** By owner decision, an external OpenAI-model agent (not a person) filled the blind 40-answer sheet without repository or judge access. Across 39 pairs with a judge verdict: raw agreement 33/39 = 84,6 % (95 % Wilson CI 70,3 %–92,8 %), Cohen's κ = 0,110; 6 disagreements adjudicated, 0 pending. This is judge–external-agent agreement, not human calibration; the low κ indicates agreement close to chance.
+**Calibration with an external agent (#23; not human calibration).** The blind sheet was completed by **agente externo (modelo OpenAI)**. Across 39 pairs with a judge verdict: raw agreement 33/39 = 84,6 % (95 % Wilson CI 70,3 %–92,8 %), Cohen's κ = 0,110; expected agreement by chance 82,7 %; 6 disagreements; 6 adjudicated, 0 pending. This is judge–external-agent agreement, not human calibration.
 
 **Historical robustness annex (v3, not comparable 1:1).** Commit `c7e21c8`, `deepseek-flash` direct (same model generates and audits), 140 exposed dev/regression cases, 424 calls, 144 failed attempts, 142 calls without usage, p50/p95 5.634/11.934 s, cost USD 0,147073 as a lower bound, 80/80 regressions, 34/40 answerables v2, 20/20 insufficiencies, audit 137 correct / 2 partial / 1 incorrect. Kept separate from all v4 figures in [`evaluacion-final-v3-sin.md`](evaluacion-final-v3-sin.md).

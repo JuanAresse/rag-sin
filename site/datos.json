@@ -1021,6 +1021,7 @@
   "calibracion": {
     "estado": "disponible",
     "archivo": "docs/datos/calibracion-humana-v4-sin.json",
+    "evaluador": "agente externo (modelo OpenAI)",
     "n": 40,
     "n_pares": 39,
     "sin_juicio_juez": 1,
@@ -1433,6 +1434,6 @@
     "El costo se informa como «no disponible» o como cota inferior cuando faltan llamadas con costo; nunca se estima a ciegas.",
     "Los bancos v1, v2 y v3 son un benchmark abierto de dev/regresión; la corrida v3 usó auto-juicio del mismo modelo y condiciones degradadas, por lo que se muestra solo como referencia histórica.",
     "El juez puede reintentarse hasta 2 vez/veces por caso y solo ante salida inválida o desalineada; la respuesta evaluada nunca se regenera.",
-    "La calibración proviene de un evaluador ciego (en la corrida publicada, un agente externo con modelo OpenAI; no una persona): la muestra es estratificada y no aleatoria simple, y un solo evaluador no permite estimar variabilidad inter-evaluador."
+    "La calibración proviene de un evaluador ciego registrado como «agente externo (modelo OpenAI)» (no una persona): la muestra es estratificada y no aleatoria simple, y un solo evaluador no permite estimar variabilidad inter-evaluador."
   ]
 }
