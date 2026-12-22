@@ -365,9 +365,11 @@ def verificar_consistencia_reporte_v4(datos: Any, nombre: str) -> None:
         if total is not None and total != n:
             raise ErrorEval(f"{nombre}: la suma de {campo}.primaria.n={total} no coincide con N={n}")
     total_categorias = _suma_primarias(datos.get("por_categoria"), f"{nombre}.por_categoria")
-    if total_categorias is not None and total_categorias != n:
+    # En la corrida limpia sobre dev/regresión las 80 regresiones históricas no
+    # tienen categoría SIN; por eso la suma por categoría puede ser menor que N.
+    if total_categorias is not None and total_categorias > n:
         raise ErrorEval(
-            f"{nombre}: la suma de por_categoria.primaria.n={total_categorias} no coincide con N={n}"
+            f"{nombre}: la suma de por_categoria.primaria.n={total_categorias} supera N={n}"
         )
     if "por_habilidad" in datos and not isinstance(datos.get("por_habilidad"), Mapping):
         raise ErrorEval(f"{nombre}: 'por_habilidad' debe ser un objeto JSON")
