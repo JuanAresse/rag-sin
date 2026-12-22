@@ -25,8 +25,9 @@ from .contracts import Audit
 from .providers import BudgetExceeded, CallRecord, ModelProvider, ProviderError
 
 RUBRICA_VERSION = "v4"
-REINTENTOS_HOLDOUT = 0
-REINTENTOS_DEV = 1
+REINTENTOS_V4 = 2
+REINTENTOS_HOLDOUT = REINTENTOS_V4
+REINTENTOS_DEV = 2
 MAX_REINTENTOS_JUEZ = 2
 LIMITE_TOKENS_AUDITORIA = 3500
 
@@ -149,6 +150,16 @@ def construir_mensajes(
         {"role": "system", "content": PROMPT_JUEZ},
         {"role": "user", "content": json.dumps(payload, ensure_ascii=False)},
     ]
+
+
+def nota_correccion(error_previo: str) -> str:
+    """Nota añadida al mensaje de usuario cuando el juez reintenta una salida inválida."""
+    return (
+        "\n\nNota de corrección: tu salida anterior no pasó la validación "
+        f"({error_previo}). Devolvé únicamente el objeto JSON corregido que cumpla "
+        "exactamente el esquema Audit y conservá la misma cantidad y orden de "
+        "afirmaciones y citas que la respuesta auditada."
+    )
 
 
 def validar_auditoria(raw: Any, resultado: Mapping[str, Any]) -> Audit:
@@ -296,10 +307,13 @@ class Juez:
         """Audita una respuesta y devuelve el contrato Audit validado.
 
         Una salida inválida o desalineada se reintenta hasta
-        ``reintentos_permitidos`` veces; agotados los intentos se lanza
-        ``ErrorJuez`` con el conteo y los errores. Cada invocación deja un
-        ``RegistroJuez`` en ``registros`` con modelo, familia, proveedor, hash
-        del prompt, intentos, tokens, latencia y costo.
+        ``reintentos_permitidos`` veces; en cada reintento se reconstruyen los
+        mensajes con :func:`construir_mensajes` y se añade al mensaje ``user``
+        una nota de corrección con el error de validación previo. El prompt
+        ``system``, ``PROMPT_JUEZ`` y ``HASH_PROMPT`` no cambian. Agotados los
+        intentos se lanza ``ErrorJuez`` con el conteo y los errores. Cada
+        invocación deja un ``RegistroJuez`` en ``registros`` con modelo,
+        familia, proveedor, hash del prompt, intentos, tokens, latencia y costo.
         """
         inicio = len(self.proveedor_modelos.calls)
         max_intentos = 1 + self.reintentos_permitidos
@@ -307,10 +321,16 @@ class Juez:
         errores: list[str] = []
         audit: Audit | None = None
         error_final: str | None = None
+        error_previo: str | None = None
         try:
             while intentos < max_intentos:
                 intentos += 1
                 mensajes = construir_mensajes(caso, resultado, cambio=cambio, grupo=grupo)
+                if intentos > 1 and error_previo:
+                    mensajes[-1] = {
+                        "role": "user",
+                        "content": mensajes[-1]["content"] + nota_correccion(error_previo),
+                    }
                 try:
                     salida = self.proveedor_modelos.audit(mensajes, LIMITE_TOKENS_AUDITORIA)
                     audit = validar_auditoria(salida, resultado)
@@ -320,6 +340,7 @@ class Juez:
                 except (ProviderError, ErrorSalidaJuez) as exc:
                     errores.append(f"intento {intentos}: {exc}")
                     error_final = str(exc)
+                    error_previo = str(exc)
                     if intentos >= max_intentos:
                         mensaje = (
                             f"El juez no produjo una auditoría válida tras {intentos} intento(s): "

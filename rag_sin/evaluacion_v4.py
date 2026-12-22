@@ -660,11 +660,30 @@ def metricas_v4(rows: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
     llamadas_sin_costo = sum(_numero(costo) is None for costo in costos)
     costo_completo = llamadas_sin_costo == 0
 
-    fallos_generacion = sum(
-        call.get("resultado") == "error" or bool(call.get("error")) for call in calls_generacion
+    def es_fallo(call: Mapping[str, Any]) -> bool:
+        return call.get("resultado") == "error" or bool(call.get("error"))
+
+    def es_fallo_transporte(call: Mapping[str, Any]) -> bool:
+        error = call.get("error")
+        if not isinstance(error, str):
+            return False
+        texto = error.lower()
+        return any(
+            marca in texto
+            for marca in ("http", "tiempo de espera", "conectar", "json utilizable")
+        )
+
+    fallos_generacion = sum(es_fallo(call) for call in calls_generacion)
+    fallos_auditoria = sum(es_fallo(call) for call in calls_auditoria)
+    transporte_generacion = sum(
+        es_fallo(call) and es_fallo_transporte(call) for call in calls_generacion
     )
-    fallos_auditoria = sum(
-        call.get("resultado") == "error" or bool(call.get("error")) for call in calls_auditoria
+    transporte_auditoria = sum(
+        es_fallo(call) and es_fallo_transporte(call) for call in calls_auditoria
+    )
+    fallos_transporte_total = transporte_generacion + transporte_auditoria
+    fallos_auditoria_formato = sum(
+        es_fallo(call) and not es_fallo_transporte(call) for call in calls_auditoria
     )
 
     def resumen_etapa(etapa_calls: list[Mapping[str, Any]], fallos: int) -> dict[str, Any]:
@@ -722,6 +741,14 @@ def metricas_v4(rows: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
             "total": fallos_generacion + fallos_auditoria,
             "por_etapa": {"generacion": fallos_generacion, "auditoria": fallos_auditoria},
         },
+        "fallos_transporte": {
+            "total": fallos_transporte_total,
+            "por_etapa": {
+                "generacion": transporte_generacion,
+                "auditoria": transporte_auditoria,
+            },
+        },
+        "fallos_auditoria_formato": fallos_auditoria_formato,
         "llamadas": {
             "totales": len(calls),
             "con_usage": llamadas_con_usage,
@@ -773,14 +800,25 @@ def motivos_degradada_v4(
     incompleta: bool = False,
     motivo_incompleta: str | None = None,
 ) -> list[str]:
-    """Motivos por los que una corrida holdout o limpia queda degradada."""
+    """Motivos por los que una corrida holdout o limpia queda degradada.
+
+    Los reintentos de formato del juez que terminan en una auditoría válida no
+    degradan la corrida: solo cuentan como motivo los errores finales por caso,
+    los fallos de generación, los fallos de transporte en cualquier etapa, las
+    reanudaciones, una corrida incompleta y, en el perfil limpio, las llamadas
+    sin usage o sin costo. ``fallos_proveedor`` y ``fallos_auditoria_formato``
+    quedan en el reporte como información operativa.
+    """
 
     motivos: list[str] = []
     if metricas["errores"] > 0:
         motivos.append(f"errores={metricas['errores']}")
-    fallos = metricas["fallos_proveedor"]["total"]
-    if fallos > 0:
-        motivos.append(f"fallos_proveedor={fallos}")
+    fallos_generacion = metricas["fallos_proveedor"]["por_etapa"]["generacion"]
+    if fallos_generacion > 0:
+        motivos.append(f"fallos_generacion={fallos_generacion}")
+    fallos_transporte = metricas["fallos_transporte"]["total"]
+    if fallos_transporte > 0:
+        motivos.append(f"fallos_transporte={fallos_transporte}")
     if reanudaciones > 0:
         motivos.append(f"reanudaciones={reanudaciones}")
     if incompleta or not completa:

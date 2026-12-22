@@ -45,6 +45,7 @@ from rag_sin.juez import (
     MAX_REINTENTOS_JUEZ,
     REINTENTOS_DEV,
     REINTENTOS_HOLDOUT,
+    REINTENTOS_V4,
     RUBRICA_VERSION,
     ErrorIndependencia,
     ErrorJuez,
@@ -344,15 +345,16 @@ def _tarifas_desde_config(config):
     }
 
 
-def _evaluar_caso_v4(index, database, physical, entry, rates, catalog, *, config, budget):
-    """Evalúa un caso v4 con cliente HTTP propio de la tarea (sin reintentos)."""
+def _evaluar_caso_v4(index, database, physical, entry, rates, catalog, *, config, budget,
+                     reintentos_juez=REINTENTOS_V4):
+    """Evalúa un caso v4 con cliente HTTP propio de la tarea y reintentos acotados del juez."""
 
     if config.provider == 'fake':
         return evaluate(index, database, physical, None, entry, rates, catalog,
-                        config=config, budget=budget, reintentos_juez=0)
+                        config=config, budget=budget, reintentos_juez=reintentos_juez)
     with httpx.Client(timeout=120) as client:
         return evaluate(index, database, physical, client, entry, rates, catalog,
-                        config=config, budget=budget, reintentos_juez=0)
+                        config=config, budget=budget, reintentos_juez=reintentos_juez)
 
 
 def _escribir_reporte_v4(output, reporte, *, markdown=True):
@@ -367,13 +369,16 @@ def _escribir_reporte_v4(output, reporte, *, markdown=True):
 def ejecutar_holdout_v4(*, index, database, physical, banco_path, preregistro_path, output,
                         rates, config, budget, commit_actual, limpio, workers=1,
                         nueva_version=False, alias=ALIAS, padre_actual=None,
-                        archivos_cambiados=None):
-    """Corrida holdout v4: pre-registro, intento único, checkpoint y reanudación."""
+                        archivos_cambiados=None, reintentos_juez=REINTENTOS_V4):
+    """Corrida holdout v4: pre-registro, reintentos acotados del juez, checkpoint y reanudación."""
 
     from scripts.verificar_bancos_evaluacion_sin import verificar_banco_v4
 
     if not isinstance(workers, int) or isinstance(workers, bool) or workers < 1:
         raise ValueError('workers debe ser un entero >= 1')
+    if (isinstance(reintentos_juez, bool) or not isinstance(reintentos_juez, int)
+            or not 0 <= reintentos_juez <= MAX_REINTENTOS_JUEZ):
+        raise ValueError(f'reintentos_juez debe estar entre 0 y {MAX_REINTENTOS_JUEZ}')
     preregistro = read_json(Path(preregistro_path))
     banco, resumen_banco = verificar_banco_v4(banco_path)
     banco_sha = sha256_normalizado(banco_path)
@@ -418,7 +423,7 @@ def ejecutar_holdout_v4(*, index, database, physical, banco_path, preregistro_pa
         'sha256_instantanea': banco['sha256_instantanea'],
         'embedding': MODEL,
         **metadatos_modelos(config),
-        'reintentos_juez': 0,
+        'reintentos_juez': reintentos_juez,
         'workers': workers,
         'tarifas': preregistro['tarifas'],
         'tarifas_usd_millon': list(rates),
@@ -473,7 +478,7 @@ def ejecutar_holdout_v4(*, index, database, physical, banco_path, preregistro_pa
         with ThreadPoolExecutor(max_workers=workers) as pool:
             futures = [
                 pool.submit(_evaluar_caso_v4, index, database, physical, entry, rates, catalog,
-                            config=config, budget=budget)
+                            config=config, budget=budget, reintentos_juez=reintentos_juez)
                 for entry in pendientes
             ]
             for future in as_completed(futures):
@@ -492,8 +497,9 @@ def ejecutar_holdout_v4(*, index, database, physical, banco_path, preregistro_pa
 
 
 def ejecutar_perfil_limpio(*, index, database, physical, output, rates, config, budget,
-                           commit_actual, limpio, workers=2, alias=ALIAS):
-    """Corrida limpia dev/regresión: sin reanudación, sin reintentos, workers <= 2."""
+                           commit_actual, limpio, workers=2, alias=ALIAS,
+                           reintentos_juez=REINTENTOS_V4):
+    """Corrida limpia dev/regresión: sin reanudación, reintentos acotados del juez, workers <= 2."""
 
     if limpio is not True:
         raise ErrorCorrida('La corrida limpia exige un árbol Git limpio')
@@ -501,6 +507,9 @@ def ejecutar_perfil_limpio(*, index, database, physical, output, rates, config, 
         raise ErrorCorrida('La corrida limpia exige un commit registrado de 40 hex')
     if isinstance(workers, bool) or not isinstance(workers, int) or not 1 <= workers <= 2:
         raise ValueError('El perfil limpio admite 1 o 2 workers')
+    if (isinstance(reintentos_juez, bool) or not isinstance(reintentos_juez, int)
+            or not 0 <= reintentos_juez <= MAX_REINTENTOS_JUEZ):
+        raise ValueError(f'reintentos_juez debe estar entre 0 y {MAX_REINTENTOS_JUEZ}')
     if output.exists():
         raise ErrorCorrida('El perfil limpio no admite reanudación: el archivo de salida ya existe')
     validar_independencia(config.generation_model, config.judge_model, proveedor=config.provider)
@@ -523,7 +532,7 @@ def ejecutar_perfil_limpio(*, index, database, physical, output, rates, config, 
         'sha256_instantanea': manifest['sha256_instantanea'],
         'embedding': MODEL,
         **metadatos_modelos(config),
-        'reintentos_juez': 0,
+        'reintentos_juez': reintentos_juez,
         'workers': workers,
         'tarifas': _tarifas_desde_config(config),
         'tarifas_usd_millon': list(rates),
@@ -550,7 +559,7 @@ def ejecutar_perfil_limpio(*, index, database, physical, output, rates, config, 
     with ThreadPoolExecutor(max_workers=workers) as pool:
         futures = [
             pool.submit(_evaluar_caso_v4, index, database, physical, entry, rates, catalog,
-                        config=config, budget=budget)
+                        config=config, budget=budget, reintentos_juez=reintentos_juez)
             for entry in entries
         ]
         for future in as_completed(futures):
@@ -591,7 +600,7 @@ def main():
                         help='Versión congelada del banco final')
     parser.add_argument('--revisiones', type=Path, help='Revisiones de respuestas concretas, vinculadas por SHA-256')
     parser.add_argument('--reintentos-juez', type=int, default=None,
-                        help='Reintentos acotados del juez ante salida inválida: 0 en final/holdout, 1 por defecto en dev, máximo 2')
+                        help='Reintentos acotados del juez ante salida inválida: 2 por defecto en v4 y dev, 0 en final legado, máximo 2')
     parser.add_argument('--rates', nargs=3, type=float, default=(0.003, 0.15, 0.6), metavar=('HIT', 'MISS', 'OUTPUT'))
     parser.add_argument('--holdout-v4', type=Path, metavar='RUTA_BANCO',
                         help='Ruta externa del banco holdout v4 privado')
@@ -606,13 +615,8 @@ def main():
         parser.error(str(exc))
     if config.required_key_env and not os.getenv(config.required_key_env):
         parser.error(f'Falta {config.required_key_env}')
-    reintentos_juez = args.reintentos_juez
-    if reintentos_juez is None:
-        reintentos_juez = REINTENTOS_HOLDOUT if args.final else REINTENTOS_DEV
-    if not 0 <= reintentos_juez <= MAX_REINTENTOS_JUEZ:
+    if args.reintentos_juez is not None and not 0 <= args.reintentos_juez <= MAX_REINTENTOS_JUEZ:
         parser.error(f'--reintentos-juez debe estar entre 0 y {MAX_REINTENTOS_JUEZ}')
-    if args.final and reintentos_juez != 0:
-        parser.error('La evaluación final/holdout se ejecuta sin reintentos del juez')
     try:
         validar_independencia(config.generation_model, config.judge_model, proveedor=config.provider)
     except ErrorIndependencia as exc:
@@ -633,9 +637,7 @@ def main():
             parser.error('El modo v4 no admite --revisiones')
         if args.solo_insuficiencias:
             parser.error('El modo v4 no admite --solo-insuficiencias')
-        if args.reintentos_juez not in (None, 0):
-            parser.error('El modo v4 se ejecuta sin reintentos del juez')
-        reintentos_juez = 0
+        reintentos_juez = REINTENTOS_V4 if args.reintentos_juez is None else args.reintentos_juez
         if args.holdout_v4:
             workers = 1 if args.workers is None else args.workers
             if workers < 1:
@@ -661,16 +663,24 @@ def main():
                     preregistro_path=args.preregistro, output=args.output, rates=args.rates,
                     config=config, budget=budget, commit_actual=commit_actual, limpio=limpio,
                     workers=workers, nueva_version=args.nueva_version, alias=args.alias,
+                    reintentos_juez=reintentos_juez,
                 )
             else:
                 reporte = ejecutar_perfil_limpio(
                     index=index, database=db, physical=physical, output=args.output,
                     rates=args.rates, config=config, budget=budget, commit_actual=commit_actual,
                     limpio=limpio, workers=workers, alias=args.alias,
+                    reintentos_juez=reintentos_juez,
                 )
         print(f"Corrida {reporte['perfil']} escrita en {args.output} "
               f"({len(reporte['casos'])} casos; degradada={reporte['degradada']}).")
         return
+    if args.final:
+        if args.reintentos_juez not in (None, 0):
+            parser.error('La evaluación final legada se ejecuta sin reintentos del juez')
+        reintentos_juez = 0
+    else:
+        reintentos_juez = REINTENTOS_DEV if args.reintentos_juez is None else args.reintentos_juez
     workers = 4 if args.workers is None else args.workers
     if args.final and args.revisiones:
         parser.error('El banco final se ejecuta sin revisiones de desarrollo')

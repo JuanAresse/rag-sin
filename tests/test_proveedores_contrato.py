@@ -225,7 +225,7 @@ def test_opencode_go_envia_headers_sesion_y_registra_usage_opencode(monkeypatch,
     assert body["model"] == "deepseek-v4.1-flash"
     assert body["max_tokens"] == 2000
     assert body["response_format"] == {"type": "json_object"}
-    assert "thinking" not in body
+    assert body["thinking"] == {"type": "disabled"}
     assert body["messages"][0]["role"] == "system"
     user_payload = json.loads(body["messages"][1]["content"])
     assert user_payload["consulta"] == "¿Se autoriza la obra?"
@@ -296,6 +296,7 @@ def test_opencode_go_usa_modelo_juez_y_audita(monkeypatch):
 
     assert captured[0]["model"] == "claude-haiku-5-5"
     assert captured[0]["max_tokens"] == 3500
+    assert "thinking" not in captured[0]
     assert Audit.model_validate(audit).correccion == "parcial"
     record = provider.calls[-1]
     assert record.etapa == "auditoria"
@@ -304,6 +305,46 @@ def test_opencode_go_usa_modelo_juez_y_audita(monkeypatch):
     assert (record.tokens_entrada, record.tokens_salida, record.tokens_total) == (900, 120, 1020)
     assert record.costo_usd == 0.000123
     assert record.usage_opencode == payload["usage"]["opencode"]
+
+
+@pytest.mark.parametrize(
+    "modelo",
+    ["deepseek-v4.1-flash", "deepseek-flash", "opencode/deepseek-v4.1-flash"],
+)
+def test_opencode_go_desactiva_thinking_para_familia_deepseek(monkeypatch, modelo):
+    monkeypatch.setenv("OPENCODE_API_KEY", "secreto-go")
+    bodies = []
+
+    def respond(request: httpx.Request) -> httpx.Response:
+        bodies.append(json.loads(request.content))
+        return httpx.Response(200, json=fixture_json("opencode_go/chat_completions.json"))
+
+    with httpx.Client(transport=httpx.MockTransport(respond)) as client:
+        provider = create_provider(client, env=go_env(SIN_GENERATION_MODEL=modelo))
+        provider.answer("¿Se autoriza?", EVIDENCIA)
+
+    assert bodies[0]["model"] == modelo
+    assert bodies[0]["thinking"] == {"type": "disabled"}
+
+
+@pytest.mark.parametrize(
+    "modelo",
+    ["claude-haiku-5-5", "gpt-5.6-luna", "glm-5.4"],
+)
+def test_opencode_go_no_envia_thinking_a_otras_familias(monkeypatch, modelo):
+    monkeypatch.setenv("OPENCODE_API_KEY", "secreto-go")
+    bodies = []
+
+    def respond(request: httpx.Request) -> httpx.Response:
+        bodies.append(json.loads(request.content))
+        return httpx.Response(200, json=fixture_json("opencode_go/chat_completions.json"))
+
+    with httpx.Client(transport=httpx.MockTransport(respond)) as client:
+        provider = create_provider(client, env=go_env(SIN_GENERATION_MODEL=modelo))
+        provider.answer("¿Se autoriza?", EVIDENCIA)
+
+    assert bodies[0]["model"] == modelo
+    assert "thinking" not in bodies[0]
 
 
 @pytest.mark.parametrize(
@@ -433,6 +474,8 @@ def test_opencode_go_reintenta_sin_response_format(monkeypatch):
     assert result["estado"] == "completa"
     assert "response_format" in bodies[0]
     assert "response_format" not in bodies[1]
+    assert bodies[0]["thinking"] == {"type": "disabled"}
+    assert bodies[1]["thinking"] == {"type": "disabled"}
     assert len(provider.calls) == 1
     record = provider.calls[0]
     assert record.resultado == "ok"

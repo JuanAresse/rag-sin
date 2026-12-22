@@ -415,6 +415,8 @@ def _seccion_operativa_v4(resumen: Mapping[str, Any]) -> str:
     usage = _mapa(resumen.get("usage_opencode"))
     fallos = _mapa(resumen.get("fallos_proveedor"))
     por_etapa = _mapa(fallos.get("por_etapa"))
+    transporte = _mapa(resumen.get("fallos_transporte"))
+    transporte_etapa = _mapa(transporte.get("por_etapa"))
     llamadas = _mapa(resumen.get("llamadas"))
     tasa = _mapa(resumen.get("tasa_error"))
     discrepancias = _mapa(resumen.get("discrepancias_citas"))
@@ -444,9 +446,14 @@ def _seccion_operativa_v4(resumen: Mapping[str, Any]) -> str:
         f"tokens salida = {_numero_texto(usage.get('tokens_salida'))}; "
         f"llamadas con usage.opencode = {_numero_texto(usage.get('llamadas_con_usage_opencode'))}"
         f"{allowance_texto}.",
-        f"- **Fallos de proveedor:** {_numero_texto(fallos.get('total'))} "
+        f"- **Fallos de proveedor (informativo):** {_numero_texto(fallos.get('total'))} "
         f"(generación {_numero_texto(por_etapa.get('generacion'))}, "
         f"auditoría {_numero_texto(por_etapa.get('auditoria'))}).",
+        f"- **Fallos de transporte:** {_numero_texto(transporte.get('total'))} "
+        f"(generación {_numero_texto(transporte_etapa.get('generacion'))}, "
+        f"auditoría {_numero_texto(transporte_etapa.get('auditoria'))}).",
+        f"- **Fallos de formato de auditoría (no transporte):** "
+        f"{_numero_texto(resumen.get('fallos_auditoria_formato'))}.",
         f"- **Llamadas:** totales = {_numero_texto(llamadas.get('totales'))}; "
         f"con usage = {_numero_texto(llamadas.get('con_usage'))}; "
         f"sin usage = {_numero_texto(llamadas.get('sin_usage'))}; "
@@ -477,12 +484,14 @@ def _limites_v4(reporte: Mapping[str, Any]) -> str:
     if perfil == "limpio":
         lineas.append(
             "- Corrida limpia sobre el banco dev/regresión expuesto: es una comparación abierta, "
-            "no un holdout ciego; no admite reanudación ni reintentos."
+            "no un holdout ciego; no admite reanudación; el juez puede reintentarse hasta 2 veces "
+            "solo ante salida inválida o desalineada, sin regenerar la respuesta evaluada."
         )
     else:
         lineas.append(
-            "- Holdout ciego de corrida única pre-registrada: no admite reintentos ni sobrescritura silenciosa; "
-            "los errores cuentan en N y no como aciertos."
+            "- Holdout ciego de corrida única pre-registrada: no admite sobrescritura silenciosa; "
+            "el juez puede reintentarse hasta 2 veces solo ante salida inválida o desalineada, "
+            "sin regenerar la respuesta evaluada; los errores cuentan en N y no como aciertos."
         )
     if reporte.get("proveedor") == "fake":
         lineas.append(

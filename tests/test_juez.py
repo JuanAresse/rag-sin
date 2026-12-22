@@ -8,7 +8,9 @@ from rag_sin.juez import (
     HASH_PROMPT,
     MAX_REINTENTOS_JUEZ,
     PROMPT_JUEZ,
+    REINTENTOS_DEV,
     REINTENTOS_HOLDOUT,
+    REINTENTOS_V4,
     RUBRICA_VERSION,
     ErrorIndependencia,
     ErrorJuez,
@@ -17,6 +19,7 @@ from rag_sin.juez import (
     construir_mensajes,
     familia_modelo,
     hash_prompt,
+    nota_correccion,
     validar_auditoria,
     validar_independencia,
 )
@@ -133,8 +136,15 @@ def test_auditoria_valida_con_fake_registra_metadatos_del_juicio():
     assert len(juez.registros) == 1
 
 
-def test_auditoria_con_esquema_invalido_falla_tras_un_intento_en_holdout():
-    provider = FakeProvider(audits={CASO["pregunta"]: {
+def test_constantes_de_reintentos_del_juez():
+    assert REINTENTOS_V4 == 2
+    assert REINTENTOS_HOLDOUT == 2
+    assert REINTENTOS_DEV == 2
+    assert MAX_REINTENTOS_JUEZ == 2
+
+
+def test_auditoria_con_esquema_invalido_agota_reintentos_en_holdout_con_nota():
+    provider = FakeGrabador(audits={CASO["pregunta"]: {
         "correccion": "dudosa",
         "faltante_correcto": False,
         "falsa_abstencion": False,
@@ -144,16 +154,23 @@ def test_auditoria_con_esquema_invalido_falla_tras_un_intento_en_holdout():
     juez = Juez(provider, reintentos_permitidos=REINTENTOS_HOLDOUT)
     with pytest.raises(ErrorJuez, match="auditoría") as excinfo:
         juez.auditar(CASO, RESULTADO, grupo="final")
-    assert excinfo.value.intentos == 1
-    assert len(excinfo.value.errores) == 1
+    assert excinfo.value.intentos == 3
+    assert len(excinfo.value.errores) == 3
     assert "formato inesperado" in excinfo.value.errores[0]
-    assert len(provider.calls) == 1
-    assert provider.calls[0].etapa == "auditoria"
-    assert provider.calls[0].resultado == "error"
+    assert len(provider.calls) == 3
+    assert all(call.etapa == "auditoria" and call.resultado == "error" for call in provider.calls)
+    assert len(provider.mensajes) == 3
+    assert all(mensajes[0]["content"] == PROMPT_JUEZ for mensajes in provider.mensajes)
+    assert "Nota de corrección" not in provider.mensajes[0][1]["content"]
+    for mensajes in provider.mensajes[1:]:
+        assert "Nota de corrección" in mensajes[1]["content"]
+        assert "formato inesperado" in mensajes[1]["content"]
+        assert "esquema Audit" in mensajes[1]["content"]
+        assert "misma cantidad y orden de afirmaciones y citas" in mensajes[1]["content"]
     registro = juez.ultimo_registro
     assert registro is not None
     assert registro.exito is False
-    assert registro.intentos == 1
+    assert registro.intentos == 3
     assert registro.error is not None and "válida" in registro.error
 
 
@@ -430,9 +447,11 @@ def test_reintento_acotado_se_recupera_de_salida_invalida(monkeypatch):
     invalida["choices"][0]["message"]["content"] = json.dumps({"correccion": "dudosa"})
     respuestas = [invalida, valida]
     llamadas = 0
+    cuerpos: list[dict] = []
 
     def respond(request: httpx.Request) -> httpx.Response:
         nonlocal llamadas
+        cuerpos.append(json.loads(request.content))
         respuesta = respuestas[llamadas]
         llamadas += 1
         return httpx.Response(200, json=respuesta)
@@ -448,6 +467,14 @@ def test_reintento_acotado_se_recupera_de_salida_invalida(monkeypatch):
     assert llamadas == 2
     assert len(provider.calls) == 2
     assert [call.resultado for call in provider.calls] == ["error", "ok"]
+    assert cuerpos[0]["messages"][0]["content"] == PROMPT_JUEZ
+    assert cuerpos[1]["messages"][0]["content"] == PROMPT_JUEZ
+    assert "Nota de corrección" not in cuerpos[0]["messages"][1]["content"]
+    nota_esperada = nota_correccion("OpenCode Go devolvió una auditoría con formato inesperado")
+    assert cuerpos[1]["messages"][1]["content"].endswith(nota_esperada)
+    assert "salida anterior no pasó la validación" in nota_esperada
+    assert "OpenCode Go devolvió una auditoría con formato inesperado" in nota_esperada
+    assert HASH_PROMPT == hash_prompt(cuerpos[1]["messages"][0]["content"])
     registro = juez.ultimo_registro
     assert registro is not None
     assert registro.intentos == 2

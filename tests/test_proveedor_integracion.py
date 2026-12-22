@@ -227,7 +227,7 @@ def test_juez_usa_auditoria_del_proveedor_y_valida_alineacion():
         Juez(FakeProvider(audits={"¿Cuándo?": {
             "correccion": "correcta", "faltante_correcto": False, "falsa_abstencion": False,
             "afirmaciones": [], "motivo": "Vacía.",
-        }})).auditar(case, result, cambio={}, grupo="final")
+        }}), reintentos_permitidos=0).auditar(case, result, cambio={}, grupo="final")
     assert excinfo.value.intentos == 1
 
 

@@ -460,6 +460,11 @@ def test_verificar_preregistro_valido(tmp_path):
     resultado = verificar_preregistro(preregistro, bank, **verify_kwargs(path))
     assert resultado == preregistro
 
+    con_reintentos = base_preregistro(path, bank)
+    con_reintentos["configuracion"]["reintentos_juez"] = 2
+    verificado = verificar_preregistro(con_reintentos, bank, **verify_kwargs(path))
+    assert verificado["configuracion"]["reintentos_juez"] == 2
+
 
 @pytest.mark.parametrize("mutacion, patron", [
     ("hash", "SHA-256 del banco"),
@@ -704,7 +709,7 @@ def test_holdout_corrida_unica_reanudacion_y_nueva_version(tmp_path, monkeypatch
         assert reporte["preregistro_version"] == 1
         assert reporte["banco_sha256"] == sha256_normalizado(bank_path)
         assert reporte["commit"] == COMMIT
-        assert reporte["reintentos_juez"] == 0
+        assert reporte["reintentos_juez"] == 2
         assert reporte["generador"]["modelo"] == "deepseek-v4.1-flash"
         assert reporte["generador"]["familia"] == "deepseek"
         assert reporte["generador"]["prompt_sha256"] == hash_prompt(ANSWER_PROMPT)
@@ -829,7 +834,7 @@ def test_holdout_reporta_commit_de_configuracion_y_de_corrida(tmp_path, monkeypa
         assert not (tmp_path / "holdout-ajeno.json").exists()
 
 
-def test_holdout_error_de_proveedor_se_registra_y_marca_degradada_sin_reintentar(tmp_path, monkeypatch):
+def test_holdout_error_de_juez_agota_reintentos_y_marca_degradada(tmp_path, monkeypatch):
     monkeypatch.chdir(ROOT)
     bank = synthetic_bank()
     bank_path = tmp_path / "banco.json"
@@ -860,15 +865,18 @@ def test_holdout_error_de_proveedor_se_registra_y_marca_degradada_sin_reintentar
     row = next(row for row in reporte["casos"] if row["id"] == victim["id"])
     assert "ErrorJuez" in row["error"]
     assert row["auditoria"] is None
-    assert row["juez_intentos"] == 1
-    assert row["juez_error"] and "válida" in row["juez_error"]
-    assert len(row["auditor"]) == 1
-    assert row["auditor"][0]["resultado"] == "error"
+    assert row["juez_intentos"] == 3
+    assert "tras 3 intento(s)" in (row["juez_error"] or "")
+    assert len(row["auditor"]) == 3
+    assert all(call["resultado"] == "error" for call in row["auditor"])
     assert row["error_etapa"] == "auditoria"
     assert row["error_clase"] == "ErrorJuez"
     assert reporte["degradada"] is True
     assert "errores=1" in reporte["motivos_degradada"]
-    assert "fallos_proveedor=1" in reporte["motivos_degradada"]
+    assert not any(
+        motivo.startswith(("fallos_proveedor=", "fallos_transporte=", "fallos_generacion="))
+        for motivo in reporte["motivos_degradada"]
+    )
     assert len(reporte["errores"]) == 1
     error = reporte["errores"][0]
     assert error["id"] == victim["id"]
@@ -878,10 +886,74 @@ def test_holdout_error_de_proveedor_se_registra_y_marca_degradada_sin_reintentar
     assert reporte["resumen"]["primaria"]["n"] == 56
     assert reporte["resumen"]["primaria"]["aciertos"] == 55
     assert reporte["resumen"]["fallos_proveedor"] == {
-        "total": 1, "por_etapa": {"generacion": 0, "auditoria": 1},
+        "total": 3, "por_etapa": {"generacion": 0, "auditoria": 3},
     }
-    assert reporte["resumen"]["llamadas"]["juez_reintentos"] == 0
+    assert reporte["resumen"]["fallos_transporte"] == {
+        "total": 0, "por_etapa": {"generacion": 0, "auditoria": 0},
+    }
+    assert reporte["resumen"]["fallos_auditoria_formato"] == 3
+    assert reporte["resumen"]["llamadas"]["juez_intentos"] == 58
+    assert reporte["resumen"]["llamadas"]["juez_reintentos"] == 2
     assert all(row["error"] is None for row in reporte["casos"] if row["id"] != victim["id"])
+
+
+class FakeJuezReintentaUnaVez(FakeProvider):
+    """Falla una vez por formato de auditoría y acierta en el reintento."""
+
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+        self._fallo_auditoria_pendiente = True
+
+    def _request(self, etapa, model, messages, limit):
+        if etapa == "auditoria" and self._fallo_auditoria_pendiente:
+            self._fallo_auditoria_pendiente = False
+            from rag_sin.providers import ProviderError
+
+            raise ProviderError("Proveedor falso devolvió una auditoría con formato inesperado")
+        return super()._request(etapa, model, messages, limit)
+
+
+def test_holdout_con_reintento_de_formato_del_juez_no_queda_degradada(tmp_path, monkeypatch):
+    monkeypatch.chdir(ROOT)
+    config = _config_fake(monkeypatch)
+    monkeypatch.setattr(
+        evaluator, "create_provider",
+        lambda session=None, *, config=None, budget=None, env=None: FakeJuezReintentaUnaVez(
+            generation_model=config.generation_model, judge_model=config.judge_model,
+            budget=budget,
+        ),
+    )
+    bank = synthetic_bank()
+    bank_path = tmp_path / "banco.json"
+    write_bank(bank_path, bank)
+    with closing(QdrantClient(":memory:")) as db:
+        index, physical = _index_en_memoria(db)
+        preregistro = base_preregistro(bank_path, bank, coleccion=physical)
+        pre_path = write_preregistro(tmp_path / "pre.json", preregistro)
+        reporte = evaluator.ejecutar_holdout_v4(
+            index=index, database=db, physical=physical, banco_path=bank_path,
+            preregistro_path=pre_path, output=tmp_path / "holdout.json", rates=RATES,
+            config=config, budget=Budget(config.budget), commit_actual=COMMIT, limpio=True,
+            workers=1, alias=index.alias,
+        )
+    assert reporte["degradada"] is False
+    assert reporte["motivos_degradada"] == []
+    assert reporte["resumen"]["errores"] == 0
+    assert reporte["resumen"]["fallos_proveedor"] == {
+        "total": 56, "por_etapa": {"generacion": 0, "auditoria": 56},
+    }
+    assert reporte["resumen"]["fallos_auditoria_formato"] == 56
+    assert reporte["resumen"]["fallos_transporte"] == {
+        "total": 0, "por_etapa": {"generacion": 0, "auditoria": 0},
+    }
+    assert reporte["resumen"]["llamadas"]["juez_intentos"] == 112
+    assert reporte["resumen"]["llamadas"]["juez_reintentos"] == 56
+    assert all(row["juez_intentos"] == 2 for row in reporte["casos"])
+    assert all(len(row["auditor"]) == 2 for row in reporte["casos"])
+    assert all(
+        [call["resultado"] for call in row["auditor"]] == ["error", "ok"]
+        for row in reporte["casos"]
+    )
 
 
 def test_fuera_de_alcance_correcto_e_incorrecto(tmp_path, monkeypatch):
@@ -1111,6 +1183,10 @@ def test_metricas_v4_primaria_secundarias_wilson_y_operativas():
         "allowance_valores": ["go"], "tokens_entrada": 180, "tokens_salida": 70, "tokens_total": 250,
     }
     assert resumen["fallos_proveedor"] == {"total": 1, "por_etapa": {"generacion": 0, "auditoria": 1}}
+    assert resumen["fallos_transporte"] == {
+        "total": 1, "por_etapa": {"generacion": 0, "auditoria": 1},
+    }
+    assert resumen["fallos_auditoria_formato"] == 0
     assert resumen["llamadas"] == {
         "totales": 5, "con_usage": 3, "sin_usage": 2, "con_costo": 2, "sin_costo": 3,
         "por_etapa": {
@@ -1130,6 +1206,10 @@ def test_metricas_v4_vacias_y_motivos_degradada():
     assert vacio["latencia_api_ms"] == {"n": 0, "p50": None, "p95": None}
     assert vacio["costo"]["completo"] is True
     assert vacio["costo"]["usd"] == 0
+    assert vacio["fallos_transporte"] == {
+        "total": 0, "por_etapa": {"generacion": 0, "auditoria": 0},
+    }
+    assert vacio["fallos_auditoria_formato"] == 0
     assert motivos_degradada_v4(vacio, perfil="holdout_v4", completa=True) == []
     assert motivos_degradada_v4(vacio, perfil="limpio", completa=True) == ["sin_llamadas"]
 
@@ -1140,7 +1220,8 @@ def test_metricas_v4_vacias_y_motivos_degradada():
         motivo_incompleta="max_calls",
     )
     assert "errores=1" in motivos_holdout
-    assert "fallos_proveedor=1" in motivos_holdout
+    assert "fallos_transporte=1" in motivos_holdout
+    assert not any(motivo.startswith("fallos_proveedor=") for motivo in motivos_holdout)
     assert "reanudaciones=1" in motivos_holdout
     assert "corrida_incompleta (max_calls)" in motivos_holdout
     motivos_limpio = motivos_degradada_v4(metricas, perfil="limpio", completa=True)
@@ -1164,6 +1245,100 @@ def test_metricas_v4_vacias_y_motivos_degradada():
     assert metricas_ok["costo"]["completo"] is True
     assert metricas_ok["costo"]["cota_inferior"] is False
     assert motivos_degradada_v4(metricas_ok, perfil="limpio", completa=True) == []
+
+
+def _call_con_uso(etapa="generacion", **extra):
+    return _call(
+        etapa,
+        usage={"prompt_tokens": 10, "completion_tokens": 5, "total_tokens": 15},
+        usage_opencode={"list_cost": 0.001, "allowance": "go"},
+        costo_usd=0.001,
+        tokens_entrada=10, tokens_salida=5, tokens_total=15,
+        **extra,
+    )
+
+
+def test_motivos_degradada_v4_reintento_de_formato_no_degrada_y_fallos_si():
+    fila_reintento = _row_respondible_correcto(
+        juez_intentos=2,
+        generacion=[_call_con_uso()],
+        auditor=[
+            _call_con_uso(
+                "auditoria", resultado="error",
+                error="Proveedor falso devolvió una auditoría con formato inesperado",
+            ),
+            _call_con_uso("auditoria"),
+        ],
+    )
+    metricas_reintento = metricas_v4([fila_reintento])
+    assert metricas_reintento["errores"] == 0
+    assert metricas_reintento["fallos_proveedor"] == {
+        "total": 1, "por_etapa": {"generacion": 0, "auditoria": 1},
+    }
+    assert metricas_reintento["fallos_auditoria_formato"] == 1
+    assert metricas_reintento["fallos_transporte"]["total"] == 0
+    assert metricas_reintento["llamadas"]["juez_reintentos"] == 1
+    assert metricas_reintento["llamadas"]["juez_intentos"] == 2
+    assert motivos_degradada_v4(metricas_reintento, perfil="holdout_v4", completa=True) == []
+    assert motivos_degradada_v4(metricas_reintento, perfil="limpio", completa=True) == []
+
+    fila_generacion = _row_respondible_correcto(
+        generacion=[_call_con_uso(resultado="error", error="OpenCode Go devolvió una respuesta incompleta")],
+        auditor=[_call_con_uso("auditoria")],
+    )
+    metricas_generacion = metricas_v4([fila_generacion])
+    assert metricas_generacion["errores"] == 0
+    assert metricas_generacion["fallos_proveedor"]["por_etapa"]["generacion"] == 1
+    assert metricas_generacion["fallos_transporte"]["total"] == 0
+    assert metricas_generacion["fallos_auditoria_formato"] == 0
+    assert motivos_degradada_v4(metricas_generacion, perfil="holdout_v4", completa=True) == [
+        "fallos_generacion=1",
+    ]
+
+    for mensaje in (
+        "OpenCode Go devolvió HTTP 502",
+        "El proveedor agotó el tiempo de espera",
+        "No se pudo conectar con el proveedor",
+        "El proveedor no devolvió una respuesta JSON utilizable",
+    ):
+        fila_transporte = _row_respondible_correcto(
+            juez_intentos=2,
+            generacion=[_call_con_uso()],
+            auditor=[
+                _call_con_uso("auditoria", resultado="error", error=mensaje),
+                _call_con_uso("auditoria"),
+            ],
+        )
+        metricas_transporte = metricas_v4([fila_transporte])
+        assert metricas_transporte["errores"] == 0
+        assert metricas_transporte["fallos_transporte"] == {
+            "total": 1, "por_etapa": {"generacion": 0, "auditoria": 1},
+        }
+        assert metricas_transporte["fallos_auditoria_formato"] == 0
+        assert motivos_degradada_v4(
+            metricas_transporte, perfil="holdout_v4", completa=True,
+        ) == ["fallos_transporte=1"]
+
+    fila_error = _row_respondible_correcto(
+        error="ErrorJuez: tras 3 intento(s)", error_etapa="auditoria",
+        error_clase="ErrorJuez", error_mensaje="tras 3 intento(s)",
+        auditoria=None, juez_intentos=3, juez_error="ErrorJuez: tras 3 intento(s)",
+        generacion=[_call_con_uso()],
+        auditor=[
+            _call_con_uso("auditoria", resultado="error",
+                          error="Proveedor falso devolvió una auditoría con formato inesperado"),
+            _call_con_uso("auditoria", resultado="error",
+                          error="Proveedor falso devolvió una auditoría con formato inesperado"),
+            _call_con_uso("auditoria", resultado="error",
+                          error="Proveedor falso devolvió una auditoría con formato inesperado"),
+        ],
+    )
+    metricas_error = metricas_v4([fila_error])
+    assert metricas_error["errores"] == 1
+    assert metricas_error["fallos_auditoria_formato"] == 3
+    assert motivos_degradada_v4(metricas_error, perfil="holdout_v4", completa=True) == [
+        "errores=1",
+    ]
 
 
 def test_predicados_estrictos_y_detalle_de_error():
@@ -1243,7 +1418,9 @@ def test_construir_reporte_v4_y_markdown_desde_json_roundtrip():
     assert "USD 0,0015 como cota inferior; faltan costos en 3 llamada(s)" in markdown
     assert "p50 = 300,0 ms; p95 = 480,0 ms; n = 5" in markdown
     assert "**Estado:** degradada" in markdown
-    assert "**Motivos de degradación:** errores=1; fallos_proveedor=1" in markdown
+    assert "**Motivos de degradación:** errores=1; fallos_transporte=1" in markdown
+    assert "**Fallos de transporte:** 1 (generación 0, auditoría 1)." in markdown
+    assert "**Fallos de formato de auditoría (no transporte):** 0." in markdown
     assert "**Tarifas:** catálogo (2026-12-21)" in markdown
     assert "**Dependencias:** httpx=0.29.0" in markdown
 
@@ -1353,13 +1530,15 @@ def test_perfil_limpio_valido_solo_con_cero_errores_y_uso_completo(tmp_path, mon
     assert reporte["degradada"] is False
     assert reporte["motivos_degradada"] == []
     assert len(reporte["casos"]) == 140
-    assert reporte["reintentos_juez"] == 0
+    assert reporte["reintentos_juez"] == 2
     assert reporte["reanudaciones"] == 0
     assert reporte["commit"] == COMMIT
     assert list(reporte["por_grupo"]) == ["dev", "regresion", "dev (insuficiencia)"]
     assert [reporte["por_grupo"][g]["casos"] for g in ("dev", "regresion", "dev (insuficiencia)")] == [40, 80, 20]
     assert reporte["resumen"]["errores"] == 0
     assert reporte["resumen"]["fallos_proveedor"]["total"] == 0
+    assert reporte["resumen"]["fallos_transporte"]["total"] == 0
+    assert reporte["resumen"]["fallos_auditoria_formato"] == 0
     assert reporte["resumen"]["llamadas"]["sin_usage"] == 0
     assert reporte["resumen"]["costo"]["completo"] is True
     assert reporte["resumen"]["costo"]["usd"] > 0
@@ -1403,7 +1582,21 @@ def test_perfil_limpio_aborta_si_output_existe_o_entorno_invalido(tmp_path, monk
                 config=config, budget=Budget(config.budget), commit_actual=COMMIT, limpio=True,
                 workers=3, alias=index.alias,
             )
+        for invalido in (-1, 3, True):
+            with pytest.raises(ValueError, match="reintentos_juez"):
+                evaluator.ejecutar_perfil_limpio(
+                    index=index, database=db, physical=physical, output=nuevo, rates=RATES,
+                    config=config, budget=Budget(config.budget), commit_actual=COMMIT, limpio=True,
+                    workers=2, alias=index.alias, reintentos_juez=invalido,
+                )
         assert not nuevo.exists()
+        with pytest.raises(ValueError, match="reintentos_juez"):
+            evaluator.ejecutar_holdout_v4(
+                index=index, database=db, physical=physical, banco_path=tmp_path / "no-existe.json",
+                preregistro_path=tmp_path / "no-existe-pre.json", output=nuevo, rates=RATES,
+                config=config, budget=Budget(config.budget), commit_actual=COMMIT, limpio=True,
+                workers=1, alias=index.alias, reintentos_juez=3,
+            )
 
 
 def test_perfil_limpio_degradado_sin_uso_completo_y_con_errores():
@@ -1425,7 +1618,9 @@ def test_perfil_limpio_degradado_sin_uso_completo_y_con_errores():
                      auditor=[_call("auditoria", resultado="error", error="HTTP 500", costo_usd=None)])
     reporte_error = construir_reporte_v4(meta, [error_row], n_esperado=1, ids_esperados=["r1"])
     assert "errores=1" in reporte_error["motivos_degradada"]
-    assert "fallos_proveedor=1" in reporte_error["motivos_degradada"]
+    assert "fallos_transporte=1" in reporte_error["motivos_degradada"]
+    assert not any(m.startswith("fallos_proveedor=") for m in reporte_error["motivos_degradada"])
+    assert reporte_error["resumen"]["fallos_auditoria_formato"] == 0
     assert reporte_error["errores"][0]["etapa"] == "generacion"
 
 

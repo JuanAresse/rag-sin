@@ -512,8 +512,9 @@ def _fake_payload(messages: list[dict]) -> dict[str, Any]:
             continue
         content = message.get("content")
         if isinstance(content, str):
+            texto = content.split("\n\nNota de corrección:", 1)[0]
             try:
-                parsed = json.loads(content)
+                parsed = json.loads(texto)
             except ValueError:
                 return {}
             return parsed if isinstance(parsed, dict) else {}
@@ -797,6 +798,9 @@ class OpenCodeGoProvider(_OpenAICompatibleProvider):
         self, model: str, messages: list[dict], limit: int, *, include_response_format: bool,
     ) -> dict[str, Any]:
         body: dict[str, Any] = {"model": model, "messages": messages, "max_tokens": limit}
+        nombre = model.strip().lower().rsplit("/", 1)[-1]
+        if nombre.startswith("deepseek"):
+            body["thinking"] = {"type": "disabled"}
         if include_response_format:
             body["response_format"] = {"type": "json_object"}
         return body
