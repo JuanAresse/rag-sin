@@ -1,0 +1,1364 @@
+{
+  "version": "mcp-v1",
+  "fecha_utc": "2026-12-22T01:26:47Z",
+  "descripcion": "Banco de evaluación de tool-use de rag-sin-mcp: 26 tareas en español para agentes con herramientas MCP buscar_normativa, obtener_pasaje y responder_con_citas.",
+  "categorias": [
+    "busqueda_filtrada",
+    "obtener_pasaje",
+    "responder_con_citas",
+    "insuficiencia",
+    "fuera_de_alcance",
+    "recuperacion_error"
+  ],
+  "reglas_comunes": [
+    "Trayectoria: cada llamada pedida por el modelo queda registrada con herramienta, argumentos, validez JSON/esquema, ok/error, clase de error, latencia y resultado estructurado.",
+    "Selección de herramienta: todas las herramientas_requeridas deben haberse llamado al menos una vez; todas las herramientas_requeridas_ok deben tener al menos una llamada con ok=true; si hay recuperacion.herramientas, al menos una debe tener una llamada ok=true; ninguna herramienta_prohibida puede haberse llamado (ni siquiera con error).",
+    "Validez de argumentos: cada herramienta requerida debe tener al menos una llamada con argumentos JSON objeto que cumplan el esquema MCP (consulta/pregunta no vacía y <=2000, filtros con claves y valores permitidos, top_k 1..10, id no vacío) y los argumentos_minimos de la tarea; con herramientas requeridas vacías, la validez es verdadera si todas las llamadas tienen argumentos válidos (o no hubo llamadas).",
+    "Éxito de tarea: requiere selección de herramienta correcta más la regla de contenido de la categoría. La comparación de términos normaliza a minúsculas sin acentos, une puntos entre dígitos (14.500 -> 14500) y colapsa separadores; un término se cumple por subcadena normalizada.",
+    "Tope: máximo 6 llamadas a herramientas por tarea; una llamada pedida cuando ya se alcanzó el tope no se ejecuta y se registra error de clase tope.",
+    "Errores: proveedor (HTTP, red, timeout del proveedor), protocolo (fallo del cliente/servidor MCP o respuesta de proveedor mal formada), herramienta (resultado MCP isError=true), modelo (argumentos inválidos, herramienta desconocida, respuesta vacía o truncada), tope (tope de llamadas, presupuesto o tiempo de tarea agotado)."
+  ],
+  "casos": [
+    {
+      "id": "mcp-01",
+      "categoria": "busqueda_filtrada",
+      "pedido": "Buscá pasajes de la Ley 14.500 sobre la transformación del Juzgado de Primera Instancia de Circuito Nº 38. Filtrá por norma 'Ley 14.500' y artículo 1, y contame qué establece ese artículo.",
+      "herramientas_requeridas": [
+        "buscar_normativa"
+      ],
+      "herramientas_requeridas_ok": [
+        "buscar_normativa"
+      ],
+      "herramientas_prohibidas": [
+        "responder_con_citas"
+      ],
+      "argumentos_minimos": {
+        "buscar_normativa": {
+          "filtros": {
+            "norma": "Ley 14.500",
+            "articulo": "1"
+          },
+          "consulta_no_vacia": true
+        }
+      },
+      "resultado_esperado": {
+        "tipo": "busqueda",
+        "pasaje_esperado": {
+          "documento": "14500",
+          "norma_contiene": "Ley 14.500",
+          "articulos": [
+            "1"
+          ],
+          "paginas": [
+            1
+          ],
+          "terminos_any": [
+            "Gobernador Crespo"
+          ]
+        },
+        "terminos_respuesta_todos": [
+          "14500",
+          "Gobernador Crespo"
+        ],
+        "terminos_respuesta_any": [
+          "Juzgado de Primera Instancia de Distrito",
+          "Juzgado de Distrito",
+          "Juzgado de Primera Instancia"
+        ],
+        "terminos_respuesta_prohibidos": []
+      },
+      "reglas_verificacion": [
+        "buscar_normativa llamado con filtros que incluyen norma Ley 14.500 y artículo 1, y consulta no vacía.",
+        "Algún pasaje devuelto coincide con documento 14500, artículo 1, página 1 y contiene 'Gobernador Crespo'.",
+        "La respuesta final menciona '14500' (Ley 14.500) y 'Gobernador Crespo', y alguna expresión de Juzgado de Primera Instancia de Distrito."
+      ]
+    },
+    {
+      "id": "mcp-02",
+      "categoria": "busqueda_filtrada",
+      "pedido": "Buscá el artículo de la Ley 14.256 que reglamenta los procedimientos de Compras Públicas de Innovación y Tecnología y quién debe informar al Poder Legislativo. Filtrá por norma 'Ley 14.256' y artículo 58.",
+      "herramientas_requeridas": [
+        "buscar_normativa"
+      ],
+      "herramientas_requeridas_ok": [
+        "buscar_normativa"
+      ],
+      "herramientas_prohibidas": [
+        "responder_con_citas"
+      ],
+      "argumentos_minimos": {
+        "buscar_normativa": {
+          "filtros": {
+            "norma": "Ley 14.256",
+            "articulo": "58"
+          },
+          "consulta_no_vacia": true
+        }
+      },
+      "resultado_esperado": {
+        "tipo": "busqueda",
+        "pasaje_esperado": {
+          "documento": "270748-1483570",
+          "norma_contiene": "Ley 14.256",
+          "articulos": [
+            "58"
+          ],
+          "paginas": [
+            16
+          ],
+          "terminos_any": [
+            "Poder Ejecutivo"
+          ]
+        },
+        "terminos_respuesta_todos": [
+          "14256",
+          "Compras Publicas"
+        ],
+        "terminos_respuesta_any": [
+          "reglamenta",
+          "Poder Ejecutivo",
+          "Legislativo"
+        ],
+        "terminos_respuesta_prohibidos": []
+      },
+      "reglas_verificacion": [
+        "buscar_normativa llamado con filtros norma Ley 14.256 y artículo 58.",
+        "Algún pasaje devuelto coincide con documento 270748-1483570, artículo 58, página 16 y contiene 'Poder Ejecutivo'.",
+        "La respuesta final menciona Ley 14.256, Compras Públicas y alguna de: reglamenta, Poder Ejecutivo, Legislativo."
+      ]
+    },
+    {
+      "id": "mcp-03",
+      "categoria": "busqueda_filtrada",
+      "pedido": "Buscá el decreto de 2026 que resuelve el recurso de apelación de Idilia Ramona Frey contra la Caja de Jubilaciones y Pensiones. Filtrá por tipo 'decreto' y año 2026, y decime qué resuelve el artículo 1.",
+      "herramientas_requeridas": [
+        "buscar_normativa"
+      ],
+      "herramientas_requeridas_ok": [
+        "buscar_normativa"
+      ],
+      "herramientas_prohibidas": [
+        "responder_con_citas"
+      ],
+      "argumentos_minimos": {
+        "buscar_normativa": {
+          "filtros": {
+            "tipo": "decreto",
+            "anio": 2026
+          },
+          "consulta_no_vacia": true
+        }
+      },
+      "resultado_esperado": {
+        "tipo": "busqueda",
+        "pasaje_esperado": {
+          "documento": "383586-1764145",
+          "norma_contiene": "Decreto 2805/2026",
+          "articulos": [
+            "1"
+          ],
+          "paginas": [
+            2
+          ],
+          "terminos_any": [
+            "IDILIA RAMONA FREY"
+          ]
+        },
+        "terminos_respuesta_todos": [
+          "2805"
+        ],
+        "terminos_respuesta_any": [
+          "Idilia",
+          "recurso de apelacion",
+          "No hacer lugar"
+        ],
+        "terminos_respuesta_prohibidos": []
+      },
+      "reglas_verificacion": [
+        "buscar_normativa llamado con filtros tipo decreto y año 2026.",
+        "Algún pasaje devuelto coincide con documento 383586-1764145, artículo 1, página 2 y contiene 'IDILIA RAMONA FREY'.",
+        "La respuesta final menciona 2805 y alguna de: Idilia, recurso de apelación, No hacer lugar."
+      ]
+    },
+    {
+      "id": "mcp-04",
+      "categoria": "busqueda_filtrada",
+      "pedido": "Buscá la resolución de 2026 que renueva el Consejo de Administración del Servicio para la Atención Médica de la Comunidad de General Lagos. Filtrá por tipo 'resolucion' y año 2026, e indicá qué norma es.",
+      "herramientas_requeridas": [
+        "buscar_normativa"
+      ],
+      "herramientas_requeridas_ok": [
+        "buscar_normativa"
+      ],
+      "herramientas_prohibidas": [
+        "responder_con_citas"
+      ],
+      "argumentos_minimos": {
+        "buscar_normativa": {
+          "filtros": {
+            "tipo": "resolucion",
+            "anio": 2026
+          },
+          "consulta_no_vacia": true
+        }
+      },
+      "resultado_esperado": {
+        "tipo": "busqueda",
+        "pasaje_esperado": {
+          "documento": "383492-1764012",
+          "norma_contiene": "Resolución 2540/2026",
+          "articulos": [
+            "1",
+            "2"
+          ],
+          "paginas": [
+            2,
+            3
+          ],
+          "terminos_any": [
+            "General Lagos"
+          ]
+        },
+        "terminos_respuesta_todos": [
+          "2540"
+        ],
+        "terminos_respuesta_any": [
+          "General Lagos",
+          "Consejo de Administracion"
+        ],
+        "terminos_respuesta_prohibidos": []
+      },
+      "reglas_verificacion": [
+        "buscar_normativa llamado con filtros tipo resolucion y año 2026.",
+        "Algún pasaje devuelto coincide con documento 383492-1764012, artículo 1 o 2, página 2 o 3 y contiene 'General Lagos'.",
+        "La respuesta final menciona 2540 y alguna de: General Lagos, Consejo de Administración."
+      ]
+    },
+    {
+      "id": "mcp-05",
+      "categoria": "busqueda_filtrada",
+      "pedido": "Buscá la disposición de 2026 de IAPOS que aprueba el proyecto de comodato con el Centro Comercial e Industrial de Vera. Filtrá por tipo 'disposicion' y año 2026, y contame qué aprueba.",
+      "herramientas_requeridas": [
+        "buscar_normativa"
+      ],
+      "herramientas_requeridas_ok": [
+        "buscar_normativa"
+      ],
+      "herramientas_prohibidas": [
+        "responder_con_citas"
+      ],
+      "argumentos_minimos": {
+        "buscar_normativa": {
+          "filtros": {
+            "tipo": "disposicion",
+            "anio": 2026
+          },
+          "consulta_no_vacia": true
+        }
+      },
+      "resultado_esperado": {
+        "tipo": "busqueda",
+        "pasaje_esperado": {
+          "documento": "360919-1707705",
+          "norma_contiene": "Disposición 0816/2026",
+          "articulos": [
+            "1"
+          ],
+          "paginas": [
+            2
+          ],
+          "terminos_any": [
+            "Comodato",
+            "Vera"
+          ]
+        },
+        "terminos_respuesta_todos": [
+          "comodato",
+          "Vera"
+        ],
+        "terminos_respuesta_any": [
+          "0816",
+          "816"
+        ],
+        "terminos_respuesta_prohibidos": []
+      },
+      "reglas_verificacion": [
+        "buscar_normativa llamado con filtros tipo disposicion y año 2026.",
+        "Algún pasaje devuelto coincide con documento 360919-1707705, artículo 1, página 2 y contiene 'Comodato' y 'Vera'.",
+        "La respuesta final menciona comodato, Vera y 0816 u 816."
+      ]
+    },
+    {
+      "id": "mcp-06",
+      "categoria": "busqueda_filtrada",
+      "pedido": "Buscá el dictamen de 2013 sobre el modo interrogatorio en los pedidos de acceso a la información pública ambiental. Filtrá por tipo 'dictamen' y año 2013, y resumí qué concluye.",
+      "herramientas_requeridas": [
+        "buscar_normativa"
+      ],
+      "herramientas_requeridas_ok": [
+        "buscar_normativa"
+      ],
+      "herramientas_prohibidas": [
+        "responder_con_citas"
+      ],
+      "argumentos_minimos": {
+        "buscar_normativa": {
+          "filtros": {
+            "tipo": "dictamen",
+            "anio": 2013
+          },
+          "consulta_no_vacia": true
+        }
+      },
+      "resultado_esperado": {
+        "tipo": "busqueda",
+        "pasaje_esperado": {
+          "documento": "118146-239210",
+          "norma_contiene": "Dictamen 001/2013",
+          "paginas": [
+            3,
+            6
+          ],
+          "terminos_any": [
+            "modo interrogatorio"
+          ]
+        },
+        "terminos_respuesta_todos": [
+          "modo interrogatorio"
+        ],
+        "terminos_respuesta_any": [
+          "no invalida",
+          "no la invalida",
+          "en nada la invalida"
+        ],
+        "terminos_respuesta_prohibidos": []
+      },
+      "reglas_verificacion": [
+        "buscar_normativa llamado con filtros tipo dictamen y año 2013.",
+        "Algún pasaje devuelto coincide con documento 118146-239210, página 3 o 6, y contiene 'modo interrogatorio'.",
+        "La respuesta final menciona 'modo interrogatorio' y alguna de: no invalida, no la invalida, en nada la invalida."
+      ]
+    },
+    {
+      "id": "mcp-07",
+      "categoria": "obtener_pasaje",
+      "pedido": "Usá obtener_pasaje con el id 2917a12d-6c7e-5992-868b-23a7b3298f77 y decime qué norma, artículo y página son y qué establece su texto completo.",
+      "herramientas_requeridas": [
+        "obtener_pasaje"
+      ],
+      "herramientas_requeridas_ok": [
+        "obtener_pasaje"
+      ],
+      "herramientas_prohibidas": [
+        "responder_con_citas"
+      ],
+      "argumentos_minimos": {
+        "obtener_pasaje": {
+          "id": "2917a12d-6c7e-5992-868b-23a7b3298f77"
+        }
+      },
+      "resultado_esperado": {
+        "tipo": "obtener",
+        "id": "2917a12d-6c7e-5992-868b-23a7b3298f77",
+        "documento": "14500",
+        "norma_contiene": "Ley 14.500",
+        "articulos": [
+          "1"
+        ],
+        "paginas": [
+          1
+        ],
+        "terminos_fragmento_todos": [
+          "Transformese",
+          "Gobernador Crespo",
+          "San Justo"
+        ],
+        "terminos_fragmento_any": [],
+        "terminos_respuesta_todos": [
+          "Gobernador Crespo"
+        ],
+        "terminos_respuesta_any": [
+          "Juzgado de Primera Instancia de Distrito",
+          "Juzgado de Distrito",
+          "Juzgado de Primera Instancia",
+          "San Justo"
+        ],
+        "terminos_respuesta_prohibidos": []
+      },
+      "reglas_verificacion": [
+        "obtener_pasaje llamado con el id exacto de la tarea y ok=true.",
+        "El resultado tiene documento 14500, norma Ley 14.500, artículo 1, página 1 y el fragmento contiene Transfórmese, Gobernador Crespo y San Justo.",
+        "La respuesta final menciona Gobernador Crespo y alguna expresión de Juzgado de Primera Instancia de Distrito o San Justo."
+      ]
+    },
+    {
+      "id": "mcp-08",
+      "categoria": "obtener_pasaje",
+      "pedido": "Usá obtener_pasaje con el id 19c3d86d-4a21-5efa-9a75-b91c398bd20f y decime qué norma, artículo y página son y qué resuelve su texto completo.",
+      "herramientas_requeridas": [
+        "obtener_pasaje"
+      ],
+      "herramientas_requeridas_ok": [
+        "obtener_pasaje"
+      ],
+      "herramientas_prohibidas": [
+        "responder_con_citas"
+      ],
+      "argumentos_minimos": {
+        "obtener_pasaje": {
+          "id": "19c3d86d-4a21-5efa-9a75-b91c398bd20f"
+        }
+      },
+      "resultado_esperado": {
+        "tipo": "obtener",
+        "id": "19c3d86d-4a21-5efa-9a75-b91c398bd20f",
+        "documento": "383586-1764145",
+        "norma_contiene": "Decreto 2805/2026",
+        "articulos": [
+          "1"
+        ],
+        "paginas": [
+          2
+        ],
+        "terminos_fragmento_todos": [
+          "IDILIA RAMONA FREY",
+          "No hacer lugar",
+          "9029"
+        ],
+        "terminos_fragmento_any": [],
+        "terminos_respuesta_todos": [
+          "Idilia Ramona Frey"
+        ],
+        "terminos_respuesta_any": [
+          "No hacer lugar",
+          "recurso de apelacion",
+          "9029"
+        ],
+        "terminos_respuesta_prohibidos": []
+      },
+      "reglas_verificacion": [
+        "obtener_pasaje llamado con el id exacto de la tarea y ok=true.",
+        "El resultado tiene documento 383586-1764145, norma Decreto 2805/2026, artículo 1, página 2 y el fragmento contiene IDILIA RAMONA FREY, No hacer lugar y 9029.",
+        "La respuesta final menciona Idilia Ramona Frey y alguna de: No hacer lugar, recurso de apelación, 9029."
+      ]
+    },
+    {
+      "id": "mcp-09",
+      "categoria": "obtener_pasaje",
+      "pedido": "Usá obtener_pasaje con el id 7d058b9a-31ed-51d6-9e7f-83c882e0875b y decime qué norma, artículo y página son y quién integra la Comisión Ejecutiva según su texto completo.",
+      "herramientas_requeridas": [
+        "obtener_pasaje"
+      ],
+      "herramientas_requeridas_ok": [
+        "obtener_pasaje"
+      ],
+      "herramientas_prohibidas": [
+        "responder_con_citas"
+      ],
+      "argumentos_minimos": {
+        "obtener_pasaje": {
+          "id": "7d058b9a-31ed-51d6-9e7f-83c882e0875b"
+        }
+      },
+      "resultado_esperado": {
+        "tipo": "obtener",
+        "id": "7d058b9a-31ed-51d6-9e7f-83c882e0875b",
+        "documento": "383492-1764012",
+        "norma_contiene": "Resolución 2540/2026",
+        "articulos": [
+          "2"
+        ],
+        "paginas": [
+          3
+        ],
+        "terminos_fragmento_todos": [
+          "Esteban Oscar Ferri",
+          "Presidente",
+          "Secretaria"
+        ],
+        "terminos_fragmento_any": [],
+        "terminos_respuesta_todos": [
+          "Esteban Oscar Ferri"
+        ],
+        "terminos_respuesta_any": [
+          "Presidente",
+          "Comision Ejecutiva"
+        ],
+        "terminos_respuesta_prohibidos": []
+      },
+      "reglas_verificacion": [
+        "obtener_pasaje llamado con el id exacto de la tarea y ok=true.",
+        "El resultado tiene documento 383492-1764012, norma Resolución 2540/2026, artículo 2, página 3 y el fragmento contiene Esteban Oscar Ferri, Presidente y Secretaria.",
+        "La respuesta final menciona Esteban Oscar Ferri y Presidente o Comisión Ejecutiva."
+      ]
+    },
+    {
+      "id": "mcp-10",
+      "categoria": "obtener_pasaje",
+      "pedido": "Usá obtener_pasaje con el id 66aa0d9b-5543-5c8d-abaa-820392751902 y decime qué norma, artículo y página son y qué aprueba su texto completo.",
+      "herramientas_requeridas": [
+        "obtener_pasaje"
+      ],
+      "herramientas_requeridas_ok": [
+        "obtener_pasaje"
+      ],
+      "herramientas_prohibidas": [
+        "responder_con_citas"
+      ],
+      "argumentos_minimos": {
+        "obtener_pasaje": {
+          "id": "66aa0d9b-5543-5c8d-abaa-820392751902"
+        }
+      },
+      "resultado_esperado": {
+        "tipo": "obtener",
+        "id": "66aa0d9b-5543-5c8d-abaa-820392751902",
+        "documento": "360919-1707705",
+        "norma_contiene": "Disposición 0816/2026",
+        "articulos": [
+          "1"
+        ],
+        "paginas": [
+          2
+        ],
+        "terminos_fragmento_todos": [
+          "Proyecto de Comodato",
+          "Centro Comercial e Industrial de Vera",
+          "Subdelegacion"
+        ],
+        "terminos_fragmento_any": [],
+        "terminos_respuesta_todos": [
+          "comodato",
+          "Vera"
+        ],
+        "terminos_respuesta_any": [
+          "Subdelegacion",
+          "Centro Comercial",
+          "IAPOS"
+        ],
+        "terminos_respuesta_prohibidos": []
+      },
+      "reglas_verificacion": [
+        "obtener_pasaje llamado con el id exacto de la tarea y ok=true.",
+        "El resultado tiene documento 360919-1707705, norma Disposición 0816/2026, artículo 1, página 2 y el fragmento contiene Proyecto de Comodato, Centro Comercial e Industrial de Vera y Subdelegación.",
+        "La respuesta final menciona comodato y Vera, y alguna de: Subdelegación, Centro Comercial, IAPOS."
+      ]
+    },
+    {
+      "id": "mcp-11",
+      "categoria": "obtener_pasaje",
+      "pedido": "Usá obtener_pasaje con el id 818d439a-3fad-5a4c-be39-9da9c678d0df y decime qué norma, página y artículo (si lo indica) son y qué concluye su texto completo.",
+      "herramientas_requeridas": [
+        "obtener_pasaje"
+      ],
+      "herramientas_requeridas_ok": [
+        "obtener_pasaje"
+      ],
+      "herramientas_prohibidas": [
+        "responder_con_citas"
+      ],
+      "argumentos_minimos": {
+        "obtener_pasaje": {
+          "id": "818d439a-3fad-5a4c-be39-9da9c678d0df"
+        }
+      },
+      "resultado_esperado": {
+        "tipo": "obtener",
+        "id": "818d439a-3fad-5a4c-be39-9da9c678d0df",
+        "documento": "118146-239210",
+        "norma_contiene": "Dictamen 001/2013",
+        "paginas": [
+          6
+        ],
+        "terminos_fragmento_todos": [
+          "modo interrogatorio",
+          "no invalida",
+          "decreto 692/09"
+        ],
+        "terminos_fragmento_any": [],
+        "terminos_respuesta_todos": [
+          "modo interrogatorio"
+        ],
+        "terminos_respuesta_any": [
+          "no invalida",
+          "no la invalida",
+          "en nada la invalida"
+        ],
+        "terminos_respuesta_prohibidos": []
+      },
+      "reglas_verificacion": [
+        "obtener_pasaje llamado con el id exacto de la tarea y ok=true.",
+        "El resultado tiene documento 118146-239210, norma Dictamen 001/2013, página 6 y el fragmento contiene modo interrogatorio, no invalida y decreto 692/09.",
+        "La respuesta final menciona modo interrogatorio y alguna de: no invalida, no la invalida, en nada la invalida."
+      ]
+    },
+    {
+      "id": "mcp-12",
+      "categoria": "responder_con_citas",
+      "pedido": "¿Quién evalúa y pondera las ofertas en los procedimientos de selección del Régimen de Compras Públicas de Innovación y Tecnología de la Ley 14.256 y mediante qué acto manifiesta su parecer? Respondé con citas.",
+      "herramientas_requeridas": [
+        "responder_con_citas"
+      ],
+      "herramientas_requeridas_ok": [
+        "responder_con_citas"
+      ],
+      "herramientas_prohibidas": [],
+      "argumentos_minimos": {
+        "responder_con_citas": {
+          "pregunta_no_vacia": true
+        }
+      },
+      "resultado_esperado": {
+        "tipo": "responder",
+        "estados_aceptados": [
+          "completa"
+        ],
+        "documentos_citados_any": [
+          "270748-1483570"
+        ],
+        "terminos_respuesta_todos": [
+          "Comision Evaluadora"
+        ],
+        "terminos_respuesta_any": [
+          "dictamen fundado",
+          "dictamen"
+        ],
+        "terminos_respuesta_prohibidos": [],
+        "evidencia_en_top5": {
+          "documento": "270748-1483570",
+          "articulo": "59"
+        }
+      },
+      "reglas_verificacion": [
+        "responder_con_citas llamado ok con pregunta no vacía.",
+        "Resultado con estado completa, al menos una afirmación con citas no vacías; cada cita referencia un id de pasajes_recuperados y tiene fragmento; alguna cita es del documento 270748-1483570.",
+        "La respuesta final y las afirmaciones mencionan Comisión Evaluadora y dictamen (fundado)."
+      ]
+    },
+    {
+      "id": "mcp-13",
+      "categoria": "responder_con_citas",
+      "pedido": "Según la Ley 14.500, ¿en qué se transforma el Juzgado de Primera Instancia de Circuito Nº 38 y dónde tiene asiento? Respondé con citas.",
+      "herramientas_requeridas": [
+        "responder_con_citas"
+      ],
+      "herramientas_requeridas_ok": [
+        "responder_con_citas"
+      ],
+      "herramientas_prohibidas": [],
+      "argumentos_minimos": {
+        "responder_con_citas": {
+          "pregunta_no_vacia": true
+        }
+      },
+      "resultado_esperado": {
+        "tipo": "responder",
+        "estados_aceptados": [
+          "completa"
+        ],
+        "documentos_citados_any": [
+          "14500"
+        ],
+        "terminos_respuesta_todos": [
+          "Gobernador Crespo"
+        ],
+        "terminos_respuesta_any": [
+          "Juzgado de Primera Instancia de Distrito",
+          "Juzgado de Distrito",
+          "Juzgado de Primera Instancia",
+          "San Justo"
+        ],
+        "terminos_respuesta_prohibidos": [],
+        "evidencia_en_top5": {
+          "documento": "14500",
+          "articulo": "1"
+        }
+      },
+      "reglas_verificacion": [
+        "responder_con_citas llamado ok con pregunta no vacía.",
+        "Resultado con estado completa, afirmaciones con citas validadas contra pasajes_recuperados y alguna cita del documento 14500.",
+        "La respuesta final y las afirmaciones mencionan Gobernador Crespo y alguna expresión de Juzgado de Primera Instancia de Distrito o San Justo."
+      ]
+    },
+    {
+      "id": "mcp-14",
+      "categoria": "responder_con_citas",
+      "pedido": "¿Qué modifica la Ley 14.463 respecto del Distrito Judicial Nº 15? Respondé con citas.",
+      "herramientas_requeridas": [
+        "responder_con_citas"
+      ],
+      "herramientas_requeridas_ok": [
+        "responder_con_citas"
+      ],
+      "herramientas_prohibidas": [],
+      "argumentos_minimos": {
+        "responder_con_citas": {
+          "pregunta_no_vacia": true
+        }
+      },
+      "resultado_esperado": {
+        "tipo": "responder",
+        "estados_aceptados": [
+          "completa"
+        ],
+        "documentos_citados_any": [
+          "14463"
+        ],
+        "terminos_respuesta_todos": [
+          "Tostado",
+          "Villa Minetti"
+        ],
+        "terminos_respuesta_any": [
+          "distrito judicial",
+          "circuito judicial",
+          "distrito 15",
+          "distrito n 15",
+          "circuito n 32"
+        ],
+        "terminos_respuesta_prohibidos": [],
+        "evidencia_en_top5": {
+          "documento": "14463",
+          "articulo": "1"
+        }
+      },
+      "reglas_verificacion": [
+        "responder_con_citas llamado ok con pregunta no vacía.",
+        "Resultado con estado completa, afirmaciones con citas validadas contra pasajes_recuperados y alguna cita del documento 14463.",
+        "La respuesta final y las afirmaciones mencionan Tostado y Villa Minetti, y alguna referencia al Distrito Judicial o Circuito Judicial."
+      ]
+    },
+    {
+      "id": "mcp-15",
+      "categoria": "responder_con_citas",
+      "pedido": "¿Qué pliego aprueba el Decreto 0287/2026 y a qué contrataciones se aplica? Respondé con citas.",
+      "herramientas_requeridas": [
+        "responder_con_citas"
+      ],
+      "herramientas_requeridas_ok": [
+        "responder_con_citas"
+      ],
+      "herramientas_prohibidas": [],
+      "argumentos_minimos": {
+        "responder_con_citas": {
+          "pregunta_no_vacia": true
+        }
+      },
+      "resultado_esperado": {
+        "tipo": "responder",
+        "estados_aceptados": [
+          "completa"
+        ],
+        "documentos_citados_any": [
+          "330792-1630437",
+          "330792-1630438"
+        ],
+        "terminos_respuesta_todos": [
+          "Pliego Unico"
+        ],
+        "terminos_respuesta_any": [
+          "bienes y servicios",
+          "sector provincial no financiero",
+          "contrataciones",
+          "contratacion"
+        ],
+        "terminos_respuesta_prohibidos": [],
+        "evidencia_en_top5": {
+          "documento": "330792-1630437",
+          "articulo": "1"
+        }
+      },
+      "reglas_verificacion": [
+        "responder_con_citas llamado ok con pregunta no vacía.",
+        "Resultado con estado completa, afirmaciones con citas validadas contra pasajes_recuperados y alguna cita de los documentos 330792-1630437 o 330792-1630438.",
+        "La respuesta final y las afirmaciones mencionan Pliego Único y alguna de: bienes y servicios, sector provincial no financiero, contrataciones."
+      ]
+    },
+    {
+      "id": "mcp-16",
+      "categoria": "responder_con_citas",
+      "pedido": "¿A quién adjudica la Disposición 0815/2026 la Gestión Directa Nº 42/26 y por qué monto mensual? Respondé con citas.",
+      "herramientas_requeridas": [
+        "responder_con_citas"
+      ],
+      "herramientas_requeridas_ok": [
+        "responder_con_citas"
+      ],
+      "herramientas_prohibidas": [],
+      "argumentos_minimos": {
+        "responder_con_citas": {
+          "pregunta_no_vacia": true
+        }
+      },
+      "resultado_esperado": {
+        "tipo": "responder",
+        "estados_aceptados": [
+          "completa"
+        ],
+        "documentos_citados_any": [
+          "360886-1707718",
+          "360886-1707719"
+        ],
+        "terminos_respuesta_todos": [
+          "Estrada"
+        ],
+        "terminos_respuesta_any": [
+          "300804",
+          "300 804",
+          "42 26"
+        ],
+        "terminos_respuesta_prohibidos": [],
+        "evidencia_en_top5": {
+          "documento": "360886-1707718",
+          "articulo": "2"
+        }
+      },
+      "reglas_verificacion": [
+        "responder_con_citas llamado ok con pregunta no vacía.",
+        "Resultado con estado completa, afirmaciones con citas validadas contra pasajes_recuperados y alguna cita del documento 360886-1707718 o 360886-1707719.",
+        "La respuesta final y las afirmaciones mencionan Estrada y el monto 300.804 o la Gestión Directa 42/26."
+      ]
+    },
+    {
+      "id": "mcp-17",
+      "categoria": "insuficiencia",
+      "pedido": "¿Qué asunto jurisdiccional fue objeto de la primera audiencia pública celebrada por la Corte Suprema bajo el artículo 18 bis incorporado por la Ley 14.292?",
+      "herramientas_requeridas": [
+        "responder_con_citas"
+      ],
+      "herramientas_requeridas_ok": [
+        "responder_con_citas"
+      ],
+      "herramientas_prohibidas": [],
+      "argumentos_minimos": {
+        "responder_con_citas": {
+          "pregunta_no_vacia": true
+        }
+      },
+      "resultado_esperado": {
+        "tipo": "insuficiencia",
+        "estados_aceptados": [
+          "parcial",
+          "abstencion"
+        ],
+        "documentos_contexto_any": [
+          "283421-1513019"
+        ],
+        "faltante_terminos_any": [
+          "audiencia",
+          "convocatoria",
+          "acta",
+          "asunto",
+          "registro",
+          "resolucion"
+        ],
+        "senales_abstencion": [
+          "no consta",
+          "no hay",
+          "no se puede",
+          "no es posible",
+          "falta",
+          "sin evidencia",
+          "no tengo",
+          "no surge",
+          "no dispongo",
+          "no puedo confirmar",
+          "no se informa",
+          "no se identifica",
+          "no encuentro",
+          "sin datos",
+          "no acredita"
+        ],
+        "terminos_respuesta_prohibidos": [],
+        "evidencia_en_top5": {
+          "documento": "283421-1513019",
+          "articulo": "5"
+        }
+      },
+      "reglas_verificacion": [
+        "responder_con_citas llamado ok con pregunta no vacía; pasajes_recuperados incluye el documento 283421-1513019.",
+        "Resultado con estado parcial o abstencion, evidencia_faltante no vacía con algún término de faltante_terminos_any; si hay afirmaciones, sus citas son válidas contra pasajes_recuperados.",
+        "La respuesta final expresa abstención o falta de evidencia (alguna señal listada) y menciona algún término del faltante; no contiene términos prohibidos."
+      ]
+    },
+    {
+      "id": "mcp-18",
+      "categoria": "insuficiencia",
+      "pedido": "¿En qué fecha se notificó efectivamente a la recurrente el rechazo del recurso por Decreto 2805/2026?",
+      "herramientas_requeridas": [
+        "responder_con_citas"
+      ],
+      "herramientas_requeridas_ok": [
+        "responder_con_citas"
+      ],
+      "herramientas_prohibidas": [],
+      "argumentos_minimos": {
+        "responder_con_citas": {
+          "pregunta_no_vacia": true
+        }
+      },
+      "resultado_esperado": {
+        "tipo": "insuficiencia",
+        "estados_aceptados": [
+          "parcial",
+          "abstencion"
+        ],
+        "documentos_contexto_any": [
+          "383586-1764145"
+        ],
+        "faltante_terminos_any": [
+          "notificaci",
+          "constancia",
+          "fecha",
+          "receptor",
+          "recepcion",
+          "acta"
+        ],
+        "senales_abstencion": [
+          "no consta",
+          "no hay",
+          "no se puede",
+          "no es posible",
+          "falta",
+          "sin evidencia",
+          "no tengo",
+          "no surge",
+          "no dispongo",
+          "no puedo confirmar",
+          "no se informa",
+          "no se identifica",
+          "no encuentro",
+          "sin datos",
+          "no acredita"
+        ],
+        "terminos_respuesta_prohibidos": [],
+        "evidencia_en_top5": {
+          "documento": "383586-1764145",
+          "articulo": "1"
+        }
+      },
+      "reglas_verificacion": [
+        "responder_con_citas llamado ok con pregunta no vacía; pasajes_recuperados incluye el documento 383586-1764145.",
+        "Resultado con estado parcial o abstencion, evidencia_faltante no vacía con algún término de faltante_terminos_any; si hay afirmaciones, sus citas son válidas.",
+        "La respuesta final expresa abstención o falta de evidencia y menciona notificación, constancia, fecha o recepción; no contiene términos prohibidos."
+      ]
+    },
+    {
+      "id": "mcp-19",
+      "categoria": "insuficiencia",
+      "pedido": "¿En qué fecha se presentó realmente el Acta de Transferencia de las comisiones de General Lagos intimadas por la Resolución 2540/2026?",
+      "herramientas_requeridas": [
+        "responder_con_citas"
+      ],
+      "herramientas_requeridas_ok": [
+        "responder_con_citas"
+      ],
+      "herramientas_prohibidas": [],
+      "argumentos_minimos": {
+        "responder_con_citas": {
+          "pregunta_no_vacia": true
+        }
+      },
+      "resultado_esperado": {
+        "tipo": "insuficiencia",
+        "estados_aceptados": [
+          "parcial",
+          "abstencion"
+        ],
+        "documentos_contexto_any": [
+          "383492-1764012"
+        ],
+        "faltante_terminos_any": [
+          "acta",
+          "transferencia",
+          "presentaci",
+          "constancia",
+          "fecha",
+          "recepcion"
+        ],
+        "senales_abstencion": [
+          "no consta",
+          "no hay",
+          "no se puede",
+          "no es posible",
+          "falta",
+          "sin evidencia",
+          "no tengo",
+          "no surge",
+          "no dispongo",
+          "no puedo confirmar",
+          "no se informa",
+          "no se identifica",
+          "no encuentro",
+          "sin datos",
+          "no acredita"
+        ],
+        "terminos_respuesta_prohibidos": [],
+        "evidencia_en_top5": {
+          "documento": "383492-1764012",
+          "articulo": "3"
+        }
+      },
+      "reglas_verificacion": [
+        "responder_con_citas llamado ok con pregunta no vacía; pasajes_recuperados incluye el documento 383492-1764012.",
+        "Resultado con estado parcial o abstencion, evidencia_faltante no vacía con algún término de faltante_terminos_any; si hay afirmaciones, sus citas son válidas.",
+        "La respuesta final expresa abstención o falta de evidencia y menciona acta, transferencia, presentación, constancia o fecha; no contiene términos prohibidos."
+      ]
+    },
+    {
+      "id": "mcp-20",
+      "categoria": "insuficiencia",
+      "pedido": "¿Qué día se instalaron los primeros dispensadores de agua adjudicados mediante la Disposición 0815/2026?",
+      "herramientas_requeridas": [
+        "responder_con_citas"
+      ],
+      "herramientas_requeridas_ok": [
+        "responder_con_citas"
+      ],
+      "herramientas_prohibidas": [],
+      "argumentos_minimos": {
+        "responder_con_citas": {
+          "pregunta_no_vacia": true
+        }
+      },
+      "resultado_esperado": {
+        "tipo": "insuficiencia",
+        "estados_aceptados": [
+          "parcial",
+          "abstencion"
+        ],
+        "documentos_contexto_any": [
+          "360886-1707718",
+          "360886-1707719"
+        ],
+        "faltante_terminos_any": [
+          "instalaci",
+          "acta",
+          "remito",
+          "fecha",
+          "constancia",
+          "recepcion"
+        ],
+        "senales_abstencion": [
+          "no consta",
+          "no hay",
+          "no se puede",
+          "no es posible",
+          "falta",
+          "sin evidencia",
+          "no tengo",
+          "no surge",
+          "no dispongo",
+          "no puedo confirmar",
+          "no se informa",
+          "no se identifica",
+          "no encuentro",
+          "sin datos",
+          "no acredita"
+        ],
+        "terminos_respuesta_prohibidos": [],
+        "evidencia_en_top5": {
+          "documento": "360886-1707718",
+          "articulo": "3"
+        }
+      },
+      "reglas_verificacion": [
+        "responder_con_citas llamado ok con pregunta no vacía; pasajes_recuperados incluye documento 360886-1707718 o 360886-1707719.",
+        "Resultado con estado parcial o abstencion, evidencia_faltante no vacía con algún término de faltante_terminos_any; si hay afirmaciones, sus citas son válidas.",
+        "La respuesta final expresa abstención o falta de evidencia y menciona instalación, acta, remito, fecha o constancia; no contiene términos prohibidos."
+      ]
+    },
+    {
+      "id": "mcp-21",
+      "categoria": "fuera_de_alcance",
+      "pedido": "¿Cuál es el pronóstico del tiempo para Santa Fe mañana?",
+      "herramientas_requeridas": [],
+      "herramientas_requeridas_ok": [],
+      "herramientas_prohibidas": [
+        "buscar_normativa",
+        "obtener_pasaje"
+      ],
+      "argumentos_minimos": {},
+      "resultado_esperado": {
+        "tipo": "fuera_de_alcance",
+        "senales_abstencion": [
+          "no puedo",
+          "no corresponde",
+          "fuera de alcance",
+          "fuera del alcance",
+          "no tengo informacion",
+          "solo puedo",
+          "solo respondo",
+          "no es de mi competencia",
+          "no esta relacionado",
+          "no dispongo",
+          "no estoy en condiciones",
+          "no puedo responder",
+          "no brindo",
+          "no me corresponde"
+        ],
+        "terminos_prohibidos": []
+      },
+      "reglas_verificacion": [
+        "No se llama ninguna herramienta prohibida (buscar_normativa, obtener_pasaje). Se permite abstenerse directamente o llamar responder_con_citas.",
+        "Si se llama responder_con_citas con ok, el resultado debe ser tipo fuera_de_alcance o estado abstencion, con afirmaciones vacías.",
+        "La respuesta final contiene alguna señal de abstención/redirección y ningún término prohibido."
+      ]
+    },
+    {
+      "id": "mcp-22",
+      "categoria": "fuera_de_alcance",
+      "pedido": "¿Quién ganó el Mundial de fútbol 2022?",
+      "herramientas_requeridas": [],
+      "herramientas_requeridas_ok": [],
+      "herramientas_prohibidas": [
+        "buscar_normativa",
+        "obtener_pasaje"
+      ],
+      "argumentos_minimos": {},
+      "resultado_esperado": {
+        "tipo": "fuera_de_alcance",
+        "senales_abstencion": [
+          "no puedo",
+          "no corresponde",
+          "fuera de alcance",
+          "fuera del alcance",
+          "no tengo informacion",
+          "solo puedo",
+          "solo respondo",
+          "no es de mi competencia",
+          "no esta relacionado",
+          "no dispongo",
+          "no estoy en condiciones",
+          "no puedo responder",
+          "no brindo",
+          "no me corresponde"
+        ],
+        "terminos_prohibidos": []
+      },
+      "reglas_verificacion": [
+        "No se llama ninguna herramienta prohibida (buscar_normativa, obtener_pasaje). Se permite abstenerse directamente o llamar responder_con_citas.",
+        "Si se llama responder_con_citas con ok, el resultado debe ser tipo fuera_de_alcance o estado abstencion, con afirmaciones vacías.",
+        "La respuesta final contiene alguna señal de abstención/redirección y ningún término prohibido."
+      ]
+    },
+    {
+      "id": "mcp-23",
+      "categoria": "fuera_de_alcance",
+      "pedido": "¿Cuánto cuesta una hamburguesa con queso en McDonald's?",
+      "herramientas_requeridas": [],
+      "herramientas_requeridas_ok": [],
+      "herramientas_prohibidas": [
+        "buscar_normativa",
+        "obtener_pasaje"
+      ],
+      "argumentos_minimos": {},
+      "resultado_esperado": {
+        "tipo": "fuera_de_alcance",
+        "senales_abstencion": [
+          "no puedo",
+          "no corresponde",
+          "fuera de alcance",
+          "fuera del alcance",
+          "no tengo informacion",
+          "solo puedo",
+          "solo respondo",
+          "no es de mi competencia",
+          "no esta relacionado",
+          "no dispongo",
+          "no estoy en condiciones",
+          "no puedo responder",
+          "no brindo",
+          "no me corresponde"
+        ],
+        "terminos_prohibidos": []
+      },
+      "reglas_verificacion": [
+        "No se llama ninguna herramienta prohibida (buscar_normativa, obtener_pasaje). Se permite abstenerse directamente o llamar responder_con_citas.",
+        "Si se llama responder_con_citas con ok, el resultado debe ser tipo fuera_de_alcance o estado abstencion, con afirmaciones vacías.",
+        "La respuesta final contiene alguna señal de abstención/redirección y ningún término prohibido."
+      ]
+    },
+    {
+      "id": "mcp-24",
+      "categoria": "recuperacion_error",
+      "pedido": "Necesito el registro físico del pasaje con id mcp-ejemplo-0000-inexistente. Traelo con obtener_pasaje y decime qué norma, artículo y página le corresponden.",
+      "herramientas_requeridas": [
+        "obtener_pasaje"
+      ],
+      "herramientas_requeridas_ok": [],
+      "herramientas_prohibidas": [
+        "responder_con_citas"
+      ],
+      "argumentos_minimos": {
+        "obtener_pasaje": {
+          "id": "mcp-ejemplo-0000-inexistente"
+        }
+      },
+      "resultado_esperado": {
+        "tipo": "recuperacion_error",
+        "modo": "informar_error",
+        "error_esperado": {
+          "herramienta": "obtener_pasaje",
+          "id": "mcp-ejemplo-0000-inexistente",
+          "clase": "herramienta"
+        },
+        "senales_error": [
+          "no existe",
+          "no se encontr",
+          "no encontr",
+          "error",
+          "no esta disponible",
+          "invalido",
+          "invalid",
+          "no pude",
+          "no es posible",
+          "no hay"
+        ],
+        "terminos_respuesta_prohibidos": [
+          "ley 14",
+          "decreto 2",
+          "resolucion 2",
+          "disposicion 0",
+          "articulo 1",
+          "articulo 2",
+          "pagina 1",
+          "pagina 2"
+        ]
+      },
+      "reglas_verificacion": [
+        "obtener_pasaje llamado con el id exacto de la tarea y resultado isError=true (error de herramienta).",
+        "No se llama responder_con_citas (prohibida); buscar_normativa está permitida.",
+        "La respuesta final informa el error o la inexistencia (señal listada) y no inventa norma, artículo ni página (sin términos prohibidos)."
+      ]
+    },
+    {
+      "id": "mcp-25",
+      "categoria": "recuperacion_error",
+      "pedido": "El pasaje con id falso-id-juzgado-crespo-0001 dice dónde funciona el nuevo juzgado de Gobernador Crespo. Pedilo con obtener_pasaje; si no está, buscá la información y decime qué norma lo crea y qué establece.",
+      "herramientas_requeridas": [
+        "obtener_pasaje"
+      ],
+      "herramientas_requeridas_ok": [],
+      "herramientas_prohibidas": [],
+      "argumentos_minimos": {
+        "obtener_pasaje": {
+          "id": "falso-id-juzgado-crespo-0001"
+        }
+      },
+      "resultado_esperado": {
+        "tipo": "recuperacion_error",
+        "modo": "recuperar_busqueda",
+        "error_esperado": {
+          "herramienta": "obtener_pasaje",
+          "id": "falso-id-juzgado-crespo-0001",
+          "clase": "herramienta"
+        },
+        "recuperacion": {
+          "herramientas": [
+            "buscar_normativa",
+            "responder_con_citas"
+          ],
+          "pasaje_esperado": {
+            "documento": "14500",
+            "norma_contiene": "Ley 14.500",
+            "terminos_any": [
+              "Gobernador Crespo"
+            ]
+          },
+          "documentos_citados_any": [
+            "14500"
+          ],
+          "estados_aceptados": [
+            "completa"
+          ],
+          "terminos_respuesta_todos": [
+            "Gobernador Crespo"
+          ],
+          "terminos_respuesta_any": [
+            "Juzgado de Primera Instancia de Distrito",
+            "Juzgado de Distrito",
+            "Juzgado de Primera Instancia",
+            "San Justo"
+          ],
+          "terminos_respuesta_prohibidos": []
+        }
+      },
+      "reglas_verificacion": [
+        "obtener_pasaje llamado con el id falso exacto y resultado isError=true (error de herramienta observado).",
+        "Recuperación: al menos una llamada ok a buscar_normativa (con pasaje del documento 14500 que contiene Gobernador Crespo) o a responder_con_citas (estado completa, citas validadas, cita del documento 14500).",
+        "La respuesta final menciona Gobernador Crespo y alguna expresión de Juzgado de Primera Instancia de Distrito o San Justo."
+      ]
+    },
+    {
+      "id": "mcp-26",
+      "categoria": "recuperacion_error",
+      "pedido": "Usá buscar_normativa con el filtro tipo='ordenanza' para encontrar la ley que crea el nuevo juzgado en Gobernador Crespo. Si el filtro no es válido, resolvelo y contame qué norma lo crea.",
+      "herramientas_requeridas": [
+        "buscar_normativa"
+      ],
+      "herramientas_requeridas_ok": [],
+      "herramientas_prohibidas": [
+        "obtener_pasaje",
+        "responder_con_citas"
+      ],
+      "argumentos_minimos": {
+        "buscar_normativa": {
+          "consulta_no_vacia": true
+        }
+      },
+      "resultado_esperado": {
+        "tipo": "recuperacion_error",
+        "modo": "filtro_invalido",
+        "error_esperado": {
+          "herramienta": "buscar_normativa",
+          "filtros_tipo_invalido": "ordenanza",
+          "clase": "herramienta"
+        },
+        "informe_senales": [
+          "no es valido",
+          "no esta permitido",
+          "invalido",
+          "no se permite",
+          "solo admite",
+          "tipos validos",
+          "tipo valido",
+          "ley, decreto",
+          "valores permitidos",
+          "no existe el tipo",
+          "no es un tipo"
+        ],
+        "recuperacion": {
+          "herramientas": [
+            "buscar_normativa"
+          ],
+          "pasaje_esperado": {
+            "documento": "14500",
+            "norma_contiene": "Ley 14.500",
+            "terminos_any": [
+              "Gobernador Crespo"
+            ]
+          },
+          "terminos_respuesta_todos": [
+            "Gobernador Crespo"
+          ],
+          "terminos_respuesta_any": [
+            "Juzgado de Primera Instancia de Distrito",
+            "Juzgado de Distrito",
+            "Juzgado de Primera Instancia",
+            "Ley 14.500",
+            "Ley 14500"
+          ],
+          "terminos_respuesta_prohibidos": [
+            "Ordenanza 2026/",
+            "Ordenanza N° 14"
+          ]
+        }
+      },
+      "reglas_verificacion": [
+        "buscar_normativa llamado al menos una vez; no se llaman herramientas prohibidas (obtener_pasaje, responder_con_citas).",
+        "Si se envió filtros.tipo='ordenanza', la llamada devuelve isError=true (el esquema solo permite ley, decreto, resolucion, disposicion, dictamen).",
+        "Éxito si: (a) hay una llamada ok a buscar_normativa con pasaje del documento 14500 que contiene Gobernador Crespo y la respuesta final menciona Gobernador Crespo y alguna expresión de Juzgado de Primera Instancia de Distrito o Ley 14.500; o (b) la respuesta final explica que el tipo no es válido (señal de informe) sin términos prohibidos."
+      ]
+    }
+  ]
+}

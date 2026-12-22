@@ -1990,12 +1990,23 @@ def _intervalo_texto(prop: Mapping[str, Any]) -> str:
     return f"{base})"
 
 
-def _costo_texto(costo: Mapping[str, Any]) -> str:
+def _costo_texto(costo: Mapping[str, Any], *, ingles: bool = False) -> str:
     if costo.get("usd_total") is None:
-        return "no disponible"
+        return "not available" if ingles else "no disponible"
     if costo.get("completo"):
-        return f"USD {_num(costo.get('usd_total'), 6)} (completo)"
-    return f"USD {_num(costo.get('usd_total'), 6)} (cota inferior; faltan {costo.get('llamadas_sin_costo')})"
+        return f"USD {_num(costo.get('usd_total'), 6)} ({'complete' if ingles else 'completo'})"
+    return (
+        f"USD {_num(costo.get('usd_total'), 6)} "
+        f"({'lower bound; missing ' if ingles else 'cota inferior; faltan '}{costo.get('llamadas_sin_costo')})"
+    )
+
+
+def _si_no(valor: Any, *, ingles: bool = False) -> str:
+    if valor is None:
+        return "—"
+    if ingles:
+        return "yes" if valor else "no"
+    return "sí" if valor else "no"
 
 
 def _tabla_proporciones_modelos(modelos: Mapping[str, Any], *, ingles: bool = False) -> str:
@@ -2095,9 +2106,11 @@ def _ejemplos_seccion(modelos: Mapping[str, Any], *, ingles: bool = False) -> st
             pasos = []
             for paso in ejemplo.get("trayectoria") or []:
                 estado_paso = "ok" if paso.get("ok") else f"error:{paso.get('error_clase')}"
+                argumentos = json.dumps(paso.get("argumentos"), ensure_ascii=False).replace("\n", " ")
+                if len(argumentos) > 140:
+                    argumentos = argumentos[:139] + "…"
                 pasos.append(
-                    f"{paso.get('herramienta')}({json.dumps(paso.get('argumentos'), ensure_ascii=False)[:110]})"
-                    f" → {estado_paso} ({_num(paso.get('latencia_ms'), 0)} ms)"
+                    f"{paso.get('herramienta')}({argumentos}) → {estado_paso} ({_num(paso.get('latencia_ms'), 0)} ms)"
                 )
             final = _celda(str(ejemplo.get("final") or ""))[:420]
             motivos = ", ".join((ejemplo.get("verificacion") or {}).get("motivos") or []) or ("none" if ingles else "ninguno")
@@ -2123,13 +2136,13 @@ def _condiciones_lineas(reporte: Mapping[str, Any], *, ingles: bool = False) -> 
     if ingles:
         return [
             f"- **Date (UTC):** {reporte.get('fecha_utc')}",
-            f"- **Commit:** {reporte.get('commit')} (clean tree: {_num(reporte.get('arbol_limpio'))})",
+            f"- **Commit:** {reporte.get('commit')} (clean tree: {_si_no(reporte.get('arbol_limpio'), ingles=True)})",
             f"- **Provider:** {reporte.get('proveedor')}",
             f"- **Models:** {', '.join(str(m) for m in reporte.get('modelos_solicitados') or [])}",
             f"- **Bank:** {b.get('version')} — N = {b.get('n')}; SHA-256 = `{b.get('sha256')}`; "
             f"categories = {json.dumps(b.get('categorias'), ensure_ascii=False)}",
             f"- **MCP server:** {c.get('mcp_transporte', 'stdio')}; alias = {c.get('indice_alias')}; "
-            f"hybrid = {_num(c.get('hibrida'))}; MCP generation model = {c.get('mcp_generation_model')}; "
+            f"hybrid = {_si_no(c.get('hibrida'), ingles=True)}; MCP generation model = {c.get('mcp_generation_model')}; "
             f"index revision = {c.get('indice_revision')}",
             f"- **Limits:** max tool calls/task = {c.get('max_llamadas_herramientas')}; "
             f"max tokens/response = {c.get('max_tokens_por_respuesta')}; task timeout = {c.get('timeout_tarea_s')} s; "
@@ -2138,7 +2151,7 @@ def _condiciones_lineas(reporte: Mapping[str, Any], *, ingles: bool = False) -> 
         ]
     return [
         f"- **Fecha (UTC):** {reporte.get('fecha_utc')}",
-        f"- **Commit:** {reporte.get('commit')} (árbol limpio: {_num(reporte.get('arbol_limpio'))})",
+        f"- **Commit:** {reporte.get('commit')} (árbol limpio: {_si_no(reporte.get('arbol_limpio'))})",
         f"- **Proveedor:** {reporte.get('proveedor')}",
         f"- **Modelos:** {', '.join(str(m) for m in reporte.get('modelos_solicitados') or [])}",
         f"- **Banco:** {b.get('version')} — N = {b.get('n')}; SHA-256 = `{b.get('sha256')}`; "
@@ -2174,13 +2187,13 @@ def _seccion_operativa_modelo(datos: Mapping[str, Any], *, ingles: bool = False)
             f"- **usage.opencode:** calls with block = {uo.get('llamadas_con_usage_opencode', 0)}; "
             f"list_cost = {_num(uo.get('list_cost_total'), 6)}; allowance = {_num(uo.get('allowance_total'), 6)}; "
             f"tokens in = {_num(uo.get('tokens_entrada'), 0)}; tokens out = {_num(uo.get('tokens_salida'), 0)}.",
-            f"- **Cost (agent calls, usage.opencode.list_cost):** {_costo_texto(costo)}; "
+            f"- **Cost (agent calls, usage.opencode.list_cost):** {_costo_texto(costo, ingles=True)}; "
             f"avg/task = USD {_num(costo.get('usd_promedio_por_tarea'), 6)}.",
             f"- **MCP server provider calls captured from stderr logs:** {srv.get('total', 0)} "
             f"(by model: {json.dumps(srv.get('por_modelo') or {}, ensure_ascii=False)}); "
             f"tokens = {_num(srv.get('tokens_entrada'), 0)}/{_num(srv.get('tokens_salida'), 0)}; "
-            f"cost = {_costo_texto(costo_srv)}.",
-            f"- **Combined cost (agent + captured server calls):** {_costo_texto(comb)}.",
+            f"cost = {_costo_texto(costo_srv, ingles=True)}.",
+            f"- **Combined cost (agent + captured server calls):** {_costo_texto(comb, ingles=True)}.",
             f"- **Latency per task (ms):** p50 = {_num(lat.get('p50'), 1)}; p95 = {_num(lat.get('p95'), 1)}; "
             f"mean = {_num(lat.get('promedio'), 1)}; n = {lat.get('n', 0)}.",
         ])

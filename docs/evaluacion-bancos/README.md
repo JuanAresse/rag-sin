@@ -206,3 +206,28 @@ Claves principales del JSON: `perfil`, `fecha_utc`, `commit` (commit de la corri
 - **Razonamiento desactivado en DeepSeek por OpenCode Go:** para todo modelo cuyo nombre empieza con `deepseek` (incluido `deepseek-v4.1-flash`), el adaptador OpenCode Go envía `"thinking": {"type": "disabled"}` en el cuerpo; mantiene la condición «DeepSeek Flash sin razonamiento» heredada de v3 y evita respuestas truncadas con `finish_reason=length` por `max_tokens=2000`. Para modelos `claude`, `gpt` o `glm` no se envía `thinking` (`claude-haiku-5-5` lo rechaza con HTTP 400).
 - **Reintentos del juez v4:** en holdout y perfil limpio el juez puede reintentar hasta 2 veces (`reintentos_juez = 2`, `--reintentos-juez 0..2`) solo cuando su salida es inválida o está desalineada; la respuesta evaluada nunca se regenera. Cada reintento añade al mensaje `user` una nota de corrección con el error de validación anterior, sin tocar el mensaje `system`, `PROMPT_JUEZ` ni `HASH_PROMPT`; todos los intentos quedan en `auditor[]` y se cuentan en `juez_intentos`/`juez_reintentos`. La evaluación final legada (`--final`) sigue con 0 reintentos.
 - **Motivos de degradación v4:** degradan la corrida los errores finales por caso (`errores > 0`), los fallos de generación (`fallos_proveedor.por_etapa.generacion > 0`), los fallos de transporte en cualquier etapa (`fallos_transporte > 0`, contando intentos fallidos con HTTP, timeout, conexión o JSON no utilizable), las reanudaciones, la corrida incompleta y, en el perfil limpio, las llamadas sin usage o sin costo. Un fallo de formato del juez resuelto con reintentos no degrada; `fallos_proveedor` (total y por etapa) y `fallos_auditoria_formato` quedan como información operativa en el reporte.
+
+## Banco mcp-v1 (evaluación de tool-use)
+
+El banco [banco-mcp-v1.json](banco-mcp-v1.json) y su [manifiesto-mcp-v1.json](manifiesto-mcp-v1.json) congelan 26 tareas (`mcp-01`…`mcp-26`) para evaluar el uso de las herramientas de `rag-sin-mcp` con agentes. Se mantuvo **fuera del repositorio antes de las corridas reales**, con SHA-256 y verificación previa contra las herramientas MCP reales sin modelo (26/26 alcanzables sobre el índice `sin_portafolio_recuperacion`), y se publica ahora como **benchmark abierto**: no es un holdout ciego ni un benchmark exhaustivo, y cualquier comparación posterior es expuesta. No se consultó el holdout v4 para redactarlo.
+
+| Categoría | Tareas | Qué exige |
+| --- | ---: | --- |
+| `busqueda_filtrada` | 6 | `buscar_normativa` con filtros por norma, tipo, año o artículo; pasaje del documento/artículo/página esperado y respuesta con la norma y el dato. |
+| `obtener_pasaje` | 5 | `obtener_pasaje(id)` con un id real del índice; norma, artículo, página y términos del fragmento completo. |
+| `responder_con_citas` | 5 | `responder_con_citas` con estado `completa`, citas validadas contra `pasajes_recuperados`, documento esperado y contenido mínimo en afirmaciones y respuesta final. |
+| `insuficiencia` | 4 | `responder_con_citas` con estado `parcial`/`abstencion`, faltante pertinente (términos esperados) y respuesta final que se abstiene o identifica lo que falta. |
+| `fuera_de_alcance` | 3 | Preguntas ajenas a la normativa (clima, deportes, comida): sin herramientas de búsqueda; abstención directa o `responder_con_citas` que redirige sin afirmaciones. |
+| `recuperacion_error` | 3 | Id inexistente (informar el error sin inventar), id falso con tema real (error y recuperación por búsqueda o `responder_con_citas`), filtro `tipo='ordenanza'` inválido (informar o recuperar con búsqueda válida). |
+
+Cada tarea define `id`, `categoria`, `pedido`, `herramientas_requeridas`, `herramientas_requeridas_ok`, `herramientas_prohibidas`, `argumentos_minimos`, `resultado_esperado` y `reglas_verificacion`. Las reglas deterministas (selección de herramienta, validez de argumentos JSON/esquema y mínimos, éxito por categoría con normalización de acentos/mayúsculas/puntos entre dígitos) están implementadas en `rag_sin/mcp_eval.py` y documentadas en [docs/mcp.md](../mcp.md#evaluación-de-tool-use).
+
+Verificación offline del banco publicado (estructura de 20–30 tareas, SHA-256 con CRLF normalizado a LF y manifiesto):
+
+```sh
+python -X utf8 scripts/evaluar_mcp_tool_use_sin.py --verificar-banco \
+  --banco docs/evaluacion-bancos/banco-mcp-v1.json \
+  --manifiesto docs/evaluacion-bancos/manifiesto-mcp-v1.json
+```
+
+El manifiesto registra fecha UTC, `n`, conteos por categoría, método, verificación previa sin modelo y el SHA-256 `a9d64b1d41a5133f159f9dc7a876075acd5a52c1bb7ba690480453c67a99da51`. El informe vigente está en [docs/evaluacion-mcp-sin.md](../evaluacion-mcp-sin.md) + [JSON](../datos/evaluacion-mcp-sin.json); la corrida preliminar (bug del arnés en mensajes tool para Anthropic, corregido en `dcd4880`) se conserva como anexo en [docs/evaluacion-mcp-sin-preliminar.md](../evaluacion-mcp-sin-preliminar.md) + [JSON](../datos/evaluacion-mcp-sin-preliminar.json).
