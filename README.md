@@ -107,7 +107,36 @@ mypy
 python -m pytest -q --cov=rag_sin --cov-fail-under=80
 ```
 
-The suite has 338 tests; CI enforces an 80% coverage floor, JavaScript syntax, Compose configuration and a real local stack smoke test through the gateway with the 61-document inventory.
+The test suite (around 400 tests); CI enforces an 80% coverage floor, JavaScript syntax, Compose configuration and a real local stack smoke test through the gateway with the 61-document inventory.
+
+### Reproducible evaluation and static results page
+
+The root `Makefile` reproduces the offline verification and the static results page without network or keys (`make` on Linux/macOS/CI; on Windows use the Python equivalents):
+
+```sh
+make eval        # verify banks v1-v3, v4 pre-registration and published reports; regenerate site/ (offline, no keys)
+make page        # regenerate site/index.html, site/style.css and site/datos.json from docs/datos/
+make eval-fake   # full fake-provider holdout v4 dry run on a synthetic bank in a temp/ignored folder
+make trace       # start Compose observability profile and send the sanitized example trace
+make test        # ruff + mypy + pytest with the 80% coverage floor
+```
+
+Windows/PowerShell equivalents:
+
+```powershell
+python -X utf8 scripts/eval_sin.py reproducir
+python -X utf8 scripts/eval_sin.py page
+python -X utf8 scripts/eval_sin.py fake
+docker compose --profile observability up -d otel-collector jaeger
+python -X utf8 scripts/traza_ejemplo_sin.py --otlp-endpoint http://127.0.0.1:4318
+python -m ruff check .; python -m mypy; python -m pytest -q --cov=rag_sin --cov-fail-under=80
+```
+
+Real runs use `python -X utf8 scripts/eval_sin.py run --holdout-v4 <private-bank> --preregistro docs/evaluacion-bancos/preregistro-v4.json --output .data/cierre-sin/holdout-v4.json` or `... run --perfil limpio --output .data/cierre-sin/evaluacion-limpia-v4.json` with `SIN_PROVIDER=opencode_go` and `OPENCODE_API_KEY` exported. Without the key they fail with “pendiente de clave OpenCode Go”. The orchestrator never writes inside `docs/datos` and never overwrites an existing holdout run (except `--nueva-version` with a distinct pre-registration version). The static page is generated only from published JSON (missing runs are shown as pending) and publishing or activating it requires owner approval; see the [results page guide](docs/pagina-resultados.md) and [operations](docs/operacion-sin.md).
+
+### Read-only demo mode and public deployment (deploy-ready)
+
+The API includes an off-by-default read-only demo mode (`SIN_DEMO_MODE=readonly`) with an in-memory fixed-window query cap (`SIN_DEMO_MAX_CONSULTAS`, `SIN_DEMO_PERIODO_SEGUNDOS`), an output-token cap (`SIN_DEMO_MAX_TOKENS_SALIDA`, 900 by default; 2000 outside demo) and a provider client timeout (`SIN_MODEL_TIMEOUT_SEGUNDOS`, default 120). When exhausted it returns HTTP 429 with an explicit detail and `Retry-After` without calling the provider. The `compose.public.yaml` overlay and `deploy/nginx.public.conf` make public deployment deploy-ready: only the gateway publishes a configurable port (`SIN_PUBLIC_BIND`, `SIN_PUBLIC_PORT`), stricter per-IP/global/concurrency limits, security headers and CSP, non-root API with `read_only` and no repository bind mounts, and `OPENCODE_API_KEY` only from the host environment. **Nothing was deployed or contracted**: activation requires the owner's approval; see the Spanish [public deployment runbook](docs/despliegue-publico.md), the [operations guide](docs/operacion-sin.md) and the [English operations summary](docs/en/operations.md).
 
 ### MCP server for agents
 
@@ -144,7 +173,7 @@ With a clean checkout, Docker and a local `.env` containing `DEEPSEEK_API_KEY`:
 python -X utf8 scripts/evaluar_final_compose_sin.py
 ```
 
-This runs the frozen v3 evaluation through the `eval` Compose profile and writes `.data/cierre-sin/evaluacion-final-v3.json`. It makes real provider calls, so it consumes DeepSeek balance. The evaluator verifies the open benchmark hashes offline first and records the clean commit, model, revision and dependency versions. See [operations](docs/en/operations.md) for details.
+This runs the frozen v3 evaluation through the `eval` Compose profile and writes `.data/cierre-sin/evaluacion-final-v3.json`. The `eval` profile is configurable by mode (`final-v3` legacy by default, `holdout-v4`, `limpio`) through `scripts/evaluar_final_compose_sin.py --mode ...` or `SIN_EVAL_MODE`/`SIN_EVAL_ARGS`; see [operations](docs/en/operations.md) and [Operación](docs/operacion-sin.md) for details. Real runs make real provider calls and consume provider quota. The evaluator verifies the open benchmark hashes offline first and records the clean commit, model, revision and dependency versions.
 
 ## Limitations and honest notes
 
@@ -163,6 +192,7 @@ This runs the frozen v3 evaluation through the `eval` Compose profile and writes
 - [Design of the SIN RAG](docs/diseno-rag-sin.md)
 - [Decision records](docs/adr/): modular indexing, FastAPI/Qdrant, DeepSeek Flash, local FastEmbed/MiniLM embeddings, explicit query pipeline, request-scoped state without PostgreSQL, ficha revision history, hybrid retrieval with physical anchors, and the MCP server over the shared query service.
 - [MCP server guide](docs/mcp.md) (Spanish, with English summary)
+- [Static results page](site/index.html) and [results page and publishing guide](docs/pagina-resultados.md)
 - [Open evaluation banks](docs/evaluacion-bancos/README.md) (dev/regression benchmark) and [historical v3 report](docs/evaluacion-final-v3-sin.md)
 - [API contract](rag_sin/api.py) and [web interface](rag_sin/web/)
 

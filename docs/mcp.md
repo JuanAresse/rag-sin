@@ -320,6 +320,8 @@ python -X utf8 scripts/evaluar_mcp_tool_use_sin.py --verificar-banco \
   --manifiesto docs/evaluacion-bancos/manifiesto-mcp-v1.json
 ```
 
+La misma verificación está disponible como `make mcp-eval` (target del `Makefile`; en Windows sin `make` se usa el comando Python anterior).
+
 Corrida real con OpenCode Go (la clave se exporta al entorno del proceso desde el `.env.local` del hub; nunca se imprime ni se versiona):
 
 ```sh

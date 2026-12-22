@@ -6,6 +6,7 @@ No depende de FastAPI ni de MCP.
 """
 from __future__ import annotations
 
+import inspect
 import json
 import os
 import re
@@ -35,7 +36,7 @@ from .observabilidad import (
     marcar_error,
     trazar,
 )
-from .providers import create_provider
+from .providers import DEFAULT_OUTPUT_TOKENS, create_provider, timeout_proveedor
 from .query_analysis import _plain_text, _reference, _reference_year
 from .routing import (
     LEGAL,
@@ -523,7 +524,39 @@ def _validated(data: dict, supported: dict[str, Cita]) -> RespuestaModelo:
         return response
 
 
-def build_query_pipeline(index: Any, answer: Answer):
+def _invocador_answer(
+    answer: Callable[..., dict[str, Any]], limite: int,
+) -> Callable[[str, list[dict[str, Any]]], dict[str, Any]]:
+    """Llama a ``answer`` con el tope de tokens si la firma lo admite.
+
+    Mantiene compatibilidad con callables de dos argumentos (API pública previa)
+    y propaga ``limit`` a ``ModelProvider.answer`` y adaptadores.
+    """
+    try:
+        parametros = list(inspect.signature(answer).parameters.values())
+    except (TypeError, ValueError):
+        return lambda question, evidence: answer(question, evidence)
+    posicionales = [
+        parametro for parametro in parametros
+        if parametro.kind in (inspect.Parameter.POSITIONAL_ONLY, inspect.Parameter.POSITIONAL_OR_KEYWORD)
+    ]
+    if any(parametro.kind is inspect.Parameter.VAR_POSITIONAL for parametro in parametros) or len(posicionales) >= 3:
+        return lambda question, evidence: answer(question, evidence, limite)
+    if any(
+        parametro.name == "limit" and parametro.kind is inspect.Parameter.KEYWORD_ONLY
+        for parametro in parametros
+    ) or any(parametro.kind is inspect.Parameter.VAR_KEYWORD for parametro in parametros):
+        return lambda question, evidence: answer(question, evidence, limit=limite)
+    return lambda question, evidence: answer(question, evidence)
+
+
+def build_query_pipeline(
+    index: Any, answer: Answer, *, limite_salida: int = DEFAULT_OUTPUT_TOKENS,
+):
+    if isinstance(limite_salida, bool) or not isinstance(limite_salida, int) or limite_salida < 1:
+        raise ValueError("limite_salida debe ser un entero positivo")
+    invocar_answer = _invocador_answer(answer, limite_salida)
+
     def redirect(_state: Estado) -> Estado:
         return {"result": Resultado(
             tipo="fuera_de_alcance", mensaje=OUT_OF_SCOPE, estado="abstencion", afirmaciones=[],
@@ -622,7 +655,7 @@ def build_query_pipeline(index: Any, answer: Answer):
                 for key, citation in cited.items()
             ]
             with measure("generar"):
-                response = _validated(answer(state["pregunta"], model_input), cited)
+                response = _validated(invocar_answer(state["pregunta"], model_input), cited)
         else:
             response = _abstain("Falta una fuente del lote con evidencia pertinente a la consulta.")
         if response.estado == "fuera_de_alcance":
@@ -686,22 +719,33 @@ def crear_indice(client: QdrantClient, alias: str | None = None, *,
 class ServicioConsulta:
     """Operaciones de solo lectura sobre el índice publicado."""
 
-    def __init__(self, index: Any, answer: Answer | None = None):
+    def __init__(
+        self,
+        index: Any,
+        answer: Answer | None = None,
+        *,
+        max_tokens_salida: int = DEFAULT_OUTPUT_TOKENS,
+    ):
+        if isinstance(max_tokens_salida, bool) or not isinstance(max_tokens_salida, int) or max_tokens_salida < 1:
+            raise ValueError("max_tokens_salida debe ser un entero positivo")
         self.index = index
         self._answer = answer
+        self.max_tokens_salida = max_tokens_salida
         self._provider_session: httpx.Client | None = None
-        self._pipeline = build_query_pipeline(index, self._generar)
+        self._pipeline = build_query_pipeline(index, self._generar, limite_salida=max_tokens_salida)
 
     @property
     def pipeline(self):
         return self._pipeline
 
-    def _generar(self, question: str, evidence: list[dict[str, Any]]) -> dict[str, Any]:
+    def _generar(
+        self, question: str, evidence: list[dict[str, Any]], limit: int = DEFAULT_OUTPUT_TOKENS,
+    ) -> dict[str, Any]:
         if self._answer is None:
             if self._provider_session is None:
-                self._provider_session = httpx.Client(timeout=120)
+                self._provider_session = httpx.Client(timeout=timeout_proveedor())
             self._answer = answer_desde_entorno(self._provider_session)
-        return self._answer(question, evidence)
+        return _invocador_answer(self._answer, limit)(question, evidence)
 
     def _recuperar(self, consulta: str, limite: int, filtro: models.Filter | None) -> list[dict[str, Any]]:
         if isinstance(self.index, Index):

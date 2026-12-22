@@ -12,6 +12,30 @@ Con Docker Desktop o Docker Engine y Compose v2.17 o posterior activos:
 
 Los volúmenes conservan el índice Qdrant, el índice local de preparación y el modelo MiniLM. Para detener los servicios, ejecutar `docker compose stop`.
 
+## Comandos reproducibles: Makefile y equivalentes Windows
+
+El `Makefile` de la raíz delega en `scripts/eval_sin.py` (Python ≥ 3.11). En Linux/macOS y en CI (ubuntu) se usa `make`; en Windows sin `make` se ejecutan los comandos Python equivalentes. `make eval` y `make eval-fake` no usan red, proveedores ni claves.
+
+| Target | Qué hace | ¿Requiere clave? | Equivalente Windows (PowerShell) |
+| --- | --- | --- | --- |
+| `make help` | Lista los targets y su descripción | No | Revisar este documento o `python -X utf8 scripts/eval_sin.py --help` |
+| `make eval` | Verifica offline bancos v1–v3, pre-registro v4 publicado y consistencia de JSON/Markdown publicados; regenera `site/` y comprueba que quedó al día | No | `python -X utf8 scripts/eval_sin.py reproducir` |
+| `make eval-fake` | Dry-run completo con `SIN_PROVIDER=fake` sobre un banco y pre-registro holdout v4 **sintéticos** en carpeta temporal/ignorada; genera JSON, Markdown y página de prueba sin tocar `docs/datos` ni `site/` publicados. `ARGS="--workdir .data/eval-fake"` conserva la salida | No | `python -X utf8 scripts/eval_sin.py fake` |
+| `make eval-run ARGS="..."` | Corrida real con OpenCode Go (`SIN_PROVIDER=opencode_go` + `OPENCODE_API_KEY`); `ARGS="--holdout-v4 <banco> --preregistro <prereg> --output <json>"` o `ARGS="--perfil limpio --output <json>"`. Nunca permite salida dentro de `docs/datos` ni sobrescribir un holdout existente (salvo `--nueva-version` con pre-registro de versión distinta) | Sí: `OPENCODE_API_KEY`; sin ella falla con «pendiente de clave OpenCode Go» | `python -X utf8 scripts/eval_sin.py run --holdout-v4 <banco> --preregistro docs/evaluacion-bancos/preregistro-v4.json --output .data/cierre-sin/holdout-v4.json` (o `run --perfil limpio --output .data/cierre-sin/evaluacion-limpia-v4.json`) |
+| `make page` | Regenera `site/index.html`, `site/style.css` y `site/datos.json` desde los JSON de `docs/datos/` y la calibración si existe | No | `python -X utf8 scripts/eval_sin.py page` (o `python -X utf8 scripts/generar_pagina_resultados.py`) |
+| `make trace` | Levanta el perfil `observability` (`otel-collector` + Jaeger) y envía la traza de ejemplo sanitizada por OTLP local | No (requiere Docker y el extra `[otel]`) | `docker compose --profile observability up -d otel-collector jaeger` y luego `python -X utf8 scripts/traza_ejemplo_sin.py --otlp-endpoint http://127.0.0.1:4318` |
+| `make calibracion-generar ARGS="..."` | Genera el paquete HITL de calibración humana (#22) delegando en `scripts/calibracion_humana_sin.py`; si el script no está en la rama falla con «requiere el ticket #22» | No | `python -X utf8 scripts/eval_sin.py calibracion-generar --reporte <holdout.json> --salida docs/calibracion-humana-v4 --n 40 --semilla 20261221 --banco <banco-v4.json>` |
+| `make calibracion-analizar ARGS="..."` | Analiza la planilla completada y escribe el JSON/Markdown de acuerdo juez-humano (#22/#23) | No | `python -X utf8 scripts/eval_sin.py calibracion-analizar --paquete docs/calibracion-humana-v4 --reporte <holdout.json> --planilla <planilla.csv> --salida-json <analisis.json> --salida-md <analisis.md>` |
+| `make test` | `ruff check .`, `mypy` y `pytest -q --cov=rag_sin --cov-fail-under=80` (como CI) | No | `python -m ruff check .`; `python -m mypy`; `python -m pytest -q --cov=rag_sin --cov-fail-under=80` |
+
+Notas:
+
+- `make` no está instalado en la máquina Windows local: los targets se validan en CI (ubuntu) y localmente se verifica el script Python equivalente. El `Makefile` acepta `PYTHON ?= python` y `ARGS ?=`.
+- `make eval` es determinista y offline: usa `SIN_PROVIDER` solo si se define explícitamente, pero no llama al proveedor ni lee claves. `scripts/eval_sin.py verify` hace las mismas comprobaciones sin escribir y falla si `site/` difiere de lo generado.
+- `make eval-fake` construye un banco v4 sintético de 56 casos (30 respondibles, 20 insuficiencias y 6 fuera de alcance) y su pre-registro con `proveedor: "fake"` y commit de prueba contra la instantánea documental; nunca usa el holdout real. El resultado con proveedor falso no mide rendimiento real de modelos.
+- `make eval-run` exige `SIN_PROVIDER=opencode_go` y `OPENCODE_API_KEY` exportada en el entorno (nunca se imprime ni se escribe en el repositorio). Si falta la clave falla con código 2 y el mensaje «pendiente de clave OpenCode Go». La corrida holdout sigue siendo única: el evaluador verifica hash, estratos, commit pre-registrado y árbol limpio antes de cualquier llamada al proveedor, y el orquestador rechaza sobrescribir un output existente salvo `--nueva-version` con un pre-registro de versión distinta. La corrida limpia tampoco reanuda ni sobrescribe. Para el dry-run sin clave se usa `make eval-fake`.
+- La página estática, su generación y el runbook de publicación (con OK del owner) están en [página de resultados](pagina-resultados.md).
+
 ## Proveedores de modelos y presupuesto
 
 La API, el evaluador y los scripts usan la interfaz de `rag_sin.providers` (`ModelProvider`): `answer()` genera respuestas con el contrato `RespuestaModelo` y `audit()` audita con el contrato `Audit` (esquema Pydantic en `rag_sin.contracts`, reexportado por el evaluador). Cada llamada queda en `provider.calls` como `CallRecord` con etapa, proveedor, endpoint, modelo solicitado y devuelto, tokens de entrada/salida/total, latencia en ms, resultado, error, `usage.opencode` crudo y `costo_usd`.
@@ -32,7 +56,7 @@ La API, el evaluador y los scripts usan la interfaz de `rag_sin.providers` (`Mod
 
 ### Claves y proveedores
 
-`OPENCODE_API_KEY` se toma del entorno del proceso; en el programa, el owner la guarda en `C:\Users\juana\Documents\portafolio-ai\.env.local` (ignorado por Git) o la exporta al entorno, y en Compose se pasa desde el `.env` local. No se imprime, registra ni versiona: el adaptador no la incluye en errores ni en `CallRecord`, y los eventos JSON solo registran proveedor, etapa, modelo, tokens, latencia, resultado y costo. Al 21/12/2026 no hay `.env.local` ni clave disponible: las corridas reales quedan pendientes de clave OpenCode Go y se trabaja con `SIN_PROVIDER=fake`.
+`OPENCODE_API_KEY` se toma del entorno del proceso; en el programa, el owner la guarda en `C:\Users\juana\Documents\portafolio-ai\.env.local` (ignorado por Git) o la exporta al entorno, y en Compose se pasa desde el `.env` local. No se imprime, registra ni versiona: el adaptador no la incluye en errores ni en `CallRecord`, y los eventos JSON solo registran proveedor, etapa, modelo, tokens, latencia, resultado y costo. La corrida real se hace con la clave exportada al proceso desde `.env.local` (nunca por línea de comandos visible ni impresa); si falta la clave, las corridas reales quedan pendientes de clave OpenCode Go y se trabaja con `SIN_PROVIDER=fake`.
 
 - **OpenCode Go (`opencode_go`)** envía `Authorization: Bearer`, `Content-Type: application/json`, `User-Agent` propio y `x-opencode-session`; registra `usage.opencode` crudo y usa su `list_cost` numérico como costo USD. Para modelos de familia `deepseek` (nombre que empieza con `deepseek`, por ejemplo `deepseek-v4.1-flash`) envía `"thinking": {"type": "disabled"}` en el cuerpo: es la condición «DeepSeek Flash sin razonamiento» heredada de v3, evita que el modelo consuma `max_tokens` en razonamiento y trunque respuestas con `finish_reason=length`. Para modelos de otras familias (`claude`, `gpt`, `glm`) no envía `thinking` (por ejemplo `claude-haiku-5-5` rechaza `thinking` con HTTP 400). Si un modelo rechaza `response_format` con HTTP 400/422, reintenta una sola vez sin el campo y lo registra con `ajuste: "sin_response_format"`. No implementa el endpoint Anthropic de Go (`/anthropic/v1`): si un modelo lo exigiera, la llamada devuelve el error HTTP registrado y no hay fallback silencioso; según la verificación del contrato al 21/12/2026, `deepseek-v4.1-flash`, `claude-haiku-5-5` y `gpt-5.6-luna` funcionan por el endpoint OpenAI-compatible.
 - **DeepSeek directo (`deepseek`)** conserva el legado: `https://api.deepseek.com/chat/completions`, `deepseek-flash`, `thinking` deshabilitado y `response_format` JSON.
@@ -61,7 +85,19 @@ Las trazas OpenTelemetry GenAI son opt-in con el extra `[otel]` y el perfil `obs
 
 Nginx expone solamente la interfaz, la salud y las consultas en la dirección de loopback `127.0.0.1`. Configura límites por dirección IP (5 consultas/minuto con ráfaga de 2), globales (30/minuto con ráfaga de 5), y cuatro consultas concurrentes. Superar el límite devuelve HTTP 429. FastAPI y Qdrant permanecen en la red interna de Compose. El puerto local se puede cambiar con `SIN_PORT`.
 
-GitHub Actions comprueba cobertura y calidad (`ruff`, `mypy`, suite con piso de 80 % de cobertura), sintaxis de JavaScript, configuración Compose (incluido el perfil de evaluación), construcción de imagen, arranque HTTP local e inventario real de 61 documentos a través del gateway. El flujo manual Release image distribuye una imagen etiquetada con el SHA del commit en GHCR. La imagen de ejecución corre como usuario no root, fija las imágenes base por digest y no incluye pruebas ni bancos de evaluación. El despliegue local se construye con `docker compose build` y se inicia con `docker compose up -d`; las credenciales permanecen en el entorno local.
+GitHub Actions comprueba cobertura y calidad (`ruff`, `mypy`, suite con piso de 80 % de cobertura), sintaxis de JavaScript, configuración Compose (incluidos los perfiles de evaluación y observabilidad), `make eval` offline con verificación de que `site/` no difiere del commiteado, el dry-run con proveedor falso `make eval-fake`, construcción de imagen, arranque HTTP local e inventario real de 61 documentos a través del gateway. El flujo manual Release image distribuye una imagen etiquetada con el SHA del commit en GHCR. La imagen de ejecución corre como usuario no root, fija las imágenes base por digest y no incluye pruebas ni bancos de evaluación. El despliegue local se construye con `docker compose build` y se inicia con `docker compose up -d`; las credenciales permanecen en el entorno local.
+
+## Modo demo de solo lectura y despliegue público (deploy-ready, sin activar)
+
+La API y el servicio admiten un modo demo read-only apagado por defecto (`SIN_DEMO_MODE` vacío u `off`). Con `SIN_DEMO_MODE=readonly`:
+
+- Cada `POST /consultas` válido consume 1 consulta del tope `SIN_DEMO_MAX_CONSULTAS` (por defecto 200) por ventana fija de `SIN_DEMO_PERIODO_SEGUNDOS` (por defecto 86400 s), en un contador thread-safe en memoria por proceso y con reloj inyectable en tests. Cuentan las consultas normativas, de inventario y fuera de alcance; una solicitud inválida rechazada con HTTP 422 no llega al contador.
+- Al agotarse el tope, la API responde HTTP 429 con `detail: "Se alcanzó el límite de consultas de la demo; probá más tarde."` y cabecera `Retry-After` con los segundos restantes de la ventana, sin llamar al proveedor. La ventana se reinicia al completarse el período.
+- La generación se limita con `SIN_DEMO_MAX_TOKENS_SALIDA` (por defecto 900; fuera de demo sigue en 2000), propagado como `max_tokens` al proveedor.
+- `SIN_MODEL_TIMEOUT_SEGUNDOS` (por defecto 120) configura el timeout HTTP del cliente del proveedor.
+- Los valores inválidos de `SIN_DEMO_MODE` o de los topes fallan al arrancar con un mensaje claro. El modo demo no agrega escrituras, estado persistente, claves ni trazas a las respuestas o logs; el inventario sigue funcionando sin clave y las preguntas fuera de alcance se manejan como siempre. El contrato de `/consultas` y `create_app(index, answer)` se conserva.
+
+El despliegue público deploy-ready es el overlay `compose.public.yaml` sobre `compose.yaml`, con `deploy/nginx.public.conf` (límites más estrictos: 2 r/min por IP con ráfaga 1, 10 r/min global con ráfaga 2, 2 consultas concurrentes, cabeceras de seguridad y CSP compatible con la web actual), API no root con `read_only`, sin montar el repositorio y solo el gateway publicando `SIN_PUBLIC_BIND:SIN_PUBLIC_PORT` (por defecto `0.0.0.0:8080`). El runbook de activación —secretos, presupuesto, monitoreo, dominio/TLS, apagado y la alternativa de página estática en GitHub Pages— está en [despliegue público](despliegue-publico.md). **No se desplegó ni contrató nada**: activar requiere OK del owner (ADR 0005).
 
 ## Evaluación final
 
@@ -77,7 +113,35 @@ Con Docker, Python y el proveedor configurado en el entorno o `.env` (`DEEPSEEK_
 python -X utf8 scripts/evaluar_final_compose_sin.py
 ```
 
-El lanzador exige un árbol Git limpio, construye la imagen, inicia Qdrant y la tarea de inicialización del índice si hace falta, ejecuta el evaluador v3 dentro del perfil `eval` contra la red interna de Compose y deja la salida en `.data/cierre-sin/evaluacion-final-v3.json`. Los bancos y el repositorio se montan en solo lectura de datos para que la corrida use la copia exacta del checkout. Con un proveedor real la evaluación genera respuestas y auditorías que consumen cupo del proveedor; con `SIN_PROVIDER=fake` es un dry-run determinista sin red. El servicio `eval` no se inicia con `docker compose up` normal.
+El lanzador exige un árbol Git limpio, construye la imagen, inicia Qdrant y la tarea de inicialización del índice si hace falta, ejecuta la evaluación dentro del perfil `eval` contra la red interna de Compose y deja la salida en `.data/cierre-sin/evaluacion-final-v3.json` (o la ruta que pida `--output`). El servicio `eval` monta el repositorio en solo lectura (`./:/repo:ro`) y escribe únicamente en `/eval-out` (bind a `./.data/cierre-sin`) y en el volumen nombrado `model-cache` montado en `/repo/.data/fastembed`, para que la corrida use la copia exacta del checkout sin modificarla. Con un proveedor real la evaluación genera respuestas y auditorías que consumen cupo del proveedor; con `SIN_PROVIDER=fake` es un dry-run determinista sin red. El servicio `eval` no se inicia con `docker compose up` normal.
+
+El mismo perfil `eval` ahora es configurable y ya no tiene un comando fijo a v3. El servicio usa `entrypoint: ["python", "-X", "utf8", "scripts/eval_sin.py", "run-compose"]` y lee el modo y los argumentos por entorno:
+
+| Variable | Valor / comportamiento |
+| --- | --- |
+| `SIN_EVAL_MODE` | `final-v3` (defecto, evaluación legada v3), `holdout-v4` o `limpio`. |
+| `SIN_EVAL_OUTPUT` | Ruta de salida dentro del contenedor; por defecto `/eval-out/evaluacion-final-v3.json`, `/eval-out/holdout-v4.json` o `/eval-out/evaluacion-limpia-v4.json`. Debe quedar dentro de `/eval-out` (`.data/cierre-sin` en el host). |
+| `SIN_EVAL_BANCO` | Obligatoria en `holdout-v4`: ruta del banco privado dentro del contenedor (p. ej. `/eval-in/banco-v4.json`). |
+| `SIN_EVAL_PREREGISTRO` | Pre-registro del holdout; por defecto `docs/evaluacion-bancos/preregistro-v4.json` (relativo a `/repo`). |
+| `SIN_EVAL_ARGS` | Argumentos extra para el evaluador (se separan con `shlex`, p. ej. `--workers 1 --reintentos-juez 2`). |
+| `SIN_EVAL_COMMIT` | Commit congelado que el evaluador registra cuando no hay Git dentro del contenedor. |
+
+El lanzador `scripts/evaluar_final_compose_sin.py` acepta `--mode {final-v3,holdout-v4,limpio}` (o `SIN_EVAL_MODE`), `--holdout-v4 <banco>`, `--preregistro <json>`, `--output <.data/cierre-sin/...>`, `--workers` y `--reintentos-juez`. En modo `holdout-v4` monta el banco privado en solo lectura con `docker compose run -v <banco>:/eval-in/banco-v4.json:ro` (nunca lo copia al repositorio) y pasa el modo por entorno; la salida debe quedar dentro de `.data/cierre-sin`. Ejemplos:
+
+```powershell
+# Corrida limpia real (requiere OPENCODE_API_KEY exportada)
+$env:SIN_PROVIDER = 'opencode_go'
+python -X utf8 scripts/evaluar_final_compose_sin.py --mode limpio
+
+# Holdout ciego v4 real (árbol limpio en el commit pre-registrado)
+python -X utf8 scripts/evaluar_final_compose_sin.py --mode holdout-v4 --holdout-v4 <ruta-privada>/banco-holdout-v4.json --workers 1
+
+# Dry-run legado v3 con proveedor falso
+$env:SIN_PROVIDER = 'fake'
+python -X utf8 scripts/evaluar_final_compose_sin.py
+```
+
+También puede lanzarse el servicio directamente con `docker compose --profile eval run --rm --build eval` definiendo `SIN_EVAL_MODE`, `SIN_EVAL_ARGS`, `SIN_EVAL_OUTPUT`, `SIN_EVAL_BANCO` y `SIN_EVAL_PREREGISTRO` en el entorno o `.env`. `docker compose --profile eval config --quiet` valida el perfil y CI lo comprueba. Para el dry-run completo sin Docker se usa `make eval-fake`.
 
 ### Reproducción manual heredada
 
@@ -113,6 +177,8 @@ v1/v2/v3 quedan como benchmark abierto de dev/regresión. La evaluación v4 agre
 $env:SIN_PROVIDER = 'opencode_go'
 # OPENCODE_API_KEY ya exportada en el entorno; nunca se imprime ni se versiona
 python -X utf8 scripts/evaluar_respuestas_sin.py --holdout-v4 <ruta-privada>/banco-holdout-v4.json --preregistro docs/evaluacion-bancos/preregistro-v4.json --output .data/cierre-sin/holdout-v4.json --workers 1
+# Equivalente con el orquestador (valida clave y salida; no sobrescribe un holdout existente):
+python -X utf8 scripts/eval_sin.py run --holdout-v4 <ruta-privada>/banco-holdout-v4.json --preregistro docs/evaluacion-bancos/preregistro-v4.json --output .data/cierre-sin/holdout-v4.json --workers 1
 ```
 
 - Hasta 2 reintentos del juez por caso (`reintentos_juez = 2` por defecto, `--reintentos-juez 0..2`) solo ante salida inválida o desalineada, con nota de corrección en el mensaje `user` que incluye el error previo; la respuesta evaluada nunca se regenera y cada intento queda en `auditor[]` y en `juez_intentos`/`juez_reintentos`. Un error final de proveedor o juez queda como error del caso, marca `degradada: true` con `motivos_degradada` y la corrida sigue con los demás casos.
@@ -128,15 +194,28 @@ python -X utf8 scripts/verificar_bancos_evaluacion_sin.py --version 4 --banco .d
 python -X utf8 scripts/evaluar_respuestas_sin.py --holdout-v4 .data/holdout-sintetico/banco-v4.json --preregistro .data/holdout-sintetico/preregistro-v4.json --output .data/cierre-sin/holdout-v4-dry-run.json
 ```
 
+La forma automatizada sin Docker es `make eval-fake` (o `python -X utf8 scripts/eval_sin.py fake`): construye el banco y el pre-registro sintéticos en una carpeta temporal ignorada, ejecuta el evaluador v4 en modo holdout con proveedor falso, genera JSON + Markdown + página de prueba y no toca `docs/datos` ni `site/` publicados. Para conservar las salidas: `ARGS="--workdir .data/eval-fake"`.
+
 ### Corrida limpia
+
+Con el índice local de `.data/cierre-sin/qdrant-final` y el caché FastEmbed en `.data/fastembed` (en un worktree se puede enlazar `.data` al directorio compartido; `.data` está ignorado por Git), el comando reproducible es:
 
 ```powershell
 $env:SIN_PROVIDER = 'opencode_go'
-# OPENCODE_API_KEY ya exportada en el entorno; nunca se imprime ni se versiona
-python -X utf8 scripts/evaluar_respuestas_sin.py --perfil limpio --output .data/cierre-sin/corrida-limpia-v4.json
+$env:SIN_GENERATION_MODEL = 'deepseek-v4.1-flash'
+$env:SIN_JUDGE_MODEL = 'claude-haiku-5-5'
+$env:SIN_OPENCODE_SESSION = 'rag-sin-clean-v4-20261221'  # identificador estable por corrida
+$env:HF_HUB_OFFLINE = '1'
+$env:SIN_BUDGET_MAX_USD = '0.6'  # tope de seguridad de la corrida; opcional
+# OPENCODE_API_KEY y OPENCODE_GO_BASE_URL exportadas en el entorno desde .env.local del hub; nunca se imprimen ni se versionan
+python -X utf8 scripts/evaluar_respuestas_sin.py --perfil limpio --output .data/cierre-sin/corrida-limpia-v4.json --workers 2
+# Equivalente con el orquestador (valida clave y salida; no sobrescribe resultados publicados):
+python -X utf8 scripts/eval_sin.py run --perfil limpio --output .data/cierre-sin/evaluacion-limpia-v4.json
 ```
 
 Corre el banco dev/regresión expuesto (80 regresiones + 40 respondibles v2 + 20 insuficiencias v3 vía `final_bank(3)`, etiquetados `dev`, `regresion` y `dev (insuficiencia)`), exige árbol Git limpio y commit registrado, `--workers` 1 o 2 (default 2), sin reanudación (si el output existe aborta), con 2 reintentos del juez por defecto (`reintentos_juez = 2`, `--reintentos-juez 0..2`; solo ante salida inválida o desalineada, con nota de corrección) y con un cliente HTTP por tarea cuando el proveedor es real. Es válida solo con 0 errores, 0 fallos de generación, 0 fallos de transporte, al menos una llamada y 100 % de las llamadas con usage y costo; si no, `degradada: true` con `motivos_degradada`. Los reintentos de formato del juez que terminan en auditoría válida no degradan la corrida. Un dry-run del perfil limpio con proveedor falso queda degradado porque el proveedor falso no informa usage ni costo.
+
+El resultado y su lectura están en [evaluacion-limpia-v4-sin.md](evaluacion-limpia-v4-sin.md) y la confirmación posterior al fix de robustez en [evaluacion-limpia-confirmacion-v4-sin.md](evaluacion-limpia-confirmacion-v4-sin.md) (el ticket #27 consolidará ese contenido en el informe v4 final). La corrida debe ejecutarse sobre un árbol limpio en el commit registrado; si termina `degradada` no se presentan sus cifras como condiciones normales y se documenta qué falló. Si se hace un segundo intento permitido, debe usar una salida nueva y documentarse junto con el primero.
 
 ### Salidas y métricas
 
@@ -167,5 +246,5 @@ python -X utf8 scripts/evaluar_mcp_tool_use_sin.py --modelos deepseek-v4.1-flash
 
 - **Tope de gasto**: `--tope-usd` (o `SIN_BUDGET_MAX_USD`) se aplica al `Budget` compartido del agente y se pasa como `SIN_BUDGET_MAX_USD` al servidor MCP; al agotarse se detiene la corrida y queda `incompleta`. Las llamadas de generación internas de `responder_con_citas` se informan aparte (capturadas de los logs `stderr` del servidor) y el costo principal usa `usage.opencode.list_cost`.
 - **Sin clave**: si `OPENCODE_API_KEY` no está en el entorno, el CLI termina con código 2 e informa «corrida real pendiente de clave OpenCode Go»; no inventa resultados. Para tests/CI existe `--fake --guion <archivo.json>` con modelo guionado y Qdrant de prueba.
-- **Verificación del banco publicado**: `python -X utf8 scripts/evaluar_mcp_tool_use_sin.py --verificar-banco --banco docs/evaluacion-bancos/banco-mcp-v1.json --manifiesto docs/evaluacion-bancos/manifiesto-mcp-v1.json` (20–30 tareas, hash normalizado LF y conteos).
+- **Verificación del banco publicado**: `make mcp-eval` o su equivalente Python `python -X utf8 scripts/evaluar_mcp_tool_use_sin.py --verificar-banco --banco docs/evaluacion-bancos/banco-mcp-v1.json --manifiesto docs/evaluacion-bancos/manifiesto-mcp-v1.json` (20–30 tareas, hash normalizado LF y conteos).
 - **Resultados**: [evaluacion-mcp-sin.md](evaluacion-mcp-sin.md) (español + English summary) y [datos/evaluacion-mcp-sin.json](datos/evaluacion-mcp-sin.json). N = 26 tareas, 2 modelos y una sola corrida vigente por modelo (commit `dcd4880`, costo agente `list_cost` USD 0,077150 y combinado USD 0,086122): los IC de Wilson son amplios y el banco abierto no es un benchmark exhaustivo ni un holdout ciego. La primera corrida (commit `7c791bd`), afectada por un bug del arnés en los mensajes `tool` para Anthropic corregido en `dcd4880`, se conserva como [anexo preliminar](evaluacion-mcp-sin-preliminar.md) y [JSON preliminar](datos/evaluacion-mcp-sin-preliminar.json).

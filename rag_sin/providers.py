@@ -3,6 +3,7 @@ from __future__ import annotations
 import base64
 import copy
 import json
+import math
 import os
 import threading
 import time
@@ -28,6 +29,23 @@ DEFAULT_GO_GENERATION_MODEL = "deepseek-v4.1-flash"
 DEFAULT_JUDGE_MODEL = "claude-haiku-5-5"
 FAKE_ENDPOINT = "fake://local"
 USER_AGENT = "rag-sin/0.1.0"
+DEFAULT_OUTPUT_TOKENS = 2000
+DEFAULT_MODEL_TIMEOUT_SECONDS = 120.0
+
+
+def timeout_proveedor(env: Mapping[str, str] | None = None) -> float:
+    """Timeout HTTP del cliente del proveedor según SIN_MODEL_TIMEOUT_SEGUNDOS (default 120 s)."""
+    source = os.environ if env is None else env
+    raw = source.get("SIN_MODEL_TIMEOUT_SEGUNDOS", "").strip()
+    if not raw:
+        return DEFAULT_MODEL_TIMEOUT_SECONDS
+    try:
+        value = float(raw)
+    except ValueError:
+        raise ValueError("SIN_MODEL_TIMEOUT_SEGUNDOS debe ser un número positivo de segundos") from None
+    if not math.isfinite(value) or value <= 0:
+        raise ValueError("SIN_MODEL_TIMEOUT_SEGUNDOS debe ser un número positivo de segundos")
+    return value
 
 
 def _prompt(name: str) -> str:
@@ -486,7 +504,14 @@ class ModelProvider:
                 raise ProviderError(f"{self.label} devolvió un formato inesperado")
             return data
 
-    def answer(self, question: str, evidence: list[dict]) -> dict[str, Any]:
+    def answer(
+        self,
+        question: str,
+        evidence: list[dict],
+        limit: int = DEFAULT_OUTPUT_TOKENS,
+    ) -> dict[str, Any]:
+        if isinstance(limit, bool) or not isinstance(limit, int) or limit < 1:
+            raise ValueError("limit debe ser un entero positivo")
         documentary_evidence = [
             {key: passage[key] for key in ("id", "norma", "pagina_pdf", "fragmento") if key in passage}
             for passage in evidence
@@ -499,7 +524,7 @@ class ModelProvider:
                     {"consulta": question, "evidencia": documentary_evidence}, ensure_ascii=False,
                 )},
             ],
-            2000,
+            limit,
         )
 
     def audit(self, messages: list[dict], limit: int = 3500) -> dict[str, Any]:
@@ -872,6 +897,7 @@ def create_provider(
     resolved = config or ProviderConfig.from_env(env)
     shared_budget = budget or Budget(resolved.budget)
     source_env = os.environ if env is None else env
+    timeout = timeout_proveedor(source_env)
     if resolved.provider == "fake":
         return FakeProvider(
             generation_model=resolved.generation_model,
@@ -880,7 +906,7 @@ def create_provider(
             rates=resolved.rates,
             budget=shared_budget,
         )
-    session_client = client or httpx.Client(timeout=120)
+    session_client = client or httpx.Client(timeout=timeout)
     if resolved.provider == "opencode_go":
         provider: ModelProvider = OpenCodeGoProvider(
             session_client,

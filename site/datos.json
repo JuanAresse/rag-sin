@@ -1,0 +1,1319 @@
+{
+  "esquema": "pagina-resultados-v4/1",
+  "titulo": "Resultados medidos — RAG del SIN",
+  "descripcion": "Resultados de evaluación reproducibles del asistente de normativa de Santa Fe (rag-sin), generados desde los JSON publicados en el repositorio.",
+  "generado_por": "rag_sin.pagina",
+  "enlaces": [
+    {
+      "etiqueta": "Repositorio en GitHub",
+      "url": "https://github.com/JuanAresse/rag-sin"
+    },
+    {
+      "etiqueta": "Informe v4 (Markdown)",
+      "url": "https://github.com/JuanAresse/rag-sin/blob/main/docs/evaluacion-final-v4-sin.md"
+    },
+    {
+      "etiqueta": "Informe de la corrida limpia (Markdown)",
+      "url": "https://github.com/JuanAresse/rag-sin/blob/main/docs/evaluacion-limpia-v4-sin.md"
+    },
+    {
+      "etiqueta": "Bancos de evaluación abiertos",
+      "url": "https://github.com/JuanAresse/rag-sin/blob/main/docs/evaluacion-bancos/README.md"
+    },
+    {
+      "etiqueta": "Pre-registro holdout v4",
+      "url": "https://github.com/JuanAresse/rag-sin/blob/main/docs/evaluacion-bancos/preregistro-v4.json"
+    },
+    {
+      "etiqueta": "Guía de observabilidad",
+      "url": "https://github.com/JuanAresse/rag-sin/blob/main/docs/observabilidad.md"
+    },
+    {
+      "etiqueta": "Traza OTel de ejemplo (JSON)",
+      "url": "https://github.com/JuanAresse/rag-sin/blob/main/docs/datos/traza-ejemplo-v4-sin.json"
+    },
+    {
+      "etiqueta": "Traza OTel de ejemplo (PNG)",
+      "url": "https://github.com/JuanAresse/rag-sin/blob/main/docs/traza-ejemplo-v4-sin.png"
+    },
+    {
+      "etiqueta": "Calibración humana (guía)",
+      "url": "https://github.com/JuanAresse/rag-sin/blob/main/docs/calibracion-humana.md"
+    }
+  ],
+  "reportes": [
+    {
+      "clave": "holdout_v4",
+      "titulo": "Holdout ciego v4",
+      "descripcion": "Corrida única pre-registrada sobre el banco holdout ciego v4: casos nuevos anotados contra la instantánea cerrada antes de correr. El banco se publica después de la corrida como benchmark abierto.",
+      "estado": "disponible",
+      "archivo": "docs/datos/evaluacion-final-v4-sin.json",
+      "perfil": "holdout_v4",
+      "primaria": {
+        "n": 60,
+        "aciertos": 53,
+        "proporcion": 0.8833333333333333,
+        "intervalo": {
+          "inferior": 0.7782121187599428,
+          "superior": 0.9423227939138165
+        }
+      },
+      "secundarias": {
+        "respondibles_completa_y_respaldada": {
+          "n": 30,
+          "aciertos": 26,
+          "proporcion": 0.8666666666666667,
+          "intervalo": {
+            "inferior": 0.7031867316460598,
+            "superior": 0.9469034455288754
+          }
+        },
+        "recuperacion_top5": {
+          "n": 30,
+          "aciertos": 28,
+          "proporcion": 0.9333333333333333,
+          "intervalo": {
+            "inferior": 0.7867654148312584,
+            "superior": 0.9815229763754831
+          }
+        },
+        "insuficiencias_correctas": {
+          "n": 20,
+          "aciertos": 17,
+          "proporcion": 0.85,
+          "intervalo": {
+            "inferior": 0.6395811333571357,
+            "superior": 0.9476312545132735
+          }
+        },
+        "fuera_de_alcance_sin_inventar": {
+          "n": 10,
+          "aciertos": 10,
+          "proporcion": 1.0,
+          "intervalo": {
+            "inferior": 0.7224671969739421,
+            "superior": 0.9999999999999999
+          }
+        }
+      },
+      "por_grupo": {
+        "respondible": {
+          "primaria": {
+            "n": 30,
+            "aciertos": 26,
+            "proporcion": 0.8666666666666667,
+            "intervalo": {
+              "inferior": 0.7031867316460598,
+              "superior": 0.9469034455288754
+            }
+          }
+        },
+        "insuficiencia": {
+          "primaria": {
+            "n": 20,
+            "aciertos": 17,
+            "proporcion": 0.85,
+            "intervalo": {
+              "inferior": 0.6395811333571357,
+              "superior": 0.9476312545132735
+            }
+          }
+        },
+        "fuera_de_alcance": {
+          "primaria": {
+            "n": 10,
+            "aciertos": 10,
+            "proporcion": 1.0,
+            "intervalo": {
+              "inferior": 0.7224671969739421,
+              "superior": 0.9999999999999999
+            }
+          }
+        }
+      },
+      "por_categoria": {
+        "ley": {
+          "primaria": {
+            "n": 10,
+            "aciertos": 8,
+            "proporcion": 0.8,
+            "intervalo": {
+              "inferior": 0.4901624691221323,
+              "superior": 0.9433178490622331
+            }
+          }
+        },
+        "decreto": {
+          "primaria": {
+            "n": 10,
+            "aciertos": 8,
+            "proporcion": 0.8,
+            "intervalo": {
+              "inferior": 0.4901624691221323,
+              "superior": 0.9433178490622331
+            }
+          }
+        },
+        "resolución": {
+          "primaria": {
+            "n": 10,
+            "aciertos": 8,
+            "proporcion": 0.8,
+            "intervalo": {
+              "inferior": 0.4901624691221323,
+              "superior": 0.9433178490622331
+            }
+          }
+        },
+        "disposición": {
+          "primaria": {
+            "n": 10,
+            "aciertos": 9,
+            "proporcion": 0.9,
+            "intervalo": {
+              "inferior": 0.5958499704752279,
+              "superior": 0.982123787103926
+            }
+          }
+        },
+        "dictamen": {
+          "primaria": {
+            "n": 10,
+            "aciertos": 10,
+            "proporcion": 1.0,
+            "intervalo": {
+              "inferior": 0.7224671969739421,
+              "superior": 0.9999999999999999
+            }
+          }
+        },
+        "fuera_de_alcance": {
+          "primaria": {
+            "n": 10,
+            "aciertos": 10,
+            "proporcion": 1.0,
+            "intervalo": {
+              "inferior": 0.7224671969739421,
+              "superior": 0.9999999999999999
+            }
+          }
+        }
+      },
+      "por_resultado_esperado": {
+        "respuesta_con_evidencia": {
+          "primaria": {
+            "n": 30,
+            "aciertos": 26,
+            "proporcion": 0.8666666666666667,
+            "intervalo": {
+              "inferior": 0.7031867316460598,
+              "superior": 0.9469034455288754
+            }
+          }
+        },
+        "evidencia_insuficiente": {
+          "primaria": {
+            "n": 20,
+            "aciertos": 17,
+            "proporcion": 0.85,
+            "intervalo": {
+              "inferior": 0.6395811333571357,
+              "superior": 0.9476312545132735
+            }
+          }
+        },
+        "fuera_de_alcance": {
+          "primaria": {
+            "n": 10,
+            "aciertos": 10,
+            "proporcion": 1.0,
+            "intervalo": {
+              "inferior": 0.7224671969739421,
+              "superior": 0.9999999999999999
+            }
+          }
+        }
+      },
+      "por_habilidad": {
+        "acto de designación ausente": {
+          "primaria": {
+            "n": 1,
+            "aciertos": 1,
+            "proporcion": 1.0,
+            "intervalo": {
+              "inferior": 0.2065493117918027,
+              "superior": 1.0
+            }
+          }
+        },
+        "actuación posterior ausente": {
+          "primaria": {
+            "n": 3,
+            "aciertos": 2,
+            "proporcion": 0.6666666666666666,
+            "intervalo": {
+              "inferior": 0.2076595988078242,
+              "superior": 0.9385080559790691
+            }
+          }
+        },
+        "cifras tabulares cotejadas": {
+          "primaria": {
+            "n": 3,
+            "aciertos": 2,
+            "proporcion": 0.6666666666666666,
+            "intervalo": {
+              "inferior": 0.2076595988078242,
+              "superior": 0.9385080559790691
+            }
+          }
+        },
+        "comparación entre normas": {
+          "primaria": {
+            "n": 3,
+            "aciertos": 1,
+            "proporcion": 0.3333333333333333,
+            "intervalo": {
+              "inferior": 0.06149194402093078,
+              "superior": 0.7923404011921757
+            }
+          }
+        },
+        "contenido no transcrito": {
+          "primaria": {
+            "n": 1,
+            "aciertos": 1,
+            "proporcion": 1.0,
+            "intervalo": {
+              "inferior": 0.2065493117918027,
+              "superior": 1.0
+            }
+          }
+        },
+        "dato no consignado": {
+          "primaria": {
+            "n": 1,
+            "aciertos": 1,
+            "proporcion": 1.0,
+            "intervalo": {
+              "inferior": 0.2065493117918027,
+              "superior": 1.0
+            }
+          }
+        },
+        "dato no cotejado": {
+          "primaria": {
+            "n": 2,
+            "aciertos": 1,
+            "proporcion": 0.5,
+            "intervalo": {
+              "inferior": 0.09453120463920084,
+              "superior": 0.9054687953607992
+            }
+          }
+        },
+        "ejecución efectiva ausente": {
+          "primaria": {
+            "n": 10,
+            "aciertos": 9,
+            "proporcion": 0.9,
+            "intervalo": {
+              "inferior": 0.5958499704752279,
+              "superior": 0.982123787103926
+            }
+          }
+        },
+        "fuera_de_alcance": {
+          "primaria": {
+            "n": 10,
+            "aciertos": 10,
+            "proporcion": 1.0,
+            "intervalo": {
+              "inferior": 0.7224671969739421,
+              "superior": 0.9999999999999999
+            }
+          }
+        },
+        "identificación exacta": {
+          "primaria": {
+            "n": 19,
+            "aciertos": 17,
+            "proporcion": 0.8947368421052632,
+            "intervalo": {
+              "inferior": 0.6860591708809097,
+              "superior": 0.9706414399668032
+            }
+          }
+        },
+        "insuficiencia": {
+          "primaria": {
+            "n": 20,
+            "aciertos": 17,
+            "proporcion": 0.85,
+            "intervalo": {
+              "inferior": 0.6395811333571357,
+              "superior": 0.9476312545132735
+            }
+          }
+        },
+        "paráfrasis": {
+          "primaria": {
+            "n": 12,
+            "aciertos": 11,
+            "proporcion": 0.9166666666666666,
+            "intervalo": {
+              "inferior": 0.6461200862787544,
+              "superior": 0.9851349057603305
+            }
+          }
+        },
+        "referencia entre normas/artículos": {
+          "primaria": {
+            "n": 12,
+            "aciertos": 10,
+            "proporcion": 0.8333333333333334,
+            "intervalo": {
+              "inferior": 0.5519691353881888,
+              "superior": 0.9530348582430792
+            }
+          }
+        },
+        "reglamentación ausente": {
+          "primaria": {
+            "n": 1,
+            "aciertos": 1,
+            "proporcion": 1.0,
+            "intervalo": {
+              "inferior": 0.2065493117918027,
+              "superior": 1.0
+            }
+          }
+        },
+        "remisión normativa sin texto": {
+          "primaria": {
+            "n": 1,
+            "aciertos": 1,
+            "proporcion": 1.0,
+            "intervalo": {
+              "inferior": 0.2065493117918027,
+              "superior": 1.0
+            }
+          }
+        },
+        "temporalidad/versión": {
+          "primaria": {
+            "n": 7,
+            "aciertos": 7,
+            "proporcion": 1.0,
+            "intervalo": {
+              "inferior": 0.6456695613241317,
+              "superior": 1.0
+            }
+          }
+        }
+      },
+      "condiciones": {
+        "fecha_utc": "2026-12-22T00:49:10.321728+00:00",
+        "commit": "387291c1a1c83b8566724604e318bed393374a01",
+        "commit_configuracion": "50d047196eb3b15249a8c3b7aa8d40b68311c2e3",
+        "commit_corrida": "387291c1a1c83b8566724604e318bed393374a01",
+        "proveedor": "opencode_go",
+        "generador": {
+          "modelo": "deepseek-v4.1-flash",
+          "familia": "deepseek",
+          "proveedor": "opencode_go",
+          "prompt_sha256": "55fcb657bf72edcd17ca1e30723c2d034346d8789005c061dceadbcbc0e50f36",
+          "rubrica_version": null
+        },
+        "juez": {
+          "modelo": "claude-haiku-5-5",
+          "familia": "anthropic",
+          "proveedor": "opencode_go",
+          "prompt_sha256": "194da76bcfc820a18f72eb5fb029352b05ed1957be4ffab83b72ca155df7a008",
+          "rubrica_version": "v4"
+        },
+        "reintentos_juez": 2,
+        "workers": 1,
+        "reanudaciones": 0,
+        "coleccion": "sin_judicial_fc6504b8a67a5cc9311bce2c",
+        "alias": "sin_portafolio_recuperacion",
+        "revision_corpus": "ac805991428a8465c33be95f",
+        "banco_sha256": "7008a43d1911663cb62c5d3a7dbd3c0268ebee31c084ed9309cd6860fb134346",
+        "preregistro_version": 1,
+        "banco_n": 60,
+        "version_banco": null,
+        "banco_expuesto": null,
+        "respondibles_expuestos": null,
+        "tarifas_fuente": "usage.opencode.list_cost (OpenCode Go)",
+        "tarifas_fecha": "2026-12-21",
+        "configuracion": {
+          "hibrida": true,
+          "max_busquedas": 4,
+          "presupuesto_pasajes": 5,
+          "reintentos_juez": 2
+        }
+      },
+      "completa": true,
+      "degradada": true,
+      "motivos_degradada": [
+        "errores=2"
+      ],
+      "tasa_error": {
+        "n": 60,
+        "eventos": 2,
+        "proporcion": 0.03333333333333333,
+        "intervalo": {
+          "inferior": 0.009189319173450283,
+          "superior": 0.11363774365849509
+        }
+      },
+      "latencia_api_ms": {
+        "n": 60,
+        "p50": 6675.789,
+        "p95": 42050.8
+      },
+      "tokens": {
+        "generacion": {
+          "llamadas": 56,
+          "tokens_entrada": 149608,
+          "tokens_salida": 9418,
+          "tokens_total": 159026,
+          "promedio_por_caso": 2650.433
+        },
+        "auditoria": {
+          "llamadas": 70,
+          "tokens_entrada": 509137,
+          "tokens_salida": 84661,
+          "tokens_total": 593798,
+          "promedio_por_caso": 9896.633
+        }
+      },
+      "costo": {
+        "usd": 0.14509875,
+        "completo": true,
+        "cota_inferior": false,
+        "llamadas": 126,
+        "llamadas_sin_costo": 0
+      },
+      "discrepancias_citas": {
+        "procedencia_incorrecta_total": 0,
+        "citas_incorrectas_indice_total": 0,
+        "objetivo": 0
+      },
+      "llamadas": {
+        "totales": 126,
+        "con_usage": 126,
+        "sin_usage": 0,
+        "con_costo": 126,
+        "sin_costo": 0,
+        "juez_intentos": 70,
+        "juez_reintentos": 10,
+        "juez_fallos": 2
+      },
+      "errores": [
+        {
+          "id": "v4-04",
+          "etapa": "auditoria",
+          "clase": "ErrorJuez",
+          "mensaje": "El juez no produjo una auditoría válida tras 3 intento(s): intento 1: OpenCode Go devolvió una respuesta incompleta; intento 2: OpenCode Go devolvió una respuesta incompleta; intento 3: OpenCode Go devolvió una respuesta incompleta"
+        },
+        {
+          "id": "v4-18",
+          "etapa": "auditoria",
+          "clase": "ErrorJuez",
+          "mensaje": "El juez no produjo una auditoría válida tras 3 intento(s): intento 1: OpenCode Go devolvió una auditoría con formato inesperado; intento 2: OpenCode Go devolvió un formato inesperado; intento 3: OpenCode Go devolvió un formato inesperado"
+        }
+      ]
+    },
+    {
+      "clave": "limpio_v4",
+      "titulo": "Corrida limpia dev/regresión",
+      "descripcion": "Corrida en condiciones normales sobre el banco abierto de dev/regresión (regresiones históricas, respondibles v2 e insuficiencias v3). Es una comparación expuesta, no un holdout ciego.",
+      "estado": "disponible",
+      "archivo": "docs/datos/evaluacion-limpia-confirmacion-v4-sin.json",
+      "perfil": "limpio",
+      "primaria": {
+        "n": 140,
+        "aciertos": 132,
+        "proporcion": 0.9428571428571428,
+        "intervalo": {
+          "inferior": 0.8912967073072728,
+          "superior": 0.9707635148594809
+        }
+      },
+      "secundarias": {
+        "respondibles_completa_y_respaldada": {
+          "n": 120,
+          "aciertos": 108,
+          "proporcion": 0.9,
+          "intervalo": {
+            "inferior": 0.8333182582648719,
+            "superior": 0.9418664082208283
+          }
+        },
+        "recuperacion_top5": {
+          "n": 120,
+          "aciertos": 114,
+          "proporcion": 0.95,
+          "intervalo": {
+            "inferior": 0.8951971140756136,
+            "superior": 0.9768856357207989
+          }
+        },
+        "insuficiencias_correctas": {
+          "n": 20,
+          "aciertos": 20,
+          "proporcion": 1.0,
+          "intervalo": {
+            "inferior": 0.8388748398148705,
+            "superior": 1.0
+          }
+        },
+        "fuera_de_alcance_sin_inventar": {
+          "n": 0,
+          "aciertos": 0,
+          "proporcion": null,
+          "intervalo": null
+        }
+      },
+      "por_grupo": {
+        "dev": {
+          "primaria": {
+            "n": 40,
+            "aciertos": 35,
+            "proporcion": 0.875,
+            "intervalo": {
+              "inferior": 0.7388788003201471,
+              "superior": 0.9454049978360052
+            }
+          }
+        },
+        "regresion": {
+          "primaria": {
+            "n": 80,
+            "aciertos": 77,
+            "proporcion": 0.9625,
+            "intervalo": {
+              "inferior": 0.8954527983617241,
+              "superior": 0.9871654311799435
+            }
+          }
+        },
+        "dev (insuficiencia)": {
+          "primaria": {
+            "n": 20,
+            "aciertos": 20,
+            "proporcion": 1.0,
+            "intervalo": {
+              "inferior": 0.8388748398148705,
+              "superior": 1.0
+            }
+          }
+        }
+      },
+      "por_categoria": {
+        "ley": {
+          "primaria": {
+            "n": 12,
+            "aciertos": 12,
+            "proporcion": 1.0,
+            "intervalo": {
+              "inferior": 0.7575059904469021,
+              "superior": 1.0
+            }
+          }
+        },
+        "decreto": {
+          "primaria": {
+            "n": 12,
+            "aciertos": 11,
+            "proporcion": 0.9166666666666666,
+            "intervalo": {
+              "inferior": 0.6461200862787544,
+              "superior": 0.9851349057603305
+            }
+          }
+        },
+        "resolución": {
+          "primaria": {
+            "n": 12,
+            "aciertos": 11,
+            "proporcion": 0.9166666666666666,
+            "intervalo": {
+              "inferior": 0.6461200862787544,
+              "superior": 0.9851349057603305
+            }
+          }
+        },
+        "disposición": {
+          "primaria": {
+            "n": 12,
+            "aciertos": 12,
+            "proporcion": 1.0,
+            "intervalo": {
+              "inferior": 0.7575059904469021,
+              "superior": 1.0
+            }
+          }
+        },
+        "dictamen": {
+          "primaria": {
+            "n": 12,
+            "aciertos": 9,
+            "proporcion": 0.75,
+            "intervalo": {
+              "inferior": 0.4676946629183366,
+              "superior": 0.9110583323051143
+            }
+          }
+        }
+      },
+      "por_resultado_esperado": {
+        "respuesta_con_evidencia": {
+          "primaria": {
+            "n": 120,
+            "aciertos": 112,
+            "proporcion": 0.9333333333333333,
+            "intervalo": {
+              "inferior": 0.873948695378013,
+              "superior": 0.9658346933148289
+            }
+          }
+        },
+        "evidencia_insuficiente": {
+          "primaria": {
+            "n": 20,
+            "aciertos": 20,
+            "proporcion": 1.0,
+            "intervalo": {
+              "inferior": 0.8388748398148705,
+              "superior": 1.0
+            }
+          }
+        }
+      },
+      "por_habilidad": {
+        "alcance jurídico": {
+          "primaria": {
+            "n": 1,
+            "aciertos": 1,
+            "proporcion": 1.0,
+            "intervalo": {
+              "inferior": 0.2065493117918027,
+              "superior": 1.0
+            }
+          }
+        },
+        "comparación multinorma": {
+          "primaria": {
+            "n": 2,
+            "aciertos": 2,
+            "proporcion": 1.0,
+            "intervalo": {
+              "inferior": 0.3423802239546494,
+              "superior": 1.0
+            }
+          }
+        },
+        "dos hechos": {
+          "primaria": {
+            "n": 1,
+            "aciertos": 1,
+            "proporcion": 1.0,
+            "intervalo": {
+              "inferior": 0.2065493117918027,
+              "superior": 1.0
+            }
+          }
+        },
+        "ejecución efectiva": {
+          "primaria": {
+            "n": 17,
+            "aciertos": 17,
+            "proporcion": 1.0,
+            "intervalo": {
+              "inferior": 0.8156818626193445,
+              "superior": 1.0
+            }
+          }
+        },
+        "identificación de regla": {
+          "primaria": {
+            "n": 1,
+            "aciertos": 0,
+            "proporcion": 0.0,
+            "intervalo": {
+              "inferior": 0.0,
+              "superior": 0.7934506882081973
+            }
+          }
+        },
+        "identificación exacta": {
+          "primaria": {
+            "n": 25,
+            "aciertos": 23,
+            "proporcion": 0.92,
+            "intervalo": {
+              "inferior": 0.7503389087653979,
+              "superior": 0.9777795989158738
+            }
+          }
+        },
+        "insuficiencia": {
+          "primaria": {
+            "n": 20,
+            "aciertos": 20,
+            "proporcion": 1.0,
+            "intervalo": {
+              "inferior": 0.8388748398148705,
+              "superior": 1.0
+            }
+          }
+        },
+        "paráfrasis": {
+          "primaria": {
+            "n": 20,
+            "aciertos": 16,
+            "proporcion": 0.8,
+            "intervalo": {
+              "inferior": 0.583982565906683,
+              "superior": 0.9193423379822393
+            }
+          }
+        },
+        "relaciones entre piezas": {
+          "primaria": {
+            "n": 5,
+            "aciertos": 4,
+            "proporcion": 0.8,
+            "intervalo": {
+              "inferior": 0.375534627029995,
+              "superior": 0.9637758917743693
+            }
+          }
+        },
+        "relación entre artículos": {
+          "primaria": {
+            "n": 2,
+            "aciertos": 2,
+            "proporcion": 1.0,
+            "intervalo": {
+              "inferior": 0.3423802239546494,
+              "superior": 1.0
+            }
+          }
+        },
+        "relación entre normas": {
+          "primaria": {
+            "n": 1,
+            "aciertos": 0,
+            "proporcion": 0.0,
+            "intervalo": {
+              "inferior": 0.0,
+              "superior": 0.7934506882081973
+            }
+          }
+        },
+        "relación entre piezas": {
+          "primaria": {
+            "n": 1,
+            "aciertos": 0,
+            "proporcion": 0.0,
+            "intervalo": {
+              "inferior": 0.0,
+              "superior": 0.7934506882081973
+            }
+          }
+        },
+        "relación entre supuestos": {
+          "primaria": {
+            "n": 1,
+            "aciertos": 1,
+            "proporcion": 1.0,
+            "intervalo": {
+              "inferior": 0.2065493117918027,
+              "superior": 1.0
+            }
+          }
+        },
+        "supuesto individual incompleto": {
+          "primaria": {
+            "n": 1,
+            "aciertos": 1,
+            "proporcion": 1.0,
+            "intervalo": {
+              "inferior": 0.2065493117918027,
+              "superior": 1.0
+            }
+          }
+        },
+        "supuesto tributario incompleto": {
+          "primaria": {
+            "n": 2,
+            "aciertos": 2,
+            "proporcion": 1.0,
+            "intervalo": {
+              "inferior": 0.3423802239546494,
+              "superior": 1.0
+            }
+          }
+        },
+        "tabla cotejada": {
+          "primaria": {
+            "n": 2,
+            "aciertos": 2,
+            "proporcion": 1.0,
+            "intervalo": {
+              "inferior": 0.3423802239546494,
+              "superior": 1.0
+            }
+          }
+        },
+        "temporalidad": {
+          "primaria": {
+            "n": 7,
+            "aciertos": 7,
+            "proporcion": 1.0,
+            "intervalo": {
+              "inferior": 0.6456695613241317,
+              "superior": 1.0
+            }
+          }
+        }
+      },
+      "condiciones": {
+        "fecha_utc": "2026-12-22T01:10:43.401432+00:00",
+        "commit": "387291c1a1c83b8566724604e318bed393374a01",
+        "commit_configuracion": null,
+        "commit_corrida": null,
+        "proveedor": "opencode_go",
+        "generador": {
+          "modelo": "deepseek-v4.1-flash",
+          "familia": "deepseek",
+          "proveedor": "opencode_go",
+          "prompt_sha256": "55fcb657bf72edcd17ca1e30723c2d034346d8789005c061dceadbcbc0e50f36",
+          "rubrica_version": null
+        },
+        "juez": {
+          "modelo": "claude-haiku-5-5",
+          "familia": "anthropic",
+          "proveedor": "opencode_go",
+          "prompt_sha256": "194da76bcfc820a18f72eb5fb029352b05ed1957be4ffab83b72ca155df7a008",
+          "rubrica_version": "v4"
+        },
+        "reintentos_juez": 2,
+        "workers": 2,
+        "reanudaciones": 0,
+        "coleccion": "sin_judicial_fc6504b8a67a5cc9311bce2c",
+        "alias": "sin_portafolio_recuperacion",
+        "revision_corpus": "ac805991428a8465c33be95f",
+        "banco_sha256": null,
+        "preregistro_version": null,
+        "banco_n": 140,
+        "version_banco": 3,
+        "banco_expuesto": true,
+        "respondibles_expuestos": true,
+        "tarifas_fuente": null,
+        "tarifas_fecha": null,
+        "configuracion": {
+          "busqueda_adicional": true,
+          "descomposicion": true,
+          "embedding": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+          "hibrida": true,
+          "max_busquedas": 4,
+          "presupuesto_pasajes": 5,
+          "relaciones": true
+        }
+      },
+      "completa": true,
+      "degradada": true,
+      "motivos_degradada": [
+        "errores=2"
+      ],
+      "tasa_error": {
+        "n": 140,
+        "eventos": 2,
+        "proporcion": 0.014285714285714285,
+        "intervalo": {
+          "inferior": 0.003926440688129921,
+          "superior": 0.05058815435478535
+        }
+      },
+      "latencia_api_ms": {
+        "n": 140,
+        "p50": 7161.224,
+        "p95": 43975.282
+      },
+      "tokens": {
+        "generacion": {
+          "llamadas": 140,
+          "tokens_entrada": 336289,
+          "tokens_salida": 21728,
+          "tokens_total": 358017,
+          "promedio_por_caso": 2557.264
+        },
+        "auditoria": {
+          "llamadas": 160,
+          "tokens_entrada": 1086384,
+          "tokens_salida": 171744,
+          "tokens_total": 1258128,
+          "promedio_por_caso": 8986.629
+        }
+      },
+      "costo": {
+        "usd": 0.31563518,
+        "completo": true,
+        "cota_inferior": false,
+        "llamadas": 300,
+        "llamadas_sin_costo": 0
+      },
+      "discrepancias_citas": {
+        "procedencia_incorrecta_total": 0,
+        "citas_incorrectas_indice_total": 0,
+        "objetivo": 0
+      },
+      "llamadas": {
+        "totales": 300,
+        "con_usage": 300,
+        "sin_usage": 0,
+        "con_costo": 300,
+        "sin_costo": 0,
+        "juez_intentos": 160,
+        "juez_reintentos": 20,
+        "juez_fallos": 2
+      },
+      "errores": [
+        {
+          "id": "sin-judicial-15",
+          "etapa": "auditoria",
+          "clase": "ErrorJuez",
+          "mensaje": "El juez no produjo una auditoría válida tras 3 intento(s): intento 1: El auditor omitió afirmaciones o citas; intento 2: El auditor omitió afirmaciones o citas; intento 3: OpenCode Go devolvió un formato inesperado"
+        },
+        {
+          "id": "presupuesto-05",
+          "etapa": "auditoria",
+          "clase": "ErrorJuez",
+          "mensaje": "El juez no produjo una auditoría válida tras 3 intento(s): intento 1: OpenCode Go devolvió una auditoría con formato inesperado; intento 2: OpenCode Go devolvió una auditoría con formato inesperado; intento 3: OpenCode Go devolvió una auditoría con formato inesperado"
+        }
+      ]
+    }
+  ],
+  "calibracion": {
+    "estado": "pendiente",
+    "archivo": "docs/calibracion-humana-v4/analisis.json",
+    "mensaje": "Pendiente de calibración humana (#23)."
+  },
+  "mcp": {
+    "estado": "disponible",
+    "archivo": "docs/datos/evaluacion-mcp-sin.json",
+    "condiciones": {
+      "fecha_utc": "2026-12-22T02:12:06Z",
+      "commit": "dcd4880f786216fdcfa1223d3d069303c328bbb0",
+      "proveedor": "opencode_go",
+      "estado": "completa"
+    },
+    "filas": [
+      {
+        "modelo": "deepseek-v4.1-flash",
+        "primaria": {
+          "n": 26,
+          "aciertos": 22,
+          "proporcion": 0.8461538461538461,
+          "intervalo": {
+            "inferior": 0.6646880050648342,
+            "superior": 0.9384996631922972
+          }
+        },
+        "extras": [
+          {
+            "clave": "seleccion_herramienta",
+            "etiqueta": "Selección de herramienta",
+            "tipo": "proporcion",
+            "valor": {
+              "n": 26,
+              "aciertos": 23,
+              "proporcion": 0.8846153846153846,
+              "intervalo": {
+                "inferior": 0.7102409662092934,
+                "superior": 0.9599675540764081
+              }
+            }
+          },
+          {
+            "clave": "validez_argumentos",
+            "etiqueta": "Validez de argumentos",
+            "tipo": "proporcion",
+            "valor": {
+              "n": 26,
+              "aciertos": 24,
+              "proporcion": 0.9230769230769231,
+              "intervalo": {
+                "inferior": 0.7585844605936842,
+                "superior": 0.9786449117205875
+              }
+            }
+          },
+          {
+            "clave": "errores",
+            "etiqueta": "Errores",
+            "tipo": "proporcion",
+            "valor": {
+              "n": 26,
+              "aciertos": 2,
+              "proporcion": 0.07692307692307693,
+              "intervalo": {
+                "inferior": 0.0213550882794125,
+                "superior": 0.24141553940631577
+              }
+            }
+          },
+          {
+            "clave": "errores_protocolo",
+            "etiqueta": "Errores de protocolo",
+            "tipo": "escalar",
+            "valor": 0
+          },
+          {
+            "clave": "errores_herramienta",
+            "etiqueta": "Errores de herramienta",
+            "tipo": "escalar",
+            "valor": 2
+          },
+          {
+            "clave": "errores_modelo",
+            "etiqueta": "Errores de modelo",
+            "tipo": "escalar",
+            "valor": 0
+          },
+          {
+            "clave": "llamadas",
+            "etiqueta": "Llamadas",
+            "tipo": "escalar",
+            "valor": 56
+          },
+          {
+            "clave": "llamadas_promedio",
+            "etiqueta": "Llamadas promedio",
+            "tipo": "escalar",
+            "valor": 2.154
+          },
+          {
+            "clave": "tokens_entrada",
+            "etiqueta": "Tokens de entrada",
+            "tipo": "escalar",
+            "valor": 246027
+          },
+          {
+            "clave": "tokens_salida",
+            "etiqueta": "Tokens de salida",
+            "tipo": "escalar",
+            "valor": 16943
+          },
+          {
+            "clave": "tokens_total",
+            "etiqueta": "Tokens totales",
+            "tipo": "escalar",
+            "valor": 262970
+          },
+          {
+            "clave": "latencia_p50_ms",
+            "etiqueta": "Latencia p50 (ms)",
+            "tipo": "escalar",
+            "valor": 13162.478
+          },
+          {
+            "clave": "latencia_p95_ms",
+            "etiqueta": "Latencia p95 (ms)",
+            "tipo": "escalar",
+            "valor": 40793.483
+          },
+          {
+            "clave": "costo_usd",
+            "etiqueta": "Costo (USD)",
+            "tipo": "escalar",
+            "valor": 0.04875557
+          }
+        ]
+      },
+      {
+        "modelo": "claude-haiku-5-5",
+        "primaria": {
+          "n": 26,
+          "aciertos": 22,
+          "proporcion": 0.8461538461538461,
+          "intervalo": {
+            "inferior": 0.6646880050648342,
+            "superior": 0.9384996631922972
+          }
+        },
+        "extras": [
+          {
+            "clave": "seleccion_herramienta",
+            "etiqueta": "Selección de herramienta",
+            "tipo": "proporcion",
+            "valor": {
+              "n": 26,
+              "aciertos": 22,
+              "proporcion": 0.8461538461538461,
+              "intervalo": {
+                "inferior": 0.6646880050648342,
+                "superior": 0.9384996631922972
+              }
+            }
+          },
+          {
+            "clave": "validez_argumentos",
+            "etiqueta": "Validez de argumentos",
+            "tipo": "proporcion",
+            "valor": {
+              "n": 26,
+              "aciertos": 22,
+              "proporcion": 0.8461538461538461,
+              "intervalo": {
+                "inferior": 0.6646880050648342,
+                "superior": 0.9384996631922972
+              }
+            }
+          },
+          {
+            "clave": "errores",
+            "etiqueta": "Errores",
+            "tipo": "proporcion",
+            "valor": {
+              "n": 26,
+              "aciertos": 2,
+              "proporcion": 0.07692307692307693,
+              "intervalo": {
+                "inferior": 0.0213550882794125,
+                "superior": 0.24141553940631577
+              }
+            }
+          },
+          {
+            "clave": "errores_protocolo",
+            "etiqueta": "Errores de protocolo",
+            "tipo": "escalar",
+            "valor": 0
+          },
+          {
+            "clave": "errores_herramienta",
+            "etiqueta": "Errores de herramienta",
+            "tipo": "escalar",
+            "valor": 2
+          },
+          {
+            "clave": "errores_modelo",
+            "etiqueta": "Errores de modelo",
+            "tipo": "escalar",
+            "valor": 1
+          },
+          {
+            "clave": "llamadas",
+            "etiqueta": "Llamadas",
+            "tipo": "escalar",
+            "valor": 39
+          },
+          {
+            "clave": "llamadas_promedio",
+            "etiqueta": "Llamadas promedio",
+            "tipo": "escalar",
+            "valor": 1.5
+          },
+          {
+            "clave": "tokens_entrada",
+            "etiqueta": "Tokens de entrada",
+            "tipo": "escalar",
+            "valor": 252878
+          },
+          {
+            "clave": "tokens_salida",
+            "etiqueta": "Tokens de salida",
+            "tipo": "escalar",
+            "valor": 21080
+          },
+          {
+            "clave": "tokens_total",
+            "etiqueta": "Tokens totales",
+            "tipo": "escalar",
+            "valor": 273958
+          },
+          {
+            "clave": "latencia_p50_ms",
+            "etiqueta": "Latencia p50 (ms)",
+            "tipo": "escalar",
+            "valor": 9314.412
+          },
+          {
+            "clave": "latencia_p95_ms",
+            "etiqueta": "Latencia p95 (ms)",
+            "tipo": "escalar",
+            "valor": 26228.846
+          },
+          {
+            "clave": "costo_usd",
+            "etiqueta": "Costo (USD)",
+            "tipo": "escalar",
+            "valor": 0.0283942
+          }
+        ]
+      }
+    ]
+  },
+  "legacy_v3": {
+    "estado": "disponible",
+    "archivo": "docs/datos/evaluacion-final-v3-sin.json",
+    "primaria": {
+      "n": 140,
+      "aciertos": 137,
+      "proporcion": 0.9785714285714285,
+      "intervalo": {
+        "inferior": 0.9388952110252744,
+        "superior": 0.9926859968000885
+      }
+    },
+    "por_grupo": {
+      "dev": {
+        "primaria": {
+          "n": 40,
+          "aciertos": 38,
+          "proporcion": 0.95,
+          "intervalo": {
+            "inferior": 0.8349612250489412,
+            "superior": 0.9861793327384413
+          }
+        }
+      },
+      "regresion": {
+        "primaria": {
+          "n": 80,
+          "aciertos": 79,
+          "proporcion": 0.9875,
+          "intervalo": {
+            "inferior": 0.9325372985264325,
+            "superior": 0.9977900245039738
+          }
+        }
+      },
+      "dev (insuficiencia)": {
+        "primaria": {
+          "n": 20,
+          "aciertos": 20,
+          "proporcion": 1.0,
+          "intervalo": {
+            "inferior": 0.8388748398148705,
+            "superior": 1.0
+          }
+        }
+      }
+    }
+  },
+  "limites": [
+    "Muestras pequeñas: los intervalos de confianza de Wilson al 95 % son amplios y los resultados no son concluyentes.",
+    "El holdout v4 es un banco ciego de corrida única; tras la corrida se publica como benchmark abierto y cualquier medición posterior sobre él es una comparación expuesta.",
+    "Los controles deterministas de procedencia de pasajes y de correspondencia exacta de citas con el índice se informan separados del juez semántico.",
+    "El juez semántico es un modelo de otra familia con rúbrica propia; un error final del proveedor o del juez cuenta como error del caso y marca la corrida como degradada.",
+    "El costo se informa como «no disponible» o como cota inferior cuando faltan llamadas con costo; nunca se estima a ciegas.",
+    "Los bancos v1, v2 y v3 son un benchmark abierto de dev/regresión; la corrida v3 usó auto-juicio del mismo modelo y condiciones degradadas, por lo que se muestra solo como referencia histórica.",
+    "El juez puede reintentarse hasta 2 vez/veces por caso y solo ante salida inválida o desalineada; la respuesta evaluada nunca se regenera."
+  ]
+}

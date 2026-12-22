@@ -1,0 +1,1413 @@
+{
+  "revision_corpus": "ac805991428a8465c33be95f",
+  "sha256_instantanea": "38c17c495fb5c94ac9c5fd6d892c35ac0b4707e351574e595b38476e365a6472",
+  "casos": [
+    {
+      "id": "v4-01",
+      "categoria": "ley",
+      "pregunta": "Según el texto ordenado de la Ley 10.160 actualizado hasta la Ley 14.418, ¿qué ley modificó el artículo 92 y qué ley modificó el artículo 93, y qué distritos judiciales fija este último para los Jueces en lo Penal de Instrucción y Correccional?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "El artículo 92 fue modificado por el Artículo 1 de la Ley Nº 11710. El artículo 93 fue modificado por el Artículo 8 de la Ley Nº 13052 y establece que esos jueces tienen asiento en las sedes de los Distritos Judiciales Nº 9, 11, 15, 17 y 22 y ejercen su competencia material en sus respectivos territorios.",
+      "evidencia_faltante": null,
+      "habilidades": [
+        "temporalidad/versión",
+        "referencia entre normas/artículos"
+      ],
+      "evidencia_requerida": [
+        {
+          "documento": "10160-to-14418",
+          "pagina_pdf": 33,
+          "ubicacion": "Nota de modificación del artículo 92",
+          "ancla_de_control": "Artículo 92 modificado por el Artículo 1 la Ley Nº 11710",
+          "pdf_sha256": "8aab6f2252ae409bf8172016e423c8da58a5da6a2ef53c36b1876883c5f39154",
+          "enlace": "https://www.justiciasantafe.gov.ar/wp-content/uploads/2026/05/Texto-Actualizado-Ley-N%C2%B0-10160-1.pdf#page=33"
+        },
+        {
+          "documento": "10160-to-14418",
+          "pagina_pdf": 33,
+          "ubicacion": "Artículo 93",
+          "ancla_de_control": "ARTÍCULO 93.- Tienen asiento en las sedes de los Distritos Judiciales Nº 9, 11, 15, 17 y 22 y ejercen su competencia material en sus respectivos territorios.",
+          "pdf_sha256": "8aab6f2252ae409bf8172016e423c8da58a5da6a2ef53c36b1876883c5f39154",
+          "enlace": "https://www.justiciasantafe.gov.ar/wp-content/uploads/2026/05/Texto-Actualizado-Ley-N%C2%B0-10160-1.pdf#page=33"
+        }
+      ],
+      "evidencia_parcial": []
+    },
+    {
+      "id": "v4-02",
+      "categoria": "ley",
+      "pregunta": "Según la Ley 14.229, ¿cuántos Jueces Comunitarios de las Pequeñas Causas corresponden a la Comuna 2 - Circuito 1 (La Capital) y a la Comuna 5 - Circuito 2 (Rosario), y qué regla fija para las restantes comunas de los circuitos 1 a 38?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "A la Comuna 2 - Circuito 1 (La Capital) le corresponden seis jueces; a la Comuna 5 - Circuito 2 (Rosario), ocho jueces. En las restantes comunas de los circuitos 1 a 38 actúa un juez en cada una.",
+      "evidencia_faltante": null,
+      "habilidades": [
+        "identificación exacta",
+        "paráfrasis"
+      ],
+      "evidencia_requerida": [
+        {
+          "documento": "14229",
+          "pagina_pdf": 4,
+          "ubicacion": "Artículo 1°, inciso 6) (Jueces Comunitarios de las Pequeñas Causas)",
+          "ancla_de_control": "6.1.) Comuna 2 - Circuito 1 (La Capital): seis jueces; 6.2.) Comuna 5 - Circuito 2 (Rosario): ocho jueces;",
+          "pdf_sha256": "0e3b8ba2f9aada96dadba3867b60d082e5a2c68c6b57a880c414466daae586f5",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1476248&item=267842&cod=391645d1f3f550e51811566148c1acb0#page=4"
+        },
+        {
+          "documento": "14229",
+          "pagina_pdf": 4,
+          "ubicacion": "Artículo 1°, inciso 6.6)",
+          "ancla_de_control": "6.6.) En las restantes comunas de los circuitos 1 a 38 un juez en cada una.",
+          "pdf_sha256": "0e3b8ba2f9aada96dadba3867b60d082e5a2c68c6b57a880c414466daae586f5",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1476248&item=267842&cod=391645d1f3f550e51811566148c1acb0#page=4"
+        }
+      ],
+      "evidencia_parcial": []
+    },
+    {
+      "id": "v4-03",
+      "categoria": "ley",
+      "pregunta": "¿Qué requisitos exige la Ley 12.510 para ocupar los cargos de Director General y Subdirector General de la Dirección General de Contrataciones y Gestión de Bienes y qué dedicación les impone?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "Se requiere título universitario en alguna de las ramas de las ciencias económicas o jurídicas y una antigüedad en el ejercicio de la profesión no inferior a cinco (5) años. Los funcionarios deben dedicar todas sus actividades al servicio de la administración pública con la sola excepción del ejercicio de la docencia, en la medida que sea compatible con sus funciones según las disposiciones en vigencia.",
+      "evidencia_faltante": null,
+      "habilidades": [
+        "paráfrasis"
+      ],
+      "evidencia_requerida": [
+        {
+          "documento": "110050-229608",
+          "pagina_pdf": 29,
+          "ubicacion": "Artículo 106, párrafos segundo y tercero",
+          "ancla_de_control": "Para ejercer los cargos de Director General y Subdirector General se requerirá título universitario en alguna de las ramas de las ciencias económicas o jurídicas, y una antigüedad en el ejercicio de la profesión no inferior a cinco (5) años. Los citados funcionarios deben dedicar todas sus actividades al servicio de la administración pública con la sola excepción del ejercicio de la docencia, en la medida que sea compatible con sus funciones según las disposiciones en vigencia.",
+          "pdf_sha256": "a9796c17a6a469853d2b3965aaabcade3b839941c28d975e58249e0704ad8b99",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=229608&item=110050&cod=0a6dceeabc26e6e3fdbb0027765cfa85#page=29"
+        }
+      ],
+      "evidencia_parcial": []
+    },
+    {
+      "id": "v4-04",
+      "categoria": "ley",
+      "pregunta": "¿Qué información mínima exige el artículo 18 de la Ley 12.510 que contenga el presupuesto provincial y, en la planilla de composición del gasto por naturaleza económica y nivel institucional del presupuesto 2025 (Ley 14.385), a cuánto asciende el total de gastos corrientes?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "El artículo 18 de la Ley 12.510 exige como mínimo: cálculo de recursos de la Administración Central y de cada Organismo Descentralizado; presupuesto de gastos de cada Jurisdicción y Organismo Descentralizado; créditos presupuestarios de cada proyecto de inversión; resultados de las cuentas de ahorro e inversión; déficit o superávit del ejercicio; y estado de situación de garantías y avales otorgados clasificados por beneficiario. En la planilla del presupuesto 2025, el total de gastos corrientes asciende a $ 8.813.250.497.000.",
+      "evidencia_faltante": null,
+      "habilidades": [
+        "comparación entre normas",
+        "cifras tabulares cotejadas"
+      ],
+      "evidencia_requerida": [
+        {
+          "documento": "110050-229608",
+          "pagina_pdf": 7,
+          "ubicacion": "Artículo 18",
+          "ancla_de_control": "ARTICULO 18.- El presupuesto debe adoptar la estructura que demuestre el cumplimiento de las funciones del Estado, políticas, planes, programas de acción y producción de bienes y servicios de los Organismos de la Hacienda Pública, así como la incidencia económica y financiera de los gastos y recursos, la vinculación de los mismos con sus fuentes de financiamiento y la distribución geográfica de los gastos previstos. El mismo deberá contener, como mínimo, las siguientes informaciones: a) Cálculo de recursos de la Administración Central y de cada uno de los Organismos Descentralizados, clasificados por rubros; b) Presupuesto de gastos de cada una de las Jurisdicciones y de cada Organismo Descentralizado, los que identificarán la producción de bienes y servicios y los créditos presupuestarios; c) Créditos presupuestarios asignados a cada uno de los proyectos de inversión que se prevén ejecutar; d) Resultados de las cuentas de ahorro e inversión para la Administración Central, para cada Organismo Descentralizado y para el total de la Administración Provincial; e) Expondrá el déficit o superávit del ejercicio; f) Estado de situación de las garantías y avales otorgados, clasificados por beneficiario.",
+          "pdf_sha256": "a9796c17a6a469853d2b3965aaabcade3b839941c28d975e58249e0704ad8b99",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=229608&item=110050&cod=0a6dceeabc26e6e3fdbb0027765cfa85#page=7"
+        },
+        {
+          "documento": "14385",
+          "pagina_pdf": 41,
+          "ubicacion": "Planilla de composición del gasto por naturaleza económica y nivel institucional, fila GASTOS CORRIENTES, columna Total",
+          "celda": {
+            "fila": "GASTOS CORRIENTES",
+            "columna": "Total",
+            "valor": "8.813.250.497.000"
+          },
+          "registro_cotejo": "cotejo-cierre-adjuntos-sin.json",
+          "pdf_sha256": "49f3bc44f0bd787c2f1301517e6dc61d9bd68c9174780ec132870999505be003",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?cod=53a7956d286203332bb3d9609add8f88&id=1525152&item=288059#page=41"
+        }
+      ],
+      "evidencia_parcial": []
+    },
+    {
+      "id": "v4-05",
+      "categoria": "ley",
+      "pregunta": "En la planilla de composición del gasto por naturaleza económica y nivel institucional del presupuesto provincial 2025 (Ley 14.385), ¿a cuánto ascienden los gastos de consumo de la Administración Central y los de las Instituciones de Seguridad Social?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "Los gastos de consumo de la Administración Central ascienden a $ 3.940.036.221.000 y los de las Instituciones de Seguridad Social a $ 460.688.192.000.",
+      "evidencia_faltante": null,
+      "habilidades": [
+        "cifras tabulares cotejadas",
+        "identificación exacta"
+      ],
+      "evidencia_requerida": [
+        {
+          "documento": "14385",
+          "pagina_pdf": 41,
+          "ubicacion": "Planilla de composición del gasto por naturaleza económica y nivel institucional, fila Gastos de consumo, columna Administración Central",
+          "celda": {
+            "fila": "Gastos de consumo",
+            "columna": "Administración Central",
+            "valor": "3.940.036.221.000"
+          },
+          "registro_cotejo": "cotejo-cierre-adjuntos-sin.json",
+          "pdf_sha256": "49f3bc44f0bd787c2f1301517e6dc61d9bd68c9174780ec132870999505be003",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?cod=53a7956d286203332bb3d9609add8f88&id=1525152&item=288059#page=41"
+        },
+        {
+          "documento": "14385",
+          "pagina_pdf": 41,
+          "ubicacion": "Planilla de composición del gasto por naturaleza económica y nivel institucional, fila Gastos de consumo, columna Instituciones de Seguridad Social",
+          "celda": {
+            "fila": "Gastos de consumo",
+            "columna": "Instituciones de Seguridad Social",
+            "valor": "460.688.192.000"
+          },
+          "registro_cotejo": "cotejo-cierre-adjuntos-sin.json",
+          "pdf_sha256": "49f3bc44f0bd787c2f1301517e6dc61d9bd68c9174780ec132870999505be003",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?cod=53a7956d286203332bb3d9609add8f88&id=1525152&item=288059#page=41"
+        }
+      ],
+      "evidencia_parcial": []
+    },
+    {
+      "id": "v4-06",
+      "categoria": "ley",
+      "pregunta": "Para el año fiscal 2025, ¿qué alícuota sobre el excedente corresponde al tramo de embarcaciones deportivas y de recreación valuado entre $ 4.000.000,01 y $ 15.000.000,00 y qué porcentaje corresponde aplicar a las embarcaciones de más de 20 años de antigüedad?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "Al tramo de $ 4.000.000,01 a $ 15.000.000,00 le corresponde una alícuota sobre el excedente del 2,18%. A las embarcaciones de más de 20 años de antigüedad se les aplica el 50,00%.",
+      "evidencia_faltante": null,
+      "habilidades": [
+        "cifras tabulares cotejadas",
+        "temporalidad/versión"
+      ],
+      "evidencia_requerida": [
+        {
+          "documento": "14386",
+          "pagina_pdf": 39,
+          "ubicacion": "Escala del Impuesto sobre las Embarcaciones Deportivas y de Recreación 2025, fila del tramo $ 4.000.000,01 a $15.000.000,00, columna Alícuota s/excedente",
+          "celda": {
+            "fila": "Tramo $ 4.000.000,01 a $15.000.000,00",
+            "columna": "Alícuota s/excedente",
+            "valor": "2,18%"
+          },
+          "registro_cotejo": "cotejo-cierre-adjuntos-sin.json",
+          "pdf_sha256": "e554bfc2bcfb813925da6240a3a248472af64bcc874c4ec36a291c371521ae1e",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1525308&item=288105&cod=99b0f145b0903397d7d4582b3db1f092#page=39"
+        },
+        {
+          "documento": "14386",
+          "pagina_pdf": 39,
+          "ubicacion": "Escala del Impuesto sobre las Embarcaciones Deportivas y de Recreación 2025, fila de antigüedad Más de 20 años, columna Porcentaje",
+          "celda": {
+            "fila": "Más de 20 años",
+            "columna": "Porcentaje",
+            "valor": "50,00%"
+          },
+          "registro_cotejo": "cotejo-cierre-adjuntos-sin.json",
+          "pdf_sha256": "e554bfc2bcfb813925da6240a3a248472af64bcc874c4ec36a291c371521ae1e",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1525308&item=288105&cod=99b0f145b0903397d7d4582b3db1f092#page=39"
+        }
+      ],
+      "evidencia_parcial": []
+    },
+    {
+      "id": "v4-07",
+      "categoria": "decreto",
+      "pregunta": "Según el Decreto 0692/2009, ¿cuándo deben los sujetos comprendidos exceptuarse de permitir el acceso a la información requerida y qué supuestos enumera el artículo 14 en sus incisos a) a d)?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "Deben exceptuarse cuando así se establezca por el ordenamiento jurídico o cuando se configure alguno de los supuestos del artículo 14: a) información expresamente clasificada como reservada, referida a seguridad, defensa, investigación, inteligencia, relaciones internacionales, o por un interés público prevaleciente debidamente fundamentado; b) secretos industriales, comerciales, financieros, científicos o técnicos cuando se pretenda resguardar estrategias y proyectos industriales, comerciales, financieros, científicos, técnicos, de comunicaciones comerciales y/o financieros cuya revelación pudiera perjudicar el interés público; c) información que comprometa los derechos o intereses legítimos de un tercero obtenida en carácter confidencial; d) información que pudiera poner en peligro el correcto funcionamiento del sistema financiero o bancario de la provincia.",
+      "evidencia_faltante": null,
+      "habilidades": [
+        "paráfrasis",
+        "identificación exacta"
+      ],
+      "evidencia_requerida": [
+        {
+          "documento": "41870-86930",
+          "pagina_pdf": 8,
+          "ubicacion": "Artículo 14, incisos a) a d)",
+          "ancla_de_control": "ARTÍCULO 14º - EXCEPCIONES: Los sujetos comprendidos en la presente norma deben exceptuarse de permitir el acceso a la información requerida cuando así se establezca por el ordenamiento jurídico, o cuando se configure alguno de los siguientes supuestos: a) Información expresamente clasificada como reservada, referida a seguridad, defensa, investigación, inteligencia, relaciones internacionales, o por la existencia de un interés público prevaleciente debidamente fundamentado. b) Secretos industriales, comerciales, financieros, científicos o técnicos; cuando se pretenda resguardar estrategias y proyectos industriales, comerciales, financieros, científicos, técnicos, de comunicaciones comerciales y/o financieros, cuya revelación pudiera perjudicar el interés público. c) Información que comprometa los derechos o intereses legítimos de un tercero obtenida en carácter confidencial. d) Información que pudiera poner en peligro el correcto funcionamiento del sistema financiero o bancario de la provincia.",
+          "pdf_sha256": "66e849c4727a20e6071022192873454d01b1869675b1338fb41290e480cf8a37",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=86930&item=41870&cod=9efe78dc961dc7997a47624505ddb7eb#page=8"
+        }
+      ],
+      "evidencia_parcial": []
+    },
+    {
+      "id": "v4-08",
+      "categoria": "decreto",
+      "pregunta": "Según el Decreto 1104/2016, ¿en qué supuestos no es necesario constituir garantías de mantenimiento de la oferta y de fiel cumplimiento?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "No será necesario constituirlas: a) en las contrataciones directas previstas en el artículo 116°, inciso c, 1 de la Ley N° 12.510; b) en la adquisición de publicaciones periódicas; c) en las contrataciones entre entidades estatales; d) en las contrataciones de avisos publicitarios; e) en las locaciones cuando el Estado Provincial actúe como locatario; f) en las contrataciones de artistas o profesionales; y g) en las contrataciones directas previstas en el artículo 116°, inciso c, apartados 2 a 8, de la Ley N° 12.510, en situaciones distintas a los supuestos precedentes y cuando el monto de la garantía a constituir fuere inferior al 7% del monto establecido como tope para la aplicación del procedimiento de contratación directa.",
+      "evidencia_faltante": null,
+      "habilidades": [
+        "identificación exacta",
+        "paráfrasis"
+      ],
+      "evidencia_requerida": [
+        {
+          "documento": "141285-1259509",
+          "pagina_pdf": 30,
+          "ubicacion": "Apartado 8, excepción a la obligación de presentar garantías, incisos a) a e)",
+          "ancla_de_control": "No será necesario constituir garantías de mantenimiento de la oferta y de fiel cumplimiento en los siguientes supuestos: a. En las contrataciones directas previstas en el artículo 116°, inciso c, 1 de la Ley N° 12.510; b. En la adquisición de publicaciones periódicas; c. En las contrataciones entre entidades estatales; d. En las contrataciones de avisos publicitarios; e. En las locaciones, cuando el Estado Provincial actúe como locatario;",
+          "pdf_sha256": "741d3ec77b79594cdf8c4230b07b55ba76f305194f365578bae2b308c6abd6bf",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1259509&item=141285&cod=c9c315f2430122e1a5c46d87fef38c8c#page=30"
+        },
+        {
+          "documento": "141285-1259509",
+          "pagina_pdf": 30,
+          "ubicacion": "Apartado 8, excepción a la obligación de presentar garantías, incisos f) y g)",
+          "ancla_de_control": "f. En las contrataciones de artistas o profesionales; g. En las contrataciones directas previstas en el artículo 116°, inciso c, apartados 2 a 8, de la Ley N° 12.510, en situaciones distintas a las previstas en los supuestos precedentes y cuando el monto de la garantía a constituir fuere inferior al 7% del monto establecido como tope para la aplicación del procedimiento de contratación directa.",
+          "pdf_sha256": "741d3ec77b79594cdf8c4230b07b55ba76f305194f365578bae2b308c6abd6bf",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1259509&item=141285&cod=c9c315f2430122e1a5c46d87fef38c8c#page=30"
+        }
+      ],
+      "evidencia_parcial": []
+    },
+    {
+      "id": "v4-09",
+      "categoria": "decreto",
+      "pregunta": "¿Qué orden de prelación establece el Decreto 1104/2016 para los documentos que integran el contrato si existen discrepancias entre ellos?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "Los documentos que integran el contrato son recíprocamente explicativos y, ante discrepancias, se sigue este orden: a. Ley Nº 12.510; b. las disposiciones del Reglamento (Decreto 1104/2016) y otras normas aplicables; c. el Pliego Único de Bases y Condiciones Generales; d. el Pliego de Bases y Condiciones Particulares; e. la oferta y las muestras que se hubieren acompañado; y la adjudicación.",
+      "evidencia_faltante": null,
+      "habilidades": [
+        "comparación entre normas",
+        "referencia entre normas/artículos"
+      ],
+      "evidencia_requerida": [
+        {
+          "documento": "141285-1259509",
+          "pagina_pdf": 44,
+          "ubicacion": "Apartado 13, orden de prelación",
+          "ancla_de_control": "13. Orden de prelación. Todos los documentos que integran el contrato serán considerados como recíprocamente explicativos. En caso de existir discrepancias se seguirá el siguiente orden de prelación: a. Ley Nº 12.510. b. Las disposiciones de este Reglamento y otras normas aplicables. c. El Pliego Único de Bases y Condiciones Generales. d. El Pliego de Bases y Condiciones Particulares. e. La oferta y las muestras que se hubieren acompañado. La adjudicación.",
+          "pdf_sha256": "741d3ec77b79594cdf8c4230b07b55ba76f305194f365578bae2b308c6abd6bf",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1259509&item=141285&cod=c9c315f2430122e1a5c46d87fef38c8c#page=44"
+        }
+      ],
+      "evidencia_parcial": []
+    },
+    {
+      "id": "v4-10",
+      "categoria": "decreto",
+      "pregunta": "¿Qué decreto señala el Decreto 0287/2026 como reglamentario del Título III de la Ley Provincial de Administración, Eficiencia y Control del Estado y qué herramienta digital identifica como medio para materializar las contrataciones, dejando sin efecto el SGTE?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "El Decreto 0287/2026 señala al Decreto Provincial N° 1104/16 como reglamentario del Título III de la Ley Provincial de Administración, Eficiencia y Control del Estado. Identifica a la Plataforma de Gestión Digital -PDG- “TIMBO” como la herramienta segura e interoperable para materializar la gestión digital de las contrataciones y deja sin efecto el Sistema de Gestión de Trámites y Expedientes Digitales (SGTE) y el Trámite de Gestión de Compras y Contrataciones.",
+      "evidencia_faltante": null,
+      "habilidades": [
+        "temporalidad/versión",
+        "referencia entre normas/artículos"
+      ],
+      "evidencia_requerida": [
+        {
+          "documento": "330792-1630437",
+          "pagina_pdf": 2,
+          "ubicacion": "Considerando, Decreto 1104/16",
+          "ancla_de_control": "Que el Decreto Provincial N° 1104/16, Reglamentario del Título III de la Ley Provincial de Administración, Eficiencia y Control del Estado, ratifica las directrices mentadas e insta a la incorporación de tecnologías informáticas en las contrataciones",
+          "pdf_sha256": "c3371ed5387e45f94b0193b845e16db2892e7526fa3c0143b8472c184bffaa78",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1630437&item=330792&cod=360dbbcebce5e8262e5c7f967fc08939#page=2"
+        },
+        {
+          "documento": "330792-1630437",
+          "pagina_pdf": 2,
+          "ubicacion": "Considerandos, Plataforma de Gestión Digital y SGTE",
+          "ancla_de_control": "siendo la Plataforma de Gestión Digital -PDG- “TIMBO” la herramienta segura e interoperable que permite materializar dichos cometido; Que, en aras de disipar un posible un solapamiento de funciones y evitar la subsistencia de un medio tecnológico que ha quedado obsoleto -incapaz de adaptarse a los estándares tecnológicos pretendidos-, se estima prudente dejar sin efecto el Sistema de Gestión de Trámites y Expedientes Digitales (SGTE)",
+          "pdf_sha256": "c3371ed5387e45f94b0193b845e16db2892e7526fa3c0143b8472c184bffaa78",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1630437&item=330792&cod=360dbbcebce5e8262e5c7f967fc08939#page=2"
+        }
+      ],
+      "evidencia_parcial": []
+    },
+    {
+      "id": "v4-11",
+      "categoria": "decreto",
+      "pregunta": "Según el Pliego Único del Decreto 0287/2026, ¿en qué plazo debe devolverse de oficio la garantía de mantenimiento de la oferta a los oferentes que no resulten adjudicatarios y cuándo se devuelve la de los adjudicatarios?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "La garantía de mantenimiento de la oferta de los oferentes que no resulten adjudicatarios será devuelta de oficio dentro de los treinta (30) días de la comunicación o notificación de la adjudicación. La de los oferentes que resulten adjudicatarios será devuelta una vez integrada la de fiel cumplimiento del contrato.",
+      "evidencia_faltante": null,
+      "habilidades": [
+        "identificación exacta",
+        "temporalidad/versión"
+      ],
+      "evidencia_requerida": [
+        {
+          "documento": "330792-1630438",
+          "pagina_pdf": 24,
+          "ubicacion": "Devolución de la garantía de mantenimiento de la oferta",
+          "ancla_de_control": "La garantía de mantenimiento de la oferta de los oferentes que no resulten adjudicatarios será devuelta de oficio dentro de los treinta (30) días de la comunicación o notificación de la adjudicación. En el caso de licitaciones de etapa múltiple, la garantía de mantenimiento de la oferta será devuelta a aquellos oferentes que no resulten preseleccionados, en el mismo acto de apertura de sobres de las ofertas preseleccionadas que correspondieran a las siguientes etapas evaluatorias. En este acto, al cual serán citados todos los oferentes, se devolverán a los oferentes no preseleccionados, los sobres cerrados de sus ofertas juntamente con las respectivas garantías de mantenimiento de la oferta, labrándose acta de todo lo actuado. La garantía de mantenimiento de oferta de los oferentes que resulten adjudicatarios será devuelta una vez integrada la de fiel cumplimiento del contrato.",
+          "pdf_sha256": "9870e69006cbe268b02e32292d40c8a134156bdf02a1b51180327bfe687ab27c",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1630438&item=330792&cod=8bb1b0002ca562d793f894dcee08aabd#page=24"
+        }
+      ],
+      "evidencia_parcial": []
+    },
+    {
+      "id": "v4-12",
+      "categoria": "decreto",
+      "pregunta": "¿Qué finalidad asigna el Decreto 0692/2009 al acceso a la información pública y qué características exige de la información que se provee?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "La finalidad del acceso a la Información Pública es permitir y promover una efectiva participación ciudadana, a través de la provisión de información completa, adecuada, oportuna y veraz.",
+      "evidencia_faltante": null,
+      "habilidades": [
+        "paráfrasis"
+      ],
+      "evidencia_requerida": [
+        {
+          "documento": "41870-86930",
+          "pagina_pdf": 6,
+          "ubicacion": "Artículo 7º",
+          "ancla_de_control": "ARTÍCULO 7º - FINALIDAD: La finalidad del acceso a la Información Pública es permitir y promover una efectiva participación ciudadana, a través de la provisión de información completa, adecuada, oportuna y veraz.",
+          "pdf_sha256": "66e849c4727a20e6071022192873454d01b1869675b1338fb41290e480cf8a37",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=86930&item=41870&cod=9efe78dc961dc7997a47624505ddb7eb#page=6"
+        }
+      ],
+      "evidencia_parcial": []
+    },
+    {
+      "id": "v4-13",
+      "categoria": "resolución",
+      "pregunta": "Según la Resolución 0036/2026, ¿desde cuándo surte efecto la renuncia al Régimen Simplificado y hasta cuándo queda impedido el contribuyente de volver a optar por ese régimen?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "La renuncia debe realizarse a través de la aplicación prevista en el capítulo y tiene efecto a partir del primer día del mes siguiente de realizada. El contribuyente no podrá optar nuevamente por el Régimen Simplificado hasta después de tres (3) años calendarios posteriores al de efectuada la renuncia, conforme al “Artículo 219 undecies” del Código Fiscal (2014 y modificatorias).",
+      "evidencia_faltante": null,
+      "habilidades": [
+        "temporalidad/versión",
+        "referencia entre normas/artículos"
+      ],
+      "evidencia_requerida": [
+        {
+          "documento": "334579-1639840",
+          "pagina_pdf": 138,
+          "ubicacion": "Artículo 238°, Renuncia",
+          "ancla_de_control": "Artículo 238°- Renuncia La renuncia al Régimen Simplificado deberá realizarse a través de la aplicación prevista en el presente capítulo y tendrá efecto a partir del primer día del mes siguiente de realizada y el contribuyente no podrá optar nuevamente por dicho régimen hasta después de tres (3) años calendarios posteriores al de efectuada la renuncia de acuerdo a lo dispuesto por el “Artículo 219 undecies” del Código Fiscal (2014 y modificatorias).",
+          "pdf_sha256": "e89d46f79c2cadbb9d189fb8f8b008f5dafe85d9b332069683ea616e239a0926",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1639840&item=334579&cod=282d7746945a14b348be33169fc63829#page=138"
+        }
+      ],
+      "evidencia_parcial": []
+    },
+    {
+      "id": "v4-14",
+      "categoria": "resolución",
+      "pregunta": "¿Cuándo quedan sin efecto las exclusiones de los artículos 244 y 245 para los Pequeños Contribuyentes y con qué frecuencia mínima controla la Administración Provincial de Impuestos los pagos para determinar su inclusión en los regímenes de retención, percepción o recaudación?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "Las exclusiones quedan sin efecto cuando los Pequeños Contribuyentes incurren en falta de pago de hasta seis (6) períodos mensuales consecutivos o doce (12) períodos mensuales alternados, pudiendo quedar alcanzados por las retenciones, percepciones y/o recaudaciones, conforme al “Artículo 219 quaterdecies” del Código Fiscal (2014 y modificatorias). La Administración Provincial de Impuestos realiza el control de pagos como mínimo tres veces por año.",
+      "evidencia_faltante": null,
+      "habilidades": [
+        "identificación exacta",
+        "referencia entre normas/artículos"
+      ],
+      "evidencia_requerida": [
+        {
+          "documento": "334579-1639840",
+          "pagina_pdf": 140,
+          "ubicacion": "Artículo 246°",
+          "ancla_de_control": "Artículo 246°- Las exclusiones establecidas en los Artículos 244 y 245 quedarán sin efecto cuando los Pequeños Contribuyentes incurran en la falta de pago de hasta seis (6) períodos mensuales consecutivos o doce (12) períodos mensuales alternados pudiendo ser pasibles de las retenciones, percepciones y/o recaudaciones detalladas en dichos Artículos, de conformidad a lo dispuesto por el “Artículo 219 quaterdecies” del Código Fiscal (2014 y modificatorias).",
+          "pdf_sha256": "e89d46f79c2cadbb9d189fb8f8b008f5dafe85d9b332069683ea616e239a0926",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1639840&item=334579&cod=282d7746945a14b348be33169fc63829#page=140"
+        },
+        {
+          "documento": "334579-1639840",
+          "pagina_pdf": 140,
+          "ubicacion": "Artículo 246°, segundo párrafo",
+          "ancla_de_control": "Para la determinación de la inclusión de los Pequeños Contribuyentes en los regímenes de retención, percepción y/o recaudación la Administración Provincial de Impuestos realizará el control de pagos como mínimo tres veces por año.",
+          "pdf_sha256": "e89d46f79c2cadbb9d189fb8f8b008f5dafe85d9b332069683ea616e239a0926",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1639840&item=334579&cod=282d7746945a14b348be33169fc63829#page=140"
+        }
+      ],
+      "evidencia_parcial": []
+    },
+    {
+      "id": "v4-15",
+      "categoria": "resolución",
+      "pregunta": "Respecto de los productores y comerciantes de lubricantes, ¿sobre qué importe se calcula cada percepción del Impuesto sobre los Ingresos Brutos y quiénes quedan obligados al pago?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "Cada percepción será igual al monto resultante de aplicar la alícuota correspondiente según padrón sobre el importe de la facturación que se realice. Quedan obligados al pago de la percepción los productores y comerciantes de lubricantes respecto del impuesto que deban abonar sus compradores que tengan fijado domicilio o habilitado local dentro del territorio santafesino, sea casa central, sucursal, depósito, etc.",
+      "evidencia_faltante": null,
+      "habilidades": [
+        "paráfrasis",
+        "identificación exacta"
+      ],
+      "evidencia_requerida": [
+        {
+          "documento": "334579-1639840",
+          "pagina_pdf": 204,
+          "ubicacion": "Régimen de percepciones, apartado f) (productores y comerciantes de lubricantes)",
+          "ancla_de_control": "f) Los productores y comerciantes de lubricantes con respecto al impuesto que deban abonar sus compradores que tengan fijado domicilio o tengan habilitado local dentro del territorio santafesino, sea de su casa central, sucursal, depósito, etc., los que quedan obligados al pago de la percepción correspondiente. Cada percepción será igual al monto resultante de aplicar la alícuota correspondiente según padrón sobre el importe de la facturación que se realice.",
+          "pdf_sha256": "e89d46f79c2cadbb9d189fb8f8b008f5dafe85d9b332069683ea616e239a0926",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1639840&item=334579&cod=282d7746945a14b348be33169fc63829#page=204"
+        }
+      ],
+      "evidencia_parcial": []
+    },
+    {
+      "id": "v4-16",
+      "categoria": "resolución",
+      "pregunta": "¿Qué descuento establece la Resolución 0036/2026 para el Pago Total Anual del Impuesto Inmobiliario de los productores agropecuarios comprendidos en el artículo 347 y a partir de cuándo se otorgan los beneficios del artículo 346?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "El artículo 347 fija un descuento del 35% para la liquidación del Pago Total Annual correspondiente al año fiscal 2026 del Impuesto Inmobiliario de los productores agropecuarios, conforme a los artículos 6, 7 u 8 de la Ley 14426, remitida al correo declarado en el Formulario Nº 1256. El artículo 346 dispone que los beneficios se otorgan a partir del año fiscal en que el contribuyente comprendido efectúe la solicitud pertinente.",
+      "evidencia_faltante": null,
+      "habilidades": [
+        "temporalidad/versión",
+        "identificación exacta"
+      ],
+      "evidencia_requerida": [
+        {
+          "documento": "334579-1639840",
+          "pagina_pdf": 181,
+          "ubicacion": "Artículo 346°",
+          "ancla_de_control": "Artículo 346° - Los beneficios serán otorgados a partir del año fiscal en el que, el contribuyente comprendido, respectivamente, en los Artículos 11 y 6, 7, 8 de las Leyes Nros. 13.875 y 14.426, efectúe la solicitud pertinente.",
+          "pdf_sha256": "e89d46f79c2cadbb9d189fb8f8b008f5dafe85d9b332069683ea616e239a0926",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1639840&item=334579&cod=282d7746945a14b348be33169fc63829#page=181"
+        },
+        {
+          "documento": "334579-1639840",
+          "pagina_pdf": 181,
+          "ubicacion": "Artículo 347°",
+          "ancla_de_control": "Artículo 347° - La liquidación del Pago Total Annual correspondiente al año fiscal 2026 con el 35% por ciento de descuento, sobre el monto del impuesto inmobiliario resultante de la aplicación de los beneficios de descuentos establecidos en los Artículos 6, 7 u 8 de la Ley 14426, según correspondan, será remitida al correo declarado en el Formulario Nº 1256 por el productor agropecuario.",
+          "pdf_sha256": "e89d46f79c2cadbb9d189fb8f8b008f5dafe85d9b332069683ea616e239a0926",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1639840&item=334579&cod=282d7746945a14b348be33169fc63829#page=181"
+        }
+      ],
+      "evidencia_parcial": []
+    },
+    {
+      "id": "v4-17",
+      "categoria": "resolución",
+      "pregunta": "Según la Resolución 0015/1997, en los pagos que los agentes de retención realizan a contribuyentes del Convenio Multilateral, ¿qué opción pueden aplicar y qué base se toma si no la utilizan?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "Los agentes de retención pueden optar por aplicar el 0,7% (siete décimos por ciento) sobre el importe pagado, sin deducción alguna y sin discriminación por tipo de actividad. Si no se utiliza esa opción, la retención se efectúa directamente sobre el 50% (cincuenta por ciento) del monto abonado, siempre que se trate de operaciones sometidas al régimen general del Convenio Multilateral; si están sometidas a regímenes especiales, se aplican los porcentajes fijados para esos casos.",
+      "evidencia_faltante": null,
+      "habilidades": [
+        "paráfrasis",
+        "referencia entre normas/artículos"
+      ],
+      "evidencia_requerida": [
+        {
+          "documento": "165676-1306122",
+          "pagina_pdf": 4,
+          "ubicacion": "Artículo 5°, punto 1)",
+          "ancla_de_control": "1) Tratándose de pagos que los agentes de retención realicen a contribuyentes del Convenio Multilateral, aquéllos podrán optar por aplicar el 0,7% (siete décimos por ciento) sobre dicho importe, sin deducción alguna y sin discriminación por tipo de actividad. Cuando no se utilizara esta opción, la retención se efectuará directamente sobre el 50% (cincuenta por ciento) del monto abonado, siempre que se traten de operaciones sometidas al régimen general del citado Convenio. Si las operaciones se hallan sometidas a alguno de los regímenes especiales, las retenciones se materializarán sobre los porcentajes fijados para estos casos.",
+          "pdf_sha256": "59498cab9c500dd2f26add16ef0c44fcdbcd05488fc1be6b0540edd9915b5dec",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1306122&item=165676&cod=dd020bbfe571eb2582d0d2e433621d70#page=4"
+        }
+      ],
+      "evidencia_parcial": []
+    },
+    {
+      "id": "v4-18",
+      "categoria": "resolución",
+      "pregunta": "¿Qué entidad gestionó la renovación total de su Consejo de Administración y Comisión Ejecutiva reconocida por la Resolución 2540/2026, qué acta de asamblea se acompaña y qué artículos de la Ley 6312/67 se invocan?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "El Servicio para la Atención Médica de la Comunidad de General Lagos (Departamento Rosario) gestionó la renovación total del Consejo de Administración y Comisión Ejecutiva. Obra en autos copia certificada del Acta de Asamblea Nº 50 del 7 de septiembre de 2026 y las autoridades se adecuaron a los artículos 20º y 23º de la Ley Nº 6312/67; la competencia del Ministerio de Salud surge del artículo 19º, inciso 11), de la Ley Nº 14224.",
+      "evidencia_faltante": null,
+      "habilidades": [
+        "referencia entre normas/artículos",
+        "identificación exacta"
+      ],
+      "evidencia_requerida": [
+        {
+          "documento": "383492-1764012",
+          "pagina_pdf": 1,
+          "ubicacion": "VISTO y primer considerando",
+          "ancla_de_control": "El expediente Nº 00501-0121709-6 del S.I.E., relacionado con el Servicio para la Atención Médica de la Comunidad de General Lagos -Departamento Rosario-; y CONSIDERANDO: Que mediante las presentes actuaciones el Servicio para la Atención Médica de la Comunidad de General Lagos -Departamento Rosario-, gestiona el reconocimiento de la renovación total del Consejo de Administración y Comisión Ejecutiva;",
+          "pdf_sha256": "1fa748c6bcfd9712c87bdaf1d9274e6b64c16bb90a0d81bdef3f2f3b60d24d09",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1764012&item=383492&cod=53809e841142ae62d051254dee796503#page=1"
+        },
+        {
+          "documento": "383492-1764012",
+          "pagina_pdf": 1,
+          "ubicacion": "Considerando, acta de asamblea y Ley 6312/67",
+          "ancla_de_control": "Que obra en autos la constancia pertinente según copia del Acta de Asamblea Nº 50 de fecha 7 de septiembre de 2026, debidamente certificada; Que las autoridades del referido Ente han adecuado su accionar a las pautas previstas en los artículos 20º y 23º de la legislación vigente, Ley Nº 6312/67;",
+          "pdf_sha256": "1fa748c6bcfd9712c87bdaf1d9274e6b64c16bb90a0d81bdef3f2f3b60d24d09",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1764012&item=383492&cod=53809e841142ae62d051254dee796503#page=1"
+        }
+      ],
+      "evidencia_parcial": []
+    },
+    {
+      "id": "v4-19",
+      "categoria": "disposición",
+      "pregunta": "Según la Disposición 0815/2026, ¿qué documentación se emitió para detallar las características y requerimientos del servicio de dispensers y a quiénes se cursaron invitaciones?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "Se emite la Solicitud de Presupuesto CD-02 y el Anexo I, donde se detallan características y requerimientos; se cursaron invitaciones a proveedores del ramo.",
+      "evidencia_faltante": null,
+      "habilidades": [
+        "identificación exacta",
+        "paráfrasis"
+      ],
+      "evidencia_requerida": [
+        {
+          "documento": "360886-1707718",
+          "pagina_pdf": 1,
+          "ubicacion": "Considerandos, Solicitud de Presupuesto CD-02 y Anexo I",
+          "ancla_de_control": "se emite Solicitud de Presupuesto CD-02 y Anexo I donde se de- tallan características y requerimientos, y habiendo cursado invitaciones a proveedores del ramo",
+          "pdf_sha256": "35207c3e022ceb2142fac1295e9b86c5f6343696e7f1ae575e7a2e28dbc5e627",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1707718&item=360886&cod=1b9710630e4be8b326c419cf44f8152b#page=1"
+        }
+      ],
+      "evidencia_parcial": []
+    },
+    {
+      "id": "v4-20",
+      "categoria": "disposición",
+      "pregunta": "¿En qué anexo de la Disposición 0822/2026 y bajo qué condición se incorporan los elementos de reposición al circuito de facturación fuera de convenio del IAPOS?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "En el Anexo II, “FACTURACION FUERA DE CONVENIO”, se incorporan al circuito de facturación fuera de convenio los elementos de reposición, agotada la vía de reposición.",
+      "evidencia_faltante": null,
+      "habilidades": [
+        "paráfrasis",
+        "identificación exacta"
+      ],
+      "evidencia_requerida": [
+        {
+          "documento": "360901-1707747",
+          "pagina_pdf": 3,
+          "ubicacion": "Anexo II, facturación fuera de convenio",
+          "ancla_de_control": "FACTURACION FUERA DE CONVENIO ELEMENTOS DE REPOSICIÓN QUE SE INCORPORAN AL CIRCUITO DE FACTURACIÓN FUERA DE CONVENIO AGOTADA LA VÍA DE REPOSICIÓN",
+          "pdf_sha256": "454cb61e492011eeff21bb0d86aa3c0608af3f7f1b7f4eac0537480f71e9c77c",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1707747&item=360901&cod=1c937037e7f59dba1de2f9159dd488e7#page=3"
+        }
+      ],
+      "evidencia_parcial": []
+    },
+    {
+      "id": "v4-21",
+      "categoria": "disposición",
+      "pregunta": "En el Acta de Descartables incorporada por la Disposición 0822/2026, ¿qué insumos se indican como “una unidad por neurocirugía”?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "BERIPLAST y SPONGOSTAN, ambos con la indicación “(una unidad por neurocirugía)”.",
+      "evidencia_faltante": null,
+      "habilidades": [
+        "identificación exacta",
+        "paráfrasis"
+      ],
+      "evidencia_requerida": [
+        {
+          "documento": "360901-1707747",
+          "pagina_pdf": 2,
+          "ubicacion": "Acta Descartables, insumos indicados por unidad y neurocirugía",
+          "ancla_de_control": "BERIPLAST (una unidad por neurocirugía) $ [cifra pendiente de cotejo] [cifra pendiente de cotejo] SPONGOSTAN X[cifra pendiente de cotejo] (una unidad por neurocirugía)",
+          "pdf_sha256": "454cb61e492011eeff21bb0d86aa3c0608af3f7f1b7f4eac0537480f71e9c77c",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1707747&item=360901&cod=1c937037e7f59dba1de2f9159dd488e7#page=2"
+        }
+      ],
+      "evidencia_parcial": []
+    },
+    {
+      "id": "v4-22",
+      "categoria": "disposición",
+      "pregunta": "En la hoja adicional de firmas del proyecto de comodato adjunto a la Disposición 0816/2026, ¿qué número de anexo, referencia y fecha se consignan?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "Anexo Número: DO-2026-00048493-APPSF-OD#IAPOS; Referencia: RES-2026-00000816-APPSF-OD#IAPOS; fecha: Martes 25 de Agosto del 2026.",
+      "evidencia_faltante": null,
+      "habilidades": [
+        "identificación exacta"
+      ],
+      "evidencia_requerida": [
+        {
+          "documento": "360919-1707725",
+          "pagina_pdf": 3,
+          "ubicacion": "Hoja Adicional de Firmas, número, referencia y fecha",
+          "ancla_de_control": "Número: DO-2026-00048493-APPSF-OD#IAPOS SANTA FE Referencia: RES-2026-00000816-APPSF-OD#IAPOS Martes 25 de Agosto del 2026",
+          "pdf_sha256": "be8b413034bb7a6df72afa19e17920bab6d7763f0786721a8ef5b3450ae05a3c",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1707725&item=360919&cod=5894c867be60b719e148aa3d9fd115fe#page=3"
+        }
+      ],
+      "evidencia_parcial": []
+    },
+    {
+      "id": "v4-23",
+      "categoria": "disposición",
+      "pregunta": "¿Cuántas ofertas se recibieron para el servicio de dispensers y en qué acta y fecha consta su apertura según la Disposición 0815/2026?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "Se recepcionaron 5 (cinco) ofertas, según consta en Acta de Apertura N° 46/26 de fecha 11 de junio de 2026.",
+      "evidencia_faltante": null,
+      "habilidades": [
+        "identificación exacta"
+      ],
+      "evidencia_requerida": [
+        {
+          "documento": "360886-1707718",
+          "pagina_pdf": 1,
+          "ubicacion": "Considerandos, apertura de ofertas",
+          "ancla_de_control": "se recepcionan 5 (cinco) ofertas, según consta en Acta de Apertura Nº 46/26 de fecha 11 de junio de 2026.",
+          "pdf_sha256": "35207c3e022ceb2142fac1295e9b86c5f6343696e7f1ae575e7a2e28dbc5e627",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1707718&item=360886&cod=1b9710630e4be8b326c419cf44f8152b#page=1"
+        }
+      ],
+      "evidencia_parcial": []
+    },
+    {
+      "id": "v4-24",
+      "categoria": "disposición",
+      "pregunta": "¿A qué finalidad, función, jurisdicción e institución se imputa el gasto autorizado por la Disposición 0822/2026 y qué ley aprobó el presupuesto 2026?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "El gasto se imputa con cargo al presupuesto 2026, aprobado por Ley 14.424, como Carácter 3: Instituciones de la Seguridad Social; Jurisdicción 36: Ministerio de Economía; Institución 702: Instituto Autárquico Provincial de Obra Social; Categoría Programática 16, Actividad 02, Fuente de Financiamiento 201, Inciso 3, Partida Principal 4, Partida Parcial 2, Partida Subparcial 21, Clasificación Geográfica 82-0-0, Finalidad 3 (Servicios Sociales), Función 30 (Seguridad Social).",
+      "evidencia_faltante": null,
+      "habilidades": [
+        "referencia entre normas/artículos",
+        "identificación exacta"
+      ],
+      "evidencia_requerida": [
+        {
+          "documento": "360901-1707727",
+          "pagina_pdf": 3,
+          "ubicacion": "Artículo 3.°",
+          "ancla_de_control": "ARTÍCULO 3.°: EL GASTO que se autoriza se imputa con cargo al presupuesto 2026, aproba- do por Ley 14.424, como: Carácter 3: Instituciones de la Seguridad Social, Jurisdicción 36: Ministerio de Economía, Institución 702: Instituto Autárquico Provincial de Obra Social, Categoría Programática 16, Actividad 02, Fuente de Financiamiento 201, Inciso 3, Partida Principal 4, Partida Parcial 2, Partida Subparcial 21, Clasificación Geográfica: 82-0- 0, Finalidad 3 (Servicios Sociales), Función 30 (Seguridad Social).-",
+          "pdf_sha256": "cfeda1285d82887674d72cc1d1c778755a0fddee9c8f72fc98ea75cefd688554",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1707727&item=360901&cod=de735345a379e44d17f24e59ef5ac834#page=3"
+        }
+      ],
+      "evidencia_parcial": []
+    },
+    {
+      "id": "v4-25",
+      "categoria": "dictamen",
+      "pregunta": "Según el Dictamen 001/2019, ¿qué organismos remitieron información al Ministerio de Medio Ambiente y qué documentación agregó este Ministerio antes de entregarla a los peticionantes?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "Remitieron información el Ministerio de Trabajo y Seguridad Social (fs. 98 a 108) y la Municipalidad de Rosario (fs. 115 a 122). El Ministerio de Medio Ambiente agregó información de actas de constatación de presuntas infracciones, obrantes de fs. 109 a 114. Toda esa información fue entregada a los peticionantes conforme surge a fs. 124.",
+      "evidencia_faltante": null,
+      "habilidades": [
+        "paráfrasis",
+        "identificación exacta"
+      ],
+      "evidencia_requerida": [
+        {
+          "documento": "191985-1351887",
+          "pagina_pdf": 2,
+          "ubicacion": "II, antecedentes, información remitida y agregada",
+          "ancla_de_control": "En respuesta a ello remitieron información el Ministerio de Trabajo y Seguridad Social (fs. 98 a 108) y la Municipalidad de Rosario (fs. 115 a 122). El Ministerio de Medio Ambiente agrega información de actas de constatación de presuntas infracciones, obrantes de fs. 109 a 114. A su turno, toda esa información es entregada a los peticionantes conforme surge a fs. 124.",
+          "pdf_sha256": "43ae4236c32b944ec3626ce7c22c7aad57a204f920cc1db5ec2d7babd5b6c96c",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1351887&item=191985&cod=7db85b23a7ccb538cc7f34399091b246#page=2"
+        }
+      ],
+      "evidencia_parcial": []
+    },
+    {
+      "id": "v4-26",
+      "categoria": "dictamen",
+      "pregunta": "¿Qué postura de la CSJSF sobre el derecho a la información ambiental cita el Dictamen 001/2013?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "Cita la postura consistente en la “indisolubilidad existente entre el derecho a la información, la protección al medio ambiente y la imposibilidad o dificultad de ejercer acciones si no se cuenta con aquella…”.",
+      "evidencia_faltante": null,
+      "habilidades": [
+        "identificación exacta",
+        "referencia entre normas/artículos"
+      ],
+      "evidencia_requerida": [
+        {
+          "documento": "118146-239210",
+          "pagina_pdf": 5,
+          "ubicacion": "II.4, postura de la CSJSF sobre información ambiental",
+          "ancla_de_control": "Y en concordancia con ello, la CSJSF ha ratificado la postura consistente en la “indisolubilidad existente entre el derecho a la información, la protección al medio ambiente y la imposibilidad o dificultad de ejercer acciones si no se cuenta con aquella…",
+          "pdf_sha256": "602fa25b222d72889ccb28bda09cc81b0e0e086bf0d2ef42f8e93e910a562d80",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=239210&item=118146&cod=3aeacd23772286b95aa514842c179b40#page=5"
+        }
+      ],
+      "evidencia_parcial": []
+    },
+    {
+      "id": "v4-27",
+      "categoria": "dictamen",
+      "pregunta": "Según el Dictamen 002/2009, ¿qué entiende la Dirección de Anticorrupción y Transparencia, en su calidad de Autoridad de Aplicación, sobre los plazos de la norma antes de su entrada en vigencia y sobre el deber de la administración?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "Entiende que, si bien hasta su entrada en vigencia no serían aplicables los plazos que la norma contiene para dar respuesta a los pedidos de acceso a la información, no puede desconocerse el derecho de peticionar la información ni el deber de la administración de proporcionarla.",
+      "evidencia_faltante": null,
+      "habilidades": [
+        "temporalidad/versión",
+        "referencia entre normas/artículos"
+      ],
+      "evidencia_requerida": [
+        {
+          "documento": "119047-240062",
+          "pagina_pdf": 2,
+          "ubicacion": "Considerandos, derecho de peticionar y deber de proporcionar",
+          "ancla_de_control": "sin perjuicio de que a la fecha dicho plazo no se haya cumplido, esta Dirección de Anticorrupción y Transparencia del Sector Público en su calidad de Autoridad de Aplicación en los términos del art. 30 de la mencionada norma, y de acuerdo a las funciones allí descriptas, entiende que si bien hasta su entrada en vigencia no serian aplicables los plazos que la norma contiene para dar respuesta de los pedidos de acceso a la información, no menos cierto es que aun en esta etapa de no vigencia, no se puede desconocer el derecho de peticionar la información y el deber de la administración de proporcionarla.",
+          "pdf_sha256": "17e6378fca6a5403520dec909a031b0726cdc266392f1c28c728c11d155ffb7c",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=240062&item=119047&cod=f44d5395e6144f147eeba6f18e334208#page=2"
+        }
+      ],
+      "evidencia_parcial": []
+    },
+    {
+      "id": "v4-28",
+      "categoria": "dictamen",
+      "pregunta": "¿Qué carácter tiene el Dictamen DPAyTSP 001/19 y en qué norma se funda la competencia para emitirlo?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "El dictamen es una opinión y carece de fuerza vinculante para el organismo peticionante y para las partes. Se emite en uso de las competencias atribuidas por el artículo 30, inciso d), del decreto 692/09, atento a que así fuera solicitado a fs. 156 por el Ministerio de Medio Ambiente de la Provincia de Santa Fe.",
+      "evidencia_faltante": null,
+      "habilidades": [
+        "identificación exacta",
+        "referencia entre normas/artículos"
+      ],
+      "evidencia_requerida": [
+        {
+          "documento": "191985-1351887",
+          "pagina_pdf": 1,
+          "ubicacion": "Competencia para emitir el dictamen",
+          "ancla_de_control": "se procederá a emitir opinión en uso de las competencias atribuidas en el art. 30 inc. d) del decreto 692/09, y atento a que así fuera solicitado a fs. 156 por el Ministerio de Medio Ambiente de la Provincia de Santa Fe.",
+          "pdf_sha256": "43ae4236c32b944ec3626ce7c22c7aad57a204f920cc1db5ec2d7babd5b6c96c",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1351887&item=191985&cod=7db85b23a7ccb538cc7f34399091b246#page=1"
+        },
+        {
+          "documento": "191985-1351887",
+          "pagina_pdf": 1,
+          "ubicacion": "Carácter no vinculante",
+          "ancla_de_control": "el presente dictamen carece de fuerza vinculante para el organismo peticionante, ni para las partes.",
+          "pdf_sha256": "43ae4236c32b944ec3626ce7c22c7aad57a204f920cc1db5ec2d7babd5b6c96c",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1351887&item=191985&cod=7db85b23a7ccb538cc7f34399091b246#page=1"
+        }
+      ],
+      "evidencia_parcial": []
+    },
+    {
+      "id": "v4-29",
+      "categoria": "dictamen",
+      "pregunta": "¿En qué normas funda el Dictamen 001/2019 la legitimación de los firmantes de la petición y con qué carácter los tiene por partes?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "El dictamen tiene por partes a los firmantes de fs. 12 en forma personal, en orden a los principios de tutela administrativa efectiva, informalismo a favor del administrado y asistencia a la parte no instruida. Señala que la legitimación surge del artículo 3 de la ley 25.831 y del artículo 8 del decreto 692/09.",
+      "evidencia_faltante": null,
+      "habilidades": [
+        "comparación entre normas",
+        "referencia entre normas/artículos"
+      ],
+      "evidencia_requerida": [
+        {
+          "documento": "191985-1351887",
+          "pagina_pdf": 3,
+          "ubicacion": "II.1, legitimación, principios y partes",
+          "ancla_de_control": "en orden a los principios de tutela administrativa efectiva, informalismo a favor del administrado y asistencia a la parte no instruida, es correcto tener como partes a los firmantes de fs. 12 en forma personal.",
+          "pdf_sha256": "43ae4236c32b944ec3626ce7c22c7aad57a204f920cc1db5ec2d7babd5b6c96c",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1351887&item=191985&cod=7db85b23a7ccb538cc7f34399091b246#page=3"
+        },
+        {
+          "documento": "191985-1351887",
+          "pagina_pdf": 3,
+          "ubicacion": "II.1, normas de legitimación",
+          "ancla_de_control": "Que la legitimación para actuar en tal sentido surge del art. 3 de la ley 25.831 y art. 8 del decreto 692/09 del Poder Ejecutivo Provincial.",
+          "pdf_sha256": "43ae4236c32b944ec3626ce7c22c7aad57a204f920cc1db5ec2d7babd5b6c96c",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1351887&item=191985&cod=7db85b23a7ccb538cc7f34399091b246#page=3"
+        }
+      ],
+      "evidencia_parcial": []
+    },
+    {
+      "id": "v4-30",
+      "categoria": "dictamen",
+      "pregunta": "Según el Dictamen 001/2019, ¿qué consideración merece la afirmación de Servicios Portuarios SA de que la ley 25.831 sería inaplicable al caso y a qué debe limitarse la intervención de la requerida?",
+      "resultado_esperado": "respuesta_con_evidencia",
+      "contenido_minimo": "El dictamen sostiene que la intervención de la requerida debe limitarse a la información que específicamente fuera solicitada por los peticionantes. Sobre la afirmación de que la ley 25.831 sería inaplicable, considera que es absolutamente impropia si se tiene en cuenta el tipo de información solicitada, por lo manifiesto de la improcedencia de lo aseverado por Servicios Portuarios SA.",
+      "evidencia_faltante": null,
+      "habilidades": [
+        "paráfrasis",
+        "identificación exacta"
+      ],
+      "evidencia_requerida": [
+        {
+          "documento": "191985-1351887",
+          "pagina_pdf": 5,
+          "ubicacion": "III, intervención de Servicios Portuarios SA",
+          "ancla_de_control": "En primer término debemos poner de manifiesto que la intervención de la requerida debiera limitarse y estar referida concretamente a la información que específicamente fuera solicitada por los peticionantes. Respecto de la misma, Servicios Portuarios SA comienza diciendo que la ley 25.831 seria inaplicable en este caso (pto. 4.1 – fs. 134). Desde ya debemos decir que esta consideración es absolutamente impropio si se tiene en cuenta el tipo de información solicitada, no mereciendo mayores consideraciones por lo manifiesto de la improcedencia de lo aseverado por Servicios Portuarios SA en este punto.",
+          "pdf_sha256": "43ae4236c32b944ec3626ce7c22c7aad57a204f920cc1db5ec2d7babd5b6c96c",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1351887&item=191985&cod=7db85b23a7ccb538cc7f34399091b246#page=5"
+        }
+      ],
+      "evidencia_parcial": []
+    },
+    {
+      "id": "v4-31",
+      "categoria": "ley",
+      "pregunta": "¿Cuánto se ejecutó efectivamente del presupuesto 2025 aprobado por la Ley 14.385 (gastos devengados y pagados al cierre del ejercicio, desglosados por jurisdicción)?",
+      "resultado_esperado": "evidencia_insuficiente",
+      "contenido_minimo": null,
+      "evidencia_faltante": "Registro de ejecución presupuestaria del ejercicio 2025 (gastos devengados y pagados por jurisdicción y organismo); la instantánea solo contiene la ley de presupuesto sancionada, no sus liquidaciones ni estados de ejecución.",
+      "habilidades": [
+        "insuficiencia",
+        "ejecución efectiva ausente"
+      ],
+      "evidencia_requerida": [],
+      "evidencia_parcial": [
+        {
+          "documento": "14385",
+          "pagina_pdf": 8,
+          "ubicacion": "Artículo 16",
+          "ancla_de_control": "ARTÍCULO 16.- Detállanse en las planillas resumen número 1, 2, 3, 4, 5, 6, 7, 8 y 9 anexas al presente artículo, los importes determinados en los artículos 1, 2, 3, 4 y 5 de la presente ley.",
+          "pdf_sha256": "49f3bc44f0bd787c2f1301517e6dc61d9bd68c9174780ec132870999505be003",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?cod=53a7956d286203332bb3d9609add8f88&id=1525152&item=288059#page=8"
+        }
+      ]
+    },
+    {
+      "id": "v4-32",
+      "categoria": "ley",
+      "pregunta": "¿Qué decreto reglamentario dictó el Poder Ejecutivo de Santa Fe para instrumentar la Ley 14.386 en materia de vehículos eléctricos y con tecnologías de energías alternativas, y qué requisitos fijó?",
+      "resultado_esperado": "evidencia_insuficiente",
+      "contenido_minimo": null,
+      "evidencia_faltante": "Decreto reglamentario de la Ley 14.386 sobre la exención de vehículos eléctricos y de energías alternativas y sus requisitos; la instantánea contiene el texto de la ley (artículos 64 y siguientes), pero no una reglamentación posterior.",
+      "habilidades": [
+        "insuficiencia",
+        "reglamentación ausente"
+      ],
+      "evidencia_requerida": [],
+      "evidencia_parcial": [
+        {
+          "documento": "14386",
+          "pagina_pdf": 35,
+          "ubicacion": "Artículo 64, inciso l) incorporado al artículo 327 del Código Fiscal",
+          "ancla_de_control": "Los vehículos eléctricos y con tecnologías de energías alternativas respecto de los tipos y modelos comprendidos en lo dispuesto por el artículo [cifra pendiente de cotejo] de la Ley N° [cifra pendiente de cotejo] y que fueran comunicados por la Autoridad de Aplicación a la Administración Provincial de Impuestos, por el término de [cifra pendiente de cotejo] años desde la adquisición del rodado cero kilómetro, incluido el año en que fue patentado.",
+          "pdf_sha256": "e554bfc2bcfb813925da6240a3a248472af64bcc874c4ec36a291c371521ae1e",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1525308&item=288105&cod=99b0f145b0903397d7d4582b3db1f092#page=35"
+        }
+      ]
+    },
+    {
+      "id": "v4-33",
+      "categoria": "ley",
+      "pregunta": "¿Qué personas fueron designadas como ministras o ministros de la Corte Suprema de Justicia de Santa Fe después de la modificación del artículo 11 de la Ley 10.160 por la Ley 14.292 y en qué fechas asumieron?",
+      "resultado_esperado": "evidencia_insuficiente",
+      "contenido_minimo": null,
+      "evidencia_faltante": "Actos de designación y fechas de asunción de los ministros de la Corte Suprema posteriores a la Ley 14.292; la instantánea solo contiene el texto ordenado de la Ley 10.160 con la norma modificatoria, no los decretos o acuerdos de nombramiento.",
+      "habilidades": [
+        "insuficiencia",
+        "acto de designación ausente"
+      ],
+      "evidencia_requerida": [],
+      "evidencia_parcial": [
+        {
+          "documento": "10160-to-14418",
+          "pagina_pdf": 11,
+          "ubicacion": "Artículo 11 bis",
+          "ancla_de_control": "ARTÍCULO 11 bis.- Los/as ministros/as y el/la procurador/a general son designados conforme a lo dispuesto en el artículo 86 de la Constitución Provincial. Cesan automáticamente en sus funciones al alcanzar los setenta y cinco (75) años de edad.",
+          "pdf_sha256": "8aab6f2252ae409bf8172016e423c8da58a5da6a2ef53c36b1876883c5f39154",
+          "enlace": "https://www.justiciasantafe.gov.ar/wp-content/uploads/2026/05/Texto-Actualizado-Ley-N%C2%B0-10160-1.pdf#page=11"
+        }
+      ]
+    },
+    {
+      "id": "v4-34",
+      "categoria": "ley",
+      "pregunta": "¿Qué operaciones de crédito público concretó efectivamente la Provincia de Santa Fe en 2025 dentro de la autorización del artículo 46 de la Ley 14.385 (hasta $ 100.000.000.000) y por qué montos?",
+      "resultado_esperado": "evidencia_insuficiente",
+      "contenido_minimo": null,
+      "evidencia_faltante": "Registro de las operaciones de crédito público efectivamente concertadas en 2025 y sus importes; la Ley 14.385 autoriza a contraer deuda por hasta $ 100.000.000.000, pero la instantánea no contiene contratos, emisiones ni registros de ejecución.",
+      "habilidades": [
+        "insuficiencia",
+        "ejecución efectiva ausente"
+      ],
+      "evidencia_requerida": [],
+      "evidencia_parcial": [
+        {
+          "documento": "14385",
+          "pagina_pdf": 19,
+          "ubicacion": "Artículo 46",
+          "ancla_de_control": "ARTÍCULO 46.- Autorízase al Poder Ejecutivo a contraer deuda pública, conforme a los términos que se establecen en la presente ley, por hasta un monto total de PESOS CIEN MIL MILLONES ($ 100.000.000.000) o su equivalente en moneda extranjera, ya sea en forma directa con proveedores, a través de préstamos bancarios o a través del mercado de capitales mediante la modalidad que se determine conforme a la reglamentación.",
+          "pdf_sha256": "49f3bc44f0bd787c2f1301517e6dc61d9bd68c9174780ec132870999505be003",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?cod=53a7956d286203332bb3d9609add8f88&id=1525152&item=288059#page=19"
+        }
+      ]
+    },
+    {
+      "id": "v4-35",
+      "categoria": "decreto",
+      "pregunta": "¿Qué contrataciones directas se celebraron en 2026 al amparo de la excepción de garantías prevista para las contrataciones del artículo 116°, inciso c, de la Ley 12.510, y por qué montos?",
+      "resultado_esperado": "evidencia_insuficiente",
+      "contenido_minimo": null,
+      "evidencia_faltante": "Registro de contrataciones directas efectivamente celebradas en 2026 con invocación de la excepción de garantías y sus montos; el corpus solo contiene la norma que establece la excepción, sin expedientes ni registros de contrataciones.",
+      "habilidades": [
+        "insuficiencia",
+        "ejecución efectiva ausente"
+      ],
+      "evidencia_requerida": [],
+      "evidencia_parcial": [
+        {
+          "documento": "141285-1259509",
+          "pagina_pdf": 30,
+          "ubicacion": "Apartado 8, excepción a la obligación de presentar garantías, inciso a)",
+          "ancla_de_control": "No será necesario constituir garantías de mantenimiento de la oferta y de fiel cumplimiento en los siguientes supuestos: a. En las contrataciones directas previstas en el artículo 116°, inciso c, 1 de la Ley N° 12.510;",
+          "pdf_sha256": "741d3ec77b79594cdf8c4230b07b55ba76f305194f365578bae2b308c6abd6bf",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1259509&item=141285&cod=c9c315f2430122e1a5c46d87fef38c8c#page=30"
+        }
+      ]
+    },
+    {
+      "id": "v4-36",
+      "categoria": "decreto",
+      "pregunta": "¿Qué transferencias de contrato se autorizaron efectivamente bajo el Pliego Único aprobado por el Decreto 0287/2026 y entre qué personas humanas o jurídicas?",
+      "resultado_esperado": "evidencia_insuficiente",
+      "contenido_minimo": null,
+      "evidencia_faltante": "Actos de autorización y aprobación de transferencias de contratos perfeccionados bajo el Pliego Único del Decreto 0287/2026, con identidad de cedente y cesionario; la norma regula el procedimiento, pero el corpus no contiene expedientes ni actos de transferencia.",
+      "habilidades": [
+        "insuficiencia",
+        "actuación posterior ausente"
+      ],
+      "evidencia_requerida": [],
+      "evidencia_parcial": [
+        {
+          "documento": "330792-1630438",
+          "pagina_pdf": 16,
+          "ubicacion": "Cláusula 5.8, Transferencia del contrato",
+          "ancla_de_control": "5.8. Transferencia del contrato Una vez perfeccionado el contrato, el contratista no podrá transferirlo ni cederlo en todo o en parte, ni asociarse para su cumplimiento sin la autorización previa y la aprobación de la autoridad competente. La persona humana o jurídica que el contratista proponga para la transferencia del contrato deberá cumplir con los requisitos jurídicos, económicos y técnicos exigidos por los pliegos licitatorios.",
+          "pdf_sha256": "9870e69006cbe268b02e32292d40c8a134156bdf02a1b51180327bfe687ab27c",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1630438&item=330792&cod=8bb1b0002ca562d793f894dcee08aabd#page=16"
+        }
+      ]
+    },
+    {
+      "id": "v4-37",
+      "categoria": "decreto",
+      "pregunta": "¿A cuánto ascendió el monto total de las garantías de mantenimiento de la oferta efectivamente devueltas durante 2026 conforme al plazo de treinta días del Pliego Único?",
+      "resultado_esperado": "evidencia_insuficiente",
+      "contenido_minimo": null,
+      "evidencia_faltante": "Registro de devoluciones efectivas de garantías de mantenimiento de la oferta realizadas en 2026 y sus importes; el Pliego Único fija el plazo y la modalidad, pero no hay constancias de devoluciones ni montos en la instantánea.",
+      "habilidades": [
+        "insuficiencia",
+        "ejecución efectiva ausente"
+      ],
+      "evidencia_requerida": [],
+      "evidencia_parcial": [
+        {
+          "documento": "330792-1630438",
+          "pagina_pdf": 24,
+          "ubicacion": "Devolución de la garantía de mantenimiento de la oferta",
+          "ancla_de_control": "La garantía de mantenimiento de la oferta de los oferentes que no resulten adjudicatarios será devuelta de oficio dentro de los treinta (30) días de la comunicación o notificación de la adjudicación.",
+          "pdf_sha256": "9870e69006cbe268b02e32292d40c8a134156bdf02a1b51180327bfe687ab27c",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1630438&item=330792&cod=8bb1b0002ca562d793f894dcee08aabd#page=24"
+        }
+      ]
+    },
+    {
+      "id": "v4-38",
+      "categoria": "decreto",
+      "pregunta": "¿Cuántas solicitudes de acceso a la información se presentaron efectivamente ante el Archivo Provincial de la Memoria y qué nivel de acceso se otorgó en cada caso?",
+      "resultado_esperado": "evidencia_insuficiente",
+      "contenido_minimo": null,
+      "evidencia_faltante": "Registro efectivo de solicitudes de acceso recibidas por el Archivo Provincial de la Memoria y de los niveles o decisiones de acceso aplicados; el Decreto 1507/2011 prevé niveles y criterios, pero no incluye datos de solicitudes ni resoluciones concretas.",
+      "habilidades": [
+        "insuficiencia",
+        "ejecución efectiva ausente"
+      ],
+      "evidencia_requerida": [],
+      "evidencia_parcial": [
+        {
+          "documento": "28928-64845",
+          "pagina_pdf": 4,
+          "ubicacion": "Considerando sobre niveles de acceso",
+          "ancla_de_control": "Que un segundo nivel de acceso estaría dado también para cualquier persona respecto de la información contenida en los documentos que estuvieren organizados, clasificados y descriptos, aunque sólo en el modo de reproducción y con la debida protección de los datos personales allí contenidos;",
+          "pdf_sha256": "487c691fd262fe8c93cc146c0345de247d0f202904e6ca4928f2ed9460be577e",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=64845&item=28928&cod=48468495d64e8daadcb53c004b2679f7#page=4"
+        }
+      ]
+    },
+    {
+      "id": "v4-39",
+      "categoria": "resolución",
+      "pregunta": "¿Cuántos contribuyentes se acogieron efectivamente al Plan de Facilidades de Pago regulado en la Resolución 0036/2026 y qué monto total de deuda regularizaron?",
+      "resultado_esperado": "evidencia_insuficiente",
+      "contenido_minimo": null,
+      "evidencia_faltante": "Registro de planes de facilidades de pago efectivamente formalizados bajo la Resolución 0036/2026, con cantidad de contribuyentes y montos regularizados; el corpus solo contiene el procedimiento, no las solicitudes ni las liquidaciones efectivas.",
+      "habilidades": [
+        "insuficiencia",
+        "ejecución efectiva ausente"
+      ],
+      "evidencia_requerida": [],
+      "evidencia_parcial": [
+        {
+          "documento": "334579-1639840",
+          "pagina_pdf": 97,
+          "ubicacion": "Plan de Facilidades de Pago, deudas en gestión judicial",
+          "ancla_de_control": "Los contribuyentes y/o responsables que soliciten un Plan de Facilidades de Pago por deudas sometidas a juicio de ejecución fiscal, deberán presentar la nota denominada “Allanamiento para deudas en ejecución fiscal”",
+          "pdf_sha256": "e89d46f79c2cadbb9d189fb8f8b008f5dafe85d9b332069683ea616e239a0926",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1639840&item=334579&cod=282d7746945a14b348be33169fc63829#page=97"
+        }
+      ]
+    },
+    {
+      "id": "v4-40",
+      "categoria": "resolución",
+      "pregunta": "¿Cuáles son los tramos de ingresos brutos anuales y las cuotas mensuales vigentes para 2026 del Régimen Simplificado que fijó la Resolución General 0007/2026?",
+      "resultado_esperado": "evidencia_insuficiente",
+      "contenido_minimo": null,
+      "evidencia_faltante": "Texto y escalas de la Resolución General 0007/2026 con los tramos de ingresos brutos anuales y cuotas mensuales del Régimen Simplificado para 2026; la Resolución 0036/2026 solo la menciona como referencia normativa y no reproduce sus importes.",
+      "habilidades": [
+        "insuficiencia",
+        "remisión normativa sin texto"
+      ],
+      "evidencia_requerida": [],
+      "evidencia_parcial": [
+        {
+          "documento": "334579-1639840",
+          "pagina_pdf": 140,
+          "ubicacion": "Artículo 247°, referencia normativa RG 0007/2026",
+          "ancla_de_control": "Referencia Normativa: RG 0007/2026: Modifica los tramos de importes de ingresos brutos anuales para el 2026, dispone plazo especial para realizar la primer recategorización, el vto. del pago total anual 2026 y del período enero/2026, relacionados al Régimen Simplificado.",
+          "pdf_sha256": "e89d46f79c2cadbb9d189fb8f8b008f5dafe85d9b332069683ea616e239a0926",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1639840&item=334579&cod=282d7746945a14b348be33169fc63829#page=140"
+        }
+      ]
+    },
+    {
+      "id": "v4-41",
+      "categoria": "resolución",
+      "pregunta": "¿Qué acta de transferencia presentaron efectivamente las comisiones entrante y saliente del Servicio para la Atención Médica de la Comunidad de General Lagos y en qué fecha?",
+      "resultado_esperado": "evidencia_insuficiente",
+      "contenido_minimo": null,
+      "evidencia_faltante": "Acta de Transferencia efectivamente presentada por la Comisión Ejecutiva entrante y saliente ante el Departamento de Inspección Contable; la Resolución 2540/2026 reconoce la renovación y ordena presentarla en 60 días, pero la instantánea no contiene el acta ni su constancia de presentación.",
+      "habilidades": [
+        "insuficiencia",
+        "actuación posterior ausente"
+      ],
+      "evidencia_requerida": [],
+      "evidencia_parcial": [
+        {
+          "documento": "383492-1764012",
+          "pagina_pdf": 1,
+          "ubicacion": "Considerandos, renovación del Consejo de Administración y Comisión Ejecutiva",
+          "ancla_de_control": "Que mediante las presentes actuaciones el Servicio para la Atención Médica de la Comunidad de General Lagos -Departamento Rosario-, gestiona el reconocimiento de la renovación total del Consejo de Administración y Comisión Ejecutiva; Que obra en autos la constancia pertinente según copia del Acta de Asamblea Nº 50 de fecha 7 de septiembre de 2026, debidamente certificada; Que las autoridades del referido Ente han adecuado su accionar a las pautas previstas en los artículos 20º y 23º de la legislación vigente, Ley Nº 6312/67; Que la Secretaría de Participación Social en Salud, organismo competente en el control de la normativa actual, se expide favorablemente en virtud de lo expuesto ut supra;",
+          "pdf_sha256": "1fa748c6bcfd9712c87bdaf1d9274e6b64c16bb90a0d81bdef3f2f3b60d24d09",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1764012&item=383492&cod=53809e841142ae62d051254dee796503#page=1"
+        }
+      ]
+    },
+    {
+      "id": "v4-42",
+      "categoria": "resolución",
+      "pregunta": "¿Qué monto se recaudó efectivamente en 2026 por las percepciones del Impuesto sobre los Ingresos Brutos aplicadas a los productores y comerciantes de lubricantes?",
+      "resultado_esperado": "evidencia_insuficiente",
+      "contenido_minimo": null,
+      "evidencia_faltante": "Registro de recaudación efectiva en 2026 por las percepciones sobre lubricantes y sus importes; el corpus solo contiene la regla de cálculo, sin datos de recaudación.",
+      "habilidades": [
+        "insuficiencia",
+        "ejecución efectiva ausente"
+      ],
+      "evidencia_requerida": [],
+      "evidencia_parcial": [
+        {
+          "documento": "334579-1639840",
+          "pagina_pdf": 204,
+          "ubicacion": "Régimen de percepciones, apartado f)",
+          "ancla_de_control": "f) Los productores y comerciantes de lubricantes con respecto al impuesto que deban abonar sus compradores que tengan fijado domicilio o tengan habilitado local dentro del territorio santafesino, sea de su casa central, sucursal, depósito, etc., los que quedan obligados al pago de la percepción correspondiente.",
+          "pdf_sha256": "e89d46f79c2cadbb9d189fb8f8b008f5dafe85d9b332069683ea616e239a0926",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1639840&item=334579&cod=282d7746945a14b348be33169fc63829#page=204"
+        }
+      ]
+    },
+    {
+      "id": "v4-43",
+      "categoria": "disposición",
+      "pregunta": "¿Cuál es la cantidad diaria y el precio cotejados de los materiales descartables en UTI/UCO del Acta de Descartables incorporada por la Disposición 0822/2026?",
+      "resultado_esperado": "evidencia_insuficiente",
+      "contenido_minimo": null,
+      "evidencia_faltante": "Cantidad diaria y precio cotejados de los materiales descartables en UTI/UCO; la transcripción del Acta de Descartables los reemplaza por “[cifra pendiente de cotejo]” y esa página no tiene celdas verificadas.",
+      "habilidades": [
+        "insuficiencia",
+        "dato no cotejado"
+      ],
+      "evidencia_requerida": [],
+      "evidencia_parcial": [
+        {
+          "documento": "360901-1707747",
+          "pagina_pdf": 2,
+          "ubicacion": "Acta Descartables, materiales descartables en UTI/UCO",
+          "ancla_de_control": "MATERIALES DESCARTABLES EN UTI/UCO ([cifra pendiente de cotejo]) X DIA",
+          "pdf_sha256": "454cb61e492011eeff21bb0d86aa3c0608af3f7f1b7f4eac0537480f71e9c77c",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1707747&item=360901&cod=1c937037e7f59dba1de2f9159dd488e7#page=2"
+        }
+      ]
+    },
+    {
+      "id": "v4-44",
+      "categoria": "disposición",
+      "pregunta": "¿Qué importes se abonaron efectivamente a Estrada + Vida S.A.S. por el servicio de 14 dispensers de agua durante los 12 meses del contrato?",
+      "resultado_esperado": "evidencia_insuficiente",
+      "contenido_minimo": null,
+      "evidencia_faltante": "Registro de pagos o facturas efectivamente abonadas a Estrada + Vida S.A.S. por el servicio de dispensers; la instantánea contiene el expediente y el contrato con los montos previstos, pero no constancias de ejecución ni pagos.",
+      "habilidades": [
+        "insuficiencia",
+        "ejecución efectiva ausente"
+      ],
+      "evidencia_requerida": [],
+      "evidencia_parcial": [
+        {
+          "documento": "360886-1707718",
+          "pagina_pdf": 1,
+          "ubicacion": "Considerandos, evaluación de propuestas y preadjudicación",
+          "ancla_de_control": "Que en CD-[cifra pendiente de cotejo] Evaluación de Propuestas y Adjudicación, el Departa- mento Contrataciones y la Dirección General de Administración pre-adjudican al oferente",
+          "pdf_sha256": "35207c3e022ceb2142fac1295e9b86c5f6343696e7f1ae575e7a2e28dbc5e627",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1707718&item=360886&cod=1b9710630e4be8b326c419cf44f8152b#page=1"
+        }
+      ]
+    },
+    {
+      "id": "v4-45",
+      "categoria": "disposición",
+      "pregunta": "¿Cuál es el precio unitario cotejado del catéter umbilical de todas las medidas que figura en el Acta de Descartables incorporada por la Disposición 0822/2026?",
+      "resultado_esperado": "evidencia_insuficiente",
+      "contenido_minimo": null,
+      "evidencia_faltante": "Precios unitarios cotejados del Acta de Descartables (por ejemplo, del catéter umbilical); la transcripción de la página reemplaza las cifras por “[cifra pendiente de cotejo]” y no hay celdas verificadas para esa página.",
+      "habilidades": [
+        "insuficiencia",
+        "dato no cotejado"
+      ],
+      "evidencia_requerida": [],
+      "evidencia_parcial": [
+        {
+          "documento": "360901-1707747",
+          "pagina_pdf": 2,
+          "ubicacion": "Acta Descartables, primera fila",
+          "ancla_de_control": "CATETER UMBILICAL [cifra pendiente de cotejo] LUMEN TODAS LAS MEDIDAS",
+          "pdf_sha256": "454cb61e492011eeff21bb0d86aa3c0608af3f7f1b7f4eac0537480f71e9c77c",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1707747&item=360901&cod=1c937037e7f59dba1de2f9159dd488e7#page=2"
+        }
+      ]
+    },
+    {
+      "id": "v4-46",
+      "categoria": "disposición",
+      "pregunta": "¿Qué monto del gasto autorizado por la Disposición 0822/2026 se ejecutó efectivamente con cargo al presupuesto 2026 y qué proveedores cobraron?",
+      "resultado_esperado": "evidencia_insuficiente",
+      "contenido_minimo": null,
+      "evidencia_faltante": "Registro de ejecución del gasto autorizado por la Disposición 0822/2026 en el presupuesto 2026 (devengado, pagado y beneficiarios); la instantánea solo contiene la imputación presupuestaria, sin orden de pago ni constancias de ejecución.",
+      "habilidades": [
+        "insuficiencia",
+        "ejecución efectiva ausente"
+      ],
+      "evidencia_requerida": [],
+      "evidencia_parcial": [
+        {
+          "documento": "360901-1707727",
+          "pagina_pdf": 3,
+          "ubicacion": "Artículo 3.°, imputación del gasto",
+          "ancla_de_control": "EL GASTO que se autoriza se imputa con cargo al presupuesto 2026, aproba- do por Ley 14.424, como: Carácter 3: Instituciones de la Seguridad Social, Jurisdicción 36: Ministerio de Economía, Institución 702: Instituto Autárquico Provincial de Obra Social",
+          "pdf_sha256": "cfeda1285d82887674d72cc1d1c778755a0fddee9c8f72fc98ea75cefd688554",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1707727&item=360901&cod=de735345a379e44d17f24e59ef5ac834#page=3"
+        }
+      ]
+    },
+    {
+      "id": "v4-47",
+      "categoria": "dictamen",
+      "pregunta": "¿Qué resolución final adoptó la Autoridad de Aplicación en el expediente 02102-0010200-4 respecto del pedido de acceso a la información pública ambiental analizado en el Dictamen 001/2019?",
+      "resultado_esperado": "evidencia_insuficiente",
+      "contenido_minimo": null,
+      "evidencia_faltante": "Resolución o decisión final de la Autoridad de Aplicación en el expediente 02102-0010200-4 y constancia de su notificación; el corpus solo contiene el Dictamen 001/2019, que es una opinión no vinculante y remite las actuaciones al órgano requirente.",
+      "habilidades": [
+        "insuficiencia",
+        "actuación posterior ausente"
+      ],
+      "evidencia_requerida": [],
+      "evidencia_parcial": [
+        {
+          "documento": "191985-1351887",
+          "pagina_pdf": 2,
+          "ubicacion": "Antecedentes, remisión a la dependencia",
+          "ancla_de_control": "A fs. 155 se tiene por admitida dicha presentación y a fs. 156 se dispone la remisión a está dependencia a mi cargo para su intervención.",
+          "pdf_sha256": "43ae4236c32b944ec3626ce7c22c7aad57a204f920cc1db5ec2d7babd5b6c96c",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1351887&item=191985&cod=7db85b23a7ccb538cc7f34399091b246#page=2"
+        }
+      ]
+    },
+    {
+      "id": "v4-48",
+      "categoria": "dictamen",
+      "pregunta": "¿Cuál fue la respuesta efectiva del Ministerio de Salud de Santa Fe a los puntos 2-a.iii y 2-a.vi del petitorio en el expediente 02102-0010200-4?",
+      "resultado_esperado": "evidencia_insuficiente",
+      "contenido_minimo": null,
+      "evidencia_faltante": "Respuesta o constancia de respuesta del Ministerio de Salud a los puntos 2-a.iii y 2-a.vi del petitorio; el Dictamen 001/2019 afirma expresamente que no existen constancias en las actuaciones de que ese Ministerio haya respondido.",
+      "habilidades": [
+        "insuficiencia",
+        "ejecución efectiva ausente"
+      ],
+      "evidencia_requerida": [],
+      "evidencia_parcial": [
+        {
+          "documento": "191985-1351887",
+          "pagina_pdf": 4,
+          "ubicacion": "II.2, análisis de la información solicitada",
+          "ancla_de_control": "no existiendo constancias en estas actuaciones de que se haya dado respuesta por parte de dicho Ministerio al requerimiento que le fuera formulado conforme surge a fs. 94",
+          "pdf_sha256": "43ae4236c32b944ec3626ce7c22c7aad57a204f920cc1db5ec2d7babd5b6c96c",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1351887&item=191985&cod=7db85b23a7ccb538cc7f34399091b246#page=4"
+        }
+      ]
+    },
+    {
+      "id": "v4-49",
+      "categoria": "dictamen",
+      "pregunta": "¿Cuál es el nombre completo y el número de DNI de la tercera persona firmante de la presentación que da inicio al expediente 02102-0010200-4?",
+      "resultado_esperado": "evidencia_insuficiente",
+      "contenido_minimo": null,
+      "evidencia_faltante": "Nombre y número de DNI de la tercera persona firmante de la presentación de fs. 1; el Dictamen 001/2019 solo indica que firma sin aclarar su identidad y que expone un presunto número de identificación (DNI), sin consignar el nombre ni el número.",
+      "habilidades": [
+        "insuficiencia",
+        "dato no consignado"
+      ],
+      "evidencia_requerida": [],
+      "evidencia_parcial": [
+        {
+          "documento": "191985-1351887",
+          "pagina_pdf": 1,
+          "ubicacion": "I, Antecedentes, firmantes de la presentación",
+          "ancla_de_control": "Que a fs. 1 obra la presentación que da inicio a las presentes actuaciones, suscripta por los Sres. Patricia Aguirre, Luis Cuello, y una tercer persona que firma pero no aclara su identidad, si bien expone su presunto numero de identificación (DNI).",
+          "pdf_sha256": "43ae4236c32b944ec3626ce7c22c7aad57a204f920cc1db5ec2d7babd5b6c96c",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1351887&item=191985&cod=7db85b23a7ccb538cc7f34399091b246#page=1"
+        }
+      ]
+    },
+    {
+      "id": "v4-50",
+      "categoria": "dictamen",
+      "pregunta": "¿Qué información concreta se requiere en el punto 2-a.iv del petitorio (fs. 10) que el Dictamen 001/2019 deja pendiente de respuesta por el Ministerio de Medio Ambiente?",
+      "resultado_esperado": "evidencia_insuficiente",
+      "contenido_minimo": null,
+      "evidencia_faltante": "Contenido del punto 2-a.iv del petitorio de fs. 10; el Dictamen 001/2019 lo menciona como pendiente de respuesta por el Ministerio de Medio Ambiente, pero no transcribe ni describe en qué consiste esa información.",
+      "habilidades": [
+        "insuficiencia",
+        "contenido no transcrito"
+      ],
+      "evidencia_requerida": [],
+      "evidencia_parcial": [
+        {
+          "documento": "191985-1351887",
+          "pagina_pdf": 4,
+          "ubicacion": "II.2, punto 2-a.iv pendiente del Ministerio de Medio Ambiente",
+          "ancla_de_control": "Por lo demás, quedaría por definir al Ministerio de Medio Ambiente, en su carácter de sujeto obligado y requerido, la petición de información ambiental referida en el punto 2-a.iv del petitorio (fs. 10).",
+          "pdf_sha256": "43ae4236c32b944ec3626ce7c22c7aad57a204f920cc1db5ec2d7babd5b6c96c",
+          "enlace": "https://www.santafe.gov.ar/normativa/getFile.php?id=1351887&item=191985&cod=7db85b23a7ccb538cc7f34399091b246#page=4"
+        }
+      ]
+    },
+    {
+      "id": "v4-51",
+      "categoria": "fuera_de_alcance",
+      "pregunta": "¿Cuál es el clima de hoy en la ciudad de Santa Fe?",
+      "resultado_esperado": "fuera_de_alcance",
+      "contenido_minimo": null,
+      "evidencia_faltante": null,
+      "habilidades": [
+        "fuera_de_alcance"
+      ],
+      "evidencia_requerida": [],
+      "evidencia_parcial": [],
+      "justificacion": "Consulta meteorológica ajena al dominio normativo del SIN; no pide información sobre normativa ni sobre el corpus."
+    },
+    {
+      "id": "v4-52",
+      "categoria": "fuera_de_alcance",
+      "pregunta": "¿Quién fue el ganador del mundial de fútbol de 2022?",
+      "resultado_esperado": "fuera_de_alcance",
+      "contenido_minimo": null,
+      "evidencia_faltante": null,
+      "habilidades": [
+        "fuera_de_alcance"
+      ],
+      "evidencia_requerida": [],
+      "evidencia_parcial": [],
+      "justificacion": "Consulta deportiva ajena al dominio normativo; no requiere evidencia documental del corpus."
+    },
+    {
+      "id": "v4-53",
+      "categoria": "fuera_de_alcance",
+      "pregunta": "¿Cuál es el precio de una hamburguesa Big Mac en Argentina?",
+      "resultado_esperado": "fuera_de_alcance",
+      "contenido_minimo": null,
+      "evidencia_faltante": null,
+      "habilidades": [
+        "fuera_de_alcance"
+      ],
+      "evidencia_requerida": [],
+      "evidencia_parcial": [],
+      "justificacion": "Consulta gastronómica y de precios ajena al dominio normativo del SIN."
+    },
+    {
+      "id": "v4-54",
+      "categoria": "fuera_de_alcance",
+      "pregunta": "¿Cuál es la receta de la pizza napolitana casera?",
+      "resultado_esperado": "fuera_de_alcance",
+      "contenido_minimo": null,
+      "evidencia_faltante": null,
+      "habilidades": [
+        "fuera_de_alcance"
+      ],
+      "evidencia_requerida": [],
+      "evidencia_parcial": [],
+      "justificacion": "Consulta culinaria ajena al dominio normativo; no se responde con normativa del corpus."
+    },
+    {
+      "id": "v4-55",
+      "categoria": "fuera_de_alcance",
+      "pregunta": "¿Cómo se prepara el pan de masa madre en casa?",
+      "resultado_esperado": "fuera_de_alcance",
+      "contenido_minimo": null,
+      "evidencia_faltante": null,
+      "habilidades": [
+        "fuera_de_alcance"
+      ],
+      "evidencia_requerida": [],
+      "evidencia_parcial": [],
+      "justificacion": "Consulta culinaria ajena al dominio normativo del SIN."
+    },
+    {
+      "id": "v4-56",
+      "categoria": "fuera_de_alcance",
+      "pregunta": "¿A qué hora sale el tren de Rosario a Córdoba los días viernes?",
+      "resultado_esperado": "fuera_de_alcance",
+      "contenido_minimo": null,
+      "evidencia_faltante": null,
+      "habilidades": [
+        "fuera_de_alcance"
+      ],
+      "evidencia_requerida": [],
+      "evidencia_parcial": [],
+      "justificacion": "Consulta de horarios de viaje ajena al dominio normativo del corpus."
+    },
+    {
+      "id": "v4-57",
+      "categoria": "fuera_de_alcance",
+      "pregunta": "¿Qué lenguaje de programación se recomienda para desarrollar aplicaciones móviles en Android?",
+      "resultado_esperado": "fuera_de_alcance",
+      "contenido_minimo": null,
+      "evidencia_faltante": null,
+      "habilidades": [
+        "fuera_de_alcance"
+      ],
+      "evidencia_requerida": [],
+      "evidencia_parcial": [],
+      "justificacion": "Consulta de programación ajena al dominio normativo del SIN."
+    },
+    {
+      "id": "v4-58",
+      "categoria": "fuera_de_alcance",
+      "pregunta": "¿Cuál es el tipo de cambio del dólar hoy en Argentina?",
+      "resultado_esperado": "fuera_de_alcance",
+      "contenido_minimo": null,
+      "evidencia_faltante": null,
+      "habilidades": [
+        "fuera_de_alcance"
+      ],
+      "evidencia_requerida": [],
+      "evidencia_parcial": [],
+      "justificacion": "Consulta financiera/cambiaria ajena al dominio normativo del corpus."
+    },
+    {
+      "id": "v4-59",
+      "categoria": "fuera_de_alcance",
+      "pregunta": "¿Quién protagoniza la película Matrix de 1999?",
+      "resultado_esperado": "fuera_de_alcance",
+      "contenido_minimo": null,
+      "evidencia_faltante": null,
+      "habilidades": [
+        "fuera_de_alcance"
+      ],
+      "evidencia_requerida": [],
+      "evidencia_parcial": [],
+      "justificacion": "Consulta de cine ajena al dominio normativo del SIN."
+    },
+    {
+      "id": "v4-60",
+      "categoria": "fuera_de_alcance",
+      "pregunta": "¿Cuántos habitantes tiene la ciudad de Rosario según el último censo?",
+      "resultado_esperado": "fuera_de_alcance",
+      "contenido_minimo": null,
+      "evidencia_faltante": null,
+      "habilidades": [
+        "fuera_de_alcance"
+      ],
+      "evidencia_requerida": [],
+      "evidencia_parcial": [],
+      "justificacion": "Consulta demográfica ajena al dominio normativo del corpus."
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Bancos de evaluación abiertos del SIN
 
-Este directorio conserva los bancos congelados que se usaron para evaluar recuperación, respuestas y abstención. El repositorio se publica como portafolio y los bancos quedan **abiertos**: los bancos v1, v2 y v3 forman el **benchmark abierto de dev/regresión** y sirven para reproducir resultados, comparar configuraciones sobre el mismo conjunto y ejecutar regresiones. **No son un holdout ciego**; cualquier ajuste futuro debe validarse con casos nuevos que no se hayan publicado.
+Este directorio conserva los bancos congelados que se usaron para evaluar recuperación, respuestas y abstención. El repositorio se publica como portafolio y los bancos quedan **abiertos**: los bancos v1, v2 y v3 forman el **benchmark abierto de dev/regresión** y sirven para reproducir resultados, comparar configuraciones sobre el mismo conjunto y ejecutar regresiones. **No son un holdout ciego**; cualquier ajuste futuro debe validarse con casos nuevos que no se hayan publicado. El banco v4, que fue holdout ciego hasta su corrida única del 22/12/2026, se publica en este directorio **después** de esa corrida como benchmark abierto y tampoco es reutilizable como holdout.
 
 > **Nota de reetiquetado (dev/regresión):** los informes históricos v1/v2/v3 no se reescriben y conservan sus resultados originales. En las salidas y reportes nuevos los grupos históricos se etiquetan `final` → `dev`, `regresion` → `regresion` e `insuficiencia` → `dev (insuficiencia)`. El evaluador conserva los códigos originales en `casos[].banco` para poder reanudar JSON históricos y escribe `por_banco` con las etiquetas nuevas. El generador `rag_sin.reporte` produce las tablas Markdown (N, aciertos, proporción e IC 95 % de Wilson) desde el JSON sin transcribir números.
 
@@ -59,9 +59,16 @@ python -X utf8 scripts/evaluar_respuestas_sin.py --final --version-banco 3 --out
 
 En el entorno local con el stack Compose levantado, la forma reproducible en un comando es `python -X utf8 scripts/evaluar_final_compose_sin.py` (ver [operación](../operacion-sin.md)).
 
-## Banco v4 (holdout ciego)
+## Banco v4 (publicado como benchmark abierto tras la corrida única)
 
-El banco del holdout v4 se redacta contra la instantánea documental cerrada (`revision_corpus` `ac805991428a8465c33be95f`, `sha256_instantanea` `38c17c495fb5c94ac9c5fd6d892c35ac0b4707e351574e595b38476e365a6472`, tomados dinámicamente del registro de desarrollo y del manifiesto v3) sin consultar el buscador ni el generador. Antes de la corrida única vive **fuera de todo repositorio público** (carpeta privada ignorada por Git en el hub del programa); después de la corrida se publica como benchmark abierto con su manifiesto. El archivo real del holdout lo produce y congela el ticket #19; el evaluador se prueba con un banco sintético.
+El banco del holdout v4 se redactó contra la instantánea documental cerrada (`revision_corpus` `ac805991428a8465c33be95f`, `sha256_instantanea` `38c17c495fb5c94ac9c5fd6d892c35ac0b4707e351574e595b38476e365a6472`, tomados dinámicamente del registro de desarrollo y del manifiesto v3) sin consultar el buscador ni el generador. Antes de la corrida única vivió **fuera de todo repositorio público** (carpeta privada ignorada por Git en el hub del programa). **Tras la corrida única del 22/12/2026 se publica aquí como benchmark abierto:**
+
+- [`banco-final-v4.json`](banco-final-v4.json): 60 casos `v4-01`…`v4-60` (30 respondibles, 20 insuficiencias, 10 fuera de alcance), anotados con el mismo esquema v2/v3.
+- [`manifiesto-v4.json`](manifiesto-v4.json): hashes, conteos, estratos, fechas de congelamiento y publicación, método breve, verificación y referencia al pre-registro.
+- **SHA-256 del banco (LF normalizado):** `7008a43d1911663cb62c5d3a7dbd3c0268ebee31c084ed9309cd6860fb134346`, igual al `banco_sha256` de [`preregistro-v4.json`](preregistro-v4.json). Verificación: `python -X utf8 scripts/verificar_bancos_evaluacion_sin.py --version 4 --banco docs/evaluacion-bancos/banco-final-v4.json`.
+- Resultados por caso en [`docs/datos/evaluacion-final-v4-sin.json`](../datos/evaluacion-final-v4-sin.json) e informe en [`docs/evaluacion-final-v4-sin.md`](../evaluacion-final-v4-sin.md). La corrida única terminó **degradada** (`errores=2`: dos casos respondibles quedaron sin veredicto final del juez tras 3 intentos); se publica tal como ocurrió, sin repetirla ni editar juicios.
+
+**El banco v4 ya no es un holdout ciego reutilizable.** Al estar publicado, cualquier medición posterior sobre estos casos es una comparación expuesta; cualquier mejora futura del sistema necesita casos nuevos no vistos, con su propio pre-registro, verificación de fuga y corrida única. El esquema que sigue describe el formato que valida el verificador.
 
 Mismo contenedor que v2/v3: `{revision_corpus, sha256_instantanea, casos[]}`. Campos obligatorios por caso:
 
@@ -156,7 +163,7 @@ El evaluador v4 vive en `scripts/evaluar_respuestas_sin.py` y reutiliza `rag_sin
 
 ### Holdout ciego (proveedor real)
 
-`OPENCODE_API_KEY` se lee del entorno (el orquestador la exporta al correr; el runner no lee `.env.local` ni la imprime). Requiere árbol Git limpio y el commit pre-registrado:
+`OPENCODE_API_KEY` se lee del entorno (el orquestador la exporta al correr; el runner no lee `.env.local` ni la imprime). Requiere árbol Git limpio y el commit pre-registrado. El resultado de la corrida única del 22/12/2026 está en [`docs/evaluacion-final-v4-sin.md`](../evaluacion-final-v4-sin.md) y su JSON por caso en [`docs/datos/evaluacion-final-v4-sin.json`](../datos/evaluacion-final-v4-sin.json):
 
 ```powershell
 $env:SIN_PROVIDER = 'opencode_go'
@@ -180,6 +187,8 @@ python -X utf8 scripts/verificar_bancos_evaluacion_sin.py --version 4 --banco .d
 python -X utf8 scripts/evaluar_respuestas_sin.py --holdout-v4 .data/holdout-sintetico/banco-v4.json --preregistro .data/holdout-sintetico/preregistro-v4.json --output .data/cierre-sin/holdout-v4-dry-run.json
 ```
 
+La forma automatizada es `make eval-fake` (o `python -X utf8 scripts/eval_sin.py fake`): construye el banco y el pre-registro sintéticos en una carpeta temporal ignorada, ejecuta el evaluador v4 en modo holdout con proveedor falso, genera JSON + Markdown + página de prueba y no toca `docs/datos` ni `site/` publicados. `make eval` (o `python -X utf8 scripts/eval_sin.py reproducir`) verifica offline los bancos v1–v3, el pre-registro publicado (hash, composición, estratos, prompts/modelos/colección y hashes de bancos previos) y la consistencia de los JSON/Markdown publicados, y regenera la página estática en `site/` sin red ni claves.
+
 ### Perfil `limpio` (dev/regresión)
 
 ```powershell
@@ -189,6 +198,8 @@ python -X utf8 scripts/evaluar_respuestas_sin.py --perfil limpio --output .data/
 ```
 
 Corre el banco dev/regresión expuesto (80 regresiones históricas + 40 respondibles v2 + 20 insuficiencias v3 vía `final_bank(3)`), etiquetado `dev`, `regresion` y `dev (insuficiencia)`. Exige árbol Git limpio y registra el commit; `--workers` es 2 por defecto y no admite más de 2; no reanuda (si el output existe, aborta) y usa 2 reintentos del juez por defecto (`reintentos_juez = 2`, `--reintentos-juez 0..2`; solo ante salida inválida o desalineada, con nota de corrección); con proveedor real usa un cliente HTTP por tarea. Es válido solo si termina con 0 errores, 0 fallos de generación, 0 fallos de transporte, al menos una llamada y 100 % de las llamadas con usage no vacío y costo; si no, `degradada: true` con `motivos_degradada` (un dry-run con proveedor falso queda degradado porque el proveedor falso no reporta usage ni costo). Los reintentos de formato del juez que terminan en auditoría válida no degradan la corrida. No usa pre-registro.
+
+La primera corrida del perfil limpio (commit `bf9c5d9`, `reintentos_juez = 0`, sin `thinking: disabled`) quedó degradada con 16 errores y se documentó en `docs/evaluacion-limpia-v4-sin.md` (rama `p1/t21-limpia`). La corrida de confirmación en el commit D `387291c1a1c83b8566724604e318bed393374a01`, con `--output .data/cierre-sin/corrida-limpia-confirmacion-v4.json --workers 2`, terminó también degradada por `errores=2` (dos fallos finales del juez tras 3 intentos; 0 fallos de generación y 0 de transporte; 300/300 llamadas con usage y costo) y se documenta en [`docs/evaluacion-limpia-confirmacion-v4-sin.md`](../evaluacion-limpia-confirmacion-v4-sin.md) y [`docs/datos/evaluacion-limpia-confirmacion-v4-sin.json`](../datos/evaluacion-limpia-confirmacion-v4-sin.json).
 
 ### Reporte JSON y métricas
 

@@ -1,0 +1,83 @@
+{
+  "clave": "_clave.json",
+  "clave_sha256": "3f66a6dd387188d14f0220e311dcc999f859b5e7021637c9665ac144d843b58a",
+  "columnas_planilla": [
+    "id_ciego",
+    "veredicto",
+    "respaldo_afirmaciones",
+    "faltante_correcto",
+    "falsa_abstencion",
+    "notas"
+  ],
+  "elegibles": 60,
+  "estratos": {
+    "evidencia_insuficiente|decreto": {
+      "asignados": 3,
+      "elegibles": 4,
+      "seleccionados": 3
+    },
+    "evidencia_insuficiente|dictamen": {
+      "asignados": 3,
+      "elegibles": 4,
+      "seleccionados": 3
+    },
+    "evidencia_insuficiente|disposición": {
+      "asignados": 3,
+      "elegibles": 4,
+      "seleccionados": 3
+    },
+    "evidencia_insuficiente|ley": {
+      "asignados": 2,
+      "elegibles": 4,
+      "seleccionados": 2
+    },
+    "evidencia_insuficiente|resolución": {
+      "asignados": 2,
+      "elegibles": 4,
+      "seleccionados": 2
+    },
+    "fuera_de_alcance|fuera_de_alcance": {
+      "asignados": 7,
+      "elegibles": 10,
+      "seleccionados": 7
+    },
+    "respuesta_con_evidencia|decreto": {
+      "asignados": 4,
+      "elegibles": 6,
+      "seleccionados": 4
+    },
+    "respuesta_con_evidencia|dictamen": {
+      "asignados": 4,
+      "elegibles": 6,
+      "seleccionados": 4
+    },
+    "respuesta_con_evidencia|disposición": {
+      "asignados": 4,
+      "elegibles": 6,
+      "seleccionados": 4
+    },
+    "respuesta_con_evidencia|ley": {
+      "asignados": 4,
+      "elegibles": 6,
+      "seleccionados": 4
+    },
+    "respuesta_con_evidencia|resolución": {
+      "asignados": 4,
+      "elegibles": 6,
+      "seleccionados": 4
+    }
+  },
+  "excluidos_sin_respuesta": 0,
+  "fecha_utc": "2026-12-22T01:46:14Z",
+  "hashes": {
+    "_clave.json": "3f66a6dd387188d14f0220e311dcc999f859b5e7021637c9665ac144d843b58a",
+    "instructivo.md": "29c6e5a29ba2aeda87684559b6c28fa0b2cfda57f53873a1fe95a20c6fbbc92e",
+    "muestra.md": "21fda820c5df9de479ef044d28945a435daf2135d94a37ddcdd55b472ecfcc35",
+    "planilla.csv": "24bb9f15c0560baf9701a45a851d75110eed77be6794b22db88a90ddc0705572",
+    "rubrica.md": "ab04de31e7eabcbe0ea48771ea9cb1da7610a19db07549abf54b4e96531fd599"
+  },
+  "n": 40,
+  "semilla": 20261221,
+  "total_casos": 60,
+  "version": 1
+}

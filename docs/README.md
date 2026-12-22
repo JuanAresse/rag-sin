@@ -6,7 +6,11 @@ Esta guía ordena la documentación vigente del proyecto. El [README principal](
 
 - [README principal](../README.md): problema, arquitectura, inicio rápido y tabla final de resultados.
 - [README en español](../README.es.md).
-- [Operación local](operacion-sin.md): Docker Compose, red, límites, CI y reproducción de la evaluación.
+- [Operación local](operacion-sin.md): Docker Compose, red, límites, CI, comandos `make eval`/`page`/`eval-fake`/`trace` con equivalentes Windows y reproducción de la evaluación.
+## Página estática de resultados y publicación
+
+- [Página estática de resultados](pagina-resultados.md): generación desde los JSON, estados pendientes, verificación de consistencia y runbook de publicación con OK del owner; sitio generado en [site/index.html](../site/index.html).
+- [Despliegue público de la demo read-only](despliegue-publico.md): modo demo con presupuesto y rate limit, overlay `compose.public.yaml`, `deploy/nginx.public.conf`, variables, secretos, costos, operación y runbook de activación con OK del owner (deploy-ready, sin desplegar).
 - [Servidor MCP](mcp.md): herramientas `buscar_normativa`, `obtener_pasaje` y `responder_con_citas`, configuración de cliente MCP, variables de entorno, Docker y `uvx`.
 - [Observabilidad OTel GenAI](observabilidad.md): spans `gen_ai.*` y `rag_sin.*`, variables de entorno, privacidad, traza de ejemplo sanitizada, colector OTLP + Jaeger y huecos del estándar.
 - [English summary: operations](en/operations.md) y [English summary: evaluation](en/evaluation.md).
@@ -32,10 +36,14 @@ Esta guía ordena la documentación vigente del proyecto. El [README principal](
 
 > **Nota de reetiquetado (dev/regresión):** los bancos v1, v2 y v3 se denominan explícitamente **dev/regresión** (benchmark abierto, no holdout ciego). Los informes históricos v1/v2/v3 enlazados abajo se conservan intactos con sus resultados originales. En las salidas y reportes nuevos los grupos usan las etiquetas `dev`, `regresion` y `dev (insuficiencia)`; el evaluador mantiene los códigos internos de `casos[].banco` para reanudar JSON históricos.
 
+- [Evaluación final v4 — holdout ciego](evaluacion-final-v4-sin.md): pre-registro, corrida única, resultados, errores, límites y calibración pendiente (#23).
+- [Corrida limpia de confirmación v4 (dev/regresión)](evaluacion-limpia-confirmacion-v4-sin.md): perfil limpio tras el fix de robustez, comparación con la primera corrida degradada y anexo de robustez v3.
 - [Evaluación de tool-use del MCP](evaluacion-mcp-sin.md): 26 tareas, dos modelos vía OpenCode Go, tablas por modelo y categoría con IC de Wilson, errores, tokens, latencia y costo, resumen en inglés y límites; corrida preliminar como [anexo](evaluacion-mcp-sin-preliminar.md).
 - [Evaluación final v3 (dev/regresión)](evaluacion-final-v3-sin.md): configuración congelada, resultados, costos y límites.
+- [Perfil limpio v4 sobre dev/regresión](evaluacion-limpia-v4-sin.md): corrida real del perfil limpio con OpenCode Go (`deepseek-v4.1-flash` generando, `claude-haiku-5-5` auditando); resultado degradado documentado con honestidad (no se presenta como condiciones normales), tablas con IC de Wilson, latencia, tokens, costo, límites y anexo separado de robustez de la corrida v3 degradada. El ticket #27 consolidará este contenido en el informe v4 final.
 - [Evaluación final v1](evaluacion-final-sin.md) y [evaluación v2](evaluacion-final-v2-sin.md): historial de métricas y fallos (dev/regresión, benchmark abierto).
 - [Bancos de evaluación abiertos](evaluacion-bancos/README.md): distribución, protocolo, manifiestos, reetiquetado dev/regresión y comandos de verificación.
+- [Calibración humana ciega](calibracion-humana.md): muestreo estratificado determinista, paquete HITL (muestra, planilla, rúbrica, instructivo, manifiesto), ceguera, analizador de acuerdo juez-humano (acuerdo crudo, κ de Cohen, matriz de confusión, dimensiones, desacuerdos y adjudicación) y límites.
 - [Evaluación de respuestas, citas y abstenciones](evaluacion-respuestas-sin.md).
 - [Recuperación semántica](recuperacion-semantica-sin.md), [multietapa](recuperacion-multietapa-sin.md) y [comparación complementaria v2](recuperacion-complementaria-v2-sin.md).
 - [Abstención v3](abstencion-v3-sin.md).
