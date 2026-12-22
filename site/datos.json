@@ -57,7 +57,7 @@
       "url": "https://github.com/JuanAresse/rag-sin/blob/main/docs/release-notes-v4.0.0.md"
     },
     {
-      "etiqueta": "Calibración humana (guía)",
+      "etiqueta": "Calibración con evaluador externo (guía)",
       "url": "https://github.com/JuanAresse/rag-sin/blob/main/docs/calibracion-humana.md"
     }
   ],
@@ -1019,9 +1019,84 @@
     }
   ],
   "calibracion": {
-    "estado": "pendiente",
-    "archivo": "docs/calibracion-humana-v4/analisis.json",
-    "mensaje": "Pendiente de calibración humana (#23)."
+    "estado": "disponible",
+    "archivo": "docs/datos/calibracion-humana-v4-sin.json",
+    "evaluador": "agente externo (modelo OpenAI)",
+    "evaluador_tipo": "agente_externo",
+    "n": 40,
+    "n_pares": 39,
+    "sin_juicio_juez": 1,
+    "acuerdo_crudo": 0.8461538461538461,
+    "acuerdo_crudo_coincidencias": 33,
+    "acuerdo_crudo_intervalo": {
+      "inferior": 0.7027053621962731,
+      "superior": 0.927525276653139
+    },
+    "kappa": 0.11026615969581723,
+    "kappa_indefinido": false,
+    "kappa_explicacion": null,
+    "humano_correcta": {
+      "n": 40,
+      "aciertos": 38,
+      "proporcion": 0.95,
+      "intervalo": {
+        "inferior": 0.8349612250489412,
+        "superior": 0.9861793327384413
+      }
+    },
+    "juez_correcta": {
+      "n": 39,
+      "aciertos": 34,
+      "proporcion": 0.8717948717948718,
+      "intervalo": {
+        "inferior": 0.7329425648904853,
+        "superior": 0.9439718249848092
+      }
+    },
+    "desacuerdos": [
+      {
+        "id_ciego": "H-29",
+        "veredicto_humano": "incorrecta",
+        "veredicto_juez": "correcta",
+        "resultado_esperado": "respuesta_con_evidencia"
+      },
+      {
+        "id_ciego": "H-30",
+        "veredicto_humano": "correcta",
+        "veredicto_juez": "parcial",
+        "resultado_esperado": "evidencia_insuficiente"
+      },
+      {
+        "id_ciego": "H-32",
+        "veredicto_humano": "correcta",
+        "veredicto_juez": "parcial",
+        "resultado_esperado": "evidencia_insuficiente"
+      },
+      {
+        "id_ciego": "H-35",
+        "veredicto_humano": "correcta",
+        "veredicto_juez": "parcial",
+        "resultado_esperado": "respuesta_con_evidencia"
+      },
+      {
+        "id_ciego": "H-38",
+        "veredicto_humano": "incorrecta",
+        "veredicto_juez": "parcial",
+        "resultado_esperado": "respuesta_con_evidencia"
+      },
+      {
+        "id_ciego": "H-39",
+        "veredicto_humano": "correcta",
+        "veredicto_juez": "parcial",
+        "resultado_esperado": "evidencia_insuficiente"
+      }
+    ],
+    "adjudicacion": {
+      "adjudicados": 6,
+      "pendientes": 0,
+      "acuerdo_crudo": 0.8461538461538461,
+      "kappa": 0.11026615969581723
+    }
   },
   "mcp": {
     "estado": "disponible",
@@ -1360,6 +1435,6 @@
     "El costo se informa como «no disponible» o como cota inferior cuando faltan llamadas con costo; nunca se estima a ciegas.",
     "Los bancos v1, v2 y v3 son un benchmark abierto de dev/regresión; la corrida v3 usó auto-juicio del mismo modelo y condiciones degradadas, por lo que se muestra solo como referencia histórica.",
     "El juez puede reintentarse hasta 2 vez/veces por caso y solo ante salida inválida o desalineada; la respuesta evaluada nunca se regenera.",
-    "La calibración humana del juez (muestra ciega de 40 respuestas del holdout) está pendiente (#23): todavía no hay acuerdo crudo ni κ juez–humano publicados."
+    "La calibración proviene de un evaluador ciego registrado como «agente externo (modelo OpenAI)» (agente externo; no una persona): la muestra es estratificada y no aleatoria simple, y un solo evaluador no permite estimar variabilidad inter-evaluador."
   ]
 }

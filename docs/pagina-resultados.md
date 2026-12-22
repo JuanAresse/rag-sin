@@ -18,13 +18,13 @@ El generador es `rag_sin/pagina.py` (funciones puras y testeables); el CLI es `s
 | --- | --- | --- |
 | Holdout ciego v4 | `docs/datos/evaluacion-final-v4-sin.json` | «Pendiente: la corrida única del holdout v4 todavía no está publicada.» |
 | Corrida limpia dev/regresión | `docs/datos/evaluacion-limpia-confirmacion-v4-sin.json` si existe; si no `docs/datos/evaluacion-limpia-v4-sin.json` | «Pendiente: la corrida limpia v4 todavía no está publicada.» |
-| Calibración humana ciega | `docs/calibracion-humana-v4/analisis.json`, luego `docs/datos/calibracion-humana-v4-sin.json` (o `--calibracion`) | «Pendiente de calibración humana (#23).» |
+| Calibración ciega (evaluador externo) | `docs/datos/calibracion-humana-v4-sin.json`, luego `docs/calibracion-humana-v4/analisis.json` (o `--calibracion`) | «Pendiente de calibración con evaluador externo (#23).» |
 | Evaluación de tool-use MCP | `docs/datos/evaluacion-mcp-sin.json` (o `--mcp`) | «Pendiente de evaluación MCP (#24).» |
 | Referencia histórica v3 | `docs/datos/evaluacion-final-v3-sin.json` | Se omite la sección como pendiente; nunca se presenta como resultado vigente. |
 
 Los reportes v4 se leen con su esquema (`perfil`, `fecha_utc`, `commit`, `commit_configuracion`/`commit_corrida`, `generador`, `juez`, `banco_sha256`, `preregistro`, `resumen` con `primaria`/`secundarias`/IC de Wilson, desgloses `por_grupo`/`por_categoria`/`por_resultado_esperado`/`por_habilidad`, `discrepancias_citas`, `tasa_error`, `latencia_api_ms`, `tokens`, `costo`, `llamadas`, `degradada`/`motivos_degradada`, `errores`). Un JSON presente pero inválido o incoherente falla con mensaje claro en lugar de mostrar números dudosos.
 
-- **Calibración humana**: lee `resumen` (`n`, `n_pares`, `acuerdo_crudo`, `acuerdo_crudo_coincidencias`, `acuerdo_crudo_intervalo`, `kappa`, `kappa_indefinido`, `kappa_explicacion`), `desacuerdos` y `adjudicacion` (si existe). Si κ es indefinido muestra «indefinido» y la explicación. No publica las notas humanas de los desacuerdos.
+- **Calibración con evaluador externo**: lee `resumen` (`n`, `n_pares`, `acuerdo_crudo`, `acuerdo_crudo_coincidencias`, `acuerdo_crudo_intervalo`, `kappa`, `kappa_indefinido`, `kappa_explicacion`), `desacuerdos` y `adjudicacion` (si existe). Si κ es indefinido muestra «indefinido» y la explicación. No publica las notas del evaluador de los desacuerdos; en la corrida publicada el evaluador fue un agente externo (modelo OpenAI), no una persona.
 - **Evaluación MCP**: se lee de forma defensiva porque su esquema lo define #24. Reconoce `por_modelo`/`modelos`/`resultados_por_modelo` como mapa (o `resultados`/`modelos` como lista) con `primaria` o `n`/`aciertos`/`tasa_exito` y métricas conocidas (`seleccion_herramienta`, `validez_argumentos`, `errores`, `llamadas`, tokens, latencia p50/p95, costo). Si el esquema no se reconoce, muestra el enlace al JSON sin romper.
 - **Histórico v3**: se recalcula con `rag_sin.reporte.resumen_global`/`resumen_por_grupo` y se etiqueta como benchmark abierto dev/regresión con auto-juicio y condiciones degradadas.
 
@@ -32,7 +32,7 @@ Los reportes v4 se leen con su esquema (`perfil`, `fecha_utc`, `commit`, `commit
 
 - Título, explicación breve, enlaces al repositorio, informes v4/limpio, bancos de evaluación, pre-registro, guía de observabilidad, traza OTel de ejemplo y write-up si existe en `docs/writeups/`.
 - Por cada reporte v4: estado (válida/degradada/pendiente), condiciones (fecha UTC, commits, proveedor, generador, juez, reintentos del juez, colección, revisión, huella del banco, pre-registro, configuración), métrica primaria del juez (N, aciertos, proporción, IC 95 % de Wilson), métricas secundarias, desgloses por grupo, categoría SIN, resultado esperado y habilidad, tasa de error, latencia p50/p95, tokens, costo (o «no disponible»/cota inferior), discrepancias de citas y errores por caso.
-- Calibración humana (N, pares, acuerdo crudo con IC, κ de Cohen de 3 clases, desacuerdos, adjudicación) cuando está publicada.
+- Calibración ciega con evaluador externo (N, pares, acuerdo crudo con IC, κ de Cohen de 3 clases, desacuerdos, adjudicación) cuando está publicada; es acuerdo juez–evaluador, no calibración humana.
 - Evaluación MCP y referencia histórica v3.
 - Límites honestos: muestras pequeñas e IC amplios, banco v4 de corrida única publicado como benchmark abierto, reintentos acotados del juez, controles deterministas separados, costo no estimado a ciegas, calibración estratificada no aleatoria y límites históricos de v3.
 - Resumen breve en inglés con los mismos números.
@@ -62,7 +62,7 @@ python -X utf8 scripts/generar_pagina_resultados.py --salida site
 - `verify` hace lo mismo sin escribir y falla si `site/` no coincide; CI ejecuta `make eval` y `git diff --exit-code site/` para detectar páginas desactualizadas.
 - La salida es determinista (mismo JSON → mismos bytes, sin fecha de generación ni orden aleatorio).
 
-Para regenerar con los resultados reales cuando existan (#20/#21/#23/#24):
+Para regenerar con los resultados reales publicados (#20/#21/#23/#24):
 
 ```powershell
 python -X utf8 scripts/eval_sin.py page

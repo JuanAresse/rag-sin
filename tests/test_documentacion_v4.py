@@ -134,11 +134,20 @@ def test_readmes_muestran_cifras_clave_formateadas_desde_json():
                     "USD 0,1451", "USD 0,3156", "USD 0,2640", "USD 0,0532", "USD 0,0329"):
         assert control in esperadas, f"control no derivado de los JSON: {control}"
 
+    calibracion = _cargar("calibracion-humana-v4-sin.json")["resumen"]
+    calibracion_esperadas = (
+        f"{calibracion['acuerdo_crudo_coincidencias']}/{calibracion['n_pares']}",
+        _pct(calibracion["acuerdo_crudo"]),
+        _dec(calibracion["kappa"], 3),
+    )
     for readme in READMES:
         texto = _texto(readme)
         faltantes = sorted({cifra for cifra in esperadas if cifra not in texto})
         assert not faltantes, f"{readme} no muestra cifras derivadas de los JSON: {faltantes}"
-        assert "pendiente de calibración humana (#23)" in texto
+        for cifra in calibracion_esperadas:
+            assert cifra in texto, f"{readme} no muestra la cifra de calibración {cifra}"
+        assert "agente externo" in texto.lower() or "external" in texto.lower()
+        assert "no es calibración humana" in texto.lower() or "not human calibration" in texto.lower()
         assert "degrad" in texto.lower()
 
 
@@ -190,9 +199,14 @@ def test_pagina_muestra_cifras_vigentes_y_no_la_preliminar():
     assert "<strong>Selección de herramienta:</strong> 22/26 (84,6 %; IC 95 % 66,5 %–93,8 %)" in html
     assert "mcp-v1 — 26 tareas" in html
     assert re.search(r"(?<!\d)3/26\b", html) is None and "11,5 %" not in html
-    # Calibración humana pendiente explícita.
-    assert "pendiente de calibración humana (#23)" in html.lower()
-    assert "Blind human calibration: pending (#23)." in html
+    # Calibración con agente externo (no humana) publicada desde el JSON.
+    calibracion = _cargar("calibracion-humana-v4-sin.json")["resumen"]
+    assert "Calibración ciega con agente externo (no humana)" in html
+    assert f"{_pct(calibracion['acuerdo_crudo'])} ({calibracion['acuerdo_crudo_coincidencias']}/{calibracion['n_pares']})" in html
+    assert _dec(calibracion["kappa"], 3) in html
+    assert "agente externo (modelo OpenAI)" in html
+    assert "Blind calibration with an external agent (not human, #23; evaluator: agente externo (modelo OpenAI))" in html
+    assert "pendiente de calibración con evaluador externo (#23)" not in html.lower()
 
 
 def test_pagina_esta_al_dia_y_reportes_son_consistentes():
@@ -302,7 +316,10 @@ def test_writeup_es_tiene_extension_resultados_y_enlaces_verificables():
     for numero in ("### 1.", "### 2.", "### 3."):
         assert numero in texto
     assert "no se realizó" in texto and "OK del owner" in texto
-    assert "pendiente (#23)" in texto
+    assert "no calibración humana" in texto.lower()
+    calibracion = _cargar("calibracion-humana-v4-sin.json")["resumen"]
+    par = f"{calibracion['acuerdo_crudo_coincidencias']}/{calibracion['n_pares']}"
+    assert par in texto and _dec(calibracion["kappa"], 3) in texto
     _comprobar_urls_del_repo(texto, documento)
 
     holdout = _cargar("evaluacion-final-v4-sin.json")["resumen"]["primaria"]
@@ -331,7 +348,10 @@ def test_resumen_en_tiene_extension_y_estado_de_publicacion_pendiente():
     assert 150 <= palabras <= 250, f"resumen EN tiene {palabras} palabras"
     assert "not yet published" in texto.lower()
     assert "owner approval" in texto.lower()
-    assert "pending (#23)" in texto
+    assert "external" in texto.lower() and "not a human" in texto.lower()
+    calibracion = _cargar("calibracion-humana-v4-sin.json")["resumen"]
+    assert f"{calibracion['acuerdo_crudo_coincidencias']}/{calibracion['n_pares']}" in texto
+    assert _dec(calibracion["kappa"], 3) in texto
     for fragmento in ("53/60", "88,3 %", "77,8 %–94,2 %", "132/140", "94,3 %",
                       "16/140", "2/140", "22/26", "3/26"):
         assert fragmento in texto, f"falta en el resumen EN: {fragmento}"
@@ -343,7 +363,10 @@ def test_notas_de_release_v4_preparadas_sin_tag_ni_release():
     texto = _texto(documento)
     assert "# Notas de release v4.0.0" in texto
     assert "NO se crearon" in texto
-    assert "pendiente de calibración humana (#23)" in texto
+    assert "no calibración humana" in texto.lower()
+    calibracion = _cargar("calibracion-humana-v4-sin.json")["resumen"]
+    assert f"{calibracion['acuerdo_crudo_coincidencias']}/{calibracion['n_pares']}" in texto
+    assert _dec(calibracion["kappa"], 3) in texto
     assert "aprobación del owner" in texto
     holdout = _cargar("evaluacion-final-v4-sin.json")
     confirmacion = _cargar("evaluacion-limpia-confirmacion-v4-sin.json")

@@ -311,7 +311,7 @@ def test_ejecutar_fake_produce_json_md_y_pagina_sin_tocar_publicados(tmp_path, c
     html = pagina_path.read_text(encoding="utf-8")
     assert "Holdout ciego v4" in html
     assert '<td class="num">56</td><td class="num">56</td>' in html
-    assert "Pendiente de calibración humana (#23)" in html
+    assert "Pendiente de calibración con evaluador externo (#23)" in html
     assert "Pendiente de evaluación MCP (#24)" in html
     # El JSON y el Markdown sintéticos son coherentes con su página.
     assert eval_sin.verificar_consistencia_reporte_v4(reporte, "holdout") is None

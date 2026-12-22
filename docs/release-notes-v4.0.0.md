@@ -1,8 +1,8 @@
 # Notas de release v4.0.0 — rag-sin
 
-**Estado: preparadas para aprobación del owner. El tag `v4.0.0` y la release de GitHub NO se crearon** (tampoco se publicó el paquete MCP ni se activaron la página estática o la demo pública). Fecha de preparación: 2026-12-22.
+**Estado: preparadas para aprobación del owner. El tag `v4.0.0` y la release de GitHub NO se crearon** (la página estática y la demo pública siguen sin activar). El paquete MCP ya se publicó el 22/12/2026 con el tag `mcp-v0.1.0`: PyPI `rag-sin` y `rag-sin-mcp` 0.1.0, imagen pública `ghcr.io/juanaresse/rag-sin-mcp:0.1.0`, MCP Registry oficial `io.github.JuanAresse/rag-sin-mcp` 0.1.0 y ficha reclamada en Glama. Fecha de preparación: 2026-12-22.
 
-Esta release cierra la Fase B del workstream P1: convierte el RAG del SIN en un sistema evaluado sin autoengaño, observable y operable por agentes, sin agregar features de producto ni cambiar el corpus. El código y los reportes son los de `feat/rag-sin-v4`; el único control pendiente para cerrar la evidencia es la **calibración humana del juez (#23)**.
+Esta release cierra la Fase B del workstream P1: convierte el RAG del SIN en un sistema evaluado sin autoengaño, observable y operable por agentes, sin agregar features de producto ni cambiar el corpus. El código y los reportes son los de `feat/rag-sin-v4`; la **calibración #23** la completó un **agente externo con modelo OpenAI** (no una persona): acuerdo crudo 33/39 = 84,6 %, κ de Cohen 0,110, 6 desacuerdos adjudicados (0 pendientes). Es acuerdo juez–agente externo, **no calibración humana**; el κ bajo indica acuerdo cerca del azar.
 
 ## Qué cambió
 
@@ -27,7 +27,7 @@ Todas las cifras provienen de los JSON publicados en `docs/datos/` y de las tabl
 | Primera corrida limpia v4 (dev/regresión expuesto, commit `bf9c5d9`) | **degradada** (`errores=16`, `fallos_proveedor=16`: 5 generaciones truncadas + 11 auditorías inválidas o desalineadas) | 140 | 119/140 = 85,0 % (78,2 %–90,0 %) | respondibles 95/120 = 79,2 %; top-5 110/120 = 91,7 %; insuficiencias 17/20 = 85,0 %; p50/p95 14.560,6 ms / 49.532,7 ms; 275/275 llamadas con uso y costo | USD 0,2640 (completo) | [evaluacion-limpia-v4-sin.md](evaluacion-limpia-v4-sin.md) |
 | Corrida limpia de confirmación v4 (dev/regresión expuesto, commit `387291c`) | **degradada** (`errores=2`: dos fallos finales de formato del juez; 0 fallos de generación y de transporte) | 140 | 132/140 = 94,3 % (89,1 %–97,1 %) | respondibles 108/120 = 90,0 %; top-5 114/120 = 95,0 %; insuficiencias 20/20 = 100 %; p50/p95 7.161,2 ms / 43.975,3 ms; 300/300 llamadas con uso y costo; 20 reintentos del juez | USD 0,3156 (completo) | [evaluacion-limpia-confirmacion-v4-sin.md](evaluacion-limpia-confirmacion-v4-sin.md) |
 | Tool-use de `rag-sin-mcp` (banco `mcp-v1`, commit `dcd4880`, 2 modelos) | completa (1 corrida por modelo) | 26 tareas | éxito de tarea 22/26 = 84,6 % (66,5 %–93,8 %) en ambos modelos | `deepseek-v4.1-flash`: selección 23/26 = 88,5 %, argumentos 24/26 = 92,3 %, p50/p95 13.162,5/40.793,5 ms, costo combinado USD 0,053249 · `claude-haiku-5-5`: selección/argumentos/éxito 22/26 = 84,6 %, p50/p95 9.314,4/26.228,8 ms, costo combinado USD 0,032873. Insuficiencias 2/4 vs 0/4; recuperación de error 1/3 vs 3/3. La preliminar (bug del arnés, 3/26 = 11,5 % en Claude) queda como anexo | USD 0,086122 combinado | [evaluacion-mcp-sin.md](evaluacion-mcp-sin.md) |
-| Calibración humana ciega del juez | **pendiente (#23)** | 40 respuestas | Acuerdo crudo y κ de Cohen: pendiente (#23) | Paquete HITL listo en `docs/calibracion-humana-v4/` (semilla 20261221, `n=40`); sin resultados inventados | — | [calibracion-humana.md](calibracion-humana.md) |
+| Calibración ciega con agente externo (no humana, #23) | **completa** | 40 respuestas (39 pares) | Acuerdo crudo 33/39 = 84,6 % (IC 95 % 70,3 %–92,8 %); κ de Cohen 0,110; esperado por azar 82,7 %; 6 desacuerdos adjudicados, 0 pendientes | Evaluador: agente externo con modelo OpenAI (no una persona); 1 caso sin veredicto del juez; dimensiones: respaldo 21/21, faltante correcto 25/39, falsa abstención 39/39 | — | [calibracion-humana-v4-sin.md](calibracion-humana-v4-sin.md) · [JSON](datos/calibracion-humana-v4-sin.json) |
 
 - **Ninguna corrida v4 cumple 0 errores:** el holdout es de corrida única y no se repite; las dos corridas limpias no cumplen el criterio de validez y se publican como degradadas, sin presentarlas como condiciones normales. La brecha entre la confirmación (94,3 %) y el holdout ciego (88,3 %) se documenta en el [write-up](writeups/lo-que-aprendi-rompiendo-mi-eval.md). Los fallos de auditoría reclasificados como error en la revisión del 22/12/2026 quedan en `fallos_proveedor`/`fallos_auditoria_formato`: holdout 12, confirmación 22 y primera limpia 16 (5 de generación + 11 de auditoría).
 - **Enmienda de protocolo del holdout:** la especificación original fijaba 0 reintentos del juez en el holdout; antes de la corrida única el orquestador registró `reintentos_juez: 2` en el pre-registro (commit `387291c`) solo ante salida inválida o desalineada del juez, sin regenerar nunca la respuesta evaluada. Queda **pendiente de ratificación formal del owner** (ADR 0010).
@@ -37,7 +37,7 @@ Todas las cifras provienen de los JSON publicados en `docs/datos/` y de las tabl
 ## Evidencia y enlaces
 
 - Informe consolidado: [docs/evaluacion-final-v4-sin.md](evaluacion-final-v4-sin.md) · [resumen EN](en/evaluation.md)
-- Datos por caso: [holdout](datos/evaluacion-final-v4-sin.json) · [confirmación limpia](datos/evaluacion-limpia-confirmacion-v4-sin.json) · [primera limpia](datos/evaluacion-limpia-v4-sin.json) · [MCP vigente](datos/evaluacion-mcp-sin.json) · [MCP preliminar](datos/evaluacion-mcp-sin-preliminar.json) · [v3 histórico](datos/evaluacion-final-v3-sin.json)
+- Datos por caso: [holdout](datos/evaluacion-final-v4-sin.json) · [confirmación limpia](datos/evaluacion-limpia-confirmacion-v4-sin.json) · [primera limpia](datos/evaluacion-limpia-v4-sin.json) · [MCP vigente](datos/evaluacion-mcp-sin.json) · [MCP preliminar](datos/evaluacion-mcp-sin-preliminar.json) · [v3 histórico](datos/evaluacion-final-v3-sin.json) · [calibración #23](datos/calibracion-humana-v4-sin.json)
 - Bancos abiertos y pre-registro: [docs/evaluacion-bancos/README.md](evaluacion-bancos/README.md) · [banco v4](evaluacion-bancos/banco-final-v4.json) · [manifiesto v4](evaluacion-bancos/manifiesto-v4.json) · [pre-registro v4](evaluacion-bancos/preregistro-v4.json) · [banco MCP](evaluacion-bancos/banco-mcp-v1.json) · [manifiesto MCP](evaluacion-bancos/manifiesto-mcp-v1.json)
 - Decisiones: [ADR 0009 — servidor MCP](adr/0009-servidor-mcp-rag-sin.md) · [ADR 0010 — juez independiente y OTel GenAI](adr/0010-juez-independiente-y-otel-genai.md) (con addendum de reintentos y razonamiento) · [ADR 0001–0008](README.md)
 - Observabilidad: [guía](observabilidad.md) · [traza de ejemplo sanitizada (JSON)](datos/traza-ejemplo-v4-sin.json) · [captura PNG](traza-ejemplo-v4-sin.png)
@@ -77,8 +77,8 @@ Todas las cifras provienen de los JSON publicados en `docs/datos/` y de las tabl
 
 ### No incluido / pendiente
 
-- **Calibración humana real (#23):** el paquete está listo; faltan la planilla completada y el análisis de acuerdo/κ. Hasta entonces el acuerdo juez–humano figura como «pendiente de calibración humana (#23)» en README, informe y página.
-- **Publicación:** tag/release de GitHub, activación de la página o de la demo pública, publicación del paquete `rag-sin-mcp` (handoff a P5) y publicación del write-up requieren aprobación del owner.
+- **Calibración humana real:** no se realizó. El #23 se completó con un **agente externo con modelo OpenAI** (no una persona): acuerdo crudo 33/39 = 84,6 %, κ de Cohen 0,110, 6 desacuerdos adjudicados (0 pendientes). No es calibración humana y el κ bajo no valida al juez contra un estándar humano.
+- **Publicación:** tag/release `v4.0.0` de GitHub, activación de la página o de la demo pública y publicación del write-up requieren aprobación del owner. El paquete `rag-sin-mcp` ya está publicado (PyPI, GHCR, MCP Registry oficial y Glama; PRs de listado en Cline Marketplace y awesome-mcp-servers en revisión).
 - **Video v4:** el guion de 2 minutos está actualizado; la grabación y edición son paso humano del owner. El video existente `docs/demo-sin.webm` sigue siendo la demo de producto v3.
 - **Limitaciones de proceso de la Fase B:** el checkpoint humano de #19 no tuvo firma separada (redacción agéntica bajo aprobación del owner «dale») y el arranque en frío <10 min de `docker compose up` no se volvió a medir en la Fase B; el CI existente verifica el smoke de inventario de 61 documentos. Quedan documentados como pendientes explícitos.
 
@@ -94,6 +94,6 @@ python -m mypy
 ## Pasos para el owner cuando apruebe la release (no ejecutados)
 
 1. Revisar y aprobar estas notas, el informe v4 y la tabla de límites.
-2. Si corresponde, completar #23 antes de anunciar el acuerdo juez–humano; si no, publicar la release manteniendo la marca «calibración humana pendiente (#23)».
+2. Revisar la calibración #23 con agente externo (no humana; 33/39 = 84,6 % crudo, κ = 0,110) y publicar la release manteniendo explícito que no es calibración humana ni valida al juez contra un estándar humano.
 3. Crear el tag anotado y la release borrador en GitHub sobre el commit integrado en `main` (por ejemplo `git tag -a v4.0.0 -m "rag-sin v4.0.0"` y `gh release create v4.0.0 --draft --notes-file docs/release-notes-v4.0.0.md`).
 4. Decidir por separado la activación de la página estática, de la demo read-only y la publicación del paquete MCP (P5).

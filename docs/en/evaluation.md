@@ -1,6 +1,6 @@
 # Evaluation summary (English)
 
-This is the English summary of the rag-sin v4 evaluation. The consolidated Spanish report is [evaluación final v4](../evaluacion-final-v4-sin.md); detailed per-run reports are [clean confirmation run](../evaluacion-limpia-confirmacion-v4-sin.md), [first degraded clean run](../evaluacion-limpia-v4-sin.md), [MCP tool-use evaluation](../evaluacion-mcp-sin.md), [human calibration guide](../calibracion-humana.md) and the historical [v3](../evaluacion-final-v3-sin.md), [v2](../evaluacion-final-v2-sin.md) and [v1](../evaluacion-final-sin.md) reports. Open banks and pre-registration: [docs/evaluacion-bancos](../evaluacion-bancos/README.md). Write-up: [Spanish article](../writeups/lo-que-aprendi-rompiendo-mi-eval.md) and [English summary](../writeups/lo-que-aprendi-rompiendo-mi-eval-en.md); release notes: [v4.0.0](../release-notes-v4.0.0.md).
+This is the English summary of the rag-sin v4 evaluation. The consolidated Spanish report is [evaluación final v4](../evaluacion-final-v4-sin.md); detailed per-run reports are [clean confirmation run](../evaluacion-limpia-confirmacion-v4-sin.md), [first degraded clean run](../evaluacion-limpia-v4-sin.md), [MCP tool-use evaluation](../evaluacion-mcp-sin.md), [calibration guide](../calibracion-humana.md), the [external-agent agreement report](../calibracion-humana-v4-sin.md) and the historical [v3](../evaluacion-final-v3-sin.md), [v2](../evaluacion-final-v2-sin.md) and [v1](../evaluacion-final-sin.md) reports. Open banks and pre-registration: [docs/evaluacion-bancos](../evaluacion-bancos/README.md). Write-up: [Spanish article](../writeups/lo-que-aprendi-rompiendo-mi-eval.md) and [English summary](../writeups/lo-que-aprendi-rompiendo-mi-eval-en.md); release notes: [v4.0.0](../release-notes-v4.0.0.md).
 
 > **Relabeling note (dev/regression):** the v1, v2 and v3 banks are explicitly labeled the **dev/regression open benchmark**, not a blind holdout. Historical reports keep their original results intact. New outputs and reports use the group labels `dev`, `regresion` and `dev (insuficiencia)`; the evaluator keeps the original codes in `casos[].banco` so historical JSON checkpoints can still be resumed. Markdown tables with N, correct count, proportion and 95 % Wilson intervals are generated from JSON by `rag_sin.reporte` without hand-copied numbers.
 
@@ -12,7 +12,7 @@ This is the English summary of the rag-sin v4 evaluation. The consolidated Spani
 | First clean run v4 (dev/regression, commit `bf9c5d9`) | **degraded** (errores=16; fallos_proveedor=16) | 140 | 119/140 = 85,0 % (95 % Wilson CI 78,2 %–90,0 %) | USD 0.264028 |
 | Clean confirmation run v4 (dev/regression, commit `387291c`) | **degraded** (errores=2) | 140 | 132/140 = 94,3 % (95 % Wilson CI 89,1 %–97,1 %) | USD 0.315635 |
 | MCP tool-use (`rag-sin-mcp`, bank `mcp-v1`, 2 models) | complete (one run per model) | 26 tasks | Task success 22/26 = 84,6 % for both models (95 % Wilson CI 66,5 %–93,8 %) | deepseek USD 0.053249 · claude USD 0.032873 (combined) |
-| Blind human calibration of the judge (40 answers) | **pending (#23)** | 40 | Raw agreement and Cohen's κ: pending (#23) | — |
+| Blind calibration of the judge with an external agent (40 answers, #23; **not human**) | **complete** | 40 (39 pairs) | Raw agreement 33/39 = 84,6 % (95 % Wilson CI 70,3 %–92,8 %); Cohen's κ 0,110; 6 disagreements adjudicated, 0 pending | — |
 
 ## Blind holdout v4 (single pre-registered run — degraded)
 
@@ -36,7 +36,7 @@ Run status: **degraded** (2 case errors: `v4-04` and `v4-18`, both answerable, h
 - Cost USD 0.14509875 complete; `usage.opencode` list_cost USD 0.14509875, allowance 0.46714226; judge attempts 70, retries 10, final failures 2.
 - Deterministic citation checks (reported apart from the semantic judge): 0 wrong provenance, 0 citation-to-index mismatches.
 - Weakest holdout skills (small strata): comparison between norms 1/3 (33,3 %) and verified table figures 2/3 (66,7 %); categories ley, decreto and resolución 8/10 each, disposición 9/10, dictamen 10/10, out-of-scope 10/10.
-- **Limitations:** N = 60 with wide Wilson intervals (not conclusive); independent judge of another family with bounded retries, but human calibration of 40 holdout answers is still pending (#23); the bank is now an open benchmark and is no longer a reusable blind holdout; not comparable 1:1 with v3 because model, provider, judge and run conditions changed.
+- **Limitations:** N = 60 with wide Wilson intervals (not conclusive); independent judge of another family with bounded retries; calibration #23 used an external OpenAI-model agent (not a human) and is not human calibration (raw agreement 33/39 = 84,6 %, κ = 0,110, near chance); the bank is now an open benchmark and is no longer a reusable blind holdout; not comparable 1:1 with v3 because model, provider, judge and run conditions changed.
 
 ## Clean-profile runs on the exposed dev/regression bank (both degraded)
 
@@ -77,9 +77,24 @@ The `mcp-v1` bank freezes 26 tasks (6 filtered searches, 5 passage lookups, 5 ci
 - **Preliminary run (annex):** at commit `7c791bd` the harness sent `name` in `role=tool` messages and OpenCode Go's Anthropic translation returned HTTP 400 in 23/26 `claude-haiku-5-5` tasks, leaving it at 3/26 success (11,5 %) with cost as a lower bound. Fixed in `dcd4880` without changing the bank or rules; the preliminary run is kept in [evaluacion-mcp-sin-preliminar.md](../evaluacion-mcp-sin-preliminar.md).
 - **Limits:** N = 26 single-turn tasks, one run per model without retries, wide Wilson intervals, not conclusive. Deterministic rules (tool selection, arguments, structured results, missing-evidence/abstention terms) do not replace a semantic judgment of answer quality. The bank is now open.
 
-## Human calibration (pending #23)
+## Blind calibration with an external agent (#23 — not human calibration)
 
-The blind calibration of 40 holdout answers is **pending Juan completing the spreadsheet** (#23). The real HITL package is already generated in [`docs/calibracion-humana-v4/`](../calibracion-humana-v4/) (`muestra.md`, `planilla.csv` with `H-01`…`H-40`, `rubrica.md`, `instructivo.md` and `manifiesto.json`; manifest `n = 40`, seed `20261221`, UTC `2026-12-22T01:46:14Z`). The package contains **no key file and no judge verdicts**: the analysis reconstructs the `id_ciego`→`id_original` mapping and the judge verdict deterministically from the published report and the manifest seed, validating the hashes of `muestra.md`, `planilla.csv`, `rubrica.md` and `instructivo.md` against the manifest. Until then there are **no real calibration numbers**: raw agreement, Cohen's κ (3 classes), confusion matrix, per-dimension agreement, disagreements and adjudication are all pending (#23). The Spanish [calibration guide](../calibracion-humana.md) documents the method and the analysis command (`python -X utf8 scripts/calibracion_humana_sin.py analizar --paquete docs/calibracion-humana-v4 --reporte docs/datos/evaluacion-final-v4-sin.json --planilla docs/calibracion-humana-v4/planilla.csv --salida-json docs/datos/calibracion-humana-v4-sin.json --salida-md docs/calibracion-humana-v4-sin.md`), with optional adjudication. Process limitations kept explicit: the human checkpoint for #19 had no separate signature (agentic drafting under owner approval «dale»), and the <10 min cold start of `docker compose up` was not re-measured in Phase B (CI checks the 61-document inventory smoke).
+By owner decision (2026-12-22), the blind 40-answer calibration was completed by an **external OpenAI-model agent**, not by a person. The agent received only the blind package in [`docs/calibracion-humana-v4/`](../calibracion-humana-v4/) (`muestra.md`, completed `planilla.csv` with `H-01`…`H-40`, `planilla-adjudicacion.csv`, `rubrica.md`, `instructivo.md` and `manifiesto.json`; manifest `n = 40`, seed `20261221`, UTC `2026-12-22T01:46:14Z`) and had no repository or judge access. Results ([report](../calibracion-humana-v4-sin.md) · [JSON](../datos/calibracion-humana-v4-sin.json)):
+
+| Metric | Value |
+| --- | --- |
+| Answers scored by the external agent (N) | 40 |
+| Pairs with a judge verdict | 39 (1 case without judge verdict) |
+| Raw agreement | 33/39 = 84,6 % (95 % Wilson CI 70,3 %–92,8 %) |
+| Cohen's κ (3 classes, unweighted) | 0,110 |
+| Expected agreement by chance | 82,7 % |
+| Evaluator external agent "correct" | 38/40 = 95,0 % (95 % Wilson CI 83,5 %–98,6 %) |
+| Judge "correct" | 34/39 = 87,2 % (95 % Wilson CI 73,3 %–94,4 %) |
+| Per-dimension agreement | claim support 21/21 (100 %), correct missing evidence 25/39 (64,1 %), false abstention 39/39 (100 %) |
+| Disagreements / adjudication | 6 / 6 adjudicated, 0 pending |
+
+- **Honest reading:** this is judge–external-agent agreement, **not human calibration**; the low κ (0,110 vs 82,7 % expected by chance) means agreement close to chance and does not validate the judge against a human standard. The JSON keeps historical keys `veredicto_humano`/`humano_correcta` for compatibility; they are read as the external evaluator.
+- The Spanish [calibration guide](../calibracion-humana.md) documents the method and the analysis command (`python -X utf8 scripts/calibracion_humana_sin.py analizar --paquete docs/calibracion-humana-v4 --reporte docs/datos/evaluacion-final-v4-sin.json --planilla docs/calibracion-humana-v4/planilla.csv --adjudicacion docs/calibracion-humana-v4/planilla-adjudicacion.csv --evaluador "agente externo (modelo OpenAI)" --evaluador-tipo agente_externo --salida-json docs/datos/calibracion-humana-v4-sin.json --salida-md docs/calibracion-humana-v4-sin.md`). Process limitations kept explicit: the human checkpoint for #19 had no separate signature (agentic drafting under owner approval «dale»), and the <10 min cold start of `docker compose up` was not re-measured in Phase B (CI checks the 61-document inventory smoke).
 
 ## What was evaluated in v3 (historical dev/regression)
 

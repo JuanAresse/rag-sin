@@ -1002,7 +1002,7 @@ def ejecutar_fake(
             datos_dir=datos_dir, salida_dir=base / "site", raiz=base,
         )
         html = sitio.archivos["index"].read_text(encoding="utf-8")
-        if "Holdout ciego v4" not in html or "Pendiente de calibración humana (#23)" not in html:
+        if "Holdout ciego v4" not in html or "Pendiente de calibración con evaluador externo (#23)" not in html:
             raise ErrorEval("La página generada en el dry-run no muestra el holdout ni el pendiente esperado")
         primaria = reporte.get("resumen", {}).get("primaria", {})
         resultado: dict[str, Any] = {

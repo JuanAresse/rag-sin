@@ -1,6 +1,18 @@
-# Calibración humana ciega
+# Calibración ciega (acuerdo juez–evaluador)
 
-La calibración humana mide cuánto coincide el **juez independiente** de rag-sin v4 con una persona que califica a ciegas una muestra de respuestas del holdout. Este documento describe las herramientas del ticket #22 (`rag_sin/calibracion.py`, `rag_sin/estadistica.py` y `scripts/calibracion_humana_sin.py`), el paquete que generan y cómo se analiza. El paquete real con las 40 respuestas del holdout ya existe en [`docs/calibracion-humana-v4/`](calibracion-humana-v4/); la planilla está pendiente de que Juan la complete (#23) y aquí no hay resultados reales ni métricas inventadas.
+La calibración ciega mide cuánto coincide el **juez independiente** de rag-sin v4 con un evaluador que califica a ciegas una muestra de respuestas del holdout. Este documento describe las herramientas del ticket #22 (`rag_sin/calibracion.py`, `rag_sin/estadistica.py` y `scripts/calibracion_humana_sin.py`), el paquete que generan y cómo se analiza. Por decisión del owner (22/12/2026), la planilla de 40 respuestas (#23) la completó un **agente externo con modelo OpenAI** que recibió solo el paquete ciego (muestra, rúbrica, instructivo y planilla) y no accedió al repositorio ni a los veredictos automáticos. El resultado se documenta como **acuerdo juez–agente externo**, nunca como calibración humana; el archivo conserva el nombre `calibracion-humana.md` y el JSON conserva las claves `veredicto_humano`/`humano_correcta` por compatibilidad.
+
+## Resultado real (#23)
+
+- **Paquete ciego:** [`docs/calibracion-humana-v4/`](calibracion-humana-v4/) (`muestra.md`, `planilla.csv` completada, `planilla-adjudicacion.csv`, `rubrica.md`, `instructivo.md`, `manifiesto.json`).
+- **Informe:** [`docs/calibracion-humana-v4-sin.md`](calibracion-humana-v4-sin.md) · **JSON:** [`docs/datos/calibracion-humana-v4-sin.json`](datos/calibracion-humana-v4-sin.json).
+- **N:** 40 respuestas; **pares con veredicto del juez:** 39 (1 caso sin veredicto del juez).
+- **Acuerdo crudo:** 33/39 = 84,6 % (IC 95 % Wilson 70,3 %–92,8 %).
+- **κ de Cohen (3 clases, no ponderado):** 0,110 (acuerdo esperado por azar 82,7 %).
+- **Desacuerdos:** 6, adjudicados 6, pendientes 0.
+- **Acuerdo por dimensión:** respaldo de afirmaciones 21/21 (100 %), faltante correcto 25/39 (64,1 %), falsa abstención 39/39 (100 %).
+- **Lectura honesta:** es acuerdo juez–agente externo, no calibración humana; el κ bajo indica que el acuerdo está cerca del esperado por azar y no valida al juez contra un estándar humano.
+- **Trazabilidad del paquete:** el `instructivo.md` del paquete se actualizó el 22/12/2026 para documentar los argumentos obligatorios `--evaluador` y `--evaluador-tipo`; `manifiesto.json` registra el hash nuevo y conserva el original en `hashes_originales.instructivo.md`.
 
 ## Metodología
 
@@ -78,21 +90,21 @@ manifiesto = generar_paquete_calibracion(reporte, "docs/calibracion-humana-v4", 
 ### Analizar la planilla completada
 
 ```powershell
-python -X utf8 scripts/calibracion_humana_sin.py analizar --paquete docs/calibracion-humana-v4 --reporte docs/datos/evaluacion-final-v4-sin.json --planilla docs/calibracion-humana-v4/planilla.csv --salida-json docs/datos/calibracion-humana-v4-sin.json --salida-md docs/calibracion-humana-v4-sin.md
+python -X utf8 scripts/calibracion_humana_sin.py analizar --paquete docs/calibracion-humana-v4 --reporte docs/datos/evaluacion-final-v4-sin.json --planilla docs/calibracion-humana-v4/planilla.csv --adjudicacion docs/calibracion-humana-v4/planilla-adjudicacion.csv --evaluador "agente externo (modelo OpenAI)" --evaluador-tipo agente_externo --salida-json docs/datos/calibracion-humana-v4-sin.json --salida-md docs/calibracion-humana-v4-sin.md
 ```
 
 - Valida la planilla (columnas exactas, filas `H-01`…`H-40` consecutivas, valores permitidos) de forma tolerante a BOM UTF-8, comillas, acentos, espacios y mayúsculas. `cargar_planilla(path, n=40)` acepta `n` para paquetes con otra cantidad de casos.
-- Valida los hashes SHA-256 de `muestra.md`, `planilla.csv`, `rubrica.md` e `instructivo.md` contra el manifiesto y reconstruye la clave (`id_ciego`→`id_original` y veredicto del juez) de forma determinista desde `--reporte` + semilla del manifiesto, verificando que conteos y estratos del reporte coincidan con el manifiesto. El paquete no tiene archivo de clave.
-- Calcula: acuerdo crudo con IC 95 % de Wilson, κ de Cohen no ponderado de 3 clases, matriz de confusión humano × juez, acuerdo por dimensión (`respaldo_afirmaciones` contra el peor respaldo de las afirmaciones del juez: todas `exacto` → `exacto`; alguna `parcial` → `parcial`; alguna `sin_respaldo` → `sin_respaldo`; sin afirmaciones → `no_aplica`; y comparación directa de `faltante_correcto` y `falsa_abstencion`; los pares con ambos lados `no_aplica` se excluyen del denominador), desacuerdos, casos sin veredicto del juez y adjudicación opcional.
-- Si hay desacuerdos, escribe `planilla-adjudicacion.csv` junto al JSON (o en `--salida-adjudicacion <ruta>`) con columnas `id_ciego,veredicto_humano,veredicto_juez,veredicto_final,nota` y solo las filas de desacuerdos, para que la persona complete `veredicto_final`.
+- Valida los hashes SHA-256 de `muestra.md`, `planilla.csv`, `rubrica.md` e `instructivo.md` contra el manifiesto y reconstruye la clave (`id_ciego`→`id_original` y veredicto del juez) de forma determinista desde `--reporte` + semilla del manifiesto, verificando que conteos y estratos del reporte coincidan con el manifiesto. El paquete no tiene archivo de clave; la planilla completada en el mismo lugar del paquete se admite aunque su hash difiera de la plantilla vacía.
+- Calcula: acuerdo crudo con IC 95 % de Wilson, κ de Cohen no ponderado de 3 clases, matriz de confusión evaluador × juez, acuerdo por dimensión (`respaldo_afirmaciones` contra el peor respaldo de las afirmaciones del juez: todas `exacto` → `exacto`; alguna `parcial` → `parcial`; alguna `sin_respaldo` → `sin_respaldo`; sin afirmaciones → `no_aplica`; y comparación directa de `faltante_correcto` y `falsa_abstencion`; los pares con ambos lados `no_aplica` se excluyen del denominador), desacuerdos, casos sin veredicto del juez y adjudicación opcional.
+- Si hay desacuerdos, escribe `planilla-adjudicacion.csv` junto al JSON (o en `--salida-adjudicacion <ruta>`) con columnas `id_ciego,veredicto_humano,veredicto_juez,veredicto_final,nota` (nombres históricos de columna) y solo las filas de desacuerdos, para que quien evalúa complete `veredicto_final`.
 
 ### Adjudicación
 
 ```powershell
-python -X utf8 scripts/calibracion_humana_sin.py analizar --paquete docs/calibracion-humana-v4 --reporte docs/datos/evaluacion-final-v4-sin.json --planilla docs/calibracion-humana-v4/planilla.csv --adjudicacion docs/calibracion-humana-v4/adjudicacion.csv --salida-json docs/datos/calibracion-humana-v4-sin.json --salida-md docs/calibracion-humana-v4-sin.md
+python -X utf8 scripts/calibracion_humana_sin.py analizar --paquete docs/calibracion-humana-v4 --reporte docs/datos/evaluacion-final-v4-sin.json --planilla docs/calibracion-humana-v4/planilla.csv --adjudicacion docs/calibracion-humana-v4/planilla-adjudicacion.csv --evaluador "agente externo (modelo OpenAI)" --evaluador-tipo agente_externo --salida-json docs/datos/calibracion-humana-v4-sin.json --salida-md docs/calibracion-humana-v4-sin.md
 ```
 
-Las filas con `veredicto_final` vacío quedan pendientes. El análisis informa el resumen previo (planilla humana sin adjudicar) y el resumen adjudicado (con `veredicto_final` donde existe); el veredicto del juez no cambia. La planilla de adjudicación regenerada conserva las decisiones ya registradas.
+Las filas con `veredicto_final` vacío quedan pendientes. El análisis informa el resumen previo (planilla sin adjudicar) y el resumen adjudicado (con `veredicto_final` donde existe); el veredicto del juez no cambia. La planilla de adjudicación regenerada conserva las decisiones ya registradas. En la corrida real #23 las 6 filas quedaron adjudicadas (0 pendientes) y el resumen adjudicado mantiene 33/39 = 84,6 % y κ = 0,110.
 
 ### Analizador y estadística en Python
 
@@ -116,12 +128,12 @@ csv_adjudicacion = generar_planilla_adjudicacion(analisis)
 
 ## Qué se reporta
 
-- **Acuerdo crudo**: proporción de coincidencias entre veredicto humano y del juez sobre los pares con ambos veredictos, con IC 95 % de Wilson.
+- **Acuerdo crudo**: proporción de coincidencias entre el veredicto del evaluador y el del juez sobre los pares con ambos veredictos, con IC 95 % de Wilson.
 - **κ de Cohen no ponderado** de 3 clases. Si es indefinido (una sola clase observada en ambos, `pe = 1`, o sin pares), se informa `kappa: null`, `kappa_indefinido: true`, una explicación y se reporta solo el acuerdo crudo.
-- **Matriz de confusión** humano × juez de 3×3 con totales.
+- **Matriz de confusión** evaluador × juez de 3×3 con totales.
 - **Acuerdo por dimensión** con pares aplicables, coincidencias, porcentaje, excluidos `no_aplica` y matriz.
-- **Desacuerdos** con `id_ciego`, veredicto humano, veredicto del juez, notas humanas, estado del caso y resultado esperado.
-- **Tasa de «correcta»** del humano (sobre N) y del juez (sobre pares), con IC de Wilson.
+- **Desacuerdos** con `id_ciego`, veredicto del evaluador, veredicto del juez, notas del evaluador, estado del caso y resultado esperado.
+- **Tasa de «correcta»** del evaluador (sobre N) y del juez (sobre pares), con IC de Wilson.
 - **Adjudicación** opcional: previo y adjudicado lado a lado en JSON y Markdown.
 - **Informe Markdown** con metadatos, resumen, matriz, dimensiones, desacuerdos, adjudicación y límites.
 
@@ -131,8 +143,9 @@ csv_adjudicacion = generar_planilla_adjudicacion(analisis)
 - N = 40: los intervalos de Wilson son amplios y un solo calibrador no permite estimar variabilidad inter-calibrador. El acuerdo es una señal de calibración del juez, no una validación concluyente.
 - El acuerdo por dimensión es acuerdo simple (sin κ) y compara contra el peor respaldo de las afirmaciones del juez; no reemplaza una revisión caso por caso de las citas.
 - κ de Cohen puede ser indefinido si los veredictos se concentran en una clase; en ese caso solo se reporta el acuerdo crudo.
-- Las notas humanas son cualitativas y no se codifican ni puntúan.
-- Las herramientas se prueban con reportes sintéticos; el paquete real ya está generado en `docs/calibracion-humana-v4/` (semilla `20261221`, `n = 40`, sin archivo de clave), mientras que la planilla completada, la adjudicación firmada y los números publicados corresponden al ticket #23. Hasta entonces no hay resultados reales de calibración.
+- Las notas del evaluador son cualitativas y no se codifican ni puntúan.
+- Las herramientas se prueban con reportes sintéticos. El paquete real está en `docs/calibracion-humana-v4/` (semilla `20261221`, `n = 40`, sin archivo de clave), con la planilla completada, la adjudicación y el análisis del ticket #23 en `docs/datos/calibracion-humana-v4-sin.json` y `docs/calibracion-humana-v4-sin.md`.
+- **No es calibración humana:** la planilla la completó un agente externo con modelo OpenAI por decisión del owner; un solo evaluador (agente) no permite estimar variabilidad inter-evaluador ni valida al juez contra un estándar humano.
 
 ## Referencias
 

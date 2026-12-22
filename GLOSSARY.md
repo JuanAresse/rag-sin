@@ -52,9 +52,9 @@ Modelo de otra familia que audita las respuestas generadas por el sistema median
 
 Conjunto versionado de reglas con el que el juez independiente califica una respuesta: corrección global, respaldo de afirmaciones y citas, faltante correcto, falsa abstención, errores temporales o de cifra y tratamiento de casos fuera de alcance (correcto si redirige o se abstiene sin inventar; incorrecto si responde fuera del dominio o inventa). El texto completo del prompt con la rúbrica y el esquema se identifica por un SHA-256 registrado en cada juicio y en los metadatos del reporte.
 
-### Calibración humana
+### Calibración con evaluador externo (acuerdo juez–evaluador)
 
-Medición del acuerdo entre el **juez independiente** y una persona que califica una **muestra ciega** de respuestas del holdout (40 respuestas en v4) sin ver el veredicto automático, la identidad del modelo ni el orden original. El paquete HITL incluye muestra legible, planilla CSV, rúbrica, instructivo y manifiesto con hashes; no incluye archivo de clave ni veredictos. El análisis valida los hashes del paquete y reconstruye determinísticamente el mapeo y el veredicto del juez desde el reporte y la semilla del manifiesto; reporta acuerdo crudo con IC de Wilson, κ de Cohen, matriz de confusión, acuerdo por dimensión, desacuerdos y adjudicación registrada aparte. El veredicto del juez no se modifica a posteriori.
+Medición del acuerdo entre el **juez independiente** y un evaluador que califica una **muestra ciega** de respuestas del holdout (40 respuestas en v4) sin ver el veredicto automático, la identidad del modelo ni el orden original. El paquete HITL incluye muestra legible, planilla CSV, rúbrica, instructivo y manifiesto con hashes; no incluye archivo de clave ni veredictos. El análisis valida los hashes del paquete y reconstruye determinísticamente el mapeo y el veredicto del juez desde el reporte y la semilla del manifiesto; reporta acuerdo crudo con IC de Wilson, κ de Cohen, matriz de confusión, acuerdo por dimensión, desacuerdos y adjudicación registrada aparte. El veredicto del juez no se modifica a posteriori. En rag-sin v4 (#23), por decisión del owner, la planilla la completó un **agente externo con modelo OpenAI**, no una persona: 33/39 = 84,6 % de acuerdo crudo (IC 95 % Wilson 70,3 %–92,8 %), κ de Cohen 0,110, 6 desacuerdos adjudicados (0 pendientes). Es acuerdo juez–agente externo, **no calibración humana**; el κ bajo indica acuerdo cerca del azar y no valida al juez contra un estándar humano. Los campos JSON conservan los nombres `veredicto_humano` y `humano_correcta` por compatibilidad.
 
 ### Acuerdo entre jueces y κ de Cohen
 
@@ -62,7 +62,7 @@ El acuerdo crudo es la proporción de coincidencias entre dos series de veredict
 
 ### Muestra ciega
 
-Subconjunto estratificado y determinista de respuestas del holdout (estratos resultado esperado × categoría, semilla fija, IDs `H-01`…`H-40` asignados tras barajar) que se presenta a la persona calibradora con pregunta, anotación esperada, pasajes recuperados y respuesta citada. No incluye veredicto del juez, identidad del modelo, costos, tokens ni orden original; el mapeo a los IDs originales y los veredictos del juez se reconstruyen al analizar desde el reporte y la semilla del manifiesto, sin escribirse en la carpeta pública.
+Subconjunto estratificado y determinista de respuestas del holdout (estratos resultado esperado × categoría, semilla fija, IDs `H-01`…`H-40` asignados tras barajar) que se presenta al evaluador ciego con pregunta, anotación esperada, pasajes recuperados y respuesta citada. No incluye veredicto del juez, identidad del modelo, costos, tokens ni orden original; el mapeo a los IDs originales y los veredictos del juez se reconstruyen al analizar desde el reporte y la semilla del manifiesto, sin escribirse en la carpeta pública.
 
 ### Traza
 

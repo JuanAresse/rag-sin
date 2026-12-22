@@ -2,7 +2,7 @@
 
 Uso:
     python -X utf8 scripts/calibracion_humana_sin.py generar --reporte <json v4> --salida <dir> [--n 40] [--semilla 20261221]
-    python -X utf8 scripts/calibracion_humana_sin.py analizar --paquete <dir> --reporte <json v4> --planilla <csv> [--adjudicacion <csv>] --salida-json <ruta> --salida-md <ruta>
+    python -X utf8 scripts/calibracion_humana_sin.py analizar --paquete <dir> --reporte <json v4> --planilla <csv> [--adjudicacion <csv>] --evaluador <nombre> --evaluador-tipo <persona|agente_externo|otro> --salida-json <ruta> --salida-md <ruta>
 
 Sin red, sin claves y sin proveedores: opera solo con archivos locales.
 """
@@ -73,6 +73,8 @@ def _comando_analizar(args: argparse.Namespace) -> None:
         manifiesto_path,
         reporte=reporte,
         adjudicacion_path=args.adjudicacion,
+        evaluador=args.evaluador,
+        evaluador_tipo=args.evaluador_tipo,
     )
     salida_json = Path(args.salida_json)
     salida_md = Path(args.salida_md)
@@ -80,6 +82,8 @@ def _comando_analizar(args: argparse.Namespace) -> None:
     salida_md.parent.mkdir(parents=True, exist_ok=True)
     salida_json.write_bytes((json.dumps(analisis, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
     metadatos = {
+        "evaluador": args.evaluador,
+        "evaluador_tipo": args.evaluador_tipo,
         "fecha_utc": manifiesto.get("fecha_utc"),
         "semilla": manifiesto.get("semilla"),
         "n": manifiesto.get("n"),
@@ -122,7 +126,7 @@ def _comando_analizar(args: argparse.Namespace) -> None:
 def _construir_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="calibracion_humana_sin.py",
-        description="Paquete HITL de calibración humana ciega y analizador de acuerdo para rag-sin v4.",
+        description="Paquete HITL de calibración ciega y analizador de acuerdo juez–evaluador para rag-sin v4.",
     )
     subcomandos = parser.add_subparsers(dest="comando", required=True)
 
@@ -145,12 +149,20 @@ def _construir_parser() -> argparse.ArgumentParser:
 
     analizar = subcomandos.add_parser(
         "analizar",
-        help="Cruza la planilla humana con el veredicto del juez y escribe JSON, Markdown y adjudicación",
+        help="Cruza la planilla del evaluador con el veredicto del juez y escribe JSON, Markdown y adjudicación",
     )
     analizar.add_argument("--paquete", required=True, type=Path, help="Carpeta del paquete con manifiesto.json")
     analizar.add_argument("--reporte", required=True, type=Path, help="JSON de resultados v4 que originó el paquete")
     analizar.add_argument("--planilla", required=True, type=Path, help="Planilla CSV completada")
     analizar.add_argument("--adjudicacion", type=Path, default=None, help="CSV de adjudicación con veredicto_final")
+    analizar.add_argument(
+        "--evaluador", required=True,
+        help="Nombre o descripción de quién completó la planilla ciega (obligatorio)",
+    )
+    analizar.add_argument(
+        "--evaluador-tipo", required=True, choices=("persona", "agente_externo", "otro"),
+        help="Tipo de evaluador (obligatorio): persona, agente_externo u otro",
+    )
     analizar.add_argument("--salida-json", required=True, type=Path, help="Ruta del análisis JSON")
     analizar.add_argument("--salida-md", required=True, type=Path, help="Ruta del informe Markdown")
     analizar.add_argument(

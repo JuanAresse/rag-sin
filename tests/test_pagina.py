@@ -132,6 +132,8 @@ def _reporte_limpio(n=6, aciertos=5):
 
 def _calibracion():
     return {
+        "evaluador": "agente externo (modelo OpenAI)",
+        "evaluador_tipo": "agente_externo",
         "resumen": {
             "n": 40,
             "n_pares": 38,
@@ -224,9 +226,9 @@ def test_sin_json_muestra_pendientes_sin_romper_y_es_determinista(tmp_path):
     assert "Pendiente: la corrida única del holdout v4" in html
     assert "Pendiente: la corrida limpia v4" in html
     assert "Pendiente de evaluación MCP (#24)" in html
-    assert "Pendiente de calibración humana (#23)" in html
+    assert "Pendiente de calibración con evaluador externo (#23)" in html
     assert "pendiente (#23)" in html  # límite explícito en la sección de límites
-    assert "Blind human calibration: pending (#23)." in html
+    assert "Blind calibration with an external evaluator: pending (#23)." in html
     assert "badge-pendiente" in html
     assert set(sitio.archivos) == {"index", "css", "datos"}
     assert all(ruta.is_file() for ruta in sitio.archivos.values())
@@ -301,7 +303,7 @@ def test_calibracion_y_mcp_disponibles_muestran_sus_metricas(tmp_path):
         calibracion=_calibracion(),
         mcp=_mcp(),
     )
-    assert "Calibración humana ciega" in html
+    assert "Calibración ciega con agente externo (no humana)" in html
     assert "aca" not in html  # sanity del texto escapado
     assert ">40<" in html and "38" in html
     assert "84,2 % (32/38)" in html
@@ -317,6 +319,16 @@ def test_calibracion_y_mcp_disponibles_muestran_sus_metricas(tmp_path):
     assert "Latencia p50 (ms)" in html and "123,4" in html
     assert "Costo (USD)" in html and "0,050" in html
     assert "Pendiente de evaluación MCP" not in html
+
+
+def test_calibracion_humana_no_se_presenta_como_agente_externo(tmp_path):
+    calibracion = _calibracion()
+    calibracion["evaluador"] = "evaluador externo"
+    calibracion["evaluador_tipo"] = "persona"
+    _, html = _generar(tmp_path, calibracion=calibracion)
+    assert "Calibración humana ciega (evaluador externo)" in html
+    assert "Human calibration (#23; evaluator: evaluador externo): raw agreement 84.2%" in html
+    assert "Calibración ciega con agente externo" not in html
 
 
 def test_calibracion_con_kappa_indefinido_lo_explica(tmp_path):
@@ -441,7 +453,7 @@ def test_resumen_ingles_usa_los_mismos_numeros(tmp_path):
     resumen = html.split('id="english-summary"', 1)[1]
     assert "31/37 correct" in resumen
     assert "83.8%" in resumen
-    assert "Blind human calibration: raw agreement 84.2%" in resumen
+    assert "Blind calibration with an external agent (not human, #23; evaluator: agente externo (modelo OpenAI)): raw agreement 84.2%" in resumen
     assert "Cohen&#x27;s κ = 0.710" in resumen or "Cohen's κ = 0.710" in resumen
     assert "N = 40" in resumen
 

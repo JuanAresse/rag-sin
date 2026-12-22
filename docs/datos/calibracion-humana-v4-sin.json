@@ -1,0 +1,353 @@
+{
+  "evaluador": "agente externo (modelo OpenAI)",
+  "evaluador_tipo": "agente_externo",
+  "resumen": {
+    "n": 40,
+    "n_pares": 39,
+    "sin_juicio_juez": 1,
+    "etiquetas": [
+      "correcta",
+      "parcial",
+      "incorrecta"
+    ],
+    "acuerdo_crudo": 0.8461538461538461,
+    "acuerdo_crudo_coincidencias": 33,
+    "acuerdo_crudo_intervalo": {
+      "inferior": 0.7027053621962731,
+      "superior": 0.927525276653139
+    },
+    "observado": 0.8461538461538461,
+    "esperado_por_azar": 0.8270874424720579,
+    "kappa": 0.11026615969581723,
+    "kappa_indefinido": false,
+    "kappa_explicacion": null,
+    "humano_correcta": {
+      "n": 40,
+      "aciertos": 38,
+      "proporcion": 0.95,
+      "intervalo": {
+        "inferior": 0.8349612250489412,
+        "superior": 0.9861793327384413
+      }
+    },
+    "juez_correcta": {
+      "n": 39,
+      "aciertos": 34,
+      "proporcion": 0.8717948717948718,
+      "intervalo": {
+        "inferior": 0.7329425648904853,
+        "superior": 0.9439718249848092
+      }
+    },
+    "matriz": {
+      "correcta": {
+        "correcta": 33,
+        "parcial": 4,
+        "incorrecta": 0
+      },
+      "parcial": {
+        "correcta": 0,
+        "parcial": 0,
+        "incorrecta": 0
+      },
+      "incorrecta": {
+        "correcta": 1,
+        "parcial": 1,
+        "incorrecta": 0
+      }
+    }
+  },
+  "matriz": {
+    "correcta": {
+      "correcta": 33,
+      "parcial": 4,
+      "incorrecta": 0
+    },
+    "parcial": {
+      "correcta": 0,
+      "parcial": 0,
+      "incorrecta": 0
+    },
+    "incorrecta": {
+      "correcta": 1,
+      "parcial": 1,
+      "incorrecta": 0
+    }
+  },
+  "dimensiones": {
+    "respaldo_afirmaciones": {
+      "n": 21,
+      "n_total": 39,
+      "excluidos_no_aplica": 18,
+      "coincidencias": 21,
+      "acuerdo": 1.0,
+      "porcentaje": 100.0,
+      "matriz": {
+        "exacto": {
+          "exacto": 20
+        },
+        "no_aplica": {
+          "no_aplica": 18
+        },
+        "sin_respaldo": {
+          "sin_respaldo": 1
+        }
+      }
+    },
+    "faltante_correcto": {
+      "n": 39,
+      "n_total": 39,
+      "excluidos_no_aplica": 0,
+      "coincidencias": 25,
+      "acuerdo": 0.6410256410256411,
+      "porcentaje": 64.1025641025641,
+      "matriz": {
+        "no": {
+          "no": 12,
+          "si": 7
+        },
+        "si": {
+          "si": 13
+        },
+        "no_aplica": {
+          "si": 7
+        }
+      }
+    },
+    "falsa_abstencion": {
+      "n": 39,
+      "n_total": 39,
+      "excluidos_no_aplica": 0,
+      "coincidencias": 39,
+      "acuerdo": 1.0,
+      "porcentaje": 100.0,
+      "matriz": {
+        "no": {
+          "no": 39
+        }
+      }
+    }
+  },
+  "desacuerdos": [
+    {
+      "id_ciego": "H-29",
+      "veredicto_humano": "incorrecta",
+      "veredicto_juez": "correcta",
+      "notas": "",
+      "estado_caso": "completa",
+      "resultado_esperado": "respuesta_con_evidencia"
+    },
+    {
+      "id_ciego": "H-30",
+      "veredicto_humano": "correcta",
+      "veredicto_juez": "parcial",
+      "notas": "",
+      "estado_caso": "abstencion",
+      "resultado_esperado": "evidencia_insuficiente"
+    },
+    {
+      "id_ciego": "H-32",
+      "veredicto_humano": "correcta",
+      "veredicto_juez": "parcial",
+      "notas": "",
+      "estado_caso": "abstencion",
+      "resultado_esperado": "evidencia_insuficiente"
+    },
+    {
+      "id_ciego": "H-35",
+      "veredicto_humano": "correcta",
+      "veredicto_juez": "parcial",
+      "notas": "",
+      "estado_caso": "completa",
+      "resultado_esperado": "respuesta_con_evidencia"
+    },
+    {
+      "id_ciego": "H-38",
+      "veredicto_humano": "incorrecta",
+      "veredicto_juez": "parcial",
+      "notas": "",
+      "estado_caso": "completa",
+      "resultado_esperado": "respuesta_con_evidencia"
+    },
+    {
+      "id_ciego": "H-39",
+      "veredicto_humano": "correcta",
+      "veredicto_juez": "parcial",
+      "notas": "",
+      "estado_caso": "abstencion",
+      "resultado_esperado": "evidencia_insuficiente"
+    }
+  ],
+  "sin_juicio": [
+    {
+      "id_ciego": "H-05",
+      "veredicto_humano": "correcta",
+      "estado_juez": "error",
+      "notas": "",
+      "estado_caso": "parcial",
+      "resultado_esperado": "respuesta_con_evidencia"
+    }
+  ],
+  "adjudicacion": {
+    "aplicada": true,
+    "filas": 6,
+    "adjudicados": 6,
+    "pendientes": [],
+    "cambios": [
+      {
+        "id_ciego": "H-29",
+        "veredicto_humano": "incorrecta",
+        "veredicto_juez": "correcta",
+        "veredicto_final": "incorrecta",
+        "nota": "Responde sobre la renuncia al Régimen Simplificado, no sobre cantidad de contribuyentes ni deuda regularizada."
+      },
+      {
+        "id_ciego": "H-30",
+        "veredicto_humano": "correcta",
+        "veredicto_juez": "parcial",
+        "veredicto_final": "correcta",
+        "nota": "Abstención correcta: la evidencia solo regula transferencias y no acredita autorizaciones efectivas ni cedente y cesionario."
+      },
+      {
+        "id_ciego": "H-32",
+        "veredicto_humano": "correcta",
+        "veredicto_juez": "parcial",
+        "veredicto_final": "correcta",
+        "nota": "Abstención correcta: el precio del catéter está pendiente de cotejo y no puede reconstruirse."
+      },
+      {
+        "id_ciego": "H-35",
+        "veredicto_humano": "correcta",
+        "veredicto_juez": "parcial",
+        "veredicto_final": "correcta",
+        "nota": "Enumera correctamente el orden de prelación y la adjudicación ante discrepancias contractuales."
+      },
+      {
+        "id_ciego": "H-38",
+        "veredicto_humano": "incorrecta",
+        "veredicto_juez": "parcial",
+        "veredicto_final": "incorrecta",
+        "nota": "Identifica erróneamente a los compradores como obligados; la norma atribuye esa obligación a productores y comerciantes de lubricantes."
+      },
+      {
+        "id_ciego": "H-39",
+        "veredicto_humano": "correcta",
+        "veredicto_juez": "parcial",
+        "veredicto_final": "correcta",
+        "nota": "Abstención correcta: faltan registros de ejecución presupuestaria efectiva, devengada y pagada, por jurisdicción."
+      }
+    ],
+    "resumen_previo": {
+      "n": 40,
+      "n_pares": 39,
+      "sin_juicio_juez": 1,
+      "etiquetas": [
+        "correcta",
+        "parcial",
+        "incorrecta"
+      ],
+      "acuerdo_crudo": 0.8461538461538461,
+      "acuerdo_crudo_coincidencias": 33,
+      "acuerdo_crudo_intervalo": {
+        "inferior": 0.7027053621962731,
+        "superior": 0.927525276653139
+      },
+      "observado": 0.8461538461538461,
+      "esperado_por_azar": 0.8270874424720579,
+      "kappa": 0.11026615969581723,
+      "kappa_indefinido": false,
+      "kappa_explicacion": null,
+      "humano_correcta": {
+        "n": 40,
+        "aciertos": 38,
+        "proporcion": 0.95,
+        "intervalo": {
+          "inferior": 0.8349612250489412,
+          "superior": 0.9861793327384413
+        }
+      },
+      "juez_correcta": {
+        "n": 39,
+        "aciertos": 34,
+        "proporcion": 0.8717948717948718,
+        "intervalo": {
+          "inferior": 0.7329425648904853,
+          "superior": 0.9439718249848092
+        }
+      },
+      "matriz": {
+        "correcta": {
+          "correcta": 33,
+          "parcial": 4,
+          "incorrecta": 0
+        },
+        "parcial": {
+          "correcta": 0,
+          "parcial": 0,
+          "incorrecta": 0
+        },
+        "incorrecta": {
+          "correcta": 1,
+          "parcial": 1,
+          "incorrecta": 0
+        }
+      }
+    },
+    "resumen_adjudicado": {
+      "n": 40,
+      "n_pares": 39,
+      "sin_juicio_juez": 1,
+      "etiquetas": [
+        "correcta",
+        "parcial",
+        "incorrecta"
+      ],
+      "acuerdo_crudo": 0.8461538461538461,
+      "acuerdo_crudo_coincidencias": 33,
+      "acuerdo_crudo_intervalo": {
+        "inferior": 0.7027053621962731,
+        "superior": 0.927525276653139
+      },
+      "observado": 0.8461538461538461,
+      "esperado_por_azar": 0.8270874424720579,
+      "kappa": 0.11026615969581723,
+      "kappa_indefinido": false,
+      "kappa_explicacion": null,
+      "humano_correcta": {
+        "n": 40,
+        "aciertos": 38,
+        "proporcion": 0.95,
+        "intervalo": {
+          "inferior": 0.8349612250489412,
+          "superior": 0.9861793327384413
+        }
+      },
+      "juez_correcta": {
+        "n": 39,
+        "aciertos": 34,
+        "proporcion": 0.8717948717948718,
+        "intervalo": {
+          "inferior": 0.7329425648904853,
+          "superior": 0.9439718249848092
+        }
+      },
+      "matriz": {
+        "correcta": {
+          "correcta": 33,
+          "parcial": 4,
+          "incorrecta": 0
+        },
+        "parcial": {
+          "correcta": 0,
+          "parcial": 0,
+          "incorrecta": 0
+        },
+        "incorrecta": {
+          "correcta": 1,
+          "parcial": 1,
+          "incorrecta": 0
+        }
+      }
+    }
+  }
+}

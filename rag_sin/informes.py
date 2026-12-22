@@ -886,7 +886,7 @@ def generar_informe_confirmacion(
         "- **Reintentos del juez:** hasta 2 por caso solo ante salida inválida o desalineada; la respuesta evaluada nunca se regenera; todos los intentos se registran en "
         "`auditor[]` y en `juez_intentos`/`juez_reintentos`. Un fallo de formato resuelto con reintentos no degrada la corrida según la política v4; los intentos desalineados "
         "quedan marcados como error en `auditor[]` y cuentan en `fallos_proveedor`/`fallos_auditoria_formato`.",
-        "- **Juez independiente de otra familia:** `claude-haiku-5-5` (Anthropic) frente a `deepseek-v4.1-flash` (DeepSeek), con rúbrica v4; su calibración humana está pendiente (#23).",
+        "- **Juez independiente de otra familia:** `claude-haiku-5-5` (Anthropic) frente a `deepseek-v4.1-flash` (DeepSeek), con rúbrica v4; la calibración #23 se documenta con su evaluador y límites en el informe consolidado.",
         "- **Controles deterministas:** procedencia y correspondencia de citas con el registro físico de Qdrant se informan aparte del juez semántico.",
         "- **No comparabilidad 1:1 con v3:** v3 usó DeepSeek directo (`deepseek-flash`, auto-juicio del mismo modelo) en condiciones degradadas; v4 usa OpenCode Go, generador y juez "
         "de familias distintas, y otras condiciones de ejecución.",
@@ -932,7 +932,7 @@ def generar_informe_confirmacion(
             "The degraded v3 run is kept as a separate robustness annex and is not mixed with these figures."
         )
     partes.append(
-        "- **Limitations:** exposed dev/regression benchmark (not a blind holdout); small-sample Wilson intervals; independent judge pending human calibration (#23); "
+        "- **Limitations:** exposed dev/regression benchmark (not a blind holdout); small-sample Wilson intervals; calibration #23 is documented with its evaluator and limits in the consolidated report; "
         "results are generated from `docs/datos/evaluacion-limpia-confirmacion-v4-sin.json`; see the consolidated [final v4 report](evaluacion-final-v4-sin.md)."
     )
     return "\n\n".join(partes) + "\n"
@@ -952,6 +952,288 @@ def _manifiesto_calibracion(calibracion_dir: Path | None) -> dict[str, Any] | No
     return _leer_json(ruta)
 
 
+def _resumen_calibracion(calibracion: Mapping[str, Any] | None) -> Mapping[str, Any] | None:
+    if not isinstance(calibracion, Mapping):
+        return None
+    resumen = calibracion.get("resumen")
+    return resumen if isinstance(resumen, Mapping) else None
+
+
+def _itv_calibracion(resumen: Mapping[str, Any]) -> str:
+    intervalo = resumen.get("acuerdo_crudo_intervalo")
+    return _itv({"intervalo": intervalo}) if isinstance(intervalo, Mapping) else "—"
+
+
+def _kappa_texto(resumen: Mapping[str, Any]) -> str:
+    kappa = resumen.get("kappa")
+    return "indefinido" if kappa is None else _num(kappa, 3)
+
+
+def _evaluador_calibracion(calibracion: Mapping[str, Any] | None) -> str:
+    valor = calibracion.get("evaluador") if isinstance(calibracion, Mapping) else None
+    return valor.strip() if isinstance(valor, str) and valor.strip() else "no especificado"
+
+
+def _evaluador_tipo_calibracion(calibracion: Mapping[str, Any] | None) -> str:
+    valor = calibracion.get("evaluador_tipo") if isinstance(calibracion, Mapping) else None
+    return valor if valor in ("persona", "agente_externo", "otro") else "otro"
+
+
+def _es_agente_externo(calibracion: Mapping[str, Any] | None) -> bool:
+    return _evaluador_tipo_calibracion(calibracion) == "agente_externo"
+
+
+def _pendientes_calibracion(calibracion: Mapping[str, Any] | None) -> int:
+    desacuerdos = calibracion.get("desacuerdos") if isinstance(calibracion, Mapping) else None
+    ids_desacuerdos = [
+        str(item.get("id_ciego"))
+        for item in (desacuerdos if isinstance(desacuerdos, list) else [])
+        if isinstance(item, Mapping) and item.get("id_ciego") is not None
+    ]
+    adjudicacion = calibracion.get("adjudicacion") if isinstance(calibracion, Mapping) else None
+    if not isinstance(adjudicacion, Mapping):
+        return len(ids_desacuerdos)
+    resueltos: set[str] = set()
+    cambios = adjudicacion.get("cambios")
+    if isinstance(cambios, list):
+        for cambio in cambios:
+            if not isinstance(cambio, Mapping):
+                continue
+            final = cambio.get("veredicto_final")
+            if isinstance(final, str) and final.strip():
+                resueltos.add(str(cambio.get("id_ciego")))
+    pendientes = {
+        id_ciego for id_ciego in ids_desacuerdos if id_ciego not in resueltos
+    }
+    explicitos = adjudicacion.get("pendientes")
+    if isinstance(explicitos, list):
+        pendientes.update(str(item) for item in explicitos)
+    return len(pendientes)
+
+
+def _frase_calibracion_es(calibracion: Mapping[str, Any] | None) -> str:
+    resumen = _resumen_calibracion(calibracion)
+    if resumen is None:
+        return " La calibración #23 sigue pendiente."
+    evaluador = _evaluador_calibracion(calibracion)
+    if _es_agente_externo(calibracion):
+        quien = "un agente externo (no una persona)"
+    elif _evaluador_tipo_calibracion(calibracion) == "persona":
+        quien = f"una persona ({evaluador})"
+    else:
+        quien = f"el evaluador registrado ({evaluador})"
+    return (
+        f" La calibración #23 la hizo {quien}: acuerdo crudo "
+        f"{_pct(resumen.get('acuerdo_crudo'))} "
+        f"({resumen.get('acuerdo_crudo_coincidencias')}/{resumen.get('n_pares')}), "
+        f"κ de Cohen {_kappa_texto(resumen)}."
+    )
+
+
+def _bullet_calibracion(calibracion: Mapping[str, Any] | None) -> str:
+    resumen = _resumen_calibracion(calibracion)
+    if resumen is None:
+        return "- **#23:** calibración ciega con evaluador externo pendiente (acuerdo crudo, κ de Cohen, desacuerdos y adjudicación)."
+    desacuerdos = calibracion.get("desacuerdos") if isinstance(calibracion, Mapping) else None
+    n_desacuerdos = len(desacuerdos) if isinstance(desacuerdos, list) else 0
+    evaluador = _evaluador_calibracion(calibracion)
+    externo = _es_agente_externo(calibracion)
+    pendientes = _pendientes_calibracion(calibracion)
+    if externo:
+        etiqueta = (
+            "#23 (cerrada con agente externo, no humana)"
+            if pendientes == 0
+            else "#23 (agente externo, no humana; adjudicación pendiente)"
+        )
+    else:
+        etiqueta = "#23 (calibración ciega)" if pendientes == 0 else "#23 (calibración ciega; adjudicación pendiente)"
+    nota = " No es calibración humana ni valida al juez contra un estándar humano." if externo else ""
+    return (
+        f"- **{etiqueta}:** planilla ciega completada por **{evaluador}**; acuerdo juez–evaluador "
+        f"{_pct(resumen.get('acuerdo_crudo'))} crudo "
+        f"({resumen.get('acuerdo_crudo_coincidencias')}/{resumen.get('n_pares')}), "
+        f"κ de Cohen {_kappa_texto(resumen)} y {n_desacuerdos} desacuerdos "
+        f"({pendientes} pendientes).{nota}"
+    )
+
+
+def _fila_calibracion(calibracion: Mapping[str, Any] | None) -> str:
+    resumen = _resumen_calibracion(calibracion)
+    if resumen is None:
+        return (
+            "| Calibración ciega (40 respuestas) | **pendiente (#23)** | 40 | "
+            "Acuerdo crudo y κ de Cohen: pendiente (#23) | — | "
+            "[`calibracion-humana.md`](calibracion-humana.md) · paquete en `docs/calibracion-humana-v4/` |"
+        )
+    n = resumen.get("n")
+    pares = resumen.get("n_pares")
+    coincidencias = resumen.get("acuerdo_crudo_coincidencias")
+    externo = _es_agente_externo(calibracion)
+    etiqueta = "Calibración con agente externo" if externo else "Calibración ciega"
+    nota = "; no humana" if externo else ""
+    estado = "completa" if _pendientes_calibracion(calibracion) == 0 else "parcial"
+    return (
+        f"| {etiqueta} ({n} respuestas, #23{nota}) | **{estado}** | {n} ({pares} pares) | "
+        f"Acuerdo crudo {coincidencias}/{pares} = {_pct(resumen.get('acuerdo_crudo'))} "
+        f"(IC 95 % {_itv_calibracion(resumen)}); κ de Cohen {_kappa_texto(resumen)} | — | "
+        "[`calibracion-humana-v4-sin.md`](calibracion-humana-v4-sin.md) · "
+        "[`JSON`](datos/calibracion-humana-v4-sin.json) |"
+    )
+
+
+def _seccion_calibracion(
+    calibracion: Mapping[str, Any] | None,
+    manifiesto: Mapping[str, Any],
+) -> list[str]:
+    resumen = _resumen_calibracion(calibracion)
+    if resumen is None:
+        return [
+            "## Calibración con evaluador externo (pendiente #23)",
+            "La calibración ciega de 40 respuestas del holdout está **pendiente (#23)**. El paquete HITL real está en "
+            "[`docs/calibracion-humana-v4/`](calibracion-humana-v4/) (issue #22): `muestra.md`, `planilla.csv` "
+            "(40 filas `H-01`…`H-40`), `rubrica.md`, `instructivo.md` y `manifiesto.json`. El paquete **no incluye "
+            "archivo de clave ni veredictos del juez**: el análisis reconstruye el mapeo `id_ciego`→`id_original` y el "
+            "veredicto de forma determinista desde el reporte publicado y la semilla del manifiesto. "
+            f"El manifiesto registra `n = {manifiesto.get('n', 40)}`, semilla `{manifiesto.get('semilla', 20261221)}`, "
+            f"fecha UTC `{manifiesto.get('fecha_utc', '2026-12-22T01:46:14Z')}`.",
+        ]
+    n = resumen.get("n")
+    pares = resumen.get("n_pares")
+    coincidencias = resumen.get("acuerdo_crudo_coincidencias")
+    desacuerdos = calibracion.get("desacuerdos") if isinstance(calibracion, Mapping) else None
+    n_desacuerdos = len(desacuerdos) if isinstance(desacuerdos, list) else 0
+    tipo = _evaluador_tipo_calibracion(calibracion)
+    etiqueta_evaluador = "evaluador externo" if tipo == "agente_externo" else (
+        "evaluador humano" if tipo == "persona" else "evaluador"
+    )
+    filas = [
+        f"| Métrica de calibración juez–{etiqueta_evaluador} | Valor |",
+        "| --- | --- |",
+        f"| Respuestas calificadas por el {etiqueta_evaluador} (N) | {n} |",
+        f"| Pares {etiqueta_evaluador}–juez | {pares} (sin veredicto del juez: {resumen.get('sin_juicio_juez')}) |",
+        f"| Acuerdo crudo | {_pct(resumen.get('acuerdo_crudo'))} ({coincidencias}/{pares}) |",
+        f"| IC 95 % de Wilson del acuerdo crudo | {_itv_calibracion(resumen)} |",
+        f"| κ de Cohen (3 clases, no ponderado) | {_kappa_texto(resumen)} |",
+        f"| Acuerdo esperado por azar (pe) | {_pct(resumen.get('esperado_por_azar'))} |",
+    ]
+    nombre_evaluador = etiqueta_evaluador.capitalize()
+    for nombre, clave in ((nombre_evaluador, "humano_correcta"), ("Juez", "juez_correcta")):
+        dato = resumen.get(clave)
+        if isinstance(dato, Mapping):
+            filas.append(f"| Tasa de «correcta» — {nombre} | {_prop_corta(dato)} |")
+    dimensiones = calibracion.get("dimensiones") if isinstance(calibracion, Mapping) else None
+    if isinstance(dimensiones, Mapping):
+        for dimension in ("respaldo_afirmaciones", "faltante_correcto", "falsa_abstencion"):
+            dato = dimensiones.get(dimension)
+            if isinstance(dato, Mapping):
+                filas.append(
+                    f"| Acuerdo en `{dimension}` | {dato.get('coincidencias')}/{dato.get('n')} = "
+                    f"{_pct(dato.get('acuerdo'))} |"
+                )
+    filas.append(f"| Desacuerdos | {n_desacuerdos} |")
+    adjudicacion = calibracion.get("adjudicacion") if isinstance(calibracion, Mapping) else None
+    if isinstance(adjudicacion, Mapping):
+        n_pendientes = _pendientes_calibracion(calibracion)
+        resumen_adj = adjudicacion.get("resumen_adjudicado")
+        extra = ""
+        if isinstance(resumen_adj, Mapping):
+            extra = (
+                f"; resumen adjudicado: acuerdo crudo {_pct(resumen_adj.get('acuerdo_crudo'))}, "
+                f"κ de Cohen {_kappa_texto(resumen_adj)}"
+            )
+        filas.append(
+            f"| Adjudicación | {adjudicacion.get('adjudicados')} decisiones finales; "
+            f"{n_pendientes} pendientes{extra} |"
+        )
+    else:
+        filas.append(f"| Adjudicación | no registrada; {n_desacuerdos} desacuerdos pendientes |")
+    evaluador = _evaluador_calibracion(calibracion)
+    externo = _es_agente_externo(calibracion)
+    if externo:
+        titulo = "## Calibración ciega con agente externo (acuerdo juez–agente, #23)"
+        alcance = (
+            f"> **No es calibración humana.** La planilla ciega de {n} respuestas la completó un "
+            f"**{evaluador}** que recibió solo el paquete ciego (muestra, rúbrica, instructivo y planilla) y no "
+            "accedió al repositorio ni a los veredictos automáticos. Los campos JSON conservan los nombres "
+            "`veredicto_humano` y `humano_correcta` por compatibilidad; aquí se leen como evaluador externo."
+        )
+        lectura_tipo = "acuerdo juez–evaluador externo, no calibración humana"
+        cierre_estandar = " y no demuestra que el juez coincida con un estándar humano"
+    elif _evaluador_tipo_calibracion(calibracion) == "persona":
+        titulo = "## Calibración humana ciega (#23)"
+        alcance = (
+            f"> **Evaluador humano:** {evaluador}. La planilla ciega de {n} respuestas la completó una persona; "
+            "los campos JSON conservan los nombres `veredicto_humano` y `humano_correcta`."
+        )
+        lectura_tipo = "acuerdo juez–evaluador humano"
+        cierre_estandar = ""
+    else:
+        titulo = "## Calibración ciega (#23)"
+        alcance = (
+            f"> **Evaluador registrado:** {evaluador}. La planilla ciega de {n} respuestas la completó ese "
+            "evaluador; los campos JSON conservan los nombres `veredicto_humano` y `humano_correcta` por compatibilidad."
+        )
+        lectura_tipo = "acuerdo juez–evaluador"
+        cierre_estandar = ""
+    return [
+        titulo,
+        alcance,
+        f"El paquete HITL real está en [`docs/calibracion-humana-v4/`](calibracion-humana-v4/) "
+        f"(manifiesto `n = {manifiesto.get('n', 40)}`, semilla `{manifiesto.get('semilla', 20261221)}`, "
+        f"fecha UTC `{manifiesto.get('fecha_utc', '2026-12-22T01:46:14Z')}`). La planilla completada, la "
+        "adjudicación y el análisis están versionados; el resultado es acuerdo juez–evaluador y no es validación "
+        "concluyente.",
+        "\n".join(filas),
+        f"- **Lectura honesta:** acuerdo crudo {_pct(resumen.get('acuerdo_crudo'))} "
+        f"({coincidencias}/{pares}), κ de Cohen {_kappa_texto(resumen)} y acuerdo esperado por azar "
+        f"{_pct(resumen.get('esperado_por_azar'))}. Es {lectura_tipo}{cierre_estandar}.",
+    ]
+
+
+def _parrafo_calibracion_en(
+    calibracion: Mapping[str, Any] | None,
+    manifiesto: Mapping[str, Any],
+) -> str:
+    resumen = _resumen_calibracion(calibracion)
+    if resumen is None:
+        return (
+            f"**Calibration (pending #23).** The blind 40-answer package is ready in `docs/calibracion-humana-v4/` "
+            f"(manifest: n = {manifiesto.get('n', 40)}, seed {manifiesto.get('semilla', 20261221)}, UTC "
+            f"`{manifiesto.get('fecha_utc', '2026-12-22T01:46:14Z')}`); no calibration numbers are published yet."
+        )
+    desacuerdos = calibracion.get("desacuerdos") if isinstance(calibracion, Mapping) else None
+    n_desacuerdos = len(desacuerdos) if isinstance(desacuerdos, list) else 0
+    adjudicacion = calibracion.get("adjudicacion") if isinstance(calibracion, Mapping) else None
+    if isinstance(adjudicacion, Mapping):
+        adjudicacion_texto = (
+            f"{n_desacuerdos} disagreements; {adjudicacion.get('adjudicados', 0)} adjudicated, "
+            f"{_pendientes_calibracion(calibracion)} pending"
+        )
+    else:
+        adjudicacion_texto = (
+            f"{n_desacuerdos} disagreements; 0 adjudicated, {n_desacuerdos} pending (no adjudication sheet)"
+        )
+    evaluador = _evaluador_calibracion(calibracion)
+    externo = _es_agente_externo(calibracion)
+    if externo:
+        etiqueta = "Calibration with an external agent (#23; not human calibration)."
+        nota = " This is judge–external-agent agreement, not human calibration."
+    elif _evaluador_tipo_calibracion(calibracion) == "persona":
+        etiqueta = "Human calibration (#23)."
+        nota = ""
+    else:
+        etiqueta = "Blind calibration (#23)."
+        nota = ""
+    return (
+        f"**{etiqueta}** The blind sheet was completed by **{evaluador}**. "
+        f"Across {resumen.get('n_pares')} pairs with a judge verdict: raw agreement "
+        f"{resumen.get('acuerdo_crudo_coincidencias')}/{resumen.get('n_pares')} = "
+        f"{_pct(resumen.get('acuerdo_crudo'))} "
+        f"(95 % Wilson CI {_itv_calibracion(resumen)}), Cohen's κ = {_kappa_texto(resumen)}; "
+        f"expected agreement by chance {_pct(resumen.get('esperado_por_azar'))}; {adjudicacion_texto}.{nota}"
+    )
+
+
 def generar_informe_holdout(
     holdout: Mapping[str, Any],
     primera: Mapping[str, Any],
@@ -961,6 +1243,7 @@ def generar_informe_holdout(
     preliminar_mcp: Mapping[str, Any] | None = None,
     v3: Mapping[str, Any] | None = None,
     manifiesto_calibracion: Mapping[str, Any] | None = None,
+    calibracion: Mapping[str, Any] | None = None,
 ) -> str:
     """Genera docs/evaluacion-final-v4-sin.md desde los JSON publicados."""
 
@@ -987,7 +1270,7 @@ def generar_informe_holdout(
         "# Evaluación final v4 — Holdout ciego, corridas limpias y tool-use MCP del RAG del SIN",
         "> **Informe v4 consolidado (ticket #27).** Reúne la **corrida única** del holdout ciego v4 (60 casos, issue #20), las **dos corridas del perfil limpio** "
         "sobre el banco dev/regresión expuesto (issues #21, primera degradada y confirmación), la **evaluación de tool-use del MCP** (issue #24), la **calibración "
-        "humana pendiente (#23)** y el **anexo de robustez v3**. Los informes detallados de cada corrida se conservan enlazados abajo; las tablas de este informe salen "
+        "ciega (#23)** y el **anexo de robustez v3**. Los informes detallados de cada corrida se conservan enlazados abajo; las tablas de este informe salen "
         "de los JSON publicados en `docs/datos/` (sin números transcritos a mano).",
         "## Resumen v4 consolidado",
         "| Medición | Estado | N | Métrica primaria | Costo (list_cost) | Informe detallado y JSON |\n"
@@ -1010,12 +1293,12 @@ def generar_informe_holdout(
             for modelo in mcp_filas
         )
         + " (combinado) | [`evaluacion-mcp-sin.md`](evaluacion-mcp-sin.md) · [`JSON`](datos/evaluacion-mcp-sin.json) |",
-        "| Calibración humana ciega del juez (40 respuestas) | **pendiente (#23)** | 40 | Acuerdo crudo y κ de Cohen: pendiente (#23) | — | "
-        "[`calibracion-humana.md`](calibracion-humana.md) · paquete en `docs/calibracion-humana-v4/` |",
+        _fila_calibracion(calibracion),
         f"**Lectura en una frase:** con un holdout ciego pre-registrado, un juez de otra familia y errores contados en N, la métrica primaria quedó en "
         f"{_fraccion(primaria)} ({_pct(primaria.get('proporcion'))}) y la corrida terminó degradada por {resumen.get('errores')} fallos finales del juez; "
         f"la confirmación sobre el banco expuesto dio {_fraccion(r_conf['primaria'])} ({_pct(r_conf['primaria'].get('proporcion'))}), también degradada por "
-        f"{r_conf.get('errores')} fallos finales del juez; ninguna corrida cumplió el criterio de 0 errores y la calibración humana del juez sigue pendiente (#23).",
+        f"{r_conf.get('errores')} fallos finales del juez; ninguna corrida cumplió el criterio de 0 errores."
+        + _frase_calibracion_es(calibracion),
         "## Holdout ciego v4 (corrida única)",
         f"> **Estado de esta corrida: degradada.** Motivos: {'; '.join(holdout.get('motivos_degradada') or [])}. La corrida se informa tal como ocurrió, "
         "sin repetirla ni editar juicios; los errores cuentan en N y no como aciertos.",
@@ -1118,7 +1401,7 @@ def generar_informe_holdout(
             "recuperación ni generación (ver pre-registro y su declaración de ceguera). La corrida se ejecutó una sola vez; el resultado es inmutable.",
             "- **Juez independiente de otra familia:** la auditoría semántica la hace `claude-haiku-5-5` (familia Anthropic) con rúbrica v4 y prompt propios, "
             "separado del generador `deepseek-v4.1-flash` (familia DeepSeek). Los reintentos acotados del juez (hasta 2, solo ante salida inválida o desalineada, "
-            "con nota de corrección en el mensaje `user`) quedaron registrados arriba. **La calibración humana del juez está pendiente (#23).**",
+            "con nota de corrección en el mensaje `user`) quedaron registrados arriba." + _frase_calibracion_es(calibracion),
             "- **Enmienda de protocolo del holdout (21/12/2026):** la especificación original fijaba 0 reintentos del juez en el holdout; antes de la corrida única "
             "el orquestador registró `reintentos_juez: 2` en el pre-registro (commit `387291c`) para no confundir errores de formato del instrumento con errores del "
             "sistema, sin regenerar nunca la respuesta evaluada. La enmienda queda **pendiente de ratificación formal del owner** (ADR 0010).",
@@ -1203,28 +1486,13 @@ def generar_informe_holdout(
         "(selección, argumentos, resultados estructurados y términos de faltante/abstención) y no sustituyen un juicio semántico de la calidad de la respuesta. El banco está publicado y ya no es un holdout.",
     ])
     manifiesto = manifiesto_calibracion or {}
+    partes.extend(_seccion_calibracion(calibracion, manifiesto))
     partes.extend([
-        "## Calibración humana (pendiente #23)",
-        "La calibración humana ciega de 40 respuestas del holdout está **pendiente de que Juan complete la planilla** (#23). El paquete HITL real ya está generado en "
-        "[`docs/calibracion-humana-v4/`](calibracion-humana-v4/) (issue #22) y **no se modificó** en este informe: `muestra.md`, `planilla.csv` (40 filas `H-01`…`H-40`), "
-        "`rubrica.md`, `instructivo.md` y `manifiesto.json`. El paquete **no incluye archivo de clave ni veredictos del juez**: el análisis reconstruye el mapeo `id_ciego`→`id_original` "
-        "y el veredicto de forma determinista desde el reporte publicado y la semilla del manifiesto. "
-        f"El manifiesto registra `n = {manifiesto.get('n', 40)}`, semilla `{manifiesto.get('semilla', 20261221)}`, fecha UTC `{manifiesto.get('fecha_utc', '2026-12-22T01:46:14Z')}` "
-        "y hashes SHA-256 de los archivos visibles; la regla de ceguera prohíbe abrir el reporte con juicios antes de terminar. El instructivo estima unos 45 minutos. "
-        "La muestra puede incluir algún caso sin veredicto del juez (se excluye de los pares de acuerdo y se informa aparte).",
-        "Cuando Juan complete la planilla, el análisis se corre con el reporte publicado del holdout:",
-        "```powershell\npython -X utf8 scripts/calibracion_humana_sin.py analizar --paquete docs/calibracion-humana-v4 --reporte docs/datos/evaluacion-final-v4-sin.json --planilla docs/calibracion-humana-v4/planilla.csv --salida-json docs/datos/calibracion-humana-v4-sin.json --salida-md docs/calibracion-humana-v4-sin.md\n```",
-        "Si hay desacuerdos, se agrega `--adjudicacion docs/calibracion-humana-v4/adjudicacion.csv` (con `veredicto_final` y `nota`) para informar el resumen previo y el "
-        "adjudicado; el veredicto del juez no se modifica a posteriori. Hasta entonces no hay números reales de calibración:",
-        "| Métrica de calibración juez–humano | Valor |\n| --- | --- |\n"
-        "| Acuerdo crudo | pendiente (#23) |\n| κ de Cohen (veredicto de 3 clases) | pendiente (#23) |\n"
-        "| Matriz de confusión | pendiente (#23) |\n| Acuerdo por dimensión (respaldo, faltante correcto, falsa abstención) | pendiente (#23) |\n"
-        "| Desacuerdos y adjudicación | pendiente (#23) |",
         "## Próximos pasos",
-        "- **#23:** calibración humana ciega de 40 respuestas del holdout (acuerdo crudo, κ de Cohen, matriz de confusión, desacuerdos y adjudicación). Es el único paso pendiente para cerrar la evidencia de la v4.",
+        _bullet_calibracion(calibracion),
         "- **Video de 2 minutos:** el guion actualizado está en [`demostracion-v4-sin.md`](demostracion-v4-sin.md); la grabación y edición son paso humano del owner (el video existente `docs/demo-sin.webm` sigue siendo la demo de producto v3).",
         "- **Release v4.0.0:** notas preparadas en [`release-notes-v4.0.0.md`](release-notes-v4.0.0.md); el tag y la release de GitHub quedan para aprobación del owner (no se crearon).",
-        "- **Publicación:** la página estática (`site/`), la demo read-only (`compose.public.yaml`) y el paquete `rag-sin-mcp` (P5) están deploy-ready/listos, sin activar ni publicar; requieren OK del owner. El write-up ([ES](writeups/lo-que-aprendi-rompiendo-mi-eval.md) / [resumen EN](writeups/lo-que-aprendi-rompiendo-mi-eval-en.md)) también queda sin publicar.",
+        "- **Publicación:** `rag-sin` y `rag-sin-mcp` 0.1.0 están publicados en PyPI, la imagen `rag-sin-mcp` en GHCR, el servidor en el MCP Registry oficial y la ficha en Glama; los listados en Cline Marketplace y awesome-mcp-servers están en revisión. La página estática (`site/`) y la demo read-only (`compose.public.yaml`) siguen deploy-ready sin activar; el write-up ([ES](writeups/lo-que-aprendi-rompiendo-mi-eval.md) / [resumen EN](writeups/lo-que-aprendi-rompiendo-mi-eval-en.md)) queda sin publicar.",
         "- **Futuras mejoras:** cualquier cambio posterior al pre-registro invalida este holdout; se requiere un banco nuevo, no visto, con su propio pre-registro y corrida única. El banco v4 ya es un benchmark abierto.",
     ])
     if v3 is not None:
@@ -1260,8 +1528,8 @@ def generar_informe_holdout(
         f"- **Cost:** {_usd(resumen['costo'].get('usd'), 8)} (complete = {'yes' if resumen['costo'].get('completo') else 'no'}); "
         f"usage.opencode list_cost {_usd(resumen['usage_opencode'].get('list_cost_total'), 8)}, allowance {_num(resumen['usage_opencode'].get('allowance_total'), 8)}; "
         f"judge attempts {resumen['llamadas'].get('juez_intentos')}, retries {resumen['llamadas'].get('juez_reintentos')}, judge failures {resumen['llamadas'].get('juez_fallos')}.",
-        "- **Limitations:** small N = 60 with wide 95 % Wilson intervals (not conclusive); independent judge of another family with bounded retries, but human calibration "
-        "of 40 holdout answers is still pending (#23); the bank is now published as an open benchmark and is no longer a reusable blind holdout (future improvements need "
+        "- **Limitations:** small N = 60 with wide 95 % Wilson intervals (not conclusive); independent judge of another family with bounded retries; calibration #23 "
+        "is documented above with its evaluator and limits; the bank is now published as an open benchmark and is no longer a reusable blind holdout (future improvements need "
         "new unseen cases); not comparable 1:1 with v3 because model, provider, judge and run conditions changed; results are generated from `docs/datos/evaluacion-final-v4-sin.json`. "
         f"Published bank SHA-256 (LF-normalized): `{holdout.get('banco_sha256')}` (matches the pre-registration). "
         "Protocol amendment (2026-12-21): the original spec set 0 judge retries for the holdout; the orchestrator set `reintentos_juez: 2` in the pre-registration "
@@ -1291,9 +1559,7 @@ def generar_informe_holdout(
         "(tool messages included `name`; Anthropic translation returned HTTP 400 in 23/26 `claude-haiku-5-5` tasks, giving "
         f"{_fraccion(preliminar) if preliminar else '3/26'} success) and is kept as an annex in [`evaluacion-mcp-sin-preliminar.md`](evaluacion-mcp-sin-preliminar.md). "
         "See [`evaluacion-mcp-sin.md`](evaluacion-mcp-sin.md) for the full report.",
-        f"**Human calibration (pending #23).** The blind 40-answer package is ready in `docs/calibracion-humana-v4/` (manifest: n = {manifiesto.get('n', 40)}, seed "
-        f"{manifiesto.get('semilla', 20261221)}, UTC `{manifiesto.get('fecha_utc', '2026-12-22T01:46:14Z')}`), without a key file; raw agreement, Cohen's κ, confusion matrix, "
-        "per-dimension agreement, disagreements and adjudication are **pending (#23)**. No human-calibration numbers are published yet.",
+        _parrafo_calibracion_en(calibracion, manifiesto),
     ])
     if v3 is not None:
         r3 = v3.get("resumen") or {}
@@ -1327,11 +1593,14 @@ def generar_informes(
     v3 = _leer_json(v3_path) if v3_path.is_file() else None
     preliminar_path = datos / "evaluacion-mcp-sin-preliminar.json"
     preliminar = _leer_json(preliminar_path) if preliminar_path.is_file() else None
-    calibracion = _manifiesto_calibracion(Path(calibracion_dir) if calibracion_dir is not None else None)
+    calibracion_manifiesto = _manifiesto_calibracion(Path(calibracion_dir) if calibracion_dir is not None else None)
+    calibracion_path = datos / "calibracion-humana-v4-sin.json"
+    calibracion = _leer_json(calibracion_path) if calibracion_path.is_file() else None
     return {
         "docs/evaluacion-final-v4-sin.md": generar_informe_holdout(
             holdout, primera, confirmacion, mcp,
-            preliminar_mcp=preliminar, v3=v3, manifiesto_calibracion=calibracion,
+            preliminar_mcp=preliminar, v3=v3, manifiesto_calibracion=calibracion_manifiesto,
+            calibracion=calibracion,
         ),
         "docs/evaluacion-limpia-v4-sin.md": generar_informe_limpio(primera, v3=v3),
         "docs/evaluacion-limpia-confirmacion-v4-sin.md": generar_informe_confirmacion(
