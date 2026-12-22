@@ -1,6 +1,6 @@
 # Notas de release v4.0.0 — rag-sin
 
-**Estado: preparadas para aprobación del owner. El tag `v4.0.0` y la release de GitHub NO se crearon** (la página estática y la demo pública siguen sin activar). El paquete MCP ya se publicó el 22/12/2026 con el tag `mcp-v0.1.0`: PyPI `rag-sin` y `rag-sin-mcp` 0.1.0, imagen pública `ghcr.io/juanaresse/rag-sin-mcp:0.1.0`, MCP Registry oficial `io.github.JuanAresse/rag-sin-mcp` 0.1.0 y ficha reclamada en Glama. Fecha de preparación: 2026-12-22.
+**Estado: release v4.0.0 publicada** (aprobación del owner, 22/12/2026). El tag `v4.0.0` y la release de GitHub fueron creados sobre `main` (`6241e03`); la página estática y la demo pública siguen sin activar. El paquete MCP ya se publicó el 22/12/2026 con el tag `mcp-v0.1.0`: PyPI `rag-sin` y `rag-sin-mcp` 0.1.0, imagen pública `ghcr.io/juanaresse/rag-sin-mcp:0.1.0`, MCP Registry oficial `io.github.JuanAresse/rag-sin-mcp` 0.1.0 y ficha reclamada en Glama. Fecha de preparación: 2026-12-22.
 
 Esta release cierra la Fase B del workstream P1: convierte el RAG del SIN en un sistema evaluado sin autoengaño, observable y operable por agentes, sin agregar features de producto ni cambiar el corpus. El código y los reportes son los de `feat/rag-sin-v4`; la **calibración #23** la completó un **agente externo con modelo OpenAI** (no una persona): acuerdo crudo 33/39 = 84,6 %, κ de Cohen 0,110, 6 desacuerdos adjudicados (0 pendientes). Es acuerdo juez–agente externo, **no calibración humana**; el κ bajo indica acuerdo cerca del azar.
 
@@ -91,9 +91,9 @@ python -m ruff check .
 python -m mypy
 ```
 
-## Pasos para el owner cuando apruebe la release (no ejecutados)
+## Publicación de la release (ejecutada el 22/12/2026)
 
-1. Revisar y aprobar estas notas, el informe v4 y la tabla de límites.
-2. Revisar la calibración #23 con agente externo (no humana; 33/39 = 84,6 % crudo, κ = 0,110) y publicar la release manteniendo explícito que no es calibración humana ni valida al juez contra un estándar humano.
-3. Crear el tag anotado y la release borrador en GitHub sobre el commit integrado en `main` (por ejemplo `git tag -a v4.0.0 -m "rag-sin v4.0.0"` y `gh release create v4.0.0 --draft --notes-file docs/release-notes-v4.0.0.md`).
-4. Decidir por separado la activación de la página estática, de la demo read-only y la publicación del paquete MCP (P5).
+1. El owner revisó y aprobó estas notas, el informe v4 y la tabla de límites.
+2. La calibración #23 se documenta como acuerdo juez–agente externo (no humana; 33/39 = 84,6 % crudo, κ = 0,110) y no valida al juez contra un estándar humano.
+3. Se creó el tag anotado `v4.0.0` y la release de GitHub sobre `main` (`6241e03`), con estas notas.
+4. La página estática y la demo read-only siguen deploy-ready sin activar; el paquete MCP ya está publicado (P5). La publicación del write-up y la grabación del video v4 quedan como pasos humanos del owner.

@@ -358,11 +358,12 @@ def test_resumen_en_tiene_extension_y_estado_de_publicacion_pendiente():
     _comprobar_urls_del_repo(texto, documento)
 
 
-def test_notas_de_release_v4_preparadas_sin_tag_ni_release():
+def test_notas_de_release_v4_publicadas():
     documento = "docs/release-notes-v4.0.0.md"
     texto = _texto(documento)
     assert "# Notas de release v4.0.0" in texto
-    assert "NO se crearon" in texto
+    assert "release v4.0.0 publicada" in texto
+    assert "tag `v4.0.0` y la release de GitHub fueron creados" in texto
     assert "no calibración humana" in texto.lower()
     calibracion = _cargar("calibracion-humana-v4-sin.json")["resumen"]
     assert f"{calibracion['acuerdo_crudo_coincidencias']}/{calibracion['n_pares']}" in texto
