@@ -48,6 +48,10 @@ PREVIOUS_BANK_NAMES = tuple(name for name, _ in PREVIOUS_BANKS)
 
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
 HEX40 = re.compile(r"^[0-9a-fA-F]{40}$")
+ARCHIVOS_COMMIT_PREREGISTRO_V4 = (
+    "docs/evaluacion-bancos/preregistro-v4.json",
+    "docs/evaluacion-bancos/preregistro-v4.md",
+)
 
 CLAVES_REANUDACION_V4 = (
     "perfil",
@@ -133,6 +137,20 @@ def _ruta_banco_previo(name: str, root: Path) -> Path:
     raise ErrorPreregistro(f"Banco previo desconocido en el repositorio: {name}")
 
 
+def _archivos_cambiados_validos(archivos: Sequence[str]) -> list[str]:
+    if isinstance(archivos, (str, bytes)):
+        raise ErrorPreregistro("archivos_cambiados debe ser una secuencia de rutas")
+    normalizados: list[str] = []
+    for ruta in archivos:
+        if not isinstance(ruta, str) or not ruta.strip():
+            raise ErrorPreregistro("archivos_cambiados contiene una ruta inválida")
+        limpia = ruta.strip().replace("\\", "/")
+        while limpia.startswith("./"):
+            limpia = limpia[2:]
+        normalizados.append(limpia)
+    return normalizados
+
+
 def verificar_preregistro(
     preregistro: Mapping[str, Any],
     banco: Mapping[str, Any],
@@ -144,13 +162,20 @@ def verificar_preregistro(
     proveedor: str,
     modelos: Mapping[str, str],
     prompts: Mapping[str, str],
+    padre_actual: str | None = None,
+    archivos_cambiados: Sequence[str] | None = None,
     root: Path | None = None,
 ) -> dict[str, Any]:
     """Verifica el pre-registro antes de correr el holdout.
 
     Todos los datos externos (hash, commit, limpieza, colección, proveedor,
     modelos y prompts) se inyectan para poder probar sin Git, Qdrant ni red.
-    Cualquier diferencia lanza :class:`ErrorPreregistro`.
+    El commit de la corrida puede ser el ``commit`` pre-registrado (configuración
+    congelada) o su hijo directo cuando ese hijo solo agrega el pre-registro
+    (``preregistro-v4.json`` y/o ``preregistro-v4.md``); en ese caso deben
+    inyectarse ``padre_actual`` (primer padre) y ``archivos_cambiados`` (diff
+    de nombre desde el commit pre-registrado). Cualquier diferencia lanza
+    :class:`ErrorPreregistro`.
     """
 
     if not isinstance(preregistro, Mapping):
@@ -194,8 +219,22 @@ def verificar_preregistro(
     commit_declarado = _texto(preregistro.get("commit"), "commit")
     if not HEX40.fullmatch(commit_declarado):
         raise ErrorPreregistro("El pre-registro tiene 'commit' inválido; se esperan 40 hex")
-    if not isinstance(commit_actual, str) or commit_declarado.lower() != commit_actual.strip().lower():
-        raise ErrorPreregistro("El commit actual no coincide con el pre-registro")
+    declarado = commit_declarado.lower()
+    actual = commit_actual.strip().lower() if isinstance(commit_actual, str) else ""
+    if declarado != actual:
+        padre = padre_actual.strip().lower() if isinstance(padre_actual, str) else ""
+        if not HEX40.fullmatch(padre) or padre != declarado:
+            raise ErrorPreregistro("El commit actual no coincide con el pre-registro")
+        if archivos_cambiados is None:
+            raise ErrorPreregistro("El commit actual no coincide con el pre-registro")
+        archivos = _archivos_cambiados_validos(archivos_cambiados)
+        if not archivos:
+            raise ErrorPreregistro("El commit del pre-registro no cambia archivos")
+        ajenos = sorted(set(archivos) - set(ARCHIVOS_COMMIT_PREREGISTRO_V4))
+        if ajenos:
+            raise ErrorPreregistro(
+                "El commit del pre-registro modifica archivos ajenos: " + ", ".join(ajenos)
+            )
 
     coleccion = _texto(preregistro.get("coleccion"), "coleccion")
     if not isinstance(coleccion_fisica, str) or coleccion != coleccion_fisica:
@@ -880,6 +919,10 @@ def construir_reporte_v4(
         condiciones["Pre-registro versión"] = meta.get("preregistro_version")
     if meta.get("banco_n") is not None:
         condiciones["Banco N"] = meta.get("banco_n")
+    if meta.get("commit_configuracion"):
+        condiciones["Commit de configuración"] = meta.get("commit_configuracion")
+    if meta.get("commit_corrida"):
+        condiciones["Commit de corrida"] = meta.get("commit_corrida")
     condiciones["Reintentos del juez"] = meta.get("reintentos_juez", 0)
     condiciones["Workers"] = meta.get("workers")
     condiciones["Reanudaciones"] = reanudaciones

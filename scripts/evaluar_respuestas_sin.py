@@ -321,6 +321,17 @@ def estado_git_actual():
     return commit, limpio
 
 
+def datos_git_preregistro(preregistro_commit):
+    """Primer padre de HEAD y archivos cambiados desde el commit del pre-registro."""
+
+    padre = subprocess.check_output(['git', 'rev-parse', 'HEAD^1'], text=True).strip()
+    diff = subprocess.check_output(
+        ['git', 'diff', '--name-only', f'{preregistro_commit}..HEAD'], text=True,
+    )
+    archivos = [line.strip() for line in diff.splitlines() if line.strip()]
+    return padre, archivos
+
+
 def _tarifas_desde_config(config):
     if not config.rates:
         return {'fuente': None, 'fecha': None}
@@ -355,7 +366,8 @@ def _escribir_reporte_v4(output, reporte, *, markdown=True):
 
 def ejecutar_holdout_v4(*, index, database, physical, banco_path, preregistro_path, output,
                         rates, config, budget, commit_actual, limpio, workers=1,
-                        nueva_version=False, alias=ALIAS):
+                        nueva_version=False, alias=ALIAS, padre_actual=None,
+                        archivos_cambiados=None):
     """Corrida holdout v4: pre-registro, intento único, checkpoint y reanudación."""
 
     from scripts.verificar_bancos_evaluacion_sin import verificar_banco_v4
@@ -371,21 +383,35 @@ def ejecutar_holdout_v4(*, index, database, physical, banco_path, preregistro_pa
         'juez_sha256': HASH_PROMPT,
         'juez_rubrica_version': RUBRICA_VERSION,
     }
+    commit_config = str(preregistro.get('commit') or '').strip()
+    if (
+        isinstance(commit_actual, str)
+        and commit_actual.strip().lower() != commit_config.lower()
+        and padre_actual is None and archivos_cambiados is None
+    ):
+        try:
+            padre_actual, archivos_cambiados = datos_git_preregistro(commit_config)
+        except (FileNotFoundError, subprocess.CalledProcessError):
+            padre_actual, archivos_cambiados = None, None
     verificar_preregistro(
         preregistro, banco, banco_sha256=banco_sha, commit_actual=commit_actual, limpio=limpio,
         coleccion_fisica=physical, proveedor=config.provider, modelos=modelos, prompts=prompts,
+        padre_actual=padre_actual, archivos_cambiados=archivos_cambiados,
     )
     validar_independencia(config.generation_model, config.judge_model, proveedor=config.provider)
     entries = entradas_banco_v4(banco)
     banco_ids = [case['id'] for _, case, _ in entries]
     catalog = {item['documento']: item for item in index.documents()}
     ahora = datetime.now(UTC).isoformat()
+    commit_corrida = str(commit_actual).strip()
     meta_base = {
         'perfil': 'holdout_v4',
         'titulo': 'Holdout ciego v4',
         'fecha_utc': ahora,
         'inicio_utc': ahora,
-        'commit': str(commit_actual).strip(),
+        'commit': commit_corrida,
+        'commit_configuracion': commit_config,
+        'commit_corrida': commit_corrida,
         'coleccion': physical,
         'alias': alias,
         'revision_corpus': banco['revision_corpus'],
