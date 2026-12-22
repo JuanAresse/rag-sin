@@ -886,7 +886,7 @@ def generar_informe_confirmacion(
         "- **Reintentos del juez:** hasta 2 por caso solo ante salida inválida o desalineada; la respuesta evaluada nunca se regenera; todos los intentos se registran en "
         "`auditor[]` y en `juez_intentos`/`juez_reintentos`. Un fallo de formato resuelto con reintentos no degrada la corrida según la política v4; los intentos desalineados "
         "quedan marcados como error en `auditor[]` y cuentan en `fallos_proveedor`/`fallos_auditoria_formato`.",
-        "- **Juez independiente de otra familia:** `claude-haiku-5-5` (Anthropic) frente a `deepseek-v4.1-flash` (DeepSeek), con rúbrica v4; la calibración #23 la hizo un agente externo (no una persona): ver el informe consolidado.",
+        "- **Juez independiente de otra familia:** `claude-haiku-5-5` (Anthropic) frente a `deepseek-v4.1-flash` (DeepSeek), con rúbrica v4; la calibración #23 se documenta con su evaluador y límites en el informe consolidado.",
         "- **Controles deterministas:** procedencia y correspondencia de citas con el registro físico de Qdrant se informan aparte del juez semántico.",
         "- **No comparabilidad 1:1 con v3:** v3 usó DeepSeek directo (`deepseek-flash`, auto-juicio del mismo modelo) en condiciones degradadas; v4 usa OpenCode Go, generador y juez "
         "de familias distintas, y otras condiciones de ejecución.",
@@ -932,7 +932,7 @@ def generar_informe_confirmacion(
             "The degraded v3 run is kept as a separate robustness annex and is not mixed with these figures."
         )
     partes.append(
-        "- **Limitations:** exposed dev/regression benchmark (not a blind holdout); small-sample Wilson intervals; calibration #23 used an external OpenAI-model agent, not a human; "
+        "- **Limitations:** exposed dev/regression benchmark (not a blind holdout); small-sample Wilson intervals; calibration #23 is documented with its evaluator and limits in the consolidated report; "
         "results are generated from `docs/datos/evaluacion-limpia-confirmacion-v4-sin.json`; see the consolidated [final v4 report](evaluacion-final-v4-sin.md)."
     )
     return "\n\n".join(partes) + "\n"
@@ -974,9 +974,13 @@ def _evaluador_calibracion(calibracion: Mapping[str, Any] | None) -> str:
     return valor.strip() if isinstance(valor, str) and valor.strip() else "no especificado"
 
 
-def _evaluador_externo(evaluador: str) -> bool:
-    texto = evaluador.lower()
-    return "agente" in texto or "externo" in texto
+def _evaluador_tipo_calibracion(calibracion: Mapping[str, Any] | None) -> str:
+    valor = calibracion.get("evaluador_tipo") if isinstance(calibracion, Mapping) else None
+    return valor if valor in ("persona", "agente_externo", "otro") else "otro"
+
+
+def _es_agente_externo(calibracion: Mapping[str, Any] | None) -> bool:
+    return _evaluador_tipo_calibracion(calibracion) == "agente_externo"
 
 
 def _pendientes_calibracion(calibracion: Mapping[str, Any] | None) -> int:
@@ -992,7 +996,12 @@ def _frase_calibracion_es(calibracion: Mapping[str, Any] | None) -> str:
     if resumen is None:
         return " La calibración #23 sigue pendiente."
     evaluador = _evaluador_calibracion(calibracion)
-    quien = "un agente externo (no una persona)" if _evaluador_externo(evaluador) else f"el evaluador registrado ({evaluador})"
+    if _es_agente_externo(calibracion):
+        quien = "un agente externo (no una persona)"
+    elif _evaluador_tipo_calibracion(calibracion) == "persona":
+        quien = f"una persona ({evaluador})"
+    else:
+        quien = f"el evaluador registrado ({evaluador})"
     return (
         f" La calibración #23 la hizo {quien}: acuerdo crudo "
         f"{_pct(resumen.get('acuerdo_crudo'))} "
@@ -1008,7 +1017,7 @@ def _bullet_calibracion(calibracion: Mapping[str, Any] | None) -> str:
     desacuerdos = calibracion.get("desacuerdos") if isinstance(calibracion, Mapping) else None
     n_desacuerdos = len(desacuerdos) if isinstance(desacuerdos, list) else 0
     evaluador = _evaluador_calibracion(calibracion)
-    externo = _evaluador_externo(evaluador)
+    externo = _es_agente_externo(calibracion)
     etiqueta = "#23 (cerrada con agente externo, no humana)" if externo else "#23 (calibración ciega)"
     nota = " No es calibración humana ni valida al juez contra un estándar humano." if externo else ""
     return (
@@ -1031,8 +1040,7 @@ def _fila_calibracion(calibracion: Mapping[str, Any] | None) -> str:
     n = resumen.get("n")
     pares = resumen.get("n_pares")
     coincidencias = resumen.get("acuerdo_crudo_coincidencias")
-    evaluador = _evaluador_calibracion(calibracion)
-    externo = _evaluador_externo(evaluador)
+    externo = _es_agente_externo(calibracion)
     etiqueta = "Calibración con agente externo" if externo else "Calibración ciega"
     nota = "; no humana" if externo else ""
     return (
@@ -1105,7 +1113,7 @@ def _seccion_calibracion(
             f"{n_pendientes} pendientes{extra} |"
         )
     evaluador = _evaluador_calibracion(calibracion)
-    externo = _evaluador_externo(evaluador)
+    externo = _es_agente_externo(calibracion)
     if externo:
         titulo = "## Calibración ciega con agente externo (acuerdo juez–agente, #23)"
         alcance = (
@@ -1116,6 +1124,14 @@ def _seccion_calibracion(
         )
         lectura_tipo = "acuerdo juez–evaluador externo, no calibración humana"
         cierre_estandar = " y no demuestra que el juez coincida con un estándar humano"
+    elif _evaluador_tipo_calibracion(calibracion) == "persona":
+        titulo = "## Calibración humana ciega (#23)"
+        alcance = (
+            f"> **Evaluador humano:** {evaluador}. La planilla ciega de {n} respuestas la completó una persona; "
+            "los campos JSON conservan los nombres `veredicto_humano` y `humano_correcta`."
+        )
+        lectura_tipo = "acuerdo juez–evaluador humano"
+        cierre_estandar = ""
     else:
         titulo = "## Calibración ciega (#23)"
         alcance = (
@@ -1161,9 +1177,16 @@ def _parrafo_calibracion_en(
     else:
         adjudicacion_texto = f"{n_desacuerdos} disagreements; no adjudication recorded"
     evaluador = _evaluador_calibracion(calibracion)
-    externo = _evaluador_externo(evaluador)
-    etiqueta = "Calibration with an external agent (#23; not human calibration)." if externo else "Blind calibration (#23)."
-    nota = " This is judge–external-agent agreement, not human calibration." if externo else ""
+    externo = _es_agente_externo(calibracion)
+    if externo:
+        etiqueta = "Calibration with an external agent (#23; not human calibration)."
+        nota = " This is judge–external-agent agreement, not human calibration."
+    elif _evaluador_tipo_calibracion(calibracion) == "persona":
+        etiqueta = "Human calibration (#23)."
+        nota = ""
+    else:
+        etiqueta = "Blind calibration (#23)."
+        nota = ""
     return (
         f"**{etiqueta}** The blind sheet was completed by **{evaluador}**. "
         f"Across {resumen.get('n_pares')} pairs with a judge verdict: raw agreement "
@@ -1210,7 +1233,7 @@ def generar_informe_holdout(
         "# Evaluación final v4 — Holdout ciego, corridas limpias y tool-use MCP del RAG del SIN",
         "> **Informe v4 consolidado (ticket #27).** Reúne la **corrida única** del holdout ciego v4 (60 casos, issue #20), las **dos corridas del perfil limpio** "
         "sobre el banco dev/regresión expuesto (issues #21, primera degradada y confirmación), la **evaluación de tool-use del MCP** (issue #24), la **calibración "
-        "ciega con agente externo (#23; no es calibración humana)** y el **anexo de robustez v3**. Los informes detallados de cada corrida se conservan enlazados abajo; las tablas de este informe salen "
+        "ciega (#23)** y el **anexo de robustez v3**. Los informes detallados de cada corrida se conservan enlazados abajo; las tablas de este informe salen "
         "de los JSON publicados en `docs/datos/` (sin números transcritos a mano).",
         "## Resumen v4 consolidado",
         "| Medición | Estado | N | Métrica primaria | Costo (list_cost) | Informe detallado y JSON |\n"
@@ -1341,7 +1364,7 @@ def generar_informe_holdout(
             "recuperación ni generación (ver pre-registro y su declaración de ceguera). La corrida se ejecutó una sola vez; el resultado es inmutable.",
             "- **Juez independiente de otra familia:** la auditoría semántica la hace `claude-haiku-5-5` (familia Anthropic) con rúbrica v4 y prompt propios, "
             "separado del generador `deepseek-v4.1-flash` (familia DeepSeek). Los reintentos acotados del juez (hasta 2, solo ante salida inválida o desalineada, "
-            "con nota de corrección en el mensaje `user`) quedaron registrados arriba. **La calibración #23 la hizo un agente externo (no una persona) y no es calibración humana.**",
+            "con nota de corrección en el mensaje `user`) quedaron registrados arriba." + _frase_calibracion_es(calibracion),
             "- **Enmienda de protocolo del holdout (21/12/2026):** la especificación original fijaba 0 reintentos del juez en el holdout; antes de la corrida única "
             "el orquestador registró `reintentos_juez: 2` en el pre-registro (commit `387291c`) para no confundir errores de formato del instrumento con errores del "
             "sistema, sin regenerar nunca la respuesta evaluada. La enmienda queda **pendiente de ratificación formal del owner** (ADR 0010).",
@@ -1469,7 +1492,7 @@ def generar_informe_holdout(
         f"usage.opencode list_cost {_usd(resumen['usage_opencode'].get('list_cost_total'), 8)}, allowance {_num(resumen['usage_opencode'].get('allowance_total'), 8)}; "
         f"judge attempts {resumen['llamadas'].get('juez_intentos')}, retries {resumen['llamadas'].get('juez_reintentos')}, judge failures {resumen['llamadas'].get('juez_fallos')}.",
         "- **Limitations:** small N = 60 with wide 95 % Wilson intervals (not conclusive); independent judge of another family with bounded retries; calibration #23 "
-        "used an external OpenAI-model agent (not a human) and is not human calibration; the bank is now published as an open benchmark and is no longer a reusable blind holdout (future improvements need "
+        "is documented above with its evaluator and limits; the bank is now published as an open benchmark and is no longer a reusable blind holdout (future improvements need "
         "new unseen cases); not comparable 1:1 with v3 because model, provider, judge and run conditions changed; results are generated from `docs/datos/evaluacion-final-v4-sin.json`. "
         f"Published bank SHA-256 (LF-normalized): `{holdout.get('banco_sha256')}` (matches the pre-registration). "
         "Protocol amendment (2026-12-21): the original spec set 0 judge retries for the holdout; the orchestrator set `reintentos_juez: 2` in the pre-registration "

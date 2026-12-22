@@ -2,7 +2,7 @@
 
 Uso:
     python -X utf8 scripts/calibracion_humana_sin.py generar --reporte <json v4> --salida <dir> [--n 40] [--semilla 20261221]
-    python -X utf8 scripts/calibracion_humana_sin.py analizar --paquete <dir> --reporte <json v4> --planilla <csv> [--adjudicacion <csv>] --salida-json <ruta> --salida-md <ruta>
+    python -X utf8 scripts/calibracion_humana_sin.py analizar --paquete <dir> --reporte <json v4> --planilla <csv> [--adjudicacion <csv>] --evaluador <nombre> --evaluador-tipo <persona|agente_externo|otro> --salida-json <ruta> --salida-md <ruta>
 
 Sin red, sin claves y sin proveedores: opera solo con archivos locales.
 """
@@ -74,6 +74,7 @@ def _comando_analizar(args: argparse.Namespace) -> None:
         reporte=reporte,
         adjudicacion_path=args.adjudicacion,
         evaluador=args.evaluador,
+        evaluador_tipo=args.evaluador_tipo,
     )
     salida_json = Path(args.salida_json)
     salida_md = Path(args.salida_md)
@@ -82,6 +83,7 @@ def _comando_analizar(args: argparse.Namespace) -> None:
     salida_json.write_bytes((json.dumps(analisis, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
     metadatos = {
         "evaluador": args.evaluador,
+        "evaluador_tipo": args.evaluador_tipo,
         "fecha_utc": manifiesto.get("fecha_utc"),
         "semilla": manifiesto.get("semilla"),
         "n": manifiesto.get("n"),
@@ -155,7 +157,11 @@ def _construir_parser() -> argparse.ArgumentParser:
     analizar.add_argument("--adjudicacion", type=Path, default=None, help="CSV de adjudicación con veredicto_final")
     analizar.add_argument(
         "--evaluador", required=True,
-        help="Quién completó la planilla ciega (obligatorio; p. ej. 'persona' o 'agente externo (modelo OpenAI)')",
+        help="Nombre o descripción de quién completó la planilla ciega (obligatorio)",
+    )
+    analizar.add_argument(
+        "--evaluador-tipo", required=True, choices=("persona", "agente_externo", "otro"),
+        help="Tipo de evaluador (obligatorio): persona, agente_externo u otro",
     )
     analizar.add_argument("--salida-json", required=True, type=Path, help="Ruta del análisis JSON")
     analizar.add_argument("--salida-md", required=True, type=Path, help="Ruta del informe Markdown")

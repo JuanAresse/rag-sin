@@ -367,9 +367,13 @@ def _evaluador_calibracion(calibracion: Mapping[str, Any]) -> str:
     return valor.strip() if isinstance(valor, str) and valor.strip() else "no especificado"
 
 
-def _evaluador_externo(evaluador: str) -> bool:
-    texto = evaluador.lower()
-    return "agente" in texto or "externo" in texto
+def _evaluador_tipo_calibracion(calibracion: Mapping[str, Any]) -> str:
+    valor = calibracion.get("evaluador_tipo")
+    return valor if valor in ("persona", "agente_externo", "otro") else "otro"
+
+
+def _evaluador_externo(calibracion: Mapping[str, Any]) -> bool:
+    return _evaluador_tipo_calibracion(calibracion) == "agente_externo"
 
 
 def _normalizar_calibracion(datos: Any, archivo: str) -> dict[str, Any]:
@@ -409,10 +413,12 @@ def _normalizar_calibracion(datos: Any, archivo: str) -> dict[str, Any]:
             "acuerdo_crudo": _numero_opcional(resumen_adj.get("acuerdo_crudo")),
             "kappa": _numero_opcional(resumen_adj.get("kappa")),
         }
+    tipo_raw = datos.get("evaluador_tipo")
     return {
         "estado": "disponible",
         "archivo": archivo,
         "evaluador": _texto_opcional(datos.get("evaluador")),
+        "evaluador_tipo": tipo_raw if tipo_raw in ("persona", "agente_externo", "otro") else "otro",
         "n": _entero_opcional(resumen.get("n")),
         "n_pares": _entero_opcional(resumen.get("n_pares")),
         "sin_juicio_juez": _entero_opcional(resumen.get("sin_juicio_juez")),
@@ -746,7 +752,13 @@ def _construir_limites(
         )
     if calibracion.get("estado") == "disponible":
         evaluador = _evaluador_calibracion(calibracion)
-        nota = " (no una persona)" if _evaluador_externo(evaluador) else ""
+        tipo = _evaluador_tipo_calibracion(calibracion)
+        if tipo == "agente_externo":
+            nota = " (agente externo; no una persona)"
+        elif tipo == "persona":
+            nota = " (persona)"
+        else:
+            nota = ""
         limites.append(
             f"La calibración proviene de un evaluador ciego registrado como «{evaluador}»{nota}: la muestra "
             "es estratificada y no aleatoria simple, y un solo evaluador no permite estimar variabilidad "
@@ -1262,8 +1274,11 @@ def _render_calibracion(calibracion: Mapping[str, Any]) -> str:
         titulo = "Calibración ciega (evaluador externo)"
     else:
         evaluador = _evaluador_calibracion(calibracion)
-        if _evaluador_externo(evaluador):
+        tipo = _evaluador_tipo_calibracion(calibracion)
+        if tipo == "agente_externo":
             titulo = "Calibración ciega con agente externo (no humana)"
+        elif tipo == "persona":
+            titulo = f"Calibración humana ciega ({evaluador})"
         else:
             titulo = f"Calibración ciega ({evaluador})"
     partes = ['<section id="calibracion-humana" class="reporte">', f"<h2>{_esc(titulo)}"]
@@ -1522,8 +1537,11 @@ def _render_english_summary(datos: Mapping[str, Any]) -> str:
         kappa = _numero_opcional(calibracion.get("kappa"))
         kappa_texto = "undefined" if calibracion.get("kappa_indefinido") or kappa is None else f"{kappa:.3f}"
         evaluador = _evaluador_calibracion(calibracion)
-        if _evaluador_externo(evaluador):
+        tipo = _evaluador_tipo_calibracion(calibracion)
+        if tipo == "agente_externo":
             etiqueta = f"Blind calibration with an external agent (not human, #23; evaluator: {evaluador})"
+        elif tipo == "persona":
+            etiqueta = f"Human calibration (#23; evaluator: {evaluador})"
         else:
             etiqueta = f"Blind calibration (#23; evaluator: {evaluador})"
         items.append(

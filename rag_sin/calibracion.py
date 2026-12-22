@@ -838,7 +838,7 @@ Calificar {{N}} respuestas de la muestra ciega en unos 45 minutos, usando solo l
 - Al terminar, avisá a quien analiza. El análisis se corre con:
 
 ```powershell
-python -X utf8 scripts/calibracion_humana_sin.py analizar --paquete <carpeta-del-paquete> --reporte <resultado-holdout.json> --planilla <carpeta-del-paquete>/planilla.csv --salida-json <analisis.json> --salida-md <analisis.md>
+python -X utf8 scripts/calibracion_humana_sin.py analizar --paquete <carpeta-del-paquete> --reporte <resultado-holdout.json> --planilla <carpeta-del-paquete>/planilla.csv --evaluador "<quién completa la planilla>" --evaluador-tipo <persona|agente_externo|otro> --salida-json <analisis.json> --salida-md <analisis.md>
 ```
 
 - Si aparecen desacuerdos, se genera `planilla-adjudicacion.csv` con una fila por desacuerdo para registrar la decisión final (`veredicto_final` y `nota`) y volver a correr el análisis con `--adjudicacion <ruta>`.
@@ -1289,6 +1289,7 @@ def analizar_calibracion(
     adjudicacion_path: Path | str | None = None,
     etiquetas: Sequence[str] = ETIQUETAS_VEREDICTO,
     evaluador: str | None = None,
+    evaluador_tipo: str | None = None,
 ) -> dict[str, Any]:
     """Cruza la planilla humana con el veredicto del juez y calcula el acuerdo.
 
@@ -1433,6 +1434,7 @@ def analizar_calibracion(
 
     return {
         "evaluador": evaluador,
+        "evaluador_tipo": evaluador_tipo,
         "resumen": resumen,
         "matriz": resumen["matriz"],
         "dimensiones": dimensiones,

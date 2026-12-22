@@ -89,7 +89,7 @@ manifiesto = generar_paquete_calibracion(reporte, "docs/calibracion-humana-v4", 
 ### Analizar la planilla completada
 
 ```powershell
-python -X utf8 scripts/calibracion_humana_sin.py analizar --paquete docs/calibracion-humana-v4 --reporte docs/datos/evaluacion-final-v4-sin.json --planilla docs/calibracion-humana-v4/planilla.csv --adjudicacion docs/calibracion-humana-v4/planilla-adjudicacion.csv --evaluador "agente externo (modelo OpenAI)" --salida-json docs/datos/calibracion-humana-v4-sin.json --salida-md docs/calibracion-humana-v4-sin.md
+python -X utf8 scripts/calibracion_humana_sin.py analizar --paquete docs/calibracion-humana-v4 --reporte docs/datos/evaluacion-final-v4-sin.json --planilla docs/calibracion-humana-v4/planilla.csv --adjudicacion docs/calibracion-humana-v4/planilla-adjudicacion.csv --evaluador "agente externo (modelo OpenAI)" --evaluador-tipo agente_externo --salida-json docs/datos/calibracion-humana-v4-sin.json --salida-md docs/calibracion-humana-v4-sin.md
 ```
 
 - Valida la planilla (columnas exactas, filas `H-01`…`H-40` consecutivas, valores permitidos) de forma tolerante a BOM UTF-8, comillas, acentos, espacios y mayúsculas. `cargar_planilla(path, n=40)` acepta `n` para paquetes con otra cantidad de casos.
@@ -100,7 +100,7 @@ python -X utf8 scripts/calibracion_humana_sin.py analizar --paquete docs/calibra
 ### Adjudicación
 
 ```powershell
-python -X utf8 scripts/calibracion_humana_sin.py analizar --paquete docs/calibracion-humana-v4 --reporte docs/datos/evaluacion-final-v4-sin.json --planilla docs/calibracion-humana-v4/planilla.csv --adjudicacion docs/calibracion-humana-v4/planilla-adjudicacion.csv --evaluador "agente externo (modelo OpenAI)" --salida-json docs/datos/calibracion-humana-v4-sin.json --salida-md docs/calibracion-humana-v4-sin.md
+python -X utf8 scripts/calibracion_humana_sin.py analizar --paquete docs/calibracion-humana-v4 --reporte docs/datos/evaluacion-final-v4-sin.json --planilla docs/calibracion-humana-v4/planilla.csv --adjudicacion docs/calibracion-humana-v4/planilla-adjudicacion.csv --evaluador "agente externo (modelo OpenAI)" --evaluador-tipo agente_externo --salida-json docs/datos/calibracion-humana-v4-sin.json --salida-md docs/calibracion-humana-v4-sin.md
 ```
 
 Las filas con `veredicto_final` vacío quedan pendientes. El análisis informa el resumen previo (planilla sin adjudicar) y el resumen adjudicado (con `veredicto_final` donde existe); el veredicto del juez no cambia. La planilla de adjudicación regenerada conserva las decisiones ya registradas. En la corrida real #23 las 6 filas quedaron adjudicadas (0 pendientes) y el resumen adjudicado mantiene 33/39 = 84,6 % y κ = 0,110.

@@ -133,6 +133,7 @@ def _reporte_limpio(n=6, aciertos=5):
 def _calibracion():
     return {
         "evaluador": "agente externo (modelo OpenAI)",
+        "evaluador_tipo": "agente_externo",
         "resumen": {
             "n": 40,
             "n_pares": 38,
@@ -322,10 +323,11 @@ def test_calibracion_y_mcp_disponibles_muestran_sus_metricas(tmp_path):
 
 def test_calibracion_humana_no_se_presenta_como_agente_externo(tmp_path):
     calibracion = _calibracion()
-    calibracion["evaluador"] = "persona"
+    calibracion["evaluador"] = "evaluador externo"
+    calibracion["evaluador_tipo"] = "persona"
     _, html = _generar(tmp_path, calibracion=calibracion)
-    assert "Calibración ciega (persona)" in html
-    assert "Blind calibration (#23; evaluator: persona): raw agreement 84.2%" in html
+    assert "Calibración humana ciega (evaluador externo)" in html
+    assert "Human calibration (#23; evaluator: evaluador externo): raw agreement 84.2%" in html
     assert "Calibración ciega con agente externo" not in html
 
 

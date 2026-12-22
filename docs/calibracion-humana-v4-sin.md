@@ -4,6 +4,7 @@
 
 - **adjudicacion:** docs\calibracion-humana-v4\planilla-adjudicacion.csv
 - **evaluador:** agente externo (modelo OpenAI)
+- **evaluador_tipo:** agente_externo
 - **fecha_utc:** 2026-12-22T01:46:14Z
 - **n:** 40
 - **paquete:** docs\calibracion-humana-v4

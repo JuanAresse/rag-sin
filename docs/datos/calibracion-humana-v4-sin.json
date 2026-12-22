@@ -1,5 +1,6 @@
 {
   "evaluador": "agente externo (modelo OpenAI)",
+  "evaluador_tipo": "agente_externo",
   "resumen": {
     "n": 40,
     "n_pares": 39,
