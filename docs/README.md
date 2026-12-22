@@ -32,6 +32,8 @@ Esta guía ordena la documentación vigente del proyecto. El [README principal](
 
 > **Nota de reetiquetado (dev/regresión):** los bancos v1, v2 y v3 se denominan explícitamente **dev/regresión** (benchmark abierto, no holdout ciego). Los informes históricos v1/v2/v3 enlazados abajo se conservan intactos con sus resultados originales. En las salidas y reportes nuevos los grupos usan las etiquetas `dev`, `regresion` y `dev (insuficiencia)`; el evaluador mantiene los códigos internos de `casos[].banco` para reanudar JSON históricos.
 
+- [Evaluación final v4 — holdout ciego](evaluacion-final-v4-sin.md): pre-registro, corrida única, resultados, errores, límites y calibración pendiente (#23).
+- [Corrida limpia de confirmación v4 (dev/regresión)](evaluacion-limpia-confirmacion-v4-sin.md): perfil limpio tras el fix de robustez, comparación con la primera corrida degradada y anexo de robustez v3.
 - [Evaluación final v3 (dev/regresión)](evaluacion-final-v3-sin.md): configuración congelada, resultados, costos y límites.
 - [Evaluación final v1](evaluacion-final-sin.md) y [evaluación v2](evaluacion-final-v2-sin.md): historial de métricas y fallos (dev/regresión, benchmark abierto).
 - [Bancos de evaluación abiertos](evaluacion-bancos/README.md): distribución, protocolo, manifiestos, reetiquetado dev/regresión y comandos de verificación.
