@@ -74,6 +74,8 @@ def test_server_json_cumple_contrato_del_registry_y_versiones():
     assert packages["pypi"]["identifier"] == "rag-sin-mcp"
     assert packages["pypi"]["version"] == version
     assert packages["oci"]["identifier"] == f"ghcr.io/juanaresse/rag-sin-mcp:{version}"
+    # El registry rechaza 'version' en paquetes OCI: la versión va solo en el tag del identifier.
+    assert "version" not in packages["oci"]
     assert packages["pypi"]["transport"] == {"type": "stdio"}
     assert packages["oci"]["transport"] == {"type": "stdio"}
 
