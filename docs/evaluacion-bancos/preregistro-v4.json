@@ -38,7 +38,7 @@
   },
   "revision_corpus": "ac805991428a8465c33be95f",
   "sha256_instantanea": "38c17c495fb5c94ac9c5fd6d892c35ac0b4707e351574e595b38476e365a6472",
-  "commit": "12199cad0c1333b62ded7abdea32e2808048978b",
+  "commit": "50d047196eb3b15249a8c3b7aa8d40b68311c2e3",
   "coleccion": "sin_judicial_fc6504b8a67a5cc9311bce2c",
   "proveedor": "opencode_go",
   "modelos": {
@@ -53,7 +53,8 @@
   "configuracion": {
     "presupuesto_pasajes": 5,
     "max_busquedas": 4,
-    "hibrida": true
+    "hibrida": true,
+    "reintentos_juez": 2
   },
   "tarifas": {
     "fuente": "usage.opencode.list_cost (OpenCode Go)",

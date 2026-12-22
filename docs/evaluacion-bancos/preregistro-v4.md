@@ -8,7 +8,7 @@ corrida única. No contiene preguntas, anclas ni contenidos del banco privado.
 
 - **Versión del pre-registro:** 1
 - **Fecha UTC:** `2026-12-22T00:29:20Z`
-- **Commit de configuración congelada:** `12199cad0c1333b62ded7abdea32e2808048978b`
+- **Commit de configuración congelada:** `50d047196eb3b15249a8c3b7aa8d40b68311c2e3`
 - **SHA-256 del banco (LF normalizado):** `7008a43d1911663cb62c5d3a7dbd3c0268ebee31c084ed9309cd6860fb134346`
 - **N:** 60 casos
 - **Revisión de corpus:** `ac805991428a8465c33be95f`
@@ -77,7 +77,13 @@ Estratos por habilidad (`por_habilidad`):
 - **Prompt del generador (SHA-256):** `55fcb657bf72edcd17ca1e30723c2d034346d8789005c061dceadbcbc0e50f36`
 - **Prompt del juez (SHA-256):** `194da76bcfc820a18f72eb5fb029352b05ed1957be4ffab83b72ca155df7a008`
 - **Rúbrica del juez:** `v4`
-- **Configuración:** `{"presupuesto_pasajes": 5, "max_busquedas": 4, "hibrida": true}`
+- **Configuración:** `{"presupuesto_pasajes": 5, "max_busquedas": 4, "hibrida": true, "reintentos_juez": 2}`
+
+### Política de reintentos y razonamiento
+
+- **Reintentos del juez:** 2 por defecto en holdout y perfil limpio (`reintentos_juez: 2`, `--reintentos-juez 0..2`), solo ante salida inválida o desalineada. Cada reintento añade al mensaje `user` una nota de corrección con el error de validación anterior, sin modificar el mensaje `system`, `PROMPT_JUEZ` ni `HASH_PROMPT`; la respuesta evaluada nunca se regenera. Todos los intentos se registran en `auditor[]` y se cuentan en `juez_intentos` y `juez_reintentos`; la evaluación final legada (`--final`) sigue con 0 reintentos.
+- **Razonamiento desactivado en DeepSeek:** en OpenCode Go, los modelos de familia `deepseek` (incluido el generador `deepseek-v4.1-flash`) se llaman con `"thinking": {"type": "disabled"}` para conservar la condición «DeepSeek Flash sin razonamiento» heredada de v3; los modelos de otras familias (`claude-haiku-5-5`, `gpt`, `glm`) no reciben ese campo.
+- **Degradación:** un fallo de formato del juez resuelto con reintentos no degrada la corrida; sí la degradan los errores finales por caso, los fallos de generación, los fallos de transporte en cualquier etapa, las reanudaciones, la corrida incompleta y, en el perfil limpio, las llamadas sin usage o sin costo.
 
 ## Tarifas
 
@@ -112,7 +118,7 @@ Antes de cualquier llamada al proveedor, el evaluador (`scripts/evaluar_respuest
 comprueba sin red: SHA-256 normalizado del banco, `n` y estratos recomputados, revisión de corpus e
 instantánea, árbol Git limpio, commit de configuración (o su hijo directo que solo agrega este
 pre-registro), colección física publicada, proveedor, modelos, hashes de prompts y rúbrica,
-configuración (`presupuesto_pasajes=5`, `max_busquedas=4`, `hibrida=true`), tarifas, métricas,
+configuración (`presupuesto_pasajes=5`, `max_busquedas=4`, `hibrida=true`; el JSON además fija `reintentos_juez=2`), tarifas, métricas,
 huellas de bancos previos y declaración de ceguera. Cualquier diferencia aborta con
 `ErrorPreregistro` sin llamar al proveedor. La verificación offline del banco privado se ejecuta con
 `python -X utf8 scripts/verificar_bancos_evaluacion_sin.py --version 4 --banco <ruta-privada>/banco-holdout-v4.json`.
