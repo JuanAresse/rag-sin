@@ -121,3 +121,22 @@ python -X utf8 scripts/evaluar_respuestas_sin.py --perfil limpio --output .data/
 - **Reasoning disabled for DeepSeek on OpenCode Go:** for any model whose name starts with `deepseek` (including the default generator `deepseek-v4.1-flash`), the OpenCode Go adapter sends `"thinking": {"type": "disabled"}` in the request body; this keeps the v3 "DeepSeek Flash without reasoning" condition and avoids `finish_reason=length` truncation with `max_tokens=2000`. For `claude`, `gpt` or `glm` models `thinking` is not sent (`claude-haiku-5-5` rejects it with HTTP 400).
 - **v4 judge retries:** the judge may retry up to 2 times per case (`REINTENTOS_V4 = 2`) only when its output is invalid or misaligned; the measuring instrument is retried and the evaluated response is never regenerated. Each retry reuses `construir_mensajes` and appends a correction note with the previous validation error to the `user` message, without changing the `system` message, `PROMPT_JUEZ` or `HASH_PROMPT`. Every attempt is recorded in `auditor[]` and counted in `juez_intentos` and `juez_reintentos`. Holdout and clean profile default to 2 and accept `--reintentos-juez 0..2`; legacy `--final` remains at 0.
 - **v4 degradation reasons:** a run is degraded by final per-case errors (`errores > 0`), generation failures (`fallos_proveedor.por_etapa.generacion > 0`), transport failures in any stage (`fallos_transporte > 0`, counting failed attempts with HTTP, timeout, connection or unusable JSON), resumptions, an incomplete run and, in the clean profile, calls without usage or cost. A judge format failure resolved by retries no longer degrades the run; `fallos_proveedor` (total and per stage) and `fallos_auditoria_formato` remain in the report as operational information.
+
+## MCP tool-use evaluation
+
+`rag_sin.mcp_eval` + `scripts/evaluar_mcp_tool_use_sin.py` evaluate tool use of `rag-sin-mcp` over stdio with a frozen 26-task bank (`mcp-v1`: filtered search, passage lookup, cited answers, insufficient evidence, out-of-scope and error recovery). The harness drives an OpenCode Go model with OpenAI tool calling, or a deterministic scripted model without network, and records tool selection, argument validity, task success with 95 % Wilson CIs, error classes (`proveedor`, `protocolo`, `herramienta`, `modelo`, `tope`), calls, input/output tokens, per-task latency p50/p95 and `usage.opencode.list_cost` cost per model and category. Full schema, deterministic rules and scripted mode are in [docs/mcp.md](../mcp.md#evaluación-de-tool-use) (Spanish source of truth).
+
+The bank stays private before the run with a SHA-256 manifest, is verified offline/with real MCP tools without a model, and is published afterwards as an **open benchmark** (not a blind holdout) under `docs/evaluacion-bancos/`. The report is generated from JSON. Real run:
+
+```powershell
+$env:SIN_PROVIDER = 'opencode_go'
+$env:SIN_QDRANT_PATH = '.data/cierre-sin/qdrant-final'
+$env:SIN_INDEX_ALIAS = 'sin_portafolio_recuperacion'
+$env:SIN_HYBRID_SEARCH = '1'
+$env:HF_HUB_OFFLINE = '1'
+$env:SIN_GENERATION_MODEL = 'deepseek-v4.1-flash'
+$env:SIN_JUDGE_MODEL = 'claude-haiku-5-5'
+python -X utf8 scripts/evaluar_mcp_tool_use_sin.py --modelos deepseek-v4.1-flash,claude-haiku-5-5 --banco <private-path>/banco-mcp-v1.json --salida-json docs/datos/evaluacion-mcp-sin.json --salida-md docs/evaluacion-mcp-sin.md --tope-usd 0.6
+```
+
+`OPENCODE_API_KEY` is exported into the process environment (never printed or committed). Without it the CLI exits with status 2 and reports "corrida real pendiente de clave OpenCode Go". `--tope-usd` / `SIN_BUDGET_MAX_USD` caps the shared agent budget and is passed to the MCP server as its own cap; server-side `responder_con_citas` provider calls are captured separately from MCP stderr logs and reported alongside the agent cost. Offline validation: `python -X utf8 scripts/evaluar_mcp_tool_use_sin.py --verificar-banco --banco docs/evaluacion-bancos/banco-mcp-v1.json --manifiesto docs/evaluacion-bancos/manifiesto-mcp-v1.json`. Results: [evaluacion-mcp-sin.md](../evaluacion-mcp-sin.md) (Spanish + English summary) and [datos/evaluacion-mcp-sin.json](../datos/evaluacion-mcp-sin.json). N = 26 tasks, 2 models, one run per model: Wilson intervals are wide and the open bank is neither a blind holdout nor an exhaustive benchmark.

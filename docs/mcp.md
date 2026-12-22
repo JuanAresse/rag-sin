@@ -292,6 +292,69 @@ Las herramientas devuelven errores como resultado MCP `isError=true` con texto a
 - La calidad de los filtros no empujables depende del sobre muestreo acotado (hasta 40 candidatos); `anio` solo aplica a normas con año registrado.
 - El extracto de `buscar_normativa` se trunca a 600 caracteres; el texto completo está en `obtener_pasaje`.
 
+## Evaluación de tool-use
+
+El arnés `rag_sin.mcp_eval` y el CLI `scripts/evaluar_mcp_tool_use_sin.py` evalúan el uso de las tres herramientas MCP por parte de un agente: conectan un modelo (vía OpenCode Go por HTTP compatible OpenAI, o un modelo guionado determinista sin red) a `rag-sin-mcp` por stdio, ejecutan un banco congelado de tareas y registran cada trayectoria, argumento, resultado, error, tokens, latencia y costo.
+
+### Banco y reglas deterministas
+
+- **Banco `mcp-v1`**: 26 tareas (`mcp-01`…`mcp-26`) en seis categorías: `busqueda_filtrada` (6), `obtener_pasaje` (5), `responder_con_citas` (5), `insuficiencia` (4), `fuera_de_alcance` (3) y `recuperacion_error` (3). Cada tarea define `id`, `categoria`, `pedido`, `herramientas_requeridas`, `herramientas_requeridas_ok`, `herramientas_prohibidas`, `argumentos_minimos`, `resultado_esperado` y `reglas_verificacion`.
+- **Selección de herramienta**: todas las requeridas deben llamarse, las requeridas-ok deben tener al menos una llamada con éxito, la recuperación pedida (si existe) debe lograrse y ninguna prohibida puede llamarse (ni siquiera con error).
+- **Validez de argumentos**: al menos una llamada por herramienta requerida con argumentos JSON objeto que cumplan el esquema MCP (`consulta`/`pregunta` no vacía y ≤ 2000, filtros `norma`/`tipo`/`anio`/`articulo` válidos, `top_k` 1…10, `id` no vacío) y los `argumentos_minimos` de la tarea. La comparación de `norma` acepta la forma canónica (`ley:14500` ≡ `Ley 14.500`), y la de `articulo` normaliza `Art. 1º` ↔ `1`.
+- **Éxito de tarea**: requiere selección correcta y la regla de la categoría: pasaje esperado (documento/artículo/página/términos) en `buscar_normativa`; id, norma, página y términos del fragmento en `obtener_pasaje`; estado `completa`, citas validadas contra `pasajes_recuperados` y documento citado en `responder_con_citas`; estado `parcial`/`abstencion` con faltante pertinente en `insuficiencia`; abstención sin herramientas de búsqueda en `fuera_de_alcance`; error de herramienta observado y recuperación o informe en `recuperacion_error`. Los términos se comparan normalizados (minúsculas sin acentos, puntos entre dígitos unidos, subcadena).
+- **Errores clasificados**: `proveedor` (HTTP, red, timeout del proveedor), `protocolo` (MCP o respuesta de proveedor mal formada), `herramienta` (resultado MCP `isError=true`), `modelo` (argumentos inválidos, herramienta desconocida, respuesta vacía o truncada) y `tope` (máximo de llamadas a herramientas, presupuesto o tiempo por tarea).
+- **Límites del bucle**: máximo de llamadas a herramientas por tarea (6 por defecto), `max_tokens` por respuesta (1000), timeout por tarea (120 s), una conversación independiente por tarea y sin reintentos de tareas. Un modelo se corta si acumula 3 tareas consecutivas con error de proveedor sin respuesta (o ante HTTP 401/403 o clave ausente).
+- **Métricas**: por modelo y por categoría, con N, aciertos, proporción e IC 95 % de Wilson (`rag_sin.estadistica`): selección de herramienta, validez de argumentos, éxito de tarea, tasa de error por clase, llamadas promedio, tokens de entrada/salida promedio, latencia por tarea p50/p95 y costo total/promedio. El costo del agente usa `usage.opencode.list_cost`; las llamadas al proveedor dentro de `responder_con_citas` se capturan aparte de los logs `stderr` del servidor MCP (sin claves) y se informan por separado y combinadas.
+- **Modelo guionado**: `ModeloGuionado` permite guiones por tarea (secuencia de `tool_calls` y respuesta final, con `usage` opcional y errores simulados) para tests/CI sin red.
+
+### Política de banco y corrida
+
+El banco `mcp-v1` se congela **fuera del repositorio** antes de correr, con SHA-256 y manifiesto (conteos, fecha, método y verificación previa con las herramientas MCP reales sin modelo). Después de la corrida única real se publica como **benchmark abierto** en `docs/evaluacion-bancos/banco-mcp-v1.json` con su manifiesto `manifiesto-mcp-v1.json`; por lo tanto, las comparaciones posteriores son exposiciones y no un holdout ciego. El holdout v4 no se consulta para este banco. El informe se genera desde el JSON con `rag_sin.mcp_eval.generar_markdown_mcp` (sin números transcritos a mano).
+
+Verificación offline del banco publicado (estructura 20–30 tareas, hash y manifiesto):
+
+```sh
+python -X utf8 scripts/evaluar_mcp_tool_use_sin.py --verificar-banco \
+  --banco docs/evaluacion-bancos/banco-mcp-v1.json \
+  --manifiesto docs/evaluacion-bancos/manifiesto-mcp-v1.json
+```
+
+Corrida real con OpenCode Go (la clave se exporta al entorno del proceso desde el `.env.local` del hub; nunca se imprime ni se versiona):
+
+```sh
+export SIN_PROVIDER=opencode_go
+export SIN_QDRANT_PATH=.data/cierre-sin/qdrant-final
+export SIN_INDEX_ALIAS=sin_portafolio_recuperacion
+export SIN_HYBRID_SEARCH=1
+export HF_HUB_OFFLINE=1
+export SIN_GENERATION_MODEL=deepseek-v4.1-flash
+export SIN_JUDGE_MODEL=claude-haiku-5-5
+python -X utf8 scripts/evaluar_mcp_tool_use_sin.py \
+  --modelos deepseek-v4.1-flash,claude-haiku-5-5 \
+  --banco <ruta-privada>/banco-mcp-v1.json \
+  --salida-json docs/datos/evaluacion-mcp-sin.json \
+  --salida-md docs/evaluacion-mcp-sin.md \
+  --tope-usd 0.6
+```
+
+El CLI lanza `python -X utf8 -m rag_sin.mcp_server` por stdio con `SIN_PROVIDER=opencode_go` (o `fake` en modo guionado), `SIN_GENERATION_MODEL`, `SIN_JUDGE_MODEL`, el alias y el modo híbrido indicados; reenvía `OPENCODE_API_KEY` y `OPENCODE_GO_BASE_URL` del entorno solo al proceso hijo y usa un `x-opencode-session` estable por corrida. `SIN_BUDGET_MAX_USD` (o `--tope-usd`) limita el gasto del agente y se pasa también como tope del proveedor del servidor MCP. En PowerShell, exportar la clave sin imprimirla:
+
+```powershell
+Get-Content C:\Users\juana\Documents\portafolio-ai\.env.local | ForEach-Object {
+  if ($_ -match '^\s*(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)$') {
+    [Environment]::SetEnvironmentVariable($matches[1], $matches[2].Trim().Trim('"').Trim("'"), 'Process')
+  }
+}
+```
+
+Sin `OPENCODE_API_KEY`, el CLI no llama a ningún modelo real: informa «corrida real pendiente de clave OpenCode Go» y termina con código 2. El modo sin red para tests/CI usa `--fake --guion <archivo.json>` con un `ModeloGuionado` y un índice Qdrant de prueba con `SIN_PROVIDER=fake`.
+
+### Resultados de la corrida real
+
+La corrida real acotada con dos modelos (`deepseek-v4.1-flash` y `claude-haiku-5-5`) sobre las 26 tareas, sus tablas por modelo y categoría con N e IC, errores, tokens, latencia y costo, y un resumen en inglés están en [evaluación de tool-use del MCP](evaluacion-mcp-sin.md) y en el JSON [evaluacion-mcp-sin.json](datos/evaluacion-mcp-sin.json). El banco abierto y su manifiesto están en [evaluacion-bancos](evaluacion-bancos/README.md#banco-mcp-v1-evaluación-de-tool-use).
+
 ## English summary
 
 `rag-sin-mcp` is a thin Model Context Protocol server over the shared read-only query service in `rag_sin/servicio.py`. It exposes three tools — `buscar_normativa(consulta, filtros, top_k)`, `obtener_pasaje(id)` and `responder_con_citas(pregunta)` — with Spanish descriptions and schemas, stable passage IDs, validated citations or explicit abstention, stdio transport by default (optional streamable-http), stderr-only logs, a non-root Docker image (`deploy/mcp.Dockerfile`) and an `[mcp]` extra pinned to `mcp==2.4.0` in `deploy/constraints.txt`. Search and passage retrieval work without a provider key; `responder_con_citas` uses the configurable provider (`SIN_PROVIDER=fake` is deterministic for demo/tests; without keys it falls back to fake). Publishing `rag-sin-mcp` on PyPI/GHCR and the MCP registry labels remain a P5 handoff. See [ADR 0009](adr/0009-servidor-mcp-rag-sin.md).
+
+**Tool-use evaluation.** `rag_sin.mcp_eval` + `scripts/evaluar_mcp_tool_use_sin.py` run a frozen 26-task bank (`mcp-v1`: filtered search, passage lookup, cited answers, insufficient evidence, out-of-scope, error recovery) against `rag-sin-mcp` over stdio with OpenCode Go tool calling or a deterministic scripted model. Metrics per model and category are tool selection, argument validity, task success with 95 % Wilson CIs, error classes (`proveedor`, `protocolo`, `herramienta`, `modelo`, `tope`), average calls, input/output tokens, per-task latency p50/p95 and `usage.opencode.list_cost` cost. The bank stays private before the single real run and is published afterwards as an open benchmark (`docs/evaluacion-bancos/banco-mcp-v1.json` + manifest); results are generated from JSON into [evaluacion-mcp-sin.md](evaluacion-mcp-sin.md) and [datos/evaluacion-mcp-sin.json](datos/evaluacion-mcp-sin.json). Without `OPENCODE_API_KEY` the CLI exits with status 2 and reports "pending OpenCode Go key"; tests use `--fake --guion` without network.

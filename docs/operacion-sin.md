@@ -147,3 +147,25 @@ Cada corrida escribe el JSON y su Markdown hermano (`<output>.md`) generado con 
 - **Razonamiento desactivado en DeepSeek por OpenCode Go:** para todo modelo cuyo nombre empieza con `deepseek` (incluido el generador por defecto `deepseek-v4.1-flash`), el adaptador OpenCode Go envía `"thinking": {"type": "disabled"}` en el cuerpo de la llamada; conserva así la condición «DeepSeek Flash sin razonamiento» heredada de v3 y evita truncamientos por `finish_reason=length` con `max_tokens=2000`. Para modelos `claude`, `gpt` o `glm` no se envía `thinking` (`claude-haiku-5-5` lo rechaza con HTTP 400).
 - **Reintentos del juez v4:** el juez puede reintentar hasta 2 veces por caso (`REINTENTOS_V4 = 2`) solo cuando su salida es inválida o está desalineada; el instrumento de medición se reintenta y la respuesta evaluada nunca se regenera. Cada reintento reutiliza `construir_mensajes` y añade al mensaje `user` una nota de corrección con el error de validación anterior, sin cambiar el mensaje `system`, `PROMPT_JUEZ` ni `HASH_PROMPT`. Todos los intentos se registran en `auditor[]` y se cuentan en `juez_intentos` y `juez_reintentos`. El holdout y el perfil limpio usan 2 por defecto y aceptan `--reintentos-juez 0..2`; `--final` legado sigue en 0.
 - **Motivos de degradación v4:** degradan la corrida los errores finales por caso (`errores > 0`), los fallos de generación (`fallos_proveedor.por_etapa.generacion > 0`), los fallos de transporte en cualquier etapa (`fallos_transporte > 0`, contando intentos fallidos con HTTP, timeout, conexión o JSON no utilizable), las reanudaciones, la corrida incompleta y, en el perfil limpio, las llamadas sin usage o sin costo. Un fallo de formato del juez resuelto con reintentos ya no degrada la corrida; `fallos_proveedor` (total y por etapa) y `fallos_auditoria_formato` quedan en el reporte como información operativa.
+
+## Evaluación de tool-use del MCP
+
+El arnés `rag_sin.mcp_eval` ejecuta un banco congelado contra `rag-sin-mcp` por stdio y mide selección de herramienta, validez de argumentos, éxito, errores por clase, llamadas, tokens, latencia p50/p95 y costo por modelo y categoría. El detalle del esquema, las reglas deterministas y el modo guionado están en [la sección de evaluación de `docs/mcp.md`](mcp.md#evaluación-de-tool-use). El banco `mcp-v1` (26 tareas) vive fuera del repositorio antes de la corrida, con manifiesto y SHA-256; después de la corrida única se publica como **benchmark abierto** (no holdout ciego) en `docs/evaluacion-bancos/` y el informe se genera desde el JSON.
+
+Con el índice local y el entorno del proceso cargado (la clave se exporta desde `.env.local` sin imprimirla; nunca se versiona):
+
+```powershell
+$env:SIN_PROVIDER = 'opencode_go'
+$env:SIN_QDRANT_PATH = '.data/cierre-sin/qdrant-final'
+$env:SIN_INDEX_ALIAS = 'sin_portafolio_recuperacion'
+$env:SIN_HYBRID_SEARCH = '1'
+$env:HF_HUB_OFFLINE = '1'
+$env:SIN_GENERATION_MODEL = 'deepseek-v4.1-flash'
+$env:SIN_JUDGE_MODEL = 'claude-haiku-5-5'
+python -X utf8 scripts/evaluar_mcp_tool_use_sin.py --modelos deepseek-v4.1-flash,claude-haiku-5-5 --banco <ruta-privada>/banco-mcp-v1.json --salida-json docs/datos/evaluacion-mcp-sin.json --salida-md docs/evaluacion-mcp-sin.md --tope-usd 0.6
+```
+
+- **Tope de gasto**: `--tope-usd` (o `SIN_BUDGET_MAX_USD`) se aplica al `Budget` compartido del agente y se pasa como `SIN_BUDGET_MAX_USD` al servidor MCP; al agotarse se detiene la corrida y queda `incompleta`. Las llamadas de generación internas de `responder_con_citas` se informan aparte (capturadas de los logs `stderr` del servidor) y el costo principal usa `usage.opencode.list_cost`.
+- **Sin clave**: si `OPENCODE_API_KEY` no está en el entorno, el CLI termina con código 2 e informa «corrida real pendiente de clave OpenCode Go»; no inventa resultados. Para tests/CI existe `--fake --guion <archivo.json>` con modelo guionado y Qdrant de prueba.
+- **Verificación del banco publicado**: `python -X utf8 scripts/evaluar_mcp_tool_use_sin.py --verificar-banco --banco docs/evaluacion-bancos/banco-mcp-v1.json --manifiesto docs/evaluacion-bancos/manifiesto-mcp-v1.json` (20–30 tareas, hash normalizado LF y conteos).
+- **Resultados**: [evaluacion-mcp-sin.md](evaluacion-mcp-sin.md) (español + English summary) y [datos/evaluacion-mcp-sin.json](datos/evaluacion-mcp-sin.json). N = 26 tareas, 2 modelos y una sola corrida por modelo: los IC de Wilson son amplios y el banco abierto no es un benchmark exhaustivo ni un holdout ciego.
