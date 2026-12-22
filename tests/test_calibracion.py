@@ -358,7 +358,9 @@ def _leer_clave(paquete: Path, reporte: dict, *, semilla: int = 20261221) -> dic
 
 
 def _sha256(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    # El manifiesto hashea el contenido con saltos LF; en Windows el checkout de Git
+    # puede convertir los .md a CRLF, así que normalizamos igual que el analizador.
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
 # ---------------------------------------------------------------------------
