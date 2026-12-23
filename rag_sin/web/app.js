@@ -50,47 +50,81 @@ function newId() {
   return "chat-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 7);
 }
 
-function loadChats() {
+function normalizeChats(parsed, recoverPending) {
+  if (!Array.isArray(parsed)) return [];
+  return parsed
+    .filter(chat => chat && typeof chat.id === "string" && Array.isArray(chat.messages))
+    .map(chat => ({
+      id: chat.id,
+      title: typeof chat.title === "string" && chat.title.trim() ? chat.title : "Nueva consulta",
+      messages: chat.messages
+        .filter(message => message && (message.role === "user" || message.role === "assistant"))
+        .map(message => {
+          if (!recoverPending || message.role !== "assistant" || !message.pending) return message;
+          return {
+            role: "assistant",
+            error: "La consulta se interrumpió al recargar la página. Volvé a intentarlo.",
+            ts: typeof message.ts === "number" ? message.ts : Date.now(),
+          };
+        }),
+    }))
+    .slice(0, MAX_CHATS);
+}
+
+function readStoredChats(recoverPending) {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    if (!Array.isArray(parsed)) return [];
-    return parsed
-      .filter(chat => chat && typeof chat.id === "string" && Array.isArray(chat.messages))
-      .map(chat => ({
-        id: chat.id,
-        title: typeof chat.title === "string" && chat.title.trim() ? chat.title : "Nueva consulta",
-        messages: chat.messages
-          .filter(message => message && (message.role === "user" || message.role === "assistant"))
-          .map(message => {
-            if (message.role !== "assistant" || !message.pending) return message;
-            return {
-              role: "assistant",
-              error: "La consulta se interrumpió al recargar la página. Volvé a intentarlo.",
-              ts: typeof message.ts === "number" ? message.ts : Date.now(),
-            };
-          }),
-      }))
-      .slice(0, MAX_CHATS);
+    return normalizeChats(JSON.parse(raw), recoverPending);
   } catch {
     storageAvailable = false;
-    return [];
+    return null;
   }
 }
 
-function saveChats() {
-  try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state.chats.slice(0, MAX_CHATS)));
-  } catch {
-    storageAvailable = false;
-    /* Sin almacenamiento local: el historial vive solo en esta pestaña. */
+function commitChats(mutator) {
+  let base = state.chats.slice();
+  if (storageAvailable) {
+    const stored = readStoredChats(false);
+    if (stored) base = stored;
   }
+  const next = mutator(base).slice(0, MAX_CHATS);
+  if (storageAvailable) {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    } catch {
+      storageAvailable = false;
+      /* Sin almacenamiento local: el historial vive solo en esta pestaña. */
+    }
+  }
+  state.chats = next;
+  if (state.activeId && !state.chats.some(chat => chat.id === state.activeId)) {
+    state.activeId = null;
+  }
+  return state.chats;
+}
+
+function persistNewChat(chat) {
+  commitChats(chats => {
+    if (!chats.some(existing => existing.id === chat.id)) chats.unshift(chat);
+    return chats;
+  });
+  state.activeId = chat.id;
+}
+
+function persistChat(chat) {
+  commitChats(chats => {
+    const index = chats.findIndex(existing => existing.id === chat.id);
+    if (index >= 0) chats[index] = chat;
+    return chats;
+  });
 }
 
 function refreshChatsFromStorage() {
   if (!storageAvailable) return;
-  state.chats = loadChats();
+  const stored = readStoredChats(true);
+  if (!stored) return;
+  state.chats = stored;
   if (state.activeId && !state.chats.some(chat => chat.id === state.activeId)) {
     state.activeId = null;
   }
@@ -108,9 +142,7 @@ function ensureChat() {
     title: "Nueva consulta",
     messages: [],
   };
-  state.chats.unshift(chat);
-  if (state.chats.length > MAX_CHATS) state.chats.length = MAX_CHATS;
-  state.activeId = chat.id;
+  persistNewChat(chat);
   return chat;
 }
 
@@ -269,10 +301,7 @@ function renderHistory() {
 }
 
 function deleteChat(id) {
-  if (!state.pending) refreshChatsFromStorage();
-  state.chats = state.chats.filter(chat => chat.id !== id);
-  if (state.activeId === id) state.activeId = null;
-  saveChats();
+  commitChats(chats => chats.filter(chat => chat.id !== id));
   renderHistory();
   renderThread();
 }
@@ -326,7 +355,7 @@ async function submitQuestion(rawText) {
   question.value = "";
   updateComposer();
   thread.setAttribute("aria-busy", "true");
-  saveChats();
+  persistChat(chat);
   renderHistory();
   renderThread();
   scrollToBottom(false);
@@ -354,9 +383,9 @@ async function submitQuestion(rawText) {
     const message = base.replace(/\s+$/, "") + (base.trim().endsWith(".") ? "" : ".") + " Volvé a intentarlo en unos momentos.";
     replacePending(chat, pendingMessage, { role: "assistant", error: message, ts: Date.now() });
   } finally {
-    state.pending = false;
     thread.setAttribute("aria-busy", "false");
-    saveChats();
+    persistChat(chat);
+    state.pending = false;
     renderHistory();
     renderThread();
     updateComposer();
@@ -422,13 +451,14 @@ document.addEventListener("keydown", event => {
   if (event.key === "Escape" && appShell.classList.contains("sidebar-open")) closeSidebar();
 });
 window.addEventListener("storage", event => {
-  if (event.key !== STORAGE_KEY || state.pending) return;
+  if (event.key !== null && event.key !== STORAGE_KEY) return;
+  if (state.pending) return;
   refreshChatsFromStorage();
   renderHistory();
   renderThread();
 });
 
-state.chats = loadChats();
+refreshChatsFromStorage();
 state.activeId = null;
 renderHistory();
 renderThread();
