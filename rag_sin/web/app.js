@@ -1,6 +1,8 @@
 "use strict";
 
 const STORAGE_KEY = "rag-sin-chat-history-v1";
+const ACTIVE_KEY = "rag-sin-chat-active-v1";
+const ACTIVE_TTL_MS = 180000;
 const MAX_CHATS = 30;
 const MAX_TITLE = 52;
 
@@ -25,6 +27,7 @@ const MAX_QUESTION = question.maxLength > 0 ? question.maxLength : 2000;
 
 const state = { chats: [], activeId: null, pending: false };
 let storageAvailable = true;
+const activePending = new Set();
 
 function element(tag, text, className) {
   const node = document.createElement(tag);
@@ -50,8 +53,66 @@ function newId() {
   return "chat-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 7);
 }
 
+function newMessageId() {
+  return "msg-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 7);
+}
+
+function readActiveRequests() {
+  try {
+    const raw = window.localStorage.getItem(ACTIVE_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return {};
+    const now = Date.now();
+    const current = {};
+    for (const [key, value] of Object.entries(parsed)) {
+      if (typeof value === "number" && value > now) current[key] = value;
+    }
+    return current;
+  } catch {
+    return {};
+  }
+}
+
+function writeActiveRequests(current) {
+  if (!storageAvailable) return;
+  try {
+    if (Object.keys(current).length) {
+      window.localStorage.setItem(ACTIVE_KEY, JSON.stringify(current));
+    } else {
+      window.localStorage.removeItem(ACTIVE_KEY);
+    }
+  } catch {
+    storageAvailable = false;
+  }
+}
+
+function markActive(messageId) {
+  activePending.add(messageId);
+  const current = readActiveRequests();
+  current[messageId] = Date.now() + ACTIVE_TTL_MS;
+  writeActiveRequests(current);
+}
+
+function unmarkActive(messageId) {
+  activePending.delete(messageId);
+  const current = readActiveRequests();
+  delete current[messageId];
+  writeActiveRequests(current);
+}
+
+function interruptedMessage(message) {
+  return {
+    id: message.id,
+    role: "assistant",
+    error: "La consulta se interrumpió antes de terminar. Volvé a intentarlo.",
+    ts: typeof message.ts === "number" ? message.ts : Date.now(),
+  };
+}
+
 function normalizeChats(parsed, recoverPending) {
   if (!Array.isArray(parsed)) return [];
+  const active = recoverPending ? readActiveRequests() : {};
   return parsed
     .filter(chat => chat && typeof chat.id === "string" && Array.isArray(chat.messages))
     .map(chat => ({
@@ -59,13 +120,13 @@ function normalizeChats(parsed, recoverPending) {
       title: typeof chat.title === "string" && chat.title.trim() ? chat.title : "Nueva consulta",
       messages: chat.messages
         .filter(message => message && (message.role === "user" || message.role === "assistant"))
-        .map(message => {
-          if (!recoverPending || message.role !== "assistant" || !message.pending) return message;
-          return {
-            role: "assistant",
-            error: "La consulta se interrumpió al recargar la página. Volvé a intentarlo.",
-            ts: typeof message.ts === "number" ? message.ts : Date.now(),
-          };
+        .map((message, index) => {
+          const id = typeof message.id === "string" && message.id ? message.id : "legacy-" + chat.id + "-" + index;
+          const normalized = { ...message, id };
+          if (recoverPending && normalized.role === "assistant" && normalized.pending && !active[id]) {
+            return interruptedMessage(normalized);
+          }
+          return normalized;
         }),
     }))
     .slice(0, MAX_CHATS);
@@ -104,18 +165,30 @@ function commitChats(mutator) {
   return state.chats;
 }
 
-function persistNewChat(chat) {
+function persistQuestion(chat, userMessage, pendingMessage) {
   commitChats(chats => {
-    if (!chats.some(existing => existing.id === chat.id)) chats.unshift(chat);
+    let target = chats.find(existing => existing.id === chat.id);
+    if (!target) {
+      target = { id: chat.id, title: chat.title || "Nueva consulta", messages: [] };
+      chats.unshift(target);
+    } else if (target.messages.length === 0 && chat.title) {
+      target.title = chat.title;
+    }
+    for (const message of [userMessage, pendingMessage]) {
+      if (!target.messages.some(existing => existing.id === message.id)) target.messages.push(message);
+    }
     return chats;
   });
   state.activeId = chat.id;
 }
 
-function persistChat(chat) {
+function persistResolvedMessage(chatId, pendingId, finalMessage) {
   commitChats(chats => {
-    const index = chats.findIndex(existing => existing.id === chat.id);
-    if (index >= 0) chats[index] = chat;
+    const target = chats.find(existing => existing.id === chatId);
+    if (!target) return chats;
+    const index = target.messages.findIndex(message => message.id === pendingId);
+    if (index >= 0) target.messages[index] = finalMessage;
+    else if (!target.messages.some(message => message.id === finalMessage.id)) target.messages.push(finalMessage);
     return chats;
   });
 }
@@ -142,7 +215,7 @@ function ensureChat() {
     title: "Nueva consulta",
     messages: [],
   };
-  persistNewChat(chat);
+  state.activeId = chat.id;
   return chat;
 }
 
@@ -336,10 +409,23 @@ function updateComposer() {
   submitLabel.textContent = state.pending ? "Consultando…" : "Consultar";
 }
 
-function replacePending(chat, pendingMessage, finalMessage) {
-  const index = chat.messages.indexOf(pendingMessage);
-  if (index >= 0) chat.messages[index] = finalMessage;
-  else chat.messages.push(finalMessage);
+function markActiveRequestsInterrupted() {
+  if (!activePending.size) return;
+  const ids = new Set(activePending);
+  activePending.clear();
+  const current = readActiveRequests();
+  for (const id of ids) delete current[id];
+  writeActiveRequests(current);
+  commitChats(chats => {
+    for (const chat of chats) {
+      chat.messages = chat.messages.map(message =>
+        message && message.role === "assistant" && message.pending && ids.has(message.id)
+          ? interruptedMessage(message)
+          : message
+      );
+    }
+    return chats;
+  });
 }
 
 async function submitQuestion(rawText) {
@@ -350,16 +436,19 @@ async function submitQuestion(rawText) {
   closeSidebar();
   const chat = ensureChat();
   if (chat.messages.length === 0) chat.title = truncate(text, MAX_TITLE);
-  const pendingMessage = { role: "assistant", pending: true, ts: Date.now() };
-  chat.messages.push({ role: "user", text, ts: Date.now() }, pendingMessage);
+  const now = Date.now();
+  const userMessage = { id: newMessageId(), role: "user", text, ts: now };
+  const pendingMessage = { id: newMessageId(), role: "assistant", pending: true, ts: now };
+  markActive(pendingMessage.id);
+  persistQuestion(chat, userMessage, pendingMessage);
   question.value = "";
   updateComposer();
   thread.setAttribute("aria-busy", "true");
-  persistChat(chat);
   renderHistory();
   renderThread();
   scrollToBottom(false);
 
+  let finalMessage = { id: pendingMessage.id, role: "assistant", error: "No fue posible completar la consulta. Volvé a intentarlo en unos momentos.", ts: Date.now() };
   try {
     const reply = await fetch("/consultas", {
       method: "POST",
@@ -377,14 +466,15 @@ async function submitQuestion(rawText) {
       throw new Error(detail || "No fue posible completar la consulta (HTTP " + reply.status + ").");
     }
     const result = await reply.json();
-    replacePending(chat, pendingMessage, { role: "assistant", result, ts: Date.now() });
+    finalMessage = { id: pendingMessage.id, role: "assistant", result, ts: Date.now() };
   } catch (error) {
     const base = error instanceof Error && error.message ? error.message : "No fue posible completar la consulta.";
     const message = base.replace(/\s+$/, "") + (base.trim().endsWith(".") ? "" : ".") + " Volvé a intentarlo en unos momentos.";
-    replacePending(chat, pendingMessage, { role: "assistant", error: message, ts: Date.now() });
+    finalMessage = { id: pendingMessage.id, role: "assistant", error: message, ts: Date.now() };
   } finally {
     thread.setAttribute("aria-busy", "false");
-    persistChat(chat);
+    persistResolvedMessage(chat.id, pendingMessage.id, finalMessage);
+    unmarkActive(pendingMessage.id);
     state.pending = false;
     renderHistory();
     renderThread();
@@ -457,6 +547,7 @@ window.addEventListener("storage", event => {
   renderHistory();
   renderThread();
 });
+window.addEventListener("pagehide", markActiveRequestsInterrupted);
 
 refreshChatsFromStorage();
 state.activeId = null;
