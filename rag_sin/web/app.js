@@ -2,6 +2,7 @@
 
 const STORAGE_KEY = "rag-sin-chat-history-v1";
 const ACTIVE_PREFIX = "rag-sin-active-";
+const LOCK_KEY = "rag-sin-chat-lock";
 const ACTIVE_TTL_MS = 180000;
 const MAX_CHATS = 30;
 const MAX_TITLE = 52;
@@ -31,6 +32,7 @@ let leaseTimer = null;
 let dirtyMemory = false;
 const seenStoredIds = new Set();
 const localMessageEdits = new Set();
+const pendingDeletions = new Set();
 
 function element(tag, text, className) {
   const node = document.createElement(tag);
@@ -181,7 +183,7 @@ function reconcileDirtyChats(stored) {
     }
   }
   for (const storedChat of stored) {
-    if (!memoryById.has(storedChat.id)) merged.push(storedChat);
+    if (!memoryById.has(storedChat.id) && !pendingDeletions.has(storedChat.id)) merged.push(storedChat);
   }
   merged.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
   return merged;
@@ -201,11 +203,16 @@ function applyCommit(mutator) {
     rememberStoredChats(next);
     dirtyMemory = false;
     localMessageEdits.clear();
+    pendingDeletions.clear();
   } else {
     dirtyMemory = true;
     if (stored) {
-      const storedNext = mutator(stored.slice()).slice(0, MAX_CHATS);
-      if (writeStoredChats(storedNext)) rememberStoredChats(storedNext);
+      const storedBase = stored.filter(chat => !pendingDeletions.has(chat.id));
+      const storedNext = mutator(storedBase).slice(0, MAX_CHATS);
+      if (writeStoredChats(storedNext)) {
+        rememberStoredChats(storedNext);
+        pendingDeletions.clear();
+      }
     }
   }
   state.chats = next;
@@ -215,11 +222,59 @@ function applyCommit(mutator) {
   return state.chats;
 }
 
+function wait(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+async function acquireStorageLock(task) {
+  const token = newId() + "-" + Math.random().toString(36).slice(2, 7);
+  const deadline = Date.now() + 2000;
+  while (true) {
+    let held = null;
+    try {
+      const raw = window.localStorage.getItem(LOCK_KEY);
+      held = raw ? JSON.parse(raw) : null;
+    } catch {
+      return task();
+    }
+    const now = Date.now();
+    if (!held || typeof held.expires !== "number" || held.expires <= now) {
+      try {
+        window.localStorage.setItem(LOCK_KEY, JSON.stringify({ token, expires: now + 1500 }));
+      } catch {
+        return task();
+      }
+      let check = null;
+      try {
+        const raw = window.localStorage.getItem(LOCK_KEY);
+        check = raw ? JSON.parse(raw) : null;
+      } catch {
+        return task();
+      }
+      if (check && check.token === token) {
+        try {
+          return task();
+        } finally {
+          try {
+            const raw = window.localStorage.getItem(LOCK_KEY);
+            const current = raw ? JSON.parse(raw) : null;
+            if (current && current.token === token) window.localStorage.removeItem(LOCK_KEY);
+          } catch {
+            /* Sin almacenamiento local: nada que liberar. */
+          }
+        }
+      }
+    }
+    if (Date.now() >= deadline) return task();
+    await wait(20);
+  }
+}
+
 async function commitChats(mutator) {
   if (navigator.locks && typeof navigator.locks.request === "function") {
     return navigator.locks.request("rag-sin-chat-history", () => applyCommit(mutator));
   }
-  return applyCommit(mutator);
+  return acquireStorageLock(() => applyCommit(mutator));
 }
 
 async function persistQuestion(chat, userMessage, pendingMessage) {
@@ -450,6 +505,7 @@ function renderHistory() {
 }
 
 async function deleteChat(id) {
+  pendingDeletions.add(id);
   await commitChats(chats => chats.filter(chat => chat.id !== id));
   scheduleLeaseExpiry();
   renderHistory();
@@ -624,6 +680,7 @@ window.addEventListener("storage", event => {
     dirtyMemory = false;
     seenStoredIds.clear();
     localMessageEdits.clear();
+    pendingDeletions.clear();
     renderHistory();
     renderThread();
     if (!state.pending) scheduleLeaseExpiry();
