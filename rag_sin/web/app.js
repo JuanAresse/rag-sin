@@ -114,6 +114,7 @@ function normalizeChats(parsed, recoverPending) {
     .map(chat => ({
       id: chat.id,
       title: typeof chat.title === "string" && chat.title.trim() ? chat.title : "Nueva consulta",
+      createdAt: typeof chat.createdAt === "number" ? chat.createdAt : 0,
       messages: chat.messages
         .filter(message => message && (message.role === "user" || message.role === "assistant"))
         .map((message, index) => {
@@ -162,6 +163,7 @@ function mergeStoredAndMemory(storedChat, memoryChat) {
   return {
     id: storedChat.id,
     title: storedChat.title && storedChat.title !== "Nueva consulta" ? storedChat.title : memoryChat.title || storedChat.title,
+    createdAt: Math.max(storedChat.createdAt || 0, memoryChat.createdAt || 0),
     messages: order.map(id => byId.get(id)).filter(Boolean),
   };
 }
@@ -181,6 +183,7 @@ function reconcileDirtyChats(stored) {
   for (const storedChat of stored) {
     if (!memoryById.has(storedChat.id)) merged.push(storedChat);
   }
+  merged.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
   return merged;
 }
 
@@ -223,7 +226,7 @@ async function persistQuestion(chat, userMessage, pendingMessage) {
   await commitChats(chats => {
     let target = chats.find(existing => existing.id === chat.id);
     if (!target) {
-      target = { id: chat.id, title: chat.title || "Nueva consulta", messages: [] };
+      target = { id: chat.id, title: chat.title || "Nueva consulta", createdAt: chat.createdAt || Date.now(), messages: [] };
       chats.unshift(target);
     } else if (target.messages.length === 0 && chat.title) {
       target.title = chat.title;
@@ -242,17 +245,15 @@ async function persistResolvedMessage(chatId, pendingId, finalMessage) {
     if (!target) return chats;
     const index = target.messages.findIndex(message => message.id === pendingId);
     if (index >= 0) target.messages[index] = finalMessage;
-    else if (!target.messages.some(message => message.id === finalMessage.id)) target.messages.push(finalMessage);
     return chats;
   });
 }
 
 function refreshChatsFromStorage() {
-  if (dirtyMemory) return;
   const stored = readStoredChats(true);
   if (!stored) return;
   rememberStoredChats(stored);
-  state.chats = stored;
+  state.chats = dirtyMemory ? reconcileDirtyChats(stored) : stored;
   if (state.activeId && !state.chats.some(chat => chat.id === state.activeId)) {
     state.activeId = null;
   }
@@ -287,6 +288,7 @@ function ensureChat() {
   const chat = {
     id: newId(),
     title: "Nueva consulta",
+    createdAt: Date.now(),
     messages: [],
   };
   state.activeId = chat.id;
@@ -628,16 +630,7 @@ window.addEventListener("storage", event => {
     return;
   }
   if (state.pending) return;
-  if (dirtyMemory && event.key === STORAGE_KEY) {
-    const stored = readStoredChats(true);
-    if (stored) {
-      rememberStoredChats(stored);
-      state.chats = reconcileDirtyChats(stored);
-      if (state.activeId && !state.chats.some(chat => chat.id === state.activeId)) state.activeId = null;
-    }
-  } else {
-    refreshChatsFromStorage();
-  }
+  refreshChatsFromStorage();
   renderHistory();
   renderThread();
   scheduleLeaseExpiry();
