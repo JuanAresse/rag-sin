@@ -15,6 +15,7 @@ Esta release cierra la Fase B del workstream P1: convierte el RAG del SIN en un 
 - **Observabilidad OTel GenAI:** spans opt-in (`extra [otel]`) para retrieval léxico/denso/fusión/rerank, generación, validación y juez, con atributos `gen_ai.*` según OpenTelemetry GenAI semantic conventions v0.1.0 y extensión local `rag_sin.*`; sin contenido por defecto; traza de ejemplo sanitizada; perfil Compose `observability` con colector OTLP + Jaeger (ADR 0010).
 - **Empaquetado visible:** `make eval`, `make page`, `make eval-fake`, `make trace`, `make mcp-eval`, `make test` y equivalentes Windows con `python -X utf8 scripts\eval_sin.py reproducir|page|fake|verify`; página estática `site/` generada solo desde los JSON publicados; demo read-only con tope de consultas, tope de tokens de salida y HTTP 429, overlay `compose.public.yaml` y runbook (deploy-ready, sin activar).
 - **Documentación v4:** README EN/ES reescritos con resultados primero, informe final consolidado, resumen EN, guion de video actualizado, índices, glosario, write-up ES + resumen EN, estas notas de release y test reproducible de consistencia entre JSON, README y página.
+- **Video v4 (2 min):** video publicado el 23/12/2026 sobre la app real con proveedor real y la interfaz nueva; en el repo en [`rag-sin-v4-demo-2min.mp4`](rag-sin-v4-demo-2min.mp4) con [SRT](rag-sin-v4-demo-2min.srt) y [portada](rag-sin-v4-poster.png), y adjunto como asset de esta release.
 - **Correcciones de robustez:** razonamiento desactivado en modelos DeepSeek por OpenCode Go (`thinking: disabled`) para evitar truncamientos; reintentos acotados del juez solo ante salida inválida o desalineada (los errores de transporte/HTTP/timeout/clave/`finish_reason != stop` no se reintentan); mensajes `role=tool` sin `name` para compatibilidad con la traducción Anthropic de OpenCode Go (`dcd4880`); paquete HITL sin archivo de clave en la carpeta pública (mapeo y veredicto reconstruidos determinísticamente desde el reporte y la semilla).
 
 ## Qué se midió (números reales)
@@ -43,7 +44,7 @@ Todas las cifras provienen de los JSON publicados en `docs/datos/` y de las tabl
 - Observabilidad: [guía](observabilidad.md) · [traza de ejemplo sanitizada (JSON)](datos/traza-ejemplo-v4-sin.json) · [captura PNG](traza-ejemplo-v4-sin.png)
 - MCP: [guía del servidor](mcp.md) · [evaluación de tool-use](evaluacion-mcp-sin.md)
 - Página y demo: [site/index.html](../site/index.html) · [guía de la página](pagina-resultados.md) · [runbook de despliegue público](despliegue-publico.md) · [operación](operacion-sin.md) · [operations EN](en/operations.md)
-- Contenido: [write-up ES](writeups/lo-que-aprendi-rompiendo-mi-eval.md) · [resumen EN](writeups/lo-que-aprendi-rompiendo-mi-eval-en.md) · [guion del video v4](demostracion-v4-sin.md) · [demo de producto v3 grabada](demo-sin.webm)
+- Contenido: [write-up ES](writeups/lo-que-aprendi-rompiendo-mi-eval.md) · [resumen EN](writeups/lo-que-aprendi-rompiendo-mi-eval-en.md) · [video v4 (2 min)](rag-sin-v4-demo-2min.mp4) con [SRT](rag-sin-v4-demo-2min.srt) y [portada](rag-sin-v4-poster.png) · [recorrido del video v4](demostracion-v4-sin.md) · [demo de producto v3 grabada](demo-sin.webm)
 - Código: [evaluador v4](../rag_sin/evaluacion_v4.py) · [juez](../rag_sin/juez.py) · [proveedores](../rag_sin/providers.py) · [reporte](../rag_sin/reporte.py) · [página](../rag_sin/pagina.py) · [calibración](../rag_sin/calibracion.py) · [evaluación MCP](../rag_sin/mcp_eval.py) · [observabilidad](../rag_sin/observabilidad.py) · [orquestador](../scripts/eval_sin.py)
 
 ## Changelog breve
@@ -79,7 +80,6 @@ Todas las cifras provienen de los JSON publicados en `docs/datos/` y de las tabl
 
 - **Calibración humana real:** no se realizó. El #23 se completó con un **agente externo con modelo OpenAI** (no una persona): acuerdo crudo 33/39 = 84,6 %, κ de Cohen 0,110, 6 desacuerdos adjudicados (0 pendientes). No es calibración humana y el κ bajo no valida al juez contra un estándar humano.
 - **Publicación:** el tag y la release `v4.0.0` ya están publicados (22/12/2026); la activación de la página o de la demo pública y la publicación del write-up requieren aprobación del owner. El paquete `rag-sin-mcp` ya está publicado (PyPI, GHCR, MCP Registry oficial y Glama; PRs de listado en Cline Marketplace y awesome-mcp-servers en revisión).
-- **Video v4:** el guion de 2 minutos está actualizado; la grabación y edición son paso humano del owner. El video existente `docs/demo-sin.webm` sigue siendo la demo de producto v3.
 - **Limitaciones de proceso de la Fase B:** el checkpoint de #19 no tuvo firma separada previa (redacción agéntica bajo aprobación del owner «dale»; la autoría agéntica fue ratificada por el owner el 23/12/2026) y el arranque en frío <10 min de `docker compose up` no se volvió a medir en la Fase B; el CI existente verifica el smoke de inventario de 61 documentos. El arranque en frío queda documentado como pendiente explícito.
 
 ## Verificación local antes de la release
@@ -96,4 +96,4 @@ python -m mypy
 1. El owner revisó y aprobó estas notas, el informe v4 y la tabla de límites.
 2. La calibración #23 se documenta como acuerdo juez–agente externo (no humana; 33/39 = 84,6 % crudo, κ = 0,110) y no valida al juez contra un estándar humano.
 3. Se creó el tag anotado `v4.0.0` y la release de GitHub sobre `main` (`6241e03`), con estas notas.
-4. La página estática y la demo read-only siguen deploy-ready sin activar; el paquete MCP ya está publicado (P5). La publicación del write-up y la grabación del video v4 quedan como pasos humanos del owner.
+4. La página estática y la demo read-only siguen deploy-ready sin activar; el paquete MCP ya está publicado (P5). El video v4 se publicó el 23/12/2026 en el repo y como asset de la release; la publicación del write-up queda como paso humano del owner.
