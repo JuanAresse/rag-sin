@@ -1,7 +1,7 @@
 "use strict";
 
 const STORAGE_KEY = "rag-sin-chat-history-v1";
-const ACTIVE_KEY = "rag-sin-chat-active-v1";
+const ACTIVE_PREFIX = "rag-sin-active-";
 const ACTIVE_TTL_MS = 180000;
 const MAX_CHATS = 30;
 const MAX_TITLE = 52;
@@ -59,46 +59,40 @@ function newMessageId() {
 }
 
 function readActiveRequests() {
+  const current = {};
   try {
-    const raw = window.localStorage.getItem(ACTIVE_KEY);
-    if (!raw) return {};
-    const parsed = JSON.parse(raw);
-    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return {};
     const now = Date.now();
-    const current = {};
-    for (const [key, value] of Object.entries(parsed)) {
-      if (typeof value === "number" && value > now) current[key] = value;
+    const keys = [];
+    for (let index = 0; index < window.localStorage.length; index += 1) {
+      const key = window.localStorage.key(index);
+      if (key && key.startsWith(ACTIVE_PREFIX)) keys.push(key);
     }
-    return current;
+    for (const key of keys) {
+      const expires = Number(window.localStorage.getItem(key));
+      if (Number.isFinite(expires) && expires > now) current[key.slice(ACTIVE_PREFIX.length)] = expires;
+    }
   } catch {
     return {};
   }
-}
-
-function writeActiveRequests(current) {
-  try {
-    if (Object.keys(current).length) {
-      window.localStorage.setItem(ACTIVE_KEY, JSON.stringify(current));
-    } else {
-      window.localStorage.removeItem(ACTIVE_KEY);
-    }
-  } catch {
-    /* Sin almacenamiento local: las consultas activas viven solo en esta pestaña. */
-  }
+  return current;
 }
 
 function markActive(messageId) {
   activePending.add(messageId);
-  const current = readActiveRequests();
-  current[messageId] = Date.now() + ACTIVE_TTL_MS;
-  writeActiveRequests(current);
+  try {
+    window.localStorage.setItem(ACTIVE_PREFIX + messageId, String(Date.now() + ACTIVE_TTL_MS));
+  } catch {
+    /* Sin almacenamiento local: la consulta activa vive solo en esta pestaña. */
+  }
 }
 
 function unmarkActive(messageId) {
   activePending.delete(messageId);
-  const current = readActiveRequests();
-  delete current[messageId];
-  writeActiveRequests(current);
+  try {
+    window.localStorage.removeItem(ACTIVE_PREFIX + messageId);
+  } catch {
+    /* Sin almacenamiento local: nada que limpiar. */
+  }
 }
 
 function interruptedMessage(message) {
@@ -152,7 +146,7 @@ function writeStoredChats(chats) {
 }
 
 function applyCommit(mutator) {
-  const stored = readStoredChats(false);
+  const stored = readStoredChats(true);
   const base = dirtyMemory ? state.chats.slice() : stored || state.chats.slice();
   const next = mutator(base).slice(0, MAX_CHATS);
   if (writeStoredChats(next)) {
@@ -207,6 +201,7 @@ async function persistResolvedMessage(chatId, pendingId, finalMessage) {
 }
 
 function refreshChatsFromStorage() {
+  if (dirtyMemory) return;
   const stored = readStoredChats(true);
   if (!stored) return;
   state.chats = stored;
@@ -441,23 +436,17 @@ function updateComposer() {
   submitLabel.textContent = state.pending ? "Consultando…" : "Consultar";
 }
 
-function markActiveRequestsInterrupted() {
+function releaseActiveRequests() {
   if (!activePending.size) return;
-  const ids = new Set(activePending);
+  const ids = Array.from(activePending);
   activePending.clear();
-  const current = readActiveRequests();
-  for (const id of ids) delete current[id];
-  writeActiveRequests(current);
-  applyCommit(chats => {
-    for (const chat of chats) {
-      chat.messages = chat.messages.map(message =>
-        message && message.role === "assistant" && message.pending && ids.has(message.id)
-          ? interruptedMessage(message)
-          : message
-      );
+  for (const id of ids) {
+    try {
+      window.localStorage.removeItem(ACTIVE_PREFIX + id);
+    } catch {
+      /* Sin almacenamiento local: nada que limpiar. */
     }
-    return chats;
-  });
+  }
 }
 
 async function submitQuestion(rawText) {
@@ -574,14 +563,15 @@ document.addEventListener("keydown", event => {
   if (event.key === "Escape" && appShell.classList.contains("sidebar-open")) closeSidebar();
 });
 window.addEventListener("storage", event => {
-  if (event.key !== null && event.key !== STORAGE_KEY) return;
+  const isActiveLease = typeof event.key === "string" && event.key.startsWith(ACTIVE_PREFIX);
+  if (event.key !== null && event.key !== STORAGE_KEY && !isActiveLease) return;
   if (state.pending) return;
   refreshChatsFromStorage();
   renderHistory();
   renderThread();
   scheduleLeaseExpiry();
 });
-window.addEventListener("pagehide", markActiveRequestsInterrupted);
+window.addEventListener("pagehide", releaseActiveRequests);
 
 refreshChatsFromStorage();
 state.activeId = null;
