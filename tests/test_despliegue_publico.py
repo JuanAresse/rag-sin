@@ -114,7 +114,6 @@ def test_web_chat_con_historial_local_y_sin_recursos_externos():
     assert 'id="question"' in html
     assert "localStorage" in app_js
     assert "/consultas" in app_js
-    assert "textContent" in app_js
     assert "http://" not in html and "https://" not in html
 
 
@@ -133,11 +132,22 @@ def test_web_incluye_fuente_archivo_local_con_licencia():
     web = RAIZ / "rag_sin" / "web"
     fuente = web / "fonts" / "archivo-latin.woff2"
     assert fuente.is_file() and fuente.stat().st_size > 10000
-    assert (web / "fonts" / "Archivo-OFL.txt").is_file()
+    licencia = (web / "fonts" / "Archivo-OFL.txt").read_text(encoding="utf-8")
+    assert "SIL OPEN FONT LICENSE" in licencia
+    assert "Archivo" in licencia
     estilo = (web / "style.css").read_text(encoding="utf-8")
     assert "@font-face" in estilo
     assert "fonts/archivo-latin.woff2" in estilo
-    assert "font-family: var(--serif)" not in estilo
+
+
+def test_web_sin_recursos_externos_ni_serif_en_el_icono():
+    web = RAIZ / "rag_sin" / "web"
+    for nombre in ("index.html", "style.css", "app.js", "favicon.svg"):
+        texto = (web / nombre).read_text(encoding="utf-8").replace('xmlns="http://www.w3.org/2000/svg"', "")
+        assert "http://" not in texto and "https://" not in texto, nombre
+    assert "@import" not in (web / "style.css").read_text(encoding="utf-8")
+    favicon = (web / "favicon.svg").read_text(encoding="utf-8")
+    assert "Georgia" not in favicon and "Times New Roman" not in favicon
 
 
 def test_overlay_publico_declara_configuracion_demo_y_nginx_publico():

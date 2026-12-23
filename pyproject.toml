@@ -50,7 +50,7 @@ build-backend = "setuptools.build_meta"
 packages = ["rag_sin"]
 
 [tool.setuptools.package-data]
-rag_sin = ["web/*", "prompts/*.txt"]
+rag_sin = ["web/*", "web/fonts/*", "prompts/*.txt"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

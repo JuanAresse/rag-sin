@@ -179,7 +179,6 @@ a { color: inherit; }
 .assistant-card { width: 100%; padding: 23px 25px 24px; background: var(--white); border: 1px solid var(--line); border-radius: 2px 14px 14px 14px; }
 .badge { display: inline-flex; align-items: center; padding: 4px 9px; border-radius: 2px; font-family: var(--mono); font-size: .6rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; border: 1px solid var(--ink); color: var(--ink); background: var(--white); }
 .badge.completa { background: var(--black); border-color: var(--black); color: var(--white); }
-.badge.parcial, .badge.abstencion { background: var(--white); color: var(--ink); }
 .badge.fuera_de_alcance { background: var(--soft); }
 .badge.error { border-style: dashed; background: var(--paper); }
 .message { margin: 0 0 16px; font-size: 1rem; line-height: 1.65; color: var(--ink); white-space: pre-line; }
@@ -238,8 +237,8 @@ a { color: inherit; }
 
 @media (max-width: 900px) {
   .app-shell { grid-template-columns: 1fr; }
-  .sidebar { position: fixed; z-index: 30; left: 0; top: 0; width: min(var(--sidebar-w), 86vw); transform: translateX(-102%); transition: transform .22s ease; box-shadow: 18px 0 40px rgba(0, 0, 0, .16); }
-  .app-shell.sidebar-open .sidebar { transform: translateX(0); }
+  .sidebar { position: fixed; z-index: 30; left: 0; top: 0; width: min(var(--sidebar-w), 86vw); transform: translateX(-102%); visibility: hidden; transition: transform .22s ease, visibility .22s ease; box-shadow: 18px 0 40px rgba(0, 0, 0, .16); }
+  .app-shell.sidebar-open .sidebar { transform: translateX(0); visibility: visible; }
   .app-shell.sidebar-open .scrim { display: block; position: fixed; inset: 0; z-index: 20; width: 100%; height: 100%; background: rgba(0, 0, 0, .44); border: 0; }
   .menu-toggle { display: flex; }
   .topbar { padding: 0 18px; }

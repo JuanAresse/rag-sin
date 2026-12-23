@@ -21,8 +21,10 @@ const question = document.querySelector("#question");
 const submit = document.querySelector("#submit");
 const submitLabel = submit.querySelector(".submit-label");
 const charCount = document.querySelector("#char-count");
+const MAX_QUESTION = question.maxLength > 0 ? question.maxLength : 2000;
 
 const state = { chats: [], activeId: null, pending: false };
+let storageAvailable = true;
 
 function element(tag, text, className) {
   const node = document.createElement(tag);
@@ -59,12 +61,20 @@ function loadChats() {
       .map(chat => ({
         id: chat.id,
         title: typeof chat.title === "string" && chat.title.trim() ? chat.title : "Nueva consulta",
-        createdAt: typeof chat.createdAt === "number" ? chat.createdAt : Date.now(),
-        updatedAt: typeof chat.updatedAt === "number" ? chat.updatedAt : Date.now(),
-        messages: chat.messages.filter(message => message && (message.role === "user" || message.role === "assistant")),
+        messages: chat.messages
+          .filter(message => message && (message.role === "user" || message.role === "assistant"))
+          .map(message => {
+            if (message.role !== "assistant" || !message.pending) return message;
+            return {
+              role: "assistant",
+              error: "La consulta se interrumpió al recargar la página. Volvé a intentarlo.",
+              ts: typeof message.ts === "number" ? message.ts : Date.now(),
+            };
+          }),
       }))
       .slice(0, MAX_CHATS);
   } catch {
+    storageAvailable = false;
     return [];
   }
 }
@@ -73,7 +83,16 @@ function saveChats() {
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state.chats.slice(0, MAX_CHATS)));
   } catch {
+    storageAvailable = false;
     /* Sin almacenamiento local: el historial vive solo en esta pestaña. */
+  }
+}
+
+function refreshChatsFromStorage() {
+  if (!storageAvailable) return;
+  state.chats = loadChats();
+  if (state.activeId && !state.chats.some(chat => chat.id === state.activeId)) {
+    state.activeId = null;
   }
 }
 
@@ -87,11 +106,10 @@ function ensureChat() {
   const chat = {
     id: newId(),
     title: "Nueva consulta",
-    createdAt: Date.now(),
-    updatedAt: Date.now(),
     messages: [],
   };
   state.chats.unshift(chat);
+  if (state.chats.length > MAX_CHATS) state.chats.length = MAX_CHATS;
   state.activeId = chat.id;
   return chat;
 }
@@ -110,15 +128,16 @@ function sourceLink(url, label) {
   }
 }
 
-function statusLabel(result) {
+function resultStatus(result) {
+  const fuera = result.tipo === "fuera_de_alcance";
   const labels = { completa: "Respuesta completa", parcial: "Respuesta parcial", abstencion: "Evidencia insuficiente" };
-  if (result.tipo === "fuera_de_alcance") return "Fuera de alcance";
-  return labels[result.estado] || "Resultado";
-}
-
-function statusClass(result) {
-  if (result.tipo === "fuera_de_alcance") return "fuera_de_alcance";
-  return result.estado || "error";
+  return {
+    label: fuera ? "Fuera de alcance" : labels[result.estado] || "Resultado",
+    className: fuera ? "fuera_de_alcance" : result.estado || "error",
+    footnote: fuera
+      ? "Consulta fuera del alcance de la normativa indexada."
+      : "Respuesta generada a partir del índice del SIN. Verificá el original antes de citar.",
+  };
 }
 
 function citationView(citation, index) {
@@ -138,12 +157,22 @@ function citationView(citation, index) {
   return card;
 }
 
-function renderResult(result, timestamp) {
+function assistantShell(badge, badgeClass, timestamp) {
   const wrap = element("div", null, "msg msg-assistant");
   const head = element("div", null, "assistant-head");
-  head.append(element("span", "RAG-SIN", "assistant-name"), element("span", statusLabel(result), "badge " + statusClass(result)));
+  head.append(
+    element("span", "RAG-SIN", "assistant-name"),
+    element("span", badge, "badge" + (badgeClass ? " " + badgeClass : ""))
+  );
   if (timestamp) head.append(element("span", timeLabel(timestamp), "msg-meta"));
   const card = element("div", null, "assistant-card");
+  wrap.append(head, card);
+  return { wrap, card };
+}
+
+function renderResult(result, timestamp) {
+  const status = resultStatus(result);
+  const { wrap, card } = assistantShell(status.label, status.className, timestamp);
 
   if (result.mensaje) {
     const message = result.tipo === "inventario" ? String(result.mensaje).split("\n\n")[0] : result.mensaje;
@@ -183,11 +212,7 @@ function renderResult(result, timestamp) {
     card.append(scroll);
   }
 
-  const foot = result.tipo === "fuera_de_alcance"
-    ? "Consulta fuera del alcance de la normativa indexada."
-    : "Respuesta generada a partir del índice del SIN. Verificá el original antes de citar.";
-  card.append(element("p", foot, "response-foot"));
-  wrap.append(head, card);
+  card.append(element("p", status.footnote, "response-foot"));
   return wrap;
 }
 
@@ -200,24 +225,15 @@ function renderUserMessage(message) {
 
 function renderAssistantMessage(message) {
   if (message.pending) {
-    const wrap = element("div", null, "msg msg-assistant");
-    const head = element("div", null, "assistant-head");
-    head.append(element("span", "RAG-SIN", "assistant-name"), element("span", "Consultando", "badge"));
-    const card = element("div", null, "assistant-card");
+    const { wrap, card } = assistantShell("Consultando", "");
     const loading = element("div", null, "loading");
     loading.append(element("span", null, "loading-dot"), element("span", "Buscando evidencia y preparando la respuesta…"));
     card.append(loading);
-    wrap.append(head, card);
     return wrap;
   }
   if (message.error) {
-    const wrap = element("div", null, "msg msg-assistant");
-    const head = element("div", null, "assistant-head");
-    head.append(element("span", "RAG-SIN", "assistant-name"), element("span", "Error de consulta", "badge error"));
-    if (message.ts) head.append(element("span", timeLabel(message.ts), "msg-meta"));
-    const card = element("div", null, "assistant-card");
+    const { wrap, card } = assistantShell("Error de consulta", "error", message.ts);
     card.append(element("p", message.error, "message"));
-    wrap.append(head, card);
     return wrap;
   }
   return renderResult(message.result || {}, message.ts);
@@ -253,6 +269,7 @@ function renderHistory() {
 }
 
 function deleteChat(id) {
+  if (!state.pending) refreshChatsFromStorage();
   state.chats = state.chats.filter(chat => chat.id !== id);
   if (state.activeId === id) state.activeId = null;
   saveChats();
@@ -285,7 +302,7 @@ function scrollToBottom(animate) {
 
 function updateComposer() {
   const length = question.value.length;
-  charCount.textContent = length + " / 2.000";
+  charCount.textContent = length + " / " + MAX_QUESTION.toLocaleString("es-AR");
   submit.disabled = state.pending || !question.value.trim();
   submitLabel.textContent = state.pending ? "Consultando…" : "Consultar";
 }
@@ -299,11 +316,11 @@ function replacePending(chat, pendingMessage, finalMessage) {
 async function submitQuestion(rawText) {
   const text = String(rawText || "").trim();
   if (!text || state.pending) return;
+  refreshChatsFromStorage();
   state.pending = true;
   closeSidebar();
   const chat = ensureChat();
   if (chat.messages.length === 0) chat.title = truncate(text, MAX_TITLE);
-  chat.updatedAt = Date.now();
   const pendingMessage = { role: "assistant", pending: true, ts: Date.now() };
   chat.messages.push({ role: "user", text, ts: Date.now() }, pendingMessage);
   question.value = "";
@@ -338,7 +355,6 @@ async function submitQuestion(rawText) {
     replacePending(chat, pendingMessage, { role: "assistant", error: message, ts: Date.now() });
   } finally {
     state.pending = false;
-    chat.updatedAt = Date.now();
     thread.setAttribute("aria-busy", "false");
     saveChats();
     renderHistory();
@@ -356,9 +372,11 @@ function openSidebar() {
 }
 
 function closeSidebar() {
+  const focusInside = sidebar.contains(document.activeElement);
   appShell.classList.remove("sidebar-open");
   menuToggle.setAttribute("aria-expanded", "false");
   scrim.hidden = true;
+  if (focusInside) question.focus();
 }
 
 function toggleSidebar() {
@@ -402,6 +420,12 @@ menuToggle.addEventListener("click", toggleSidebar);
 scrim.addEventListener("click", closeSidebar);
 document.addEventListener("keydown", event => {
   if (event.key === "Escape" && appShell.classList.contains("sidebar-open")) closeSidebar();
+});
+window.addEventListener("storage", event => {
+  if (event.key !== STORAGE_KEY || state.pending) return;
+  refreshChatsFromStorage();
+  renderHistory();
+  renderThread();
 });
 
 state.chats = loadChats();

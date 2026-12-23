@@ -13,3 +13,4 @@ La propuesta inicial incluía PostgreSQL para almacenar puntos de control de Lan
 - El despliegue local consta de Qdrant, la tarea de inicialización, FastAPI y nginx; no hay base relacional ni migraciones.
 - La reproducibilidad se apoya en la instantánea documental versionada, los hashes de los bancos y la revisión física publicada en Qdrant.
 - Un futuro historial de conversaciones, cuotas persistentes o reanudación de consultas exigiría elegir un almacén, su retención y su política de respaldo en un ADR nuevo.
+- **Nota (23/12/2026):** el historial de conversaciones de la interfaz web se resolvió como historial local acotado en el navegador, sin estado en servidor, en el [ADR 0012](0012-historial-local-en-navegador.md); el estado del servidor sigue acotado a cada solicitud.
