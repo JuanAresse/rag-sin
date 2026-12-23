@@ -105,6 +105,19 @@ def test_compose_fija_todas_las_imagenes_por_digest():
             assert len(limpia.split("@sha256:", 1)[1]) == 64, limpia
 
 
+def test_web_chat_con_historial_local_y_sin_recursos_externos():
+    html = (RAIZ / "rag_sin" / "web" / "index.html").read_text(encoding="utf-8")
+    app_js = (RAIZ / "rag_sin" / "web" / "app.js").read_text(encoding="utf-8")
+    assert 'id="sidebar"' in html
+    assert 'id="history"' in html
+    assert 'id="thread"' in html
+    assert 'id="question"' in html
+    assert "localStorage" in app_js
+    assert "/consultas" in app_js
+    assert "textContent" in app_js
+    assert "http://" not in html and "https://" not in html
+
+
 def test_web_actual_es_compatible_con_csp_sin_inline():
     html = (RAIZ / "rag_sin" / "web" / "index.html").read_text(encoding="utf-8")
     app_js = (RAIZ / "rag_sin" / "web" / "app.js").read_text(encoding="utf-8")
@@ -114,6 +127,17 @@ def test_web_actual_es_compatible_con_csp_sin_inline():
     assert "eval(" not in app_js
     assert "new Function" not in app_js
     assert "innerHTML" not in app_js
+
+
+def test_web_incluye_fuente_archivo_local_con_licencia():
+    web = RAIZ / "rag_sin" / "web"
+    fuente = web / "fonts" / "archivo-latin.woff2"
+    assert fuente.is_file() and fuente.stat().st_size > 10000
+    assert (web / "fonts" / "Archivo-OFL.txt").is_file()
+    estilo = (web / "style.css").read_text(encoding="utf-8")
+    assert "@font-face" in estilo
+    assert "fonts/archivo-latin.woff2" in estilo
+    assert "font-family: var(--serif)" not in estilo
 
 
 def test_overlay_publico_declara_configuracion_demo_y_nginx_publico():
