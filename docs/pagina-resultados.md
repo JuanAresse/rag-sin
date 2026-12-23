@@ -1,6 +1,6 @@
 # Página estática de resultados y publicación
 
-La página pública de resultados es un sitio estático autocontenido en `site/` (HTML + CSS + JSON) generado **exclusivamente desde los JSON publicados** del repositorio. No requiere Docker, JavaScript, red, claves ni backend para verse: se puede abrir `site/index.html` en un navegador o publicar en cualquier hosting estático. **La publicación y la activación las decide el owner**; este ticket deja el sitio deploy-ready sin activar nada.
+La página pública de resultados es un sitio estático autocontenido en `site/` (HTML + CSS + JSON) generado **exclusivamente desde los JSON publicados** del repositorio. No requiere Docker, JavaScript, red, claves ni backend para verse: se puede abrir `site/index.html` en un navegador o publicar en cualquier hosting estático. **La publicación y la activación las decide el owner**; este ticket deja el sitio deploy-ready sin activar nada. **Decisión del owner (23/12/2026):** no activar el despliegue por ahora; el sitio queda deploy-ready para cuando se decida publicar.
 
 ## Archivos generados
 
@@ -73,7 +73,7 @@ Si hay que reemplazar un JSON publicado, se actualiza el JSON (y su Markdown her
 
 ## Publicación en GitHub Pages (requiere OK del owner)
 
-Estado en #25: **deploy-ready, no publicado ni activado**. Publicar el sitio o activar GitHub Pages requiere la aprobación explícita del owner (regla del programa, ADR 0004/0005). Pasos sugeridos cuando el owner lo apruebe:
+Estado en #25: **deploy-ready, no publicado ni activado**. **Decisión del owner (23/12/2026):** no activar el despliegue por ahora; los pasos siguientes quedan documentados para cuando el owner apruebe publicar (regla del programa, ADR 0004/0005). Pasos sugeridos cuando el owner lo apruebe:
 
 1. Verificar que `make eval` y `python -m pytest -q --cov=rag_sin --cov-fail-under=80` pasan y que `site/` commiteado está al día (`git diff --exit-code site/`).
 2. En GitHub, *Settings → Pages → Build and deployment → Source*: elegir **GitHub Actions** (Publicar desde una rama solo permite `/` o `/docs`, no `/site/`, por eso se usa Actions o un hosting que acepte el directorio `site/`).

@@ -1,6 +1,6 @@
 # Despliegue público de la demo read-only: runbook de activación
 
-> **Estado: deploy-ready, no desplegado ni contratado nada.** Este documento describe cómo activar la demo pública cuando el owner lo apruebe. El ticket #26 entrega la configuración y este runbook; no se creó ningún servidor, dominio, túnel, cuenta ni clave nueva, no se contrató hosting y no se publicó nada. La activación —contratar servidor/dominio, cargar secretos, configurar DNS/TLS y desplegar— la decide y hace el owner después (ADR 0005 del programa; publicación con OK del owner según ADR 0004).
+> **Estado: deploy-ready, no desplegado ni contratado nada.** Este documento describe cómo activar la demo pública cuando el owner lo apruebe. El ticket #26 entrega la configuración y este runbook; no se creó ningún servidor, dominio, túnel, cuenta ni clave nueva, no se contrató hosting y no se publicó nada. **La activación —contratar servidor/dominio, cargar secretos, configurar DNS/TLS y desplegar— la decide y hace el owner después (ADR 0005 del programa; publicación con OK del owner según ADR 0004). Decisión del owner (23/12/2026): no desplegar por ahora; la configuración y este runbook quedan deploy-ready para una activación futura.**
 
 ## Deploy-ready vs. activación
 
