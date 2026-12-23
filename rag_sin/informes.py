@@ -1404,7 +1404,7 @@ def generar_informe_holdout(
             "con nota de corrección en el mensaje `user`) quedaron registrados arriba." + _frase_calibracion_es(calibracion),
             "- **Enmienda de protocolo del holdout (21/12/2026):** la especificación original fijaba 0 reintentos del juez en el holdout; antes de la corrida única "
             "el orquestador registró `reintentos_juez: 2` en el pre-registro (commit `387291c`) para no confundir errores de formato del instrumento con errores del "
-            "sistema, sin regenerar nunca la respuesta evaluada. La enmienda queda **pendiente de ratificación formal del owner** (ADR 0010).",
+            "sistema, sin regenerar nunca la respuesta evaluada. La enmienda fue **ratificada formalmente por el owner el 23/12/2026** (ADR 0010).",
             "- **Controles deterministas separados:** procedencia de pasajes y correspondencia exacta de cada cita con el registro físico de Qdrant se verifican de forma "
             "determinista y se informan aparte del juez semántico.",
             "- **Banco ahora publicado:** tras esta corrida única el banco v4 se publica como **benchmark abierto** en `docs/evaluacion-bancos/`. Ya **no es un holdout "
@@ -1415,7 +1415,7 @@ def generar_informe_holdout(
             "- **No comparabilidad con v3:** v3 usó DeepSeek directo (`deepseek-flash`) con auto-juicio del mismo modelo y en condiciones degradadas (144 intentos fallidos, "
             "142 llamadas sin uso, pausas y reanudaciones, y costo como cota inferior). v4 cambia modelo, proveedor, juez y condiciones; las diferencias no deben leerse como "
             "mejora o empeoramiento atribuible a un solo factor.",
-            "- **Checkpoint humano de #19:** el banco se redactó en forma agéntica bajo aprobación del owner («dale»), sin una firma separada del checkpoint humano; se deja constancia explícita.",
+            "- **Checkpoint humano de #19:** el banco se redactó en forma agéntica bajo aprobación del owner («dale», 21/12/2026), sin una firma separada previa del checkpoint humano; el owner ratificó la autoría agéntica el 23/12/2026. Se deja constancia explícita.",
             "- **Arranque en frío <10 min:** el tiempo de `docker compose up` no se volvió a medir en la Fase B; el CI existente verifica el smoke del inventario de 61 documentos. Queda como verificación pendiente.",
             "- **Trazabilidad de las tablas:** las tablas se generan desde `docs/datos/evaluacion-final-v4-sin.json`; los números no se transcriben a mano.",
         ]),
@@ -1533,8 +1533,8 @@ def generar_informe_holdout(
         "new unseen cases); not comparable 1:1 with v3 because model, provider, judge and run conditions changed; results are generated from `docs/datos/evaluacion-final-v4-sin.json`. "
         f"Published bank SHA-256 (LF-normalized): `{holdout.get('banco_sha256')}` (matches the pre-registration). "
         "Protocol amendment (2026-12-21): the original spec set 0 judge retries for the holdout; the orchestrator set `reintentos_juez: 2` in the pre-registration "
-        "(commit `387291c`) for invalid/misaligned judge output only, never regenerating the evaluated answer; **pending formal owner ratification**. "
-        "Human checkpoint #19 had no separate signature (agentic drafting under owner approval \"dale\"); the <10 min cold start of `docker compose up` was not re-measured in Phase B (CI verifies the 61-document inventory smoke).",
+        "(commit `387291c`) for invalid/misaligned judge output only, never regenerating the evaluated answer; **ratified by the owner on 2026-12-23**. "
+        "Human checkpoint #19 had no separate prior signature (agentic drafting under owner approval \"dale\"; agentic authorship ratified by the owner on 2026-12-23); the <10 min cold start of `docker compose up` was not re-measured in Phase B (CI verifies the 61-document inventory smoke).",
         f"**Clean-profile runs on the exposed dev/regression bank (both degraded).** The [first run](evaluacion-limpia-v4-sin.md) (commit `{str(primera.get('commit'))[:7]}`, "
         f"no thinking disabled, {primera.get('reintentos_juez')} judge retries, {primera.get('workers')} workers) ended degraded with {r_prim.get('errores')}/140 case errors "
         f"(primary {_prop_en(r_prim['primaria'])}), p50/p95 {_ms(r_prim['latencia_api_ms'].get('p50'))}/{_ms(r_prim['latencia_api_ms'].get('p95'))} and cost "
