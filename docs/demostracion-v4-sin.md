@@ -1,33 +1,35 @@
-# Guion del video v4 (2 minutos)
+# Video v4 (2 min): recorrido del video publicado
 
-> **Estado: video publicado (23/12/2026).** El video v4 de 2 minutos está en [`rag-sin-v4-demo-2min.mp4`](rag-sin-v4-demo-2min.mp4) (con [SRT externo](rag-sin-v4-demo-2min.srt) y [portada](rag-sin-v4-poster.png)) y adjunto a la release `v4.0.0`; el README EN/ES lo enlaza. El video anterior [`demo-sin.webm`](demo-sin.webm) con su miniatura [`demo-poster.png`](demo-poster.png) se conserva como demo de producto v3 (seis casos en la aplicación local). Este documento conserva el guion del video v4: recorrido con los resultados reales de la v4, subtítulos en español (y opcionalmente en inglés), pensado para verse sin sonido.
+> **Estado: publicado (23/12/2026).** El video v4 está en [`rag-sin-v4-demo-2min.mp4`](rag-sin-v4-demo-2min.mp4) (con [SRT externo](rag-sin-v4-demo-2min.srt) y [portada](rag-sin-v4-poster.png)) y adjunto como asset de la [release v4.0.0](https://github.com/JuanAresse/rag-sin/releases/tag/v4.0.0); el README EN/ES lo enlaza. Reemplaza al guion anterior de motion graphics, descartado por el owner; ese borrador se conserva solo en el historial de Git. El video v3 [`demo-sin.webm`](demo-sin.webm) con su miniatura [`demo-poster.png`](demo-poster.png) se conserva como demo de producto anterior.
 
-## Ficha rápida
+## Ficha técnica
 
-- **Objetivo:** que un reclutador o entrevistador entienda en dos minutos qué es rag-sin, cómo se midió en v4 sin autoengaño y cuáles son sus límites reales.
-- **Números en pantalla (todos de los JSON publicados):** holdout ciego 53/60 = 88,3 % (IC 95 % 77,8 %–94,2 %), degradado (2 errores del juez); confirmación limpia 132/140 = 94,3 % (IC 95 % 89,1 %–97,1 %), degradada (2 errores del juez); tool-use MCP 22/26 = 84,6 % en ambos modelos; calibración con **agente externo (no humana, #23)**: 33/39 = 84,6 % de acuerdo crudo, **κ de Cohen 0,110**.
-- **Materiales:** aplicación local (`docker compose up --build -d`, `http://localhost:8080`), [informe v4 consolidado](evaluacion-final-v4-sin.md), [página estática](../site/index.html) o `site/index.html`, tabla de la [evaluación MCP](evaluacion-mcp-sin.md) y captura de la [traza OTel](traza-ejemplo-v4-sin.png).
-- **Cuidado al grabar:** no mostrar claves, `.env` ni rutas personales; si se graba sin `OPENCODE_API_KEY` y se usa `SIN_PROVIDER=fake`, aclararlo en pantalla («demo con proveedor falso»). Para respuestas reales, exportar la clave en el entorno sin mostrarla.
+- **Archivo:** `docs/rag-sin-v4-demo-2min.mp4` — 12.844.297 bytes; SHA-256 `5C6A23F4CD901B4DB3C9F681DA606842A3AB6590F78F87FD3E88F6B6A195F346`.
+- **Duración y formato:** 2:03,88 (123,88 s), 1920 × 1080 (16:9), 30 fps, H.264 High / yuv420p; audio AAC estéreo 48 kHz, 192 kb/s.
+- **Audio:** español, voz sintética `es-AR-TomasNeural` (Edge TTS, velocidad +22 %) más música ambiental sintetizada localmente con NumPy; pista con *ducking* bajo la voz.
+- **Subtítulos:** español incrustado en una banda negra inferior de 84 px (la app ocupa 1920 × 996) y pista externa [`rag-sin-v4-demo-2min.srt`](rag-sin-v4-demo-2min.srt) de 20 bloques, sincronizada con las marcas de palabra de la síntesis y los tiempos reales de la grabación.
+- **Portada:** [`rag-sin-v4-poster.png`](rag-sin-v4-poster.png), fotograma de cierre en la pantalla principal, 1920 × 1080, sin subtítulos.
+- **Toma:** captura real de la app con Docker Compose en `http://localhost:8080` (índice `sin_judicial_fc6504b8a67a5cc9311bce2c`: 61 PDFs, 4.961 pasajes, búsqueda híbrida), proveedor real `opencode_go` con la clave del owner cargada en el entorno del contenedor y la interfaz nueva aprobada (opción 3; PR #37, merge `ea8e183`, grabada en el commit `13d4460`). No se usó `SIN_PROVIDER=fake` ni se recrearon pantallas o respuestas.
+- **Sin datos sensibles:** no se muestran claves, `.env`, tokens, rutas locales ni PII.
 
-## Guion por bloques
+## Recorrido del video
 
-| Tiempo | Bloque | Voz en off (ES) | En pantalla |
-| --- | --- | --- | --- |
-| 0:00–0:12 | Problema | «Un RAG sobre normativa no sirve si aprueba su propio examen: banco ajustado y expuesto, el mismo modelo que responde juzgando, y una corrida final degradada.» | Título «rag-sin v4» y tres rótulos: banco expuesto · auto-juicio · corrida degradada (v3). |
-| 0:12–0:22 | Qué es | «rag-sin responde sobre 61 PDFs y 4.961 pasajes de normativa de Santa Fe con citas verificables a la página física del PDF, o se abstiene. También se usa como servidor MCP y emite trazas OpenTelemetry.» | Arquitectura en una línea (Mermaid del README) o pantalla de inventario con los 61 documentos. |
-| 0:22–0:36 | Caso 1: acierto | «Pregunta por el Juzgado de Circuito Nº 38: responde con la Ley 14.500 y el texto ordenado de la Ley 10.160, con la cita al artículo y página, y el pasaje expandido.» | Consulta en la app; respuesta con dos citas y pasaje citado (Ley 14.500, art. 1, pág. 1: transformación en Juzgado de Distrito con sede en Gobernador Crespo). |
-| 0:36–0:50 | Caso 2: abstención y límite | «Le pido la ejecución efectiva del presupuesto 2025: no está en el corpus y se abstiene. En el holdout, el juez la calificó parcial porque el texto del faltante agregaba una atribución sin respaldo: 17 de 20 insuficiencias quedaron correctas.» | Pregunta del caso `v4-31` del holdout (banco ya abierto) y respuesta de abstención; rótulo «juez: parcial → cuenta como no correcta». |
-| 0:50–1:05 | Caso 3: falla recuperada | «En la evaluación MCP, Claude pidió un id inexistente, recibió un error accionable, buscó de nuevo y respondió bien: recuperó 3 de 3 errores, contra 1 de 3 de DeepSeek.» | Trayectoria `mcp-24` (o resumen de la tabla por categoría de `evaluacion-mcp-sin.md`): error de herramienta → búsqueda → respuesta. |
-| 1:05–1:20 | Cómo se mide: holdout | «En v4 congelé un holdout ciego de 60 casos con pre-registro y una sola corrida. Un juez de otra familia, Claude Haiku, auditó con rúbrica propia. Resultado: 53 de 60, 88,3 %, con IC 77,8 a 94,2. Quedó degradado por dos fallos finales del juez, que cuentan en N.» | Tabla del holdout: 53/60 = 88,3 % (77,8 %–94,2 %); respondibles 26/30 = 86,7 %; top-5 28/30 = 93,3 %; insuficiencias 17/20 = 85,0 %; fuera de alcance 10/10 = 100 %; badge «degradada (errores=2)». |
-| 1:20–1:33 | Cómo se mide: corrida limpia | «Sobre el banco de desarrollo expuesto, la confirmación dio 132 de 140, 94,3 %, pero también degradada: dos errores finales del juez, cero fallos de generación y de transporte. Es una brecha frente al holdout ciego y la muestro tal cual.» | Tabla comparativa: primera limpia 119/140 = 85,0 % (16 errores) vs confirmación 132/140 = 94,3 % (2 errores); 300/300 llamadas con uso y costo; USD 0,3156; p50/p95 7,2/44,0 s. |
-| 1:33–1:42 | Tool-use MCP y calibración | «En tool-use MCP, 26 tareas y dos modelos: ambos 22 de 26 de éxito. La calibración la hizo un agente externo con modelo OpenAI, no una persona: acuerdo crudo 84,6 %, pero κ de Cohen 0,110; el acuerdo está cerca del azar y no valida al juez contra un estándar humano.» | Tabla MCP: éxito 22/26 = 84,6 % en ambos; selección 23/26 = 88,5 % vs 22/26 = 84,6 %; costo combinado USD 0,0532 / 0,0329. Rótulo «calibración juez–agente externo: 33/39 = 84,6 % · κ 0,110 (no humana)». |
-| 1:42–1:52 | Decisión y trade-off | «Elegí holdout pre-registrado y juez de otra familia antes que reintentar hasta que salga lindo. Lo pagué en latencia p95 de 42 a 44 segundos, en costo y en publicar dos corridas degradadas.» | Tres bullets: pre-registro + corrida única · juez independiente con reintentos acotados · errores contados en N. |
-| 1:52–2:00 | Límites y cierre | «Sesenta casos no son concluyentes, el banco ya es abierto y las reglas son de este corpus. La v4 está en el repo: informes, bancos, traza y página generada desde los JSON.» | Rótulos: N = 60 · banco abierto · 61 PDFs · calibración juez–agente externo: 84,6 % crudo, κ 0,110 (no humana) · `rag-sin` v4.0.0 (release publicada). Cierre con URL del repo. |
+| Inicio | Bloque | Qué se ve |
+| --- | --- | --- |
+| 0:00 | Inicio | Pantalla principal con la interfaz nueva, sidebar vacía y hover sobre las tres consultas sugeridas. |
+| 0:13 | Respuesta con cita — Juzgado de Circuito 38 | Clic en la sugerencia 03: respuesta **RESPUESTA COMPLETA** con la transformación del Juzgado de Circuito Nº 38 (Ley 14.500, art. 1, página 1 del PDF); se expande «Ver pasaje citado» y queda en el historial. |
+| 0:32 | Pregunta escrita — Presupuesto 2005 | «Nueva consulta» y pregunta de la Ley 12.396: respuesta **RESPUESTA COMPLETA**, `$ 378.055.109`, con la cita y la tabla cotejada contra el PDF (fila `Administración Central | Gastos de capital | 378.055.109`). |
+| 0:51 | Inventario del índice | Clic en la sugerencia 01: «Encontré 61 documentos en el índice actual» con la lista desplazable por tipo (dictámenes, disposiciones, leyes, decretos). |
+| 1:06 | Abstención ante evidencia insuficiente | Pregunta escrita por la ejecución efectiva del presupuesto 2025: badge **EVIDENCIA INSUFICIENTE** con el detalle real de qué falta (constancias de ejecución; menciona la Ley 14.385, art. 35, pág. 16 como previsión que no acredita ejecución). |
+| 1:23 | Fuera de alcance | Pregunta escrita «¿Cuál es la capital de Francia?»: badge **FUERA DE ALCANCE** y redirección a preguntas sobre la documentación. |
+| 1:35 | Historial en la sidebar | Se abren consultas del historial, se elimina la consulta fuera de alcance (el contador baja de 05 a 04) y se inicia «Nueva consulta». |
+| 1:48 | Cierre | Vuelta a la pantalla principal con 4 chats en el historial y cierre hablado: 61 PDFs, 4.961 pasajes, citas a la página física del PDF y versión 4.0.0 publicada en el repositorio. |
 
-## Notas de producción
+Las respuestas reales del proveedor pueden variar en redacción y latencia si se repite la corrida; el video muestra la toma registrada el 23/12/2026.
 
-- **Subtítulos:** incrustar la voz en off en español; opcionalmente una segunda pista o versión con subtítulos en inglés.
-- **Ritmo:** los números deben quedar al menos 3 segundos en pantalla; no llenar la pantalla de tablas ilegibles (usar solo las filas indicadas).
-- **Casos:** el caso 1 y el 3 salen de trayectorias reales publicadas (`mcp-01` y `mcp-24`); el caso 2 sale del holdout v4 ya publicado (`v4-31`). Si se prefiere mostrar la app local en los tres casos, usar las preguntas de desarrollo del [informe de respuestas](evaluacion-respuestas-sin.md) y aclarar que son ejemplos de producto, no del holdout.
-- **Trazas:** si se incluye la traza OTel, mostrar [`traza-ejemplo-v4-sin.png`](traza-ejemplo-v4-sin.png) (generada con proveedor falso y sin contenido sensible) o `docker compose --profile observability up -d` + `python -X utf8 scripts/traza_ejemplo_sin.py --otlp-endpoint http://127.0.0.1:4318`.
-- **Cierre:** el video v4 quedó publicado en el repo y en la release `v4.0.0`; el README EN/ES lo enlaza como «Video v4 (2 min)» y conserva [demo-sin.webm](demo-sin.webm) como demo de producto v3.
+## Producción y verificación
+
+- **Captura:** una toma continua de la ventana de Chrome (Playwright, viewport 1920 × 996, VP9 25 fps) con interacciones reales (clics, escritura carácter por carácter, hover, scroll y apertura de citas) y un indicador de cursor superpuesto; un marcador temporal permitió alinear las escenas y se cubrió en el render final.
+- **Render:** `ffmpeg` (libx264 High, CRF 18, preset medium, yuv420p, 30 fps, faststart; audio AAC 192 kb/s), subtítulos con `libass` sobre la banda inferior.
+- **Verificación:** `ffprobe` confirma duración `00:02:03.88`, video `h264 (High)` 1920 × 1080 a 30 fps y audio `aac (LC)` 48 kHz estéreo; decodificación completa sin errores; niveles de audio `mean_volume -19,9 dB`, `max_volume -0,9 dB`; SRT UTF-8 con 20 bloques.
+- **Límite honesto:** la voz es sintética y no hubo escucha humana de control; conviene revisar pronunciación de siglas y números si se produce otra versión.

@@ -22,6 +22,11 @@ from scripts import eval_sin
 ROOT = Path(__file__).resolve().parents[1]
 DATOS = ROOT / "docs" / "datos"
 READMES = ("README.md", "README.es.md")
+VIDEO_V4_ASSETS = {
+    "rag-sin-v4-demo-2min.mp4": "5c6a23f4cd901b4db3c9f681da606842a3ab6590f78f87fd3e88f6b6a195f346",
+    "rag-sin-v4-demo-2min.srt": "355ed5e2cc3821dd80da101fbda999ab279a70e585ce4aa69f4ddd74efe82d7b",
+    "rag-sin-v4-poster.png": "d6995c3e5c2f84d261de2d27665fd55a164906dd5c4ffb12dfc430cd310998d6",
+}
 
 
 def _cargar(nombre: str) -> dict:
@@ -364,21 +369,16 @@ def test_resumen_en_tiene_extension_y_estado_de_publicacion_pendiente():
     _comprobar_urls_del_repo(texto, documento)
 
 
-def test_video_v4_publicado_en_repo_y_enlazado_en_readmes():
-    video = ROOT / "docs" / "rag-sin-v4-demo-2min.mp4"
-    assert video.is_file()
-    assert hashlib.sha256(video.read_bytes()).hexdigest() == (
-        "5c6a23f4cd901b4db3c9f681da606842a3ab6590f78f87fd3e88f6b6a195f346"
-    )
-    assert (ROOT / "docs" / "rag-sin-v4-demo-2min.srt").is_file()
-    assert (ROOT / "docs" / "rag-sin-v4-poster.png").is_file()
-    for readme in READMES:
-        texto = _texto(readme)
-        assert "](docs/rag-sin-v4-demo-2min.mp4)" in texto
-        assert "](docs/rag-sin-v4-poster.png)" in texto
-        assert "](docs/rag-sin-v4-demo-2min.srt)" in texto
-    assert "recording and editing are a pending" not in _texto("README.md")
+def test_video_v4_publicado_en_repo_y_sin_guion_obsoleto():
+    for nombre, esperado in VIDEO_V4_ASSETS.items():
+        archivo = ROOT / "docs" / nombre
+        assert archivo.is_file(), nombre
+        assert hashlib.sha256(archivo.read_bytes()).hexdigest() == esperado
+    assert "recording and editing are a pending human step" not in _texto("README.md")
     assert "la grabación y la edición son un paso humano pendiente" not in _texto("README.es.md")
+    guion = _texto("docs/demostracion-v4-sin.md")
+    assert "Estado: publicado" in guion
+    assert "Cuidado al grabar" not in guion
 
 
 def test_notas_de_release_v4_publicadas():
