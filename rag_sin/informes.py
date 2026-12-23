@@ -1534,7 +1534,7 @@ def generar_informe_holdout(
         f"Published bank SHA-256 (LF-normalized): `{holdout.get('banco_sha256')}` (matches the pre-registration). "
         "Protocol amendment (2026-12-21): the original spec set 0 judge retries for the holdout; the orchestrator set `reintentos_juez: 2` in the pre-registration "
         "(commit `387291c`) for invalid/misaligned judge output only, never regenerating the evaluated answer; **ratified by the owner on 2026-12-23**. "
-        "Human checkpoint #19 had no separate prior signature (agentic drafting under owner approval \"dale\", ratified by the owner on 2026-12-23); the <10 min cold start of `docker compose up` was not re-measured in Phase B (CI verifies the 61-document inventory smoke).",
+        "Human checkpoint #19 had no separate prior signature (agentic drafting under owner approval \"dale\"; agentic authorship ratified by the owner on 2026-12-23); the <10 min cold start of `docker compose up` was not re-measured in Phase B (CI verifies the 61-document inventory smoke).",
         f"**Clean-profile runs on the exposed dev/regression bank (both degraded).** The [first run](evaluacion-limpia-v4-sin.md) (commit `{str(primera.get('commit'))[:7]}`, "
         f"no thinking disabled, {primera.get('reintentos_juez')} judge retries, {primera.get('workers')} workers) ended degraded with {r_prim.get('errores')}/140 case errors "
         f"(primary {_prop_en(r_prim['primaria'])}), p50/p95 {_ms(r_prim['latencia_api_ms'].get('p50'))}/{_ms(r_prim['latencia_api_ms'].get('p95'))} and cost "

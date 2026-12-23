@@ -241,7 +241,7 @@ See the [observability guide](docs/observabilidad.md), the [sanitized example tr
 - **Domain-specific rules:** query patterns and legal/budget vocabulary in `rag_sin/domain_rules.py` are explicit rules for this bounded 61-PDF corpus, not learned parameters; generalizing requires new measurement.
 - **Local-first delivery:** the first launch prepares the index locally and needs Docker, network access and a provider key for generated answers (or the fake provider for deterministic behaviour).
 - **Next steps:** record and edit the 2-minute v4 video (owner step); decide activation of the static page and read-only demo (owner step); publish the write-up (owner step). `rag-sin` and `rag-sin-mcp` 0.1.0 are already published on PyPI, the `rag-sin-mcp` image on GHCR, the official MCP Registry and Glama, and the v4.0.0 tag/release is published; any improvement needs a new unseen holdout and pre-registration.
-- **Process limitations (Phase B):** the checkpoint for #19 had no separate prior signature (agentic drafting under owner approval «dale», ratified by the owner on 2026-12-23), and the <10 min cold start of `docker compose up` was not re-measured in Phase B; CI covers the 61-document inventory smoke. The cold-start check remains an explicit pending item.
+- **Process limitations (Phase B):** the checkpoint for #19 had no separate prior signature (agentic drafting under owner approval «dale»; agentic authorship ratified by the owner on 2026-12-23), and the <10 min cold start of `docker compose up` was not re-measured in Phase B; CI covers the 61-document inventory smoke. The cold-start check remains an explicit pending item.
 
 ## Documentation
 
