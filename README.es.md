@@ -33,7 +33,7 @@ Un asistente de investigación en español sobre normativa pública oficial de S
 
 [Mirá el video v4 de 2 minutos](docs/rag-sin-v4-demo-2min.mp4) (2:04, 1080p, subtítulos en español incrustados y [SRT externo](docs/rag-sin-v4-demo-2min.srt)): captura real de la app con proveedor real y la interfaz nueva — respuesta con cita al Juzgado de Circuito 38 (Ley 14.500), cifra cotejada de la Ley 12.396 ($ 378.055.109), inventario de 61 documentos, abstención con faltante explícito, fuera de alcance e historial. También está adjunto a la [release v4.0.0](https://github.com/JuanAresse/rag-sin/releases/tag/v4.0.0).
 
-- [Demo de producto v3](docs/demo-sin.webm) (interfaz anterior, seis casos en la app local) · [guion de video v4](docs/demostracion-v4-sin.md) · [evidencia de la prueba local](docs/datos/prueba-local-v3-sin.json) · objetivo de entrega: una instancia local reproducible en `http://localhost:8080` mediante Docker Compose.
+- [Demo de producto v3](docs/demo-sin.webm) (interfaz anterior, seis casos en la app local) · [recorrido del video v4](docs/demostracion-v4-sin.md) · [evidencia de la prueba local](docs/datos/prueba-local-v3-sin.json) · objetivo de entrega: una instancia local reproducible en `http://localhost:8080` mediante Docker Compose.
 
 ## Resultados medidos (v4)
 
@@ -249,7 +249,7 @@ Ver la [guía de observabilidad](docs/observabilidad.md), la [traza de ejemplo s
 - [Bancos de evaluación abiertos](docs/evaluacion-bancos/README.md) y [pre-registro v4](docs/evaluacion-bancos/preregistro-v4.json) · [primera corrida limpia](docs/evaluacion-limpia-v4-sin.md) · [corrida limpia de confirmación](docs/evaluacion-limpia-confirmacion-v4-sin.md) · [evaluación de tool-use del MCP](docs/evaluacion-mcp-sin.md) · [informe histórico v3](docs/evaluacion-final-v3-sin.md)
 - [Guía de calibración](docs/calibracion-humana.md), el [paquete real de 40 respuestas](docs/calibracion-humana-v4/) y el [informe de acuerdo juez–agente externo](docs/calibracion-humana-v4-sin.md) (no es calibración humana; #23)
 - [Guía del servidor MCP](docs/mcp.md) · [guía de observabilidad](docs/observabilidad.md) · [guía de la página de resultados](docs/pagina-resultados.md) · [runbook de despliegue público](docs/despliegue-publico.md)
-- [Write-up (ES)](docs/writeups/lo-que-aprendi-rompiendo-mi-eval.md) · [resumen del write-up (EN)](docs/writeups/lo-que-aprendi-rompiendo-mi-eval-en.md) · [notas de release v4.0.0](docs/release-notes-v4.0.0.md) · [video v4 (2 min)](docs/rag-sin-v4-demo-2min.mp4) · [guion de video v4](docs/demostracion-v4-sin.md) · [guion de video v3](docs/demostracion-sin.md)
+- [Write-up (ES)](docs/writeups/lo-que-aprendi-rompiendo-mi-eval.md) · [resumen del write-up (EN)](docs/writeups/lo-que-aprendi-rompiendo-mi-eval-en.md) · [notas de release v4.0.0](docs/release-notes-v4.0.0.md) · [video v4 (2 min)](docs/rag-sin-v4-demo-2min.mp4) · [recorrido del video v4](docs/demostracion-v4-sin.md) · [guion de video v3](docs/demostracion-sin.md)
 - [Diseño del RAG del SIN](docs/diseno-rag-sin.md) · [registros de decisiones](docs/adr/) (0001-0012) · [contrato de la API](rag_sin/api.py) · [interfaz web](rag_sin/web/)
 
 ## Licencia

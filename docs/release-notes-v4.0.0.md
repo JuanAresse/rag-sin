@@ -44,7 +44,7 @@ Todas las cifras provienen de los JSON publicados en `docs/datos/` y de las tabl
 - Observabilidad: [guía](observabilidad.md) · [traza de ejemplo sanitizada (JSON)](datos/traza-ejemplo-v4-sin.json) · [captura PNG](traza-ejemplo-v4-sin.png)
 - MCP: [guía del servidor](mcp.md) · [evaluación de tool-use](evaluacion-mcp-sin.md)
 - Página y demo: [site/index.html](../site/index.html) · [guía de la página](pagina-resultados.md) · [runbook de despliegue público](despliegue-publico.md) · [operación](operacion-sin.md) · [operations EN](en/operations.md)
-- Contenido: [write-up ES](writeups/lo-que-aprendi-rompiendo-mi-eval.md) · [resumen EN](writeups/lo-que-aprendi-rompiendo-mi-eval-en.md) · [video v4 (2 min)](rag-sin-v4-demo-2min.mp4) con [SRT](rag-sin-v4-demo-2min.srt) y [portada](rag-sin-v4-poster.png) · [guion del video v4](demostracion-v4-sin.md) · [demo de producto v3 grabada](demo-sin.webm)
+- Contenido: [write-up ES](writeups/lo-que-aprendi-rompiendo-mi-eval.md) · [resumen EN](writeups/lo-que-aprendi-rompiendo-mi-eval-en.md) · [video v4 (2 min)](rag-sin-v4-demo-2min.mp4) con [SRT](rag-sin-v4-demo-2min.srt) y [portada](rag-sin-v4-poster.png) · [recorrido del video v4](demostracion-v4-sin.md) · [demo de producto v3 grabada](demo-sin.webm)
 - Código: [evaluador v4](../rag_sin/evaluacion_v4.py) · [juez](../rag_sin/juez.py) · [proveedores](../rag_sin/providers.py) · [reporte](../rag_sin/reporte.py) · [página](../rag_sin/pagina.py) · [calibración](../rag_sin/calibracion.py) · [evaluación MCP](../rag_sin/mcp_eval.py) · [observabilidad](../rag_sin/observabilidad.py) · [orquestador](../scripts/eval_sin.py)
 
 ## Changelog breve

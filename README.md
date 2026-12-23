@@ -33,7 +33,7 @@ A Spanish-language research assistant over official Santa Fe public regulations 
 
 [Watch the 2-minute v4 video](docs/rag-sin-v4-demo-2min.mp4) (2:04, 1080p, Spanish captions burned in and [external SRT](docs/rag-sin-v4-demo-2min.srt)): real capture of the app with the real provider and the new interface — cited answer for Juzgado de Circuito 38 (Ley 14.500), verified Ley 12.396 figure ($ 378.055.109), 61-document inventory, insufficiency abstention, out-of-scope redirect and history. Also attached to the [v4.0.0 release](https://github.com/JuanAresse/rag-sin/releases/tag/v4.0.0).
 
-- [v3 product demo](docs/demo-sin.webm) (previous interface, six cases in the local app) · [v4 video script](docs/demostracion-v4-sin.md) · [local verification evidence](docs/datos/prueba-local-v3-sin.json) · delivery target: a reproducible local instance at `http://localhost:8080` via Docker Compose.
+- [v3 product demo](docs/demo-sin.webm) (previous interface, six cases in the local app) · [v4 video walkthrough](docs/demostracion-v4-sin.md) · [local verification evidence](docs/datos/prueba-local-v3-sin.json) · delivery target: a reproducible local instance at `http://localhost:8080` via Docker Compose.
 
 ## Measured results (v4)
 
@@ -249,7 +249,7 @@ See the [observability guide](docs/observabilidad.md), the [sanitized example tr
 - [Open evaluation banks](docs/evaluacion-bancos/README.md) and [v4 pre-registration](docs/evaluacion-bancos/preregistro-v4.json) · [first clean run](docs/evaluacion-limpia-v4-sin.md) · [clean confirmation run](docs/evaluacion-limpia-confirmacion-v4-sin.md) · [MCP tool-use evaluation](docs/evaluacion-mcp-sin.md) · [historical v3 report](docs/evaluacion-final-v3-sin.md)
 - [Calibration guide](docs/calibracion-humana.md), the [real 40-answer package](docs/calibracion-humana-v4/) and the [external-agent agreement report](docs/calibracion-humana-v4-sin.md) (not human calibration; #23)
 - [MCP server guide](docs/mcp.md) · [Observability guide](docs/observabilidad.md) · [Static results page guide](docs/pagina-resultados.md) · [Public deployment runbook](docs/despliegue-publico.md)
-- [Write-up (ES)](docs/writeups/lo-que-aprendi-rompiendo-mi-eval.md) · [Write-up summary (EN)](docs/writeups/lo-que-aprendi-rompiendo-mi-eval-en.md) · [Release notes v4.0.0](docs/release-notes-v4.0.0.md) · [v4 video (2 min)](docs/rag-sin-v4-demo-2min.mp4) · [Video script v4](docs/demostracion-v4-sin.md) · [Video script v3](docs/demostracion-sin.md)
+- [Write-up (ES)](docs/writeups/lo-que-aprendi-rompiendo-mi-eval.md) · [Write-up summary (EN)](docs/writeups/lo-que-aprendi-rompiendo-mi-eval-en.md) · [Release notes v4.0.0](docs/release-notes-v4.0.0.md) · [v4 video (2 min)](docs/rag-sin-v4-demo-2min.mp4) · [v4 video walkthrough](docs/demostracion-v4-sin.md) · [Video script v3](docs/demostracion-sin.md)
 - [SIN RAG design](docs/diseno-rag-sin.md) · [Decision records](docs/adr/) (0001-0012) · [API contract](rag_sin/api.py) · [Web interface](rag_sin/web/)
 
 ## License

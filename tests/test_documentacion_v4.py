@@ -24,7 +24,8 @@ DATOS = ROOT / "docs" / "datos"
 READMES = ("README.md", "README.es.md")
 VIDEO_V4_ASSETS = {
     "rag-sin-v4-demo-2min.mp4": "5c6a23f4cd901b4db3c9f681da606842a3ab6590f78f87fd3e88f6b6a195f346",
-    "rag-sin-v4-demo-2min.srt": "355ed5e2cc3821dd80da101fbda999ab279a70e585ce4aa69f4ddd74efe82d7b",
+    # Hash del SRT con LF normalizado: Git versiona el archivo con LF aunque en Windows el checkout use CRLF.
+    "rag-sin-v4-demo-2min.srt": "471c47b164f19438a1cb65f0720269be7430999af744d8c71180e1bd7015bea8",
     "rag-sin-v4-poster.png": "d6995c3e5c2f84d261de2d27665fd55a164906dd5c4ffb12dfc430cd310998d6",
 }
 
@@ -373,7 +374,10 @@ def test_video_v4_publicado_en_repo_y_sin_guion_obsoleto():
     for nombre, esperado in VIDEO_V4_ASSETS.items():
         archivo = ROOT / "docs" / nombre
         assert archivo.is_file(), nombre
-        assert hashlib.sha256(archivo.read_bytes()).hexdigest() == esperado
+        datos = archivo.read_bytes()
+        if nombre.endswith(".srt"):
+            datos = datos.replace(b"\r\n", b"\n")
+        assert hashlib.sha256(datos).hexdigest() == esperado
     assert "recording and editing are a pending human step" not in _texto("README.md")
     assert "la grabación y la edición son un paso humano pendiente" not in _texto("README.es.md")
     guion = _texto("docs/demostracion-v4-sin.md")
