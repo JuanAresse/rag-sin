@@ -98,7 +98,7 @@ Medición de cómo un modelo agente usa las herramientas de `rag-sin-mcp` sobre 
 
 ### Demo read-only
 
-Modo de solo lectura de la API (`SIN_DEMO_MODE=readonly`) pensado para una demo pública: tope de consultas por ventana fija en memoria, tope de tokens de salida por consulta, timeout del proveedor, rate limit más estricto en el gateway y respuesta HTTP 429 explícita con `Retry-After` al agotar el presupuesto, sin escrituras ni estado persistente en el servidor y con la clave solo del lado servidor. La interfaz web puede guardar un historial local acotado de hasta 30 conversaciones en el `localStorage` del navegador (ADR 0012), que no se envía a la API. En v4 queda deploy-ready con el overlay `compose.public.yaml`, pero apagado y sin desplegar hasta que el owner lo apruebe.
+Modo de solo lectura de la API (`SIN_DEMO_MODE=readonly`) pensado para una demo pública: tope de consultas por ventana fija en memoria, tope de tokens de salida por consulta, timeout del proveedor, rate limit más estricto en el gateway y respuesta HTTP 429 explícita con `Retry-After` al agotar el presupuesto, sin escrituras ni estado persistente en el servidor y con la clave solo del lado servidor. La interfaz web puede guardar un historial local acotado de hasta 30 conversaciones en el `localStorage` del navegador (ADR 0012), que no se envía a la API. En v4 queda deploy-ready con el overlay `compose.public.yaml`, pero apagado y sin desplegar por ahora por decisión del owner (23/12/2026), con la configuración lista para una activación futura.
 
 ### Historial local de consultas
 
