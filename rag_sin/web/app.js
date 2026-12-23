@@ -30,6 +30,7 @@ const activePending = new Set();
 let leaseTimer = null;
 let dirtyMemory = false;
 const seenStoredIds = new Set();
+const localMessageEdits = new Set();
 
 function element(tag, text, className) {
   const node = document.createElement(tag);
@@ -154,12 +155,13 @@ function mergeStoredAndMemory(storedChat, memoryChat) {
   const byId = new Map(storedChat.messages.map(message => [message.id, message]));
   const order = storedChat.messages.map(message => message.id);
   for (const message of memoryChat.messages) {
+    if (!localMessageEdits.has(message.id)) continue;
     if (!byId.has(message.id)) order.push(message.id);
     byId.set(message.id, message);
   }
   return {
     id: storedChat.id,
-    title: memoryChat.title && memoryChat.title !== "Nueva consulta" ? memoryChat.title : storedChat.title,
+    title: storedChat.title && storedChat.title !== "Nueva consulta" ? storedChat.title : memoryChat.title || storedChat.title,
     messages: order.map(id => byId.get(id)).filter(Boolean),
   };
 }
@@ -168,12 +170,16 @@ function reconcileDirtyChats(stored) {
   const storedById = new Map(stored.map(chat => [chat.id, chat]));
   const memoryById = new Map(state.chats.map(chat => [chat.id, chat]));
   const merged = [];
-  for (const storedChat of stored) {
-    const memoryChat = memoryById.get(storedChat.id);
-    merged.push(memoryChat ? mergeStoredAndMemory(storedChat, memoryChat) : storedChat);
-  }
   for (const memoryChat of state.chats) {
-    if (!storedById.has(memoryChat.id) && !seenStoredIds.has(memoryChat.id)) merged.push(memoryChat);
+    const storedChat = storedById.get(memoryChat.id);
+    if (storedChat) {
+      merged.push(mergeStoredAndMemory(storedChat, memoryChat));
+    } else if (!seenStoredIds.has(memoryChat.id)) {
+      merged.push(memoryChat);
+    }
+  }
+  for (const storedChat of stored) {
+    if (!memoryById.has(storedChat.id)) merged.push(storedChat);
   }
   return merged;
 }
@@ -191,6 +197,7 @@ function applyCommit(mutator) {
   if (writeStoredChats(next)) {
     rememberStoredChats(next);
     dirtyMemory = false;
+    localMessageEdits.clear();
   } else {
     dirtyMemory = true;
     if (stored) {
@@ -501,6 +508,8 @@ async function submitQuestion(rawText) {
   const now = Date.now();
   const userMessage = { id: newMessageId(), role: "user", text, ts: now };
   const pendingMessage = { id: newMessageId(), role: "assistant", pending: true, ts: now };
+  localMessageEdits.add(userMessage.id);
+  localMessageEdits.add(pendingMessage.id);
   markActive(pendingMessage.id);
   await persistQuestion(chat, userMessage, pendingMessage);
   question.value = "";
@@ -534,6 +543,7 @@ async function submitQuestion(rawText) {
     const message = base.replace(/\s+$/, "") + (base.trim().endsWith(".") ? "" : ".") + " Volvé a intentarlo en unos momentos.";
     finalMessage = { id: pendingMessage.id, role: "assistant", error: message, ts: Date.now() };
   } finally {
+    localMessageEdits.add(finalMessage.id);
     thread.setAttribute("aria-busy", "false");
     await persistResolvedMessage(chat.id, pendingMessage.id, finalMessage);
     unmarkActive(pendingMessage.id);
@@ -611,6 +621,7 @@ window.addEventListener("storage", event => {
     state.activeId = null;
     dirtyMemory = false;
     seenStoredIds.clear();
+    localMessageEdits.clear();
     renderHistory();
     renderThread();
     if (!state.pending) scheduleLeaseExpiry();
