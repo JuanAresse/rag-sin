@@ -1,0 +1,79 @@
+1
+00:00:01,311 --> 00:00:05,410
+Esta es la interfaz de rag-sin: una consulta documental sobre normativa de Santa Fe.
+
+2
+00:00:05,779 --> 00:00:11,733
+Cada respuesta cita el documento, el artículo y la página física del PDF, o se abstiene si la evidencia no alcanza.
+
+3
+00:00:14,191 --> 00:00:19,643
+Empecemos por una consulta sugerida: ¿qué dispuso la Ley 14.500 sobre el Juzgado de Circuito 38?
+
+4
+00:00:20,012 --> 00:00:24,316
+Responde con la transformación del juzgado, cita el artículo 1 y la página 1 del PDF;
+
+5
+00:00:24,356 --> 00:00:26,591
+y al abrir la fuente muestra el pasaje textual.
+
+6
+00:00:26,948 --> 00:00:28,742
+La consulta queda en el historial.
+
+7
+00:00:33,091 --> 00:00:34,660
+También puedo escribir mi pregunta:
+
+8
+00:00:34,700 --> 00:00:39,608
+¿cuál era el presupuesto de gastos de capital de la Administración Central en la Ley 12.396?
+
+9
+00:00:39,957 --> 00:00:43,892
+Responde 378.055.109 pesos.
+
+10
+00:00:44,260 --> 00:00:47,827
+Al expandir la cita aparece la tabla cotejada contra el PDF original.
+
+11
+00:00:52,191 --> 00:00:57,632
+El inventario muestra los 61 documentos del índice, con enlace al original y la cantidad de páginas procesadas.
+
+12
+00:00:57,991 --> 00:01:00,492
+La lista se recorre dentro de la propia respuesta.
+
+13
+00:01:07,191 --> 00:01:09,118
+¿Y si el dato no está en el corpus?
+
+14
+00:01:09,477 --> 00:01:12,736
+Pregunto por la ejecución efectiva del presupuesto 2025.
+
+15
+00:01:13,114 --> 00:01:18,699
+El sistema no inventa: marca evidencia insuficiente y explica exactamente qué constancia haría falta para responder.
+
+16
+00:01:26,391 --> 00:01:31,371
+Si la pregunta es ajena a la normativa, el sistema la marca fuera de alcance y no improvisa una respuesta.
+
+17
+00:01:35,811 --> 00:01:38,332
+La barra lateral guarda el historial en este navegador.
+
+18
+00:01:38,712 --> 00:01:43,231
+Puedo abrir una consulta anterior, retomarla o eliminarla, y empezar una nueva cuando quiera.
+
+19
+00:01:48,511 --> 00:01:55,879
+rag-sin trabaja sobre 61 PDFs y 4.961 pasajes de normativa de Santa Fe, con citas a la página física del PDF.
+
+20
+00:01:56,248 --> 00:01:59,681
+La versión 4.0.0 está publicada en el repositorio.

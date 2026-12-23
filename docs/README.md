@@ -9,7 +9,7 @@ Esta guía ordena la documentación vigente del proyecto. El [README principal](
 - [Resumen de evaluación en inglés](en/evaluation.md) y [resumen de operación en inglés](en/operations.md).
 - [Write-up: «Lo que aprendí rompiendo mi propio eval»](writeups/lo-que-aprendi-rompiendo-mi-eval.md) (ES) y [resumen EN](writeups/lo-que-aprendi-rompiendo-mi-eval-en.md): borradores listos; su publicación requiere OK del owner.
 - [Notas de release v4.0.0](release-notes-v4.0.0.md): qué cambió, qué se midió y changelog; tag y release preparados para aprobación del owner.
-- [Guion del video v4 (2 min)](demostracion-v4-sin.md) y [guion/demo de producto v3](demostracion-sin.md) con [video local](demo-sin.webm). La grabación del video v4 es paso humano del owner.
+- [Video v4 (2 min)](rag-sin-v4-demo-2min.mp4) con [SRT](rag-sin-v4-demo-2min.srt) y [portada](rag-sin-v4-poster.png), [guion del video v4](demostracion-v4-sin.md) y [guion/demo de producto v3](demostracion-sin.md) con [video local v3](demo-sin.webm). El video v4 está publicado en el repo y adjunto a la release v4.0.0.
 - [Operación local](operacion-sin.md): Docker Compose, red, límites, CI, comandos `make eval`/`page`/`eval-fake`/`trace`/`mcp-eval` con equivalentes Windows y reproducción de la evaluación; `make eval` verifica bancos y pre-registro y regenera/verifica los informes Markdown y la página desde JSON.
 - [Glosario del dominio y de evaluación](../GLOSSARY.md): ficha, pasaje, juez independiente, holdout ciego, pre-registro, corrida limpia, tool-use, demo read-only, traza, etc.
 

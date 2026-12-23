@@ -1,6 +1,6 @@
 # Demostración del asistente
 
-> **Video de producto v3 (vigente como demo del producto).** El guion actualizado de 2 minutos con los resultados reales de la v4 está en [`demostracion-v4-sin.md`](demostracion-v4-sin.md); su grabación y edición son un paso humano del owner. Este documento conserva el guion del video grabado en `demo-sin.webm`.
+> **Video de producto v3 (referencia histórica).** El video v4 de 2 minutos está en [`rag-sin-v4-demo-2min.mp4`](rag-sin-v4-demo-2min.mp4) y su guion en [`demostracion-v4-sin.md`](demostracion-v4-sin.md). Este documento conserva el guion del video grabado en `demo-sin.webm`.
 
 La [grabación de la demostración](demo-sin.webm) dura aproximadamente dos minutos y recorre la aplicación local con seis casos reales, con leyendas en pantalla y un ritmo pausado. Su miniatura es [demo-poster.png](demo-poster.png).
 

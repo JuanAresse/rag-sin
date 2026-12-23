@@ -8,7 +8,7 @@ Un asistente de investigación en español sobre normativa pública oficial de S
 
 **Estado:** **v4.0.0** — el código, las corridas reales, los reportes y el release están completos; las [notas de release](docs/release-notes-v4.0.0.md), el tag `v4.0.0` y la release de GitHub están publicados (22/12/2026). La calibración ciega (#23) la completó un **agente externo con modelo OpenAI**, no una persona: acuerdo crudo 84,6 % (33/39), κ de Cohen 0,110, 6 desacuerdos adjudicados, 0 pendientes. **No es calibración humana.**
 
-**Enlaces:** [video de 2 min (demo de producto v3)](docs/demo-sin.webm) · [informe final v4](docs/evaluacion-final-v4-sin.md) · [bancos abiertos y pre-registro](docs/evaluacion-bancos/README.md) · [página estática de resultados](site/index.html) · [observabilidad](docs/observabilidad.md) · [write-up (ES)](docs/writeups/lo-que-aprendi-rompiendo-mi-eval.md) / [resumen (EN)](docs/writeups/lo-que-aprendi-rompiendo-mi-eval-en.md) · [notas de release v4.0.0](docs/release-notes-v4.0.0.md)
+**Enlaces:** [video v4 de 2 min](docs/rag-sin-v4-demo-2min.mp4) · [demo de producto v3](docs/demo-sin.webm) · [informe final v4](docs/evaluacion-final-v4-sin.md) · [bancos abiertos y pre-registro](docs/evaluacion-bancos/README.md) · [página estática de resultados](site/index.html) · [observabilidad](docs/observabilidad.md) · [write-up (ES)](docs/writeups/lo-que-aprendi-rompiendo-mi-eval.md) / [resumen (EN)](docs/writeups/lo-que-aprendi-rompiendo-mi-eval-en.md) · [notas de release v4.0.0](docs/release-notes-v4.0.0.md)
 
 ## Números clave (v4, medidos)
 
@@ -29,12 +29,11 @@ Un asistente de investigación en español sobre normativa pública oficial de S
 
 ## Demostración
 
-[![Recorrido grabado del RAG de normativa de Santa Fe](docs/demo-poster.png)](docs/demo-sin.webm)
+[![Video v4 de rag-sin: recorrido real de la app en 2 minutos](docs/rag-sin-v4-poster.png)](docs/rag-sin-v4-demo-2min.mp4)
 
-[Mirá el recorrido grabado de 2 minutos (demo de producto v3)](docs/demo-sin.webm): seis casos reales en la aplicación local — inventario del corpus; comparación entre normas y versiones (Ley 10.160 / Ley 14.500); una cifra cotejada en tabla (Ley 12.396); una respuesta parcial; una abstención cuando la ejecución presupuestaria de cierre no está en el corpus; y una consulta fuera de alcance redirigida sin inventar una respuesta.
+[Mirá el video v4 de 2 minutos](docs/rag-sin-v4-demo-2min.mp4) (2:04, 1080p, subtítulos en español incrustados y [SRT externo](docs/rag-sin-v4-demo-2min.srt)): captura real de la app con proveedor real y la interfaz nueva — respuesta con cita al Juzgado de Circuito 38 (Ley 14.500), cifra cotejada de la Ley 12.396 ($ 378.055.109), inventario de 61 documentos, abstención con faltante explícito, fuera de alcance e historial. También está adjunto a la [release v4.0.0](https://github.com/JuanAresse/rag-sin/releases/tag/v4.0.0).
 
-- La grabación existente sigue siendo la **demo de producto v3**. El guion actualizado de 2 minutos con los números de la v4 está en [docs/demostracion-v4-sin.md](docs/demostracion-v4-sin.md); **la grabación y la edición son un paso humano pendiente del owner**.
-- [Evidencia de la prueba local](docs/datos/prueba-local-v3-sin.json) · objetivo de entrega: una instancia local reproducible en `http://localhost:8080` mediante Docker Compose.
+- [Demo de producto v3](docs/demo-sin.webm) (interfaz anterior, seis casos en la app local) · [guion de video v4](docs/demostracion-v4-sin.md) · [evidencia de la prueba local](docs/datos/prueba-local-v3-sin.json) · objetivo de entrega: una instancia local reproducible en `http://localhost:8080` mediante Docker Compose.
 
 ## Resultados medidos (v4)
 
@@ -240,7 +239,7 @@ Ver la [guía de observabilidad](docs/observabilidad.md), la [traza de ejemplo s
 - **Bancos abiertos:** v1–v4 y `mcp-v1` están publicados; las mejoras futuras necesitan casos nuevos no vistos y un pre-registro nuevo. La v3 es un anexo histórico separado, no comparable 1:1 con la v4.
 - **Reglas específicas del dominio:** los patrones de consulta y el vocabulario legal/presupuestario de `rag_sin/domain_rules.py` son reglas explícitas para este corpus acotado de 61 PDFs, no parámetros aprendidos; generalizar requiere nueva medición.
 - **Entrega local primero:** el primer arranque prepara el índice localmente y requiere Docker, acceso a red y una clave de proveedor para respuestas generadas (o el proveedor falso para comportamiento determinista).
-- **Próximos pasos:** grabar y editar el video v4 de 2 minutos (paso del owner); decidir la activación de la página estática y la demo read-only (paso del owner); publicar el write-up (paso del owner). `rag-sin` y `rag-sin-mcp` 0.1.0 ya están publicados en PyPI, la imagen `rag-sin-mcp` en GHCR, el MCP Registry oficial y Glama, y el tag/release v4.0.0 está publicado; cualquier mejora necesita un holdout nuevo no visto y un pre-registro nuevo.
+- **Próximos pasos:** decidir la activación de la página estática y la demo read-only (paso del owner); publicar el write-up (paso del owner). `rag-sin` y `rag-sin-mcp` 0.1.0 ya están publicados en PyPI, la imagen `rag-sin-mcp` en GHCR, el MCP Registry oficial y Glama, y el tag/release v4.0.0 está publicado con el [video v4 de 2 min](docs/rag-sin-v4-demo-2min.mp4) adjunto y enlazado en este README; cualquier mejora necesita un holdout nuevo no visto y un pre-registro nuevo.
 - **Limitaciones de proceso (Fase B):** el checkpoint de #19 no tuvo firma separada previa (redacción agéntica bajo aprobación del owner «dale»; la autoría agéntica fue ratificada por el owner el 23/12/2026) y el arranque en frío <10 min de `docker compose up` no se volvió a medir en la Fase B; el CI cubre el smoke del inventario de 61 documentos. El arranque en frío queda como pendiente explícito.
 
 ## Documentación
@@ -250,7 +249,7 @@ Ver la [guía de observabilidad](docs/observabilidad.md), la [traza de ejemplo s
 - [Bancos de evaluación abiertos](docs/evaluacion-bancos/README.md) y [pre-registro v4](docs/evaluacion-bancos/preregistro-v4.json) · [primera corrida limpia](docs/evaluacion-limpia-v4-sin.md) · [corrida limpia de confirmación](docs/evaluacion-limpia-confirmacion-v4-sin.md) · [evaluación de tool-use del MCP](docs/evaluacion-mcp-sin.md) · [informe histórico v3](docs/evaluacion-final-v3-sin.md)
 - [Guía de calibración](docs/calibracion-humana.md), el [paquete real de 40 respuestas](docs/calibracion-humana-v4/) y el [informe de acuerdo juez–agente externo](docs/calibracion-humana-v4-sin.md) (no es calibración humana; #23)
 - [Guía del servidor MCP](docs/mcp.md) · [guía de observabilidad](docs/observabilidad.md) · [guía de la página de resultados](docs/pagina-resultados.md) · [runbook de despliegue público](docs/despliegue-publico.md)
-- [Write-up (ES)](docs/writeups/lo-que-aprendi-rompiendo-mi-eval.md) · [resumen del write-up (EN)](docs/writeups/lo-que-aprendi-rompiendo-mi-eval-en.md) · [notas de release v4.0.0](docs/release-notes-v4.0.0.md) · [guion de video v4](docs/demostracion-v4-sin.md) · [guion de video v3](docs/demostracion-sin.md)
+- [Write-up (ES)](docs/writeups/lo-que-aprendi-rompiendo-mi-eval.md) · [resumen del write-up (EN)](docs/writeups/lo-que-aprendi-rompiendo-mi-eval-en.md) · [notas de release v4.0.0](docs/release-notes-v4.0.0.md) · [video v4 (2 min)](docs/rag-sin-v4-demo-2min.mp4) · [guion de video v4](docs/demostracion-v4-sin.md) · [guion de video v3](docs/demostracion-sin.md)
 - [Diseño del RAG del SIN](docs/diseno-rag-sin.md) · [registros de decisiones](docs/adr/) (0001-0012) · [contrato de la API](rag_sin/api.py) · [interfaz web](rag_sin/web/)
 
 ## Licencia

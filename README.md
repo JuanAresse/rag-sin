@@ -8,7 +8,7 @@ A Spanish-language research assistant over official Santa Fe public regulations 
 
 **Status:** **v4.0.0** — code, real runs, reports and release are complete; [release notes](docs/release-notes-v4.0.0.md), the `v4.0.0` tag and the GitHub release are published (2026-12-22). The blind calibration (#23) was completed by an **external OpenAI-model agent**, not a person: raw agreement 84,6 % (33/39), Cohen's κ 0,110, 6 disagreements adjudicated, 0 pending. It is **not human calibration**.
 
-**Links:** [2-min video (v3 product demo)](docs/demo-sin.webm) · [v4 final report (ES)](docs/evaluacion-final-v4-sin.md) · [open banks & pre-registration](docs/evaluacion-bancos/README.md) · [static results page](site/index.html) · [observability](docs/observabilidad.md) · [write-up (ES)](docs/writeups/lo-que-aprendi-rompiendo-mi-eval.md) / [summary (EN)](docs/writeups/lo-que-aprendi-rompiendo-mi-eval-en.md) · [release notes v4.0.0](docs/release-notes-v4.0.0.md)
+**Links:** [v4 2-min video](docs/rag-sin-v4-demo-2min.mp4) · [v3 product demo](docs/demo-sin.webm) · [v4 final report (ES)](docs/evaluacion-final-v4-sin.md) · [open banks & pre-registration](docs/evaluacion-bancos/README.md) · [static results page](site/index.html) · [observability](docs/observabilidad.md) · [write-up (ES)](docs/writeups/lo-que-aprendi-rompiendo-mi-eval.md) / [summary (EN)](docs/writeups/lo-que-aprendi-rompiendo-mi-eval-en.md) · [release notes v4.0.0](docs/release-notes-v4.0.0.md)
 
 ## Key numbers (v4, measured)
 
@@ -29,12 +29,11 @@ A Spanish-language research assistant over official Santa Fe public regulations 
 
 ## Demo
 
-[![Recorded walkthrough of the Santa Fe Regulatory RAG](docs/demo-poster.png)](docs/demo-sin.webm)
+[![rag-sin v4 video: 2-minute real app walkthrough](docs/rag-sin-v4-poster.png)](docs/rag-sin-v4-demo-2min.mp4)
 
-[Watch the 2-minute recorded product walkthrough (v3)](docs/demo-sin.webm): six real cases in the local application — corpus inventory; comparison across norms and versions (Ley 10.160 / Ley 14.500); a verified table figure (Ley 12.396); a partial answer; an abstention when closing-budget execution is not in the corpus; and an out-of-scope question redirected without inventing an answer.
+[Watch the 2-minute v4 video](docs/rag-sin-v4-demo-2min.mp4) (2:04, 1080p, Spanish captions burned in and [external SRT](docs/rag-sin-v4-demo-2min.srt)): real capture of the app with the real provider and the new interface — cited answer for Juzgado de Circuito 38 (Ley 14.500), verified Ley 12.396 figure ($ 378.055.109), 61-document inventory, insufficiency abstention, out-of-scope redirect and history. Also attached to the [v4.0.0 release](https://github.com/JuanAresse/rag-sin/releases/tag/v4.0.0).
 
-- The existing recording remains the **v3 product demo**. The updated 2-minute script with v4 numbers is in [docs/demostracion-v4-sin.md](docs/demostracion-v4-sin.md); **recording and editing are a pending human step of the owner**.
-- [Local verification evidence](docs/datos/prueba-local-v3-sin.json) · delivery target: a reproducible local instance at `http://localhost:8080` via Docker Compose.
+- [v3 product demo](docs/demo-sin.webm) (previous interface, six cases in the local app) · [v4 video script](docs/demostracion-v4-sin.md) · [local verification evidence](docs/datos/prueba-local-v3-sin.json) · delivery target: a reproducible local instance at `http://localhost:8080` via Docker Compose.
 
 ## Measured results (v4)
 
@@ -240,7 +239,7 @@ See the [observability guide](docs/observabilidad.md), the [sanitized example tr
 - **Open banks:** v1–v4 and `mcp-v1` are published; future improvements need new unseen cases and a new pre-registration. v3 is a separate historical annex, not comparable 1:1 with v4.
 - **Domain-specific rules:** query patterns and legal/budget vocabulary in `rag_sin/domain_rules.py` are explicit rules for this bounded 61-PDF corpus, not learned parameters; generalizing requires new measurement.
 - **Local-first delivery:** the first launch prepares the index locally and needs Docker, network access and a provider key for generated answers (or the fake provider for deterministic behaviour).
-- **Next steps:** record and edit the 2-minute v4 video (owner step); decide activation of the static page and read-only demo (owner step); publish the write-up (owner step). `rag-sin` and `rag-sin-mcp` 0.1.0 are already published on PyPI, the `rag-sin-mcp` image on GHCR, the official MCP Registry and Glama, and the v4.0.0 tag/release is published; any improvement needs a new unseen holdout and pre-registration.
+- **Next steps:** decide activation of the static page and read-only demo (owner step); publish the write-up (owner step). `rag-sin` and `rag-sin-mcp` 0.1.0 are already published on PyPI, the `rag-sin-mcp` image on GHCR, the official MCP Registry and Glama, and the v4.0.0 tag/release is published with the [2-minute v4 video](docs/rag-sin-v4-demo-2min.mp4) attached and linked in this README; any improvement needs a new unseen holdout and pre-registration.
 - **Process limitations (Phase B):** the checkpoint for #19 had no separate prior signature (agentic drafting under owner approval «dale»; agentic authorship ratified by the owner on 2026-12-23), and the <10 min cold start of `docker compose up` was not re-measured in Phase B; CI covers the 61-document inventory smoke. The cold-start check remains an explicit pending item.
 
 ## Documentation
@@ -250,7 +249,7 @@ See the [observability guide](docs/observabilidad.md), the [sanitized example tr
 - [Open evaluation banks](docs/evaluacion-bancos/README.md) and [v4 pre-registration](docs/evaluacion-bancos/preregistro-v4.json) · [first clean run](docs/evaluacion-limpia-v4-sin.md) · [clean confirmation run](docs/evaluacion-limpia-confirmacion-v4-sin.md) · [MCP tool-use evaluation](docs/evaluacion-mcp-sin.md) · [historical v3 report](docs/evaluacion-final-v3-sin.md)
 - [Calibration guide](docs/calibracion-humana.md), the [real 40-answer package](docs/calibracion-humana-v4/) and the [external-agent agreement report](docs/calibracion-humana-v4-sin.md) (not human calibration; #23)
 - [MCP server guide](docs/mcp.md) · [Observability guide](docs/observabilidad.md) · [Static results page guide](docs/pagina-resultados.md) · [Public deployment runbook](docs/despliegue-publico.md)
-- [Write-up (ES)](docs/writeups/lo-que-aprendi-rompiendo-mi-eval.md) · [Write-up summary (EN)](docs/writeups/lo-que-aprendi-rompiendo-mi-eval-en.md) · [Release notes v4.0.0](docs/release-notes-v4.0.0.md) · [Video script v4](docs/demostracion-v4-sin.md) · [Video script v3](docs/demostracion-sin.md)
+- [Write-up (ES)](docs/writeups/lo-que-aprendi-rompiendo-mi-eval.md) · [Write-up summary (EN)](docs/writeups/lo-que-aprendi-rompiendo-mi-eval-en.md) · [Release notes v4.0.0](docs/release-notes-v4.0.0.md) · [v4 video (2 min)](docs/rag-sin-v4-demo-2min.mp4) · [Video script v4](docs/demostracion-v4-sin.md) · [Video script v3](docs/demostracion-sin.md)
 - [SIN RAG design](docs/diseno-rag-sin.md) · [Decision records](docs/adr/) (0001-0012) · [API contract](rag_sin/api.py) · [Web interface](rag_sin/web/)
 
 ## License

@@ -296,7 +296,7 @@ El paquete HITL real está en [`docs/calibracion-humana-v4/`](calibracion-humana
 
 - **#23 (cerrada con agente externo, no humana):** planilla ciega completada por **agente externo (modelo OpenAI)**; acuerdo juez–evaluador 84,6 % crudo (33/39), κ de Cohen 0,110 y 6 desacuerdos (0 pendientes). No es calibración humana ni valida al juez contra un estándar humano.
 
-- **Video de 2 minutos:** el guion actualizado está en [`demostracion-v4-sin.md`](demostracion-v4-sin.md); la grabación y edición son paso humano del owner (el video existente `docs/demo-sin.webm` sigue siendo la demo de producto v3).
+- **Video de 2 minutos:** video v4 publicado en el repo ([`rag-sin-v4-demo-2min.mp4`](rag-sin-v4-demo-2min.mp4)) y adjunto a la release `v4.0.0`; [SRT](rag-sin-v4-demo-2min.srt), [guion](demostracion-v4-sin.md) y [portada](rag-sin-v4-poster.png). El video `docs/demo-sin.webm` se conserva como demo de producto v3.
 
 - **Release v4.0.0:** publicada el 22/12/2026 (tag y release de GitHub sobre `main`); notas en [`release-notes-v4.0.0.md`](release-notes-v4.0.0.md).
 

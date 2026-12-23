@@ -9,6 +9,7 @@ mantengan extensión, cifras trazables y estado de publicación pendiente.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import urllib.parse
@@ -272,6 +273,9 @@ def test_readmes_enlazan_informes_v4_y_documentos_de_cierre():
         "docs/pagina-resultados.md",
         "docs/despliegue-publico.md",
         "docs/demostracion-v4-sin.md",
+        "docs/rag-sin-v4-demo-2min.mp4",
+        "docs/rag-sin-v4-demo-2min.srt",
+        "docs/rag-sin-v4-poster.png",
         "docs/release-notes-v4.0.0.md",
         "docs/writeups/lo-que-aprendi-rompiendo-mi-eval.md",
         "docs/writeups/lo-que-aprendi-rompiendo-mi-eval-en.md",
@@ -358,6 +362,23 @@ def test_resumen_en_tiene_extension_y_estado_de_publicacion_pendiente():
                       "16/140", "2/140", "22/26", "3/26"):
         assert fragmento in texto, f"falta en el resumen EN: {fragmento}"
     _comprobar_urls_del_repo(texto, documento)
+
+
+def test_video_v4_publicado_en_repo_y_enlazado_en_readmes():
+    video = ROOT / "docs" / "rag-sin-v4-demo-2min.mp4"
+    assert video.is_file()
+    assert hashlib.sha256(video.read_bytes()).hexdigest() == (
+        "5c6a23f4cd901b4db3c9f681da606842a3ab6590f78f87fd3e88f6b6a195f346"
+    )
+    assert (ROOT / "docs" / "rag-sin-v4-demo-2min.srt").is_file()
+    assert (ROOT / "docs" / "rag-sin-v4-poster.png").is_file()
+    for readme in READMES:
+        texto = _texto(readme)
+        assert "](docs/rag-sin-v4-demo-2min.mp4)" in texto
+        assert "](docs/rag-sin-v4-poster.png)" in texto
+        assert "](docs/rag-sin-v4-demo-2min.srt)" in texto
+    assert "recording and editing are a pending" not in _texto("README.md")
+    assert "la grabación y la edición son un paso humano pendiente" not in _texto("README.es.md")
 
 
 def test_notas_de_release_v4_publicadas():

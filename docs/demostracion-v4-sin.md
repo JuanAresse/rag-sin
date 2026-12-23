@@ -1,6 +1,6 @@
 # Guion del video v4 (2 minutos)
 
-> **Estado: guion listo; grabación y edición pendientes (paso humano del owner).** El video existente [`demo-sin.webm`](demo-sin.webm) con su miniatura [`demo-poster.png`](demo-poster.png) **sigue siendo la demo de producto v3** (seis casos en la aplicación local). Este guion actualiza el recorrido a los resultados reales de la v4 y se puede grabar cuando el owner lo apruebe. Duración objetivo: **2:00**; subtítulos en español (y opcionalmente en inglés); pensado para verse sin sonido.
+> **Estado: video publicado (23/12/2026).** El video v4 de 2 minutos está en [`rag-sin-v4-demo-2min.mp4`](rag-sin-v4-demo-2min.mp4) (con [SRT externo](rag-sin-v4-demo-2min.srt) y [portada](rag-sin-v4-poster.png)) y adjunto a la release `v4.0.0`; el README EN/ES lo enlaza. El video anterior [`demo-sin.webm`](demo-sin.webm) con su miniatura [`demo-poster.png`](demo-poster.png) se conserva como demo de producto v3 (seis casos en la aplicación local). Este documento conserva el guion del video v4: recorrido con los resultados reales de la v4, subtítulos en español (y opcionalmente en inglés), pensado para verse sin sonido.
 
 ## Ficha rápida
 
@@ -30,4 +30,4 @@
 - **Ritmo:** los números deben quedar al menos 3 segundos en pantalla; no llenar la pantalla de tablas ilegibles (usar solo las filas indicadas).
 - **Casos:** el caso 1 y el 3 salen de trayectorias reales publicadas (`mcp-01` y `mcp-24`); el caso 2 sale del holdout v4 ya publicado (`v4-31`). Si se prefiere mostrar la app local en los tres casos, usar las preguntas de desarrollo del [informe de respuestas](evaluacion-respuestas-sin.md) y aclarar que son ejemplos de producto, no del holdout.
 - **Trazas:** si se incluye la traza OTel, mostrar [`traza-ejemplo-v4-sin.png`](traza-ejemplo-v4-sin.png) (generada con proveedor falso y sin contenido sensible) o `docker compose --profile observability up -d` + `python -X utf8 scripts/traza_ejemplo_sin.py --otlp-endpoint http://127.0.0.1:4318`.
-- **Cierre:** al publicar el video, actualizar el README EN/ES para enlazarlo como «Video v4 (2 min)»; el enlace actual `docs/demo-sin.webm` corresponde a la demo de producto v3.
+- **Cierre:** el video v4 quedó publicado en el repo y en la release `v4.0.0`; el README EN/ES lo enlaza como «Video v4 (2 min)» y conserva [demo-sin.webm](demo-sin.webm) como demo de producto v3.
