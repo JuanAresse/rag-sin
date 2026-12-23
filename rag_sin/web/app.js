@@ -26,8 +26,9 @@ const charCount = document.querySelector("#char-count");
 const MAX_QUESTION = question.maxLength > 0 ? question.maxLength : 2000;
 
 const state = { chats: [], activeId: null, pending: false };
-let storageAvailable = true;
 const activePending = new Set();
+let leaseTimer = null;
+let dirtyMemory = false;
 
 function element(tag, text, className) {
   const node = document.createElement(tag);
@@ -75,7 +76,6 @@ function readActiveRequests() {
 }
 
 function writeActiveRequests(current) {
-  if (!storageAvailable) return;
   try {
     if (Object.keys(current).length) {
       window.localStorage.setItem(ACTIVE_KEY, JSON.stringify(current));
@@ -83,7 +83,7 @@ function writeActiveRequests(current) {
       window.localStorage.removeItem(ACTIVE_KEY);
     }
   } catch {
-    storageAvailable = false;
+    /* Sin almacenamiento local: las consultas activas viven solo en esta pestaña. */
   }
 }
 
@@ -138,25 +138,31 @@ function readStoredChats(recoverPending) {
     if (!raw) return [];
     return normalizeChats(JSON.parse(raw), recoverPending);
   } catch {
-    storageAvailable = false;
     return null;
   }
 }
 
-function commitChats(mutator) {
-  let base = state.chats.slice();
-  if (storageAvailable) {
-    const stored = readStoredChats(false);
-    if (stored) base = stored;
+function writeStoredChats(chats) {
+  try {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(chats));
+    return true;
+  } catch {
+    return false;
   }
+}
+
+function applyCommit(mutator) {
+  const stored = readStoredChats(false);
+  const base = dirtyMemory ? state.chats.slice() : stored || state.chats.slice();
   const next = mutator(base).slice(0, MAX_CHATS);
-  if (storageAvailable) {
-    try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-    } catch {
-      storageAvailable = false;
-      /* Sin almacenamiento local: el historial vive solo en esta pestaña. */
-    }
+  if (writeStoredChats(next)) {
+    dirtyMemory = false;
+  } else if (stored) {
+    const storedNext = mutator(stored.slice()).slice(0, MAX_CHATS);
+    if (writeStoredChats(storedNext)) dirtyMemory = JSON.stringify(storedNext) !== JSON.stringify(next);
+    else dirtyMemory = true;
+  } else {
+    dirtyMemory = true;
   }
   state.chats = next;
   if (state.activeId && !state.chats.some(chat => chat.id === state.activeId)) {
@@ -165,8 +171,15 @@ function commitChats(mutator) {
   return state.chats;
 }
 
-function persistQuestion(chat, userMessage, pendingMessage) {
-  commitChats(chats => {
+async function commitChats(mutator) {
+  if (navigator.locks && typeof navigator.locks.request === "function") {
+    return navigator.locks.request("rag-sin-chat-history", () => applyCommit(mutator));
+  }
+  return applyCommit(mutator);
+}
+
+async function persistQuestion(chat, userMessage, pendingMessage) {
+  await commitChats(chats => {
     let target = chats.find(existing => existing.id === chat.id);
     if (!target) {
       target = { id: chat.id, title: chat.title || "Nueva consulta", messages: [] };
@@ -182,8 +195,8 @@ function persistQuestion(chat, userMessage, pendingMessage) {
   state.activeId = chat.id;
 }
 
-function persistResolvedMessage(chatId, pendingId, finalMessage) {
-  commitChats(chats => {
+async function persistResolvedMessage(chatId, pendingId, finalMessage) {
+  await commitChats(chats => {
     const target = chats.find(existing => existing.id === chatId);
     if (!target) return chats;
     const index = target.messages.findIndex(message => message.id === pendingId);
@@ -194,13 +207,31 @@ function persistResolvedMessage(chatId, pendingId, finalMessage) {
 }
 
 function refreshChatsFromStorage() {
-  if (!storageAvailable) return;
   const stored = readStoredChats(true);
   if (!stored) return;
   state.chats = stored;
   if (state.activeId && !state.chats.some(chat => chat.id === state.activeId)) {
     state.activeId = null;
   }
+}
+
+function scheduleLeaseExpiry() {
+  if (leaseTimer) {
+    clearTimeout(leaseTimer);
+    leaseTimer = null;
+  }
+  if (state.pending) return;
+  const expiries = Object.values(readActiveRequests());
+  if (!expiries.length) return;
+  const delay = Math.max(0, Math.min(...expiries) - Date.now()) + 50;
+  leaseTimer = setTimeout(() => {
+    leaseTimer = null;
+    if (state.pending) return;
+    refreshChatsFromStorage();
+    renderHistory();
+    renderThread();
+    scheduleLeaseExpiry();
+  }, delay);
 }
 
 function activeChat() {
@@ -373,8 +404,9 @@ function renderHistory() {
   });
 }
 
-function deleteChat(id) {
-  commitChats(chats => chats.filter(chat => chat.id !== id));
+async function deleteChat(id) {
+  await commitChats(chats => chats.filter(chat => chat.id !== id));
+  scheduleLeaseExpiry();
   renderHistory();
   renderThread();
 }
@@ -416,7 +448,7 @@ function markActiveRequestsInterrupted() {
   const current = readActiveRequests();
   for (const id of ids) delete current[id];
   writeActiveRequests(current);
-  commitChats(chats => {
+  applyCommit(chats => {
     for (const chat of chats) {
       chat.messages = chat.messages.map(message =>
         message && message.role === "assistant" && message.pending && ids.has(message.id)
@@ -440,7 +472,7 @@ async function submitQuestion(rawText) {
   const userMessage = { id: newMessageId(), role: "user", text, ts: now };
   const pendingMessage = { id: newMessageId(), role: "assistant", pending: true, ts: now };
   markActive(pendingMessage.id);
-  persistQuestion(chat, userMessage, pendingMessage);
+  await persistQuestion(chat, userMessage, pendingMessage);
   question.value = "";
   updateComposer();
   thread.setAttribute("aria-busy", "true");
@@ -473,13 +505,14 @@ async function submitQuestion(rawText) {
     finalMessage = { id: pendingMessage.id, role: "assistant", error: message, ts: Date.now() };
   } finally {
     thread.setAttribute("aria-busy", "false");
-    persistResolvedMessage(chat.id, pendingMessage.id, finalMessage);
+    await persistResolvedMessage(chat.id, pendingMessage.id, finalMessage);
     unmarkActive(pendingMessage.id);
     state.pending = false;
     renderHistory();
     renderThread();
     updateComposer();
     scrollToBottom(true);
+    scheduleLeaseExpiry();
     question.focus();
   }
 }
@@ -546,6 +579,7 @@ window.addEventListener("storage", event => {
   refreshChatsFromStorage();
   renderHistory();
   renderThread();
+  scheduleLeaseExpiry();
 });
 window.addEventListener("pagehide", markActiveRequestsInterrupted);
 
@@ -553,4 +587,5 @@ refreshChatsFromStorage();
 state.activeId = null;
 renderHistory();
 renderThread();
+scheduleLeaseExpiry();
 updateComposer();
