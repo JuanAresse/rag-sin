@@ -15,8 +15,8 @@ Esta guía ordena la documentación vigente del proyecto. El [README principal](
 
 ## Página estática de resultados, demo read-only y MCP
 
-- [Página estática de resultados](pagina-resultados.md): generación desde los JSON, estados pendientes, verificación de consistencia y runbook de publicación con OK del owner; sitio generado en [site/index.html](../site/index.html).
-- [Despliegue público de la demo read-only](despliegue-publico.md): modo demo con presupuesto y rate limit, overlay `compose.public.yaml`, `deploy/nginx.public.conf`, variables, secretos, costos, operación y runbook de activación con OK del owner (deploy-ready, sin desplegar).
+- [Página estática de resultados](pagina-resultados.md): generación desde los JSON, estados pendientes, verificación de consistencia y runbook de publicación con OK del owner; sitio generado en [site/index.html](../site/index.html). Deploy-ready; decisión del owner (23/12/2026): no activar por ahora.
+- [Despliegue público de la demo read-only](despliegue-publico.md): modo demo con presupuesto y rate limit, overlay `compose.public.yaml`, `deploy/nginx.public.conf`, variables, secretos, costos, operación y runbook de activación con OK del owner (deploy-ready, sin desplegar; decisión del owner 23/12/2026: no desplegar por ahora).
 - [Servidor MCP](mcp.md): herramientas `buscar_normativa`, `obtener_pasaje` y `responder_con_citas`, configuración de cliente MCP, variables de entorno, Docker, `uvx` y publicación PyPI/GHCR (`packages/rag-sin-mcp/README.md`).
 - [Evaluación de tool-use del MCP](evaluacion-mcp-sin.md): banco `mcp-v1` de 26 tareas, dos modelos vía OpenCode Go, tablas por modelo y categoría con IC de Wilson, errores, tokens, latencia y costo, resumen en inglés y límites; la corrida preliminar con bug del arnés queda como [anexo](evaluacion-mcp-sin-preliminar.md).
 - [Observabilidad OTel GenAI](observabilidad.md): spans `gen_ai.*` y `rag_sin.*`, variables de entorno, privacidad, traza de ejemplo sanitizada, colector OTLP + Jaeger y huecos del estándar.
