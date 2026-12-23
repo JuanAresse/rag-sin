@@ -29,6 +29,7 @@ const state = { chats: [], activeId: null, pending: false };
 const activePending = new Set();
 let leaseTimer = null;
 let dirtyMemory = false;
+const seenStoredIds = new Set();
 
 function element(tag, text, className) {
   const node = document.createElement(tag);
@@ -145,18 +146,57 @@ function writeStoredChats(chats) {
   }
 }
 
+function rememberStoredChats(chats) {
+  for (const chat of chats) seenStoredIds.add(chat.id);
+}
+
+function mergeStoredAndMemory(storedChat, memoryChat) {
+  const byId = new Map(storedChat.messages.map(message => [message.id, message]));
+  const order = storedChat.messages.map(message => message.id);
+  for (const message of memoryChat.messages) {
+    if (!byId.has(message.id)) order.push(message.id);
+    byId.set(message.id, message);
+  }
+  return {
+    id: storedChat.id,
+    title: memoryChat.title && memoryChat.title !== "Nueva consulta" ? memoryChat.title : storedChat.title,
+    messages: order.map(id => byId.get(id)).filter(Boolean),
+  };
+}
+
+function reconcileDirtyChats(stored) {
+  const storedById = new Map(stored.map(chat => [chat.id, chat]));
+  const memoryById = new Map(state.chats.map(chat => [chat.id, chat]));
+  const merged = [];
+  for (const storedChat of stored) {
+    const memoryChat = memoryById.get(storedChat.id);
+    merged.push(memoryChat ? mergeStoredAndMemory(storedChat, memoryChat) : storedChat);
+  }
+  for (const memoryChat of state.chats) {
+    if (!storedById.has(memoryChat.id) && !seenStoredIds.has(memoryChat.id)) merged.push(memoryChat);
+  }
+  return merged;
+}
+
 function applyCommit(mutator) {
   const stored = readStoredChats(true);
-  const base = dirtyMemory ? state.chats.slice() : stored || state.chats.slice();
+  if (stored) rememberStoredChats(stored);
+  let base;
+  if (dirtyMemory) {
+    base = stored ? reconcileDirtyChats(stored) : state.chats.slice();
+  } else {
+    base = stored || state.chats.slice();
+  }
   const next = mutator(base).slice(0, MAX_CHATS);
   if (writeStoredChats(next)) {
+    rememberStoredChats(next);
     dirtyMemory = false;
-  } else if (stored) {
-    const storedNext = mutator(stored.slice()).slice(0, MAX_CHATS);
-    if (writeStoredChats(storedNext)) dirtyMemory = JSON.stringify(storedNext) !== JSON.stringify(next);
-    else dirtyMemory = true;
   } else {
     dirtyMemory = true;
+    if (stored) {
+      const storedNext = mutator(stored.slice()).slice(0, MAX_CHATS);
+      if (writeStoredChats(storedNext)) rememberStoredChats(storedNext);
+    }
   }
   state.chats = next;
   if (state.activeId && !state.chats.some(chat => chat.id === state.activeId)) {
@@ -204,6 +244,7 @@ function refreshChatsFromStorage() {
   if (dirtyMemory) return;
   const stored = readStoredChats(true);
   if (!stored) return;
+  rememberStoredChats(stored);
   state.chats = stored;
   if (state.activeId && !state.chats.some(chat => chat.id === state.activeId)) {
     state.activeId = null;
@@ -565,8 +606,27 @@ document.addEventListener("keydown", event => {
 window.addEventListener("storage", event => {
   const isActiveLease = typeof event.key === "string" && event.key.startsWith(ACTIVE_PREFIX);
   if (event.key !== null && event.key !== STORAGE_KEY && !isActiveLease) return;
+  if (event.key === null) {
+    state.chats = [];
+    state.activeId = null;
+    dirtyMemory = false;
+    seenStoredIds.clear();
+    renderHistory();
+    renderThread();
+    if (!state.pending) scheduleLeaseExpiry();
+    return;
+  }
   if (state.pending) return;
-  refreshChatsFromStorage();
+  if (dirtyMemory && event.key === STORAGE_KEY) {
+    const stored = readStoredChats(true);
+    if (stored) {
+      rememberStoredChats(stored);
+      state.chats = reconcileDirtyChats(stored);
+      if (state.activeId && !state.chats.some(chat => chat.id === state.activeId)) state.activeId = null;
+    }
+  } else {
+    refreshChatsFromStorage();
+  }
   renderHistory();
   renderThread();
   scheduleLeaseExpiry();
