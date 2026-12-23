@@ -49,6 +49,12 @@ def test_metapaquete_mcp_depende_de_rag_sin_y_mcp_sin_duplicar_script():
     assert (MCP / "LICENSE").exists()
 
 
+def test_raiz_empaqueta_web_y_fuentes_locales():
+    data = _toml(ROOT / "pyproject.toml")["tool"]["setuptools"]["package-data"]["rag_sin"]
+    assert "web/*" in data
+    assert "web/fonts/*" in data
+
+
 def test_readme_pypi_lleva_mcp_name_y_version():
     readme = (MCP / "README.md").read_text(encoding="utf-8")
 

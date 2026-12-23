@@ -3,32 +3,106 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Normativa · Santa Fe</title>
+  <meta name="color-scheme" content="light">
+  <title>Normativa de Santa Fe — Consulta documental</title>
+  <link rel="icon" href="/web/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/web/style.css">
   <script src="/web/app.js" defer></script>
 </head>
 <body>
-  <header><div class="wrap brand"><span class="mark" aria-hidden="true">SF</span><div><strong>Normativa de Santa Fe</strong><small>Asistente de consulta documental</small></div></div></header>
-  <main class="wrap">
-    <section class="intro">
-      <p class="eyebrow">Sistema de Información de Normativa</p>
-      <h1>Consultá las normas.<br>Encontrá sus fuentes.</h1>
-      <p>Buscá legislación santafesina y consultá los pasajes oficiales que respaldan cada respuesta.</p>
-    </section>
-    <section class="panel" aria-labelledby="question-label">
-      <form id="query">
-        <label id="question-label" for="question">¿Qué querés consultar?</label>
-        <textarea id="question" maxlength="2000" required rows="4" placeholder="Escribí una pregunta sobre normativa de Santa Fe…"></textarea>
-        <div class="actions"><small>Hasta 2.000 caracteres</small><button id="submit">Consultar <span aria-hidden="true">→</span></button></div>
-      </form>
-      <div class="examples"><span>Probá con</span>
-        <button type="button" data-question="¿Qué documentos hay disponibles en el índice?">Documentos disponibles</button>
-        <button type="button" data-question="¿Cuál era el presupuesto de gastos de capital de la Administración Central en la Ley 12.396?">Presupuesto de 2005</button>
-        <button type="button" data-question="¿Cuándo comenzó a funcionar el Circuito 38 según la Ley 14.500?">Puesta en funcionamiento</button>
+  <div class="app-shell" id="app">
+    <aside class="sidebar" id="sidebar" aria-label="Historial de consultas">
+      <div class="sidebar-top">
+        <a class="brand" href="/" aria-label="Normativa de Santa Fe — inicio">
+          <span class="brand-mark" aria-hidden="true">SF</span>
+          <span class="brand-copy">
+            <strong>Normativa de Santa Fe</strong>
+            <small>Archivo de consulta</small>
+          </span>
+        </a>
+        <button class="new-chat" id="new-chat" type="button">
+          <span class="new-chat-icon" aria-hidden="true">+</span>
+          <span>Nueva consulta</span>
+        </button>
       </div>
-    </section>
-    <section id="response" aria-live="polite" aria-busy="false" hidden></section>
-    <footer>Las respuestas se limitan a la evidencia disponible en el índice del SIN. Consultá los originales para verificar el texto y su alcance.</footer>
-  </main>
+
+      <div class="sidebar-section">
+        <div class="sidebar-heading">
+          <span>Historial</span>
+          <span class="history-count" id="history-count">00</span>
+        </div>
+        <nav class="history" id="history" aria-label="Consultas anteriores"></nav>
+        <p class="history-empty" id="history-empty">Tus consultas quedan guardadas acá, en este navegador.</p>
+      </div>
+
+      <div class="sidebar-foot">
+        <span class="status-line"><span class="status-dot" aria-hidden="true"></span> Sistema de Información de Normativa</span>
+        <small>Solo lectura · Índice del SIN · Santa Fe</small>
+      </div>
+    </aside>
+
+    <button class="scrim" id="scrim" type="button" aria-label="Cerrar historial" hidden></button>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Abrir historial" aria-controls="sidebar" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+        <div class="topbar-title">
+          <span class="topbar-kicker">Consulta documental</span>
+          <span class="topbar-current" id="chat-title">Nueva consulta</span>
+        </div>
+        <div class="topbar-meta" aria-hidden="true">
+          <span>Normativa</span><span class="meta-slash">/</span><span>Santa Fe</span>
+        </div>
+      </header>
+
+      <div class="thread-wrap" id="thread-wrap">
+        <section class="empty-state" id="empty-state" aria-labelledby="empty-title">
+          <p class="eyebrow">Sistema de Información de Normativa <span>·</span> Santa Fe</p>
+          <h1 id="empty-title">Preguntá por una norma.<br><span class="headline-soft">Te muestro la página.</span></h1>
+          <p class="lede">Buscá normativa de Santa Fe y leé el pasaje oficial que respalda cada respuesta, con la página del PDF a la vista.</p>
+
+          <div class="prompt-grid" aria-label="Consultas sugeridas">
+            <button class="prompt-card" type="button" data-question="¿Qué documentos hay disponibles en el índice?">
+              <span class="prompt-num">01</span>
+              <span class="prompt-body"><strong>Documentos disponibles</strong><small>Inventario completo del índice</small></span>
+              <span class="prompt-arrow" aria-hidden="true">→</span>
+            </button>
+            <button class="prompt-card" type="button" data-question="¿Cuál era el presupuesto de gastos de capital de la Administración Central en la Ley 12.396?">
+              <span class="prompt-num">02</span>
+              <span class="prompt-body"><strong>Presupuesto de 2005</strong><small>Una cifra en la Ley 12.396</small></span>
+              <span class="prompt-arrow" aria-hidden="true">→</span>
+            </button>
+            <button class="prompt-card" type="button" data-question="Según el artículo 1 de la Ley 14.500, ¿qué dispuso sobre el Juzgado de Circuito 38?">
+              <span class="prompt-num">03</span>
+              <span class="prompt-body"><strong>Juzgado de Circuito 38</strong><small>Transformación según la Ley 14.500</small></span>
+              <span class="prompt-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+
+          <p class="empty-note">Cada respuesta cita el documento, el artículo y la página física. Si la evidencia no alcanza, el sistema lo dice.</p>
+        </section>
+
+        <section class="thread" id="thread" aria-live="polite" aria-busy="false" hidden></section>
+      </div>
+
+      <div class="composer-dock">
+        <form class="composer" id="query">
+          <label class="sr-only" for="question">¿Qué querés consultar?</label>
+          <textarea id="question" maxlength="2000" required rows="1" placeholder="Escribí una pregunta sobre normativa de Santa Fe…"></textarea>
+          <div class="composer-bar">
+            <span class="composer-hint">Enter para consultar · Shift + Enter para nueva línea</span>
+            <span class="composer-count" id="char-count">0 / 2.000</span>
+            <button id="submit" type="submit" aria-label="Consultar">
+              <span class="submit-label">Consultar</span>
+              <span class="submit-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </form>
+        <p class="composer-foot">Las respuestas se limitan a la evidencia disponible en el índice del SIN. Consultá los originales para verificar el texto y su alcance.</p>
+      </div>
+    </main>
+  </div>
 </body>
 </html>
