@@ -2,12 +2,19 @@
 from __future__ import annotations
 
 import json
+import shutil
 import tomllib
+from importlib.metadata import version
 from pathlib import Path
+
+import pytest
+from qdrant_client import QdrantClient, models
 
 ROOT = Path(__file__).resolve().parents[1]
 MCP = ROOT / "packages" / "rag-sin-mcp"
 SERVER_NAME = "io.github.JuanAresse/rag-sin-mcp"
+QDRANT_120_FIXTURE = ROOT / "tests" / "fixtures" / "qdrant-format-120"
+ALIAS_CIERRE = "sin_portafolio_cierre_final"
 
 
 def _toml(path: Path) -> dict:
@@ -29,6 +36,88 @@ def test_proyecto_raiz_tiene_metadata_pypi_y_mcp_como_dependencia_base():
     assert data["optional-dependencies"]["mcp"] == ["mcp>=2.3,<3"]
     assert data["urls"]["Repository"] == "https://github.com/JuanAresse/rag-sin"
     assert (ROOT / "LICENSE").exists()
+
+
+def test_qdrant_client_repo_usa_1_21_compatible_con_ambos_formatos():
+    data = _toml(ROOT / "pyproject.toml")["project"]
+    constraints = (ROOT / "deploy" / "constraints.txt").read_text(encoding="utf-8").splitlines()
+
+    # La imagen publicada 0.1.0 trae qdrant-client 1.20.0 y no lee el
+    # almacenamiento local con `rescoring_strategy` que escribe 1.21+.
+    # El repo avanza a 1.21+ (lee ambos formatos) para futuras imágenes.
+    assert "qdrant-client>=1.21,<2" in data["dependencies"]
+    assert "qdrant-client==1.21.0" in constraints
+
+
+def _leer_point_por_alias(ruta: Path) -> tuple[str, dict]:
+    cliente = QdrantClient(path=str(ruta))
+    try:
+        alias = next(
+            entrada for entrada in cliente.get_aliases().aliases
+            if entrada.alias_name == ALIAS_CIERRE
+        )
+        punto = cliente.query_points(
+            collection_name=ALIAS_CIERRE,
+            query=[0.1, 0.2, 0.3, 0.4],
+            limit=1,
+        ).points[0]
+        return alias.collection_name, punto.payload or {}
+    finally:
+        cliente.close()
+
+
+def test_qdrant_client_pin_abre_formatos_locales_120_y_121(tmp_path):
+    instalada = version("qdrant-client")
+    if tuple(int(parte) for parte in instalada.split(".")[:2]) < (1, 21):
+        pytest.skip(
+            f"qdrant-client {instalada} instalado; este test requiere el pin >=1.21 "
+            "de deploy/constraints.txt"
+        )
+
+    indice_120 = tmp_path / "qdrant-120"
+    shutil.copytree(QDRANT_120_FIXTURE, indice_120)
+    meta_120 = json.loads((indice_120 / "meta.json").read_text(encoding="utf-8"))
+    assert all("rescoring_strategy" not in config for config in meta_120["collections"].values())
+
+    indice_121 = tmp_path / "qdrant-121"
+    escritor = QdrantClient(path=str(indice_121))
+    try:
+        escritor.create_collection(
+            collection_name="sin_judicial_fixture_121",
+            vectors_config=models.VectorParams(size=4, distance=models.Distance.COSINE),
+        )
+        escritor.upsert(
+            collection_name="sin_judicial_fixture_121",
+            points=[
+                models.PointStruct(
+                    id=2,
+                    vector=[0.1, 0.2, 0.3, 0.4],
+                    payload={"documento": "fixture-121", "texto": "indice local formato 1.21"},
+                )
+            ],
+        )
+        escritor.update_collection_aliases(
+            change_aliases_operations=[
+                models.CreateAliasOperation(
+                    create_alias=models.CreateAlias(
+                        collection_name="sin_judicial_fixture_121",
+                        alias_name=ALIAS_CIERRE,
+                    )
+                )
+            ]
+        )
+    finally:
+        escritor.close()
+    meta_121 = json.loads((indice_121 / "meta.json").read_text(encoding="utf-8"))
+    assert all("rescoring_strategy" in config for config in meta_121["collections"].values())
+
+    for indice, coleccion, documento in (
+        (indice_120, "sin_judicial_fixture_120", "fixture-120"),
+        (indice_121, "sin_judicial_fixture_121", "fixture-121"),
+    ):
+        resuelta, payload = _leer_point_por_alias(indice)
+        assert resuelta == coleccion
+        assert payload["documento"] == documento
 
 
 def test_metapaquete_mcp_depende_de_rag_sin_y_mcp_sin_duplicar_script():

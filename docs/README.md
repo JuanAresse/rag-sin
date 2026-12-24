@@ -7,8 +7,8 @@ Esta guía ordena la documentación vigente del proyecto. El [README principal](
 - [README principal (EN)](../README.md) y [README en español](../README.es.md): qué es, números clave v4, límites, arquitectura, inicio rápido y documentación.
 - [Evaluación final v4 consolidada](evaluacion-final-v4-sin.md): holdout ciego pre-registrado, corridas limpias sobre dev/regresión, evaluación de tool-use del MCP, calibración ciega con agente externo (#23; no humana), anexo de robustez v3 y límites.
 - [Resumen de evaluación en inglés](en/evaluation.md) y [resumen de operación en inglés](en/operations.md).
-- [Write-up: «Lo que aprendí rompiendo mi propio eval»](writeups/lo-que-aprendi-rompiendo-mi-eval.md) (ES) y [resumen EN](writeups/lo-que-aprendi-rompiendo-mi-eval-en.md): borradores listos; su publicación requiere OK del owner.
-- [Notas de release v4.0.0](release-notes-v4.0.0.md): qué cambió, qué se midió y changelog; tag y release preparados para aprobación del owner.
+- [Write-up: «Lo que aprendí rompiendo mi propio eval»](writeups/lo-que-aprendi-rompiendo-mi-eval.md) (ES) y [resumen EN](writeups/lo-que-aprendi-rompiendo-mi-eval-en.md): versión versionada en el repo; su post de LinkedIn fue publicado por el owner el 23/12/2026 (sin publicación registrada en Dev.to u otros canales).
+- [Notas de release v4.0.0](release-notes-v4.0.0.md): qué cambió, qué se midió y changelog; tag y release v4.0.0 publicados el 22/12/2026.
 - [Video v4 (2 min)](rag-sin-v4-demo-2min.mp4) con [SRT](rag-sin-v4-demo-2min.srt) y [portada](rag-sin-v4-poster.png), [recorrido del video v4](demostracion-v4-sin.md) y [guion/demo de producto v3](demostracion-sin.md) con [video local v3](demo-sin.webm). El video v4 está publicado en el repo y adjunto a la release v4.0.0.
 - [Operación local](operacion-sin.md): Docker Compose, red, límites, CI, comandos `make eval`/`page`/`eval-fake`/`trace`/`mcp-eval` con equivalentes Windows y reproducción de la evaluación; `make eval` verifica bancos y pre-registro y regenera/verifica los informes Markdown y la página desde JSON.
 - [Glosario del dominio y de evaluación](../GLOSSARY.md): ficha, pasaje, juez independiente, holdout ciego, pre-registro, corrida limpia, tool-use, demo read-only, traza, etc.
@@ -75,4 +75,4 @@ Estos documentos registran comparaciones y decisiones de diseño; cuando mencion
 - Traza OTel de ejemplo: [JSON sanitizado](datos/traza-ejemplo-v4-sin.json) y [captura PNG](traza-ejemplo-v4-sin.png).
 - [Instantánea documental comprimida](datos/corpus-cierre-sin.json.gz), [registro de desarrollo](datos/registro-evaluacion-desarrollo-sin.json) y registros de cotejo.
 - [Manifiestos de bancos](evaluacion-bancos/) (v1–v4 y `mcp-v1`), [bancos](evaluacion-bancos/) y [pre-registro v4](evaluacion-bancos/preregistro-v4.json).
-- [Borradores de write-up](writeups/) y [notas de release v4.0.0](release-notes-v4.0.0.md).
+- [Write-up (ES) y resumen EN](writeups/) y [notas de release v4.0.0](release-notes-v4.0.0.md).

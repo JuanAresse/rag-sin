@@ -1,6 +1,6 @@
 # What I learned by breaking my own eval: holdout, independent judge and 3 uncomfortable results
 
-*English summary. Draft ready for owner review; not yet published (requires owner approval).*
+*English summary. LinkedIn post published by the owner on 2026-12-23; repository version only, not Dev.to/other channels.*
 
 In v3 rag-sin looked strong (80/80 regressions, 34/40 answerables, 20/20 insufficiencies), but the answerable bank was exposed, the generator audited itself, and the run was degraded (144 failed attempts, 142 calls without usage). For v4 I changed how I measure it.
 

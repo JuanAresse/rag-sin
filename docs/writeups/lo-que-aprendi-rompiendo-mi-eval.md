@@ -1,6 +1,6 @@
 # Lo que aprendí rompiendo mi propio eval: holdout, juez independiente y 3 resultados incómodos
 
-> **Borrador versionado listo para revisión.** La publicación en LinkedIn, Dev.to o cualquier otro canal **no se realizó** y queda sujeta al OK del owner (ADR 0004). Los números salen de los JSON publicados en el repositorio.
+> **Versión versionada en el repositorio.** El post de LinkedIn de este write-up fue publicado por el owner el 23/12/2026; este texto es la versión del repo (sin publicación en Dev.to u otros canales). Los números salen de los JSON publicados.
 
 ## El problema: un eval que me daba la razón
 

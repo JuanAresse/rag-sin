@@ -79,7 +79,7 @@ Todas las cifras provienen de los JSON publicados en `docs/datos/` y de las tabl
 ### No incluido / pendiente
 
 - **Calibración humana real:** no se realizó. El #23 se completó con un **agente externo con modelo OpenAI** (no una persona): acuerdo crudo 33/39 = 84,6 %, κ de Cohen 0,110, 6 desacuerdos adjudicados (0 pendientes). No es calibración humana y el κ bajo no valida al juez contra un estándar humano.
-- **Publicación:** el tag y la release `v4.0.0` ya están publicados (22/12/2026); la activación de la página o de la demo pública y la publicación del write-up requieren aprobación del owner. El paquete `rag-sin-mcp` ya está publicado (PyPI, GHCR, MCP Registry oficial y Glama; PRs de listado en Cline Marketplace y awesome-mcp-servers en revisión).
+- **Publicación:** el tag y la release `v4.0.0` ya están publicados (22/12/2026); la activación de la página o de la demo pública requieren aprobación del owner. El paquete `rag-sin-mcp` ya está publicado (PyPI, GHCR, MCP Registry oficial y Glama; PRs de listado en Cline Marketplace y awesome-mcp-servers en revisión). El post de LinkedIn del write-up v4 fue publicado por el owner el 23/12/2026; el texto versionado es la versión del repo (sin publicación registrada en Dev.to u otros canales).
 - **Limitaciones de proceso de la Fase B:** el checkpoint de #19 no tuvo firma separada previa (redacción agéntica bajo aprobación del owner «dale»; la autoría agéntica fue ratificada por el owner el 23/12/2026) y el arranque en frío <10 min de `docker compose up` no se volvió a medir en la Fase B; el CI existente verifica el smoke de inventario de 61 documentos. El arranque en frío queda documentado como pendiente explícito.
 
 ## Verificación local antes de la release
@@ -96,4 +96,4 @@ python -m mypy
 1. El owner revisó y aprobó estas notas, el informe v4 y la tabla de límites.
 2. La calibración #23 se documenta como acuerdo juez–agente externo (no humana; 33/39 = 84,6 % crudo, κ = 0,110) y no valida al juez contra un estándar humano.
 3. Se creó el tag anotado `v4.0.0` y la release de GitHub sobre `main` (`6241e03`), con estas notas.
-4. La página estática y la demo read-only siguen deploy-ready sin activar; el paquete MCP ya está publicado (P5). El video v4 se publicó el 23/12/2026 en el repo y como asset de la release; la publicación del write-up queda como paso humano del owner.
+4. La página estática y la demo read-only siguen deploy-ready sin activar; el paquete MCP ya está publicado (P5). El video v4 se publicó el 23/12/2026 en el repo y como asset de la release; el post de LinkedIn del write-up v4 fue publicado por el owner el 23/12/2026 (versión versionada en el repo; sin publicación registrada en Dev.to u otros canales).

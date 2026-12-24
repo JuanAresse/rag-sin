@@ -4,7 +4,7 @@ Sin red: verifica que las cifras clave formateadas de los JSON publicados
 (holdout v4, corridas limpias y evaluación MCP) aparezcan en README.md,
 README.es.md y site/index.html, que la página esté al día, que los enlaces
 relativos existan, y que el write-up, el resumen EN y las notas de release
-mantengan extensión, cifras trazables y estado de publicación pendiente.
+mantengan extensión, cifras trazables y estado de publicación en LinkedIn.
 """
 
 from __future__ import annotations
@@ -327,7 +327,9 @@ def test_writeup_es_tiene_extension_resultados_y_enlaces_verificables():
     assert "## Tres resultados incómodos" in texto
     for numero in ("### 1.", "### 2.", "### 3."):
         assert numero in texto
-    assert "no se realizó" in texto and "OK del owner" in texto
+    assert "post de LinkedIn" in texto and "publicado por el owner el 23/12/2026" in texto
+    assert "versión del repo" in texto and "sin publicación en Dev.to" in texto
+    assert "no se realizó" not in texto and "OK del owner" not in texto
     assert "no calibración humana" in texto.lower()
     calibracion = _cargar("calibracion-humana-v4-sin.json")["resumen"]
     par = f"{calibracion['acuerdo_crudo_coincidencias']}/{calibracion['n_pares']}"
@@ -353,13 +355,15 @@ def test_writeup_es_tiene_extension_resultados_y_enlaces_verificables():
         assert fragmento in texto, f"falta en el write-up: {fragmento}"
 
 
-def test_resumen_en_tiene_extension_y_estado_de_publicacion_pendiente():
+def test_resumen_en_tiene_extension_y_estado_de_publicacion_en_linkedin():
     documento = "docs/writeups/lo-que-aprendi-rompiendo-mi-eval-en.md"
     texto = _texto(documento)
     palabras = len(texto.split())
     assert 150 <= palabras <= 250, f"resumen EN tiene {palabras} palabras"
-    assert "not yet published" in texto.lower()
-    assert "owner approval" in texto.lower()
+    assert "linkedin post published by the owner on 2026-12-23" in texto.lower()
+    assert "repository version only" in texto.lower()
+    assert "not yet published" not in texto.lower()
+    assert "owner approval" not in texto.lower()
     assert "external" in texto.lower() and "not a human" in texto.lower()
     calibracion = _cargar("calibracion-humana-v4-sin.json")["resumen"]
     assert f"{calibracion['acuerdo_crudo_coincidencias']}/{calibracion['n_pares']}" in texto
@@ -392,7 +396,9 @@ def test_notas_de_release_v4_publicadas():
     assert "release v4.0.0 publicada" in texto
     assert "tag `v4.0.0` y la release de GitHub fueron creados" in texto
     assert "NO se crearon" not in texto
-    assert "requieren aprobación del owner" in texto  # solo página/demo/write-up
+    assert "requieren aprobación del owner" in texto  # solo página/demo
+    assert "post de LinkedIn del write-up v4 fue publicado por el owner el 23/12/2026" in texto
+    assert "la publicación del write-up queda como paso humano" not in texto
     assert "no calibración humana" in texto.lower()
     calibracion = _cargar("calibracion-humana-v4-sin.json")["resumen"]
     assert f"{calibracion['acuerdo_crudo_coincidencias']}/{calibracion['n_pares']}" in texto

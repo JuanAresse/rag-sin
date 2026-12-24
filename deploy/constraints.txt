@@ -11,7 +11,7 @@ pypdf==6.21.4
 pillow==13.0.0
 pdfplumber==0.11.11
 pytest-cov==7.1.0
-qdrant-client==1.20.0
+qdrant-client==1.21.0
 ruff==0.17.8
 uvicorn==0.56.0
 fastembed==0.10.0
